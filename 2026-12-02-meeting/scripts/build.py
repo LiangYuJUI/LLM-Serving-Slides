@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build, package, render, and validate the meeting decks from deck_manifest.json."""
 from pathlib import Path
-import hashlib, json, re, shutil, subprocess, tempfile, zipfile
+import argparse, hashlib, json, re, shutil, subprocess, tempfile, zipfile
 import pymupdf as fitz
 from PIL import Image, ImageDraw
 
@@ -71,9 +71,9 @@ def audit_pdf(path, cfg, name):
         if cfg.get("cover_title"):
             normalized = re.sub(r"\s+", " ", cfg["cover_title"]).strip()
             assert normalized in pages[0]["flat_text"], ("cover title mismatch", cfg["cover_title"])
-        for slide_number, title in enumerate(cfg["titles"], start=2):
-            normalized = re.sub(r"\s+", " ", title).strip()
-            assert normalized in pages[slide_number - 1]["flat_text"], ("title mismatch", slide_number, title)
+    for slide_number, title in enumerate(cfg["titles"], start=2 if cfg.get("cover_title") else 1):
+        normalized = re.sub(r"\s+", " ", title).strip()
+        assert normalized in pages[slide_number - 1]["flat_text"], ("title mismatch", slide_number, title)
     return doc, pages, internal_links
 
 
@@ -106,16 +106,24 @@ def image_parity(left, right):
     for page_no, (a, b) in enumerate(zip(left, right), 1):
         assert a.get_text() == b.get_text(), ("text mismatch", page_no)
         assert a.get_pixmap().digest == b.get_pixmap().digest, ("render mismatch", page_no)
+        assert a.get_links() == b.get_links(), ("link destination mismatch", page_no)
         matches.append(True)
     return all(matches)
 
 
+def archive_payload(path):
+    with zipfile.ZipFile(path) as archive:
+        return {name: archive.read(name) for name in archive.namelist()}
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--preserve-paper-review", action="store_true",
+                        help="Require existing Paper Review PDF/ZIP equivalence for this build only")
+    args = parser.parse_args()
     qa = OUT / "qa"
     (OUT / "pdf").mkdir(parents=True, exist_ok=True)
     (OUT / "overleaf").mkdir(parents=True, exist_ok=True)
-    for old in (qa / "pages").glob("paper-review-*.png"):
-        old.unlink()
     results = {}
     with tempfile.TemporaryDirectory(prefix="meeting-build-") as temp:
         temp = Path(temp)
@@ -131,25 +139,42 @@ def main():
                 includes = {item for item in re.findall(r"\\includegraphics(?:\[[^]]*\])?\{([^}]+)\}", tex) if not item.startswith("#")}
                 assert includes.issubset(set(figure_paths)), ("undeclared figure dependency", includes - set(figure_paths))
 
-            # Preserve an existing Research Discussion PDF as a content/render baseline.
             output_pdf = OUT / "pdf" / cfg.get("pdf_filename", f"{name}.pdf")
-            baseline = fitz.open(output_pdf) if not is_review and output_pdf.exists() else None
+            archive = OUT / "overleaf" / ("Paper-Review.zip" if is_review else "Research-Discussion.zip")
+            # Snapshot before compilation; preservation is opt-in, not a permanent edit lock.
+            baseline_path = temp / f"{name}-baseline.pdf"
+            baseline_zip = temp / f"{name}-baseline.zip"
+            if args.preserve_paper_review and is_review:
+                assert output_pdf.is_file() and archive.is_file(), "Paper Review baseline required"
+            if output_pdf.exists():
+                shutil.copy2(output_pdf, baseline_path)
+            if archive.exists():
+                shutil.copy2(archive, baseline_zip)
             local_pdf, local_warnings = compile_twice(ROOT, source, temp / name)
             assert not local_warnings, (name, "local LaTeX warnings", local_warnings)
             local_doc, page_data, links = audit_pdf(local_pdf, cfg, name)
-            if baseline is not None:
-                baseline_cfg = {"main_slides": cfg["main_slides"], "backup_slides": cfg["backup_slides"], "titles": [], "footer_style": cfg.get("footer_style")}
-                _, _, _ = audit_pdf(output_pdf, baseline_cfg, name)
-                assert image_parity(baseline, local_doc), "Research Discussion content changed"
-                baseline.close()
-            shutil.copy2(local_pdf, output_pdf)
+            preserved = False
+            if baseline_path.exists():
+                with fitz.open(baseline_path) as baseline:
+                    try:
+                        preserved = image_parity(baseline, local_doc)
+                    except AssertionError:
+                        if args.preserve_paper_review and is_review:
+                            raise
+            if not preserved:
+                shutil.copy2(local_pdf, output_pdf)
 
-            archive = OUT / "overleaf" / ("Paper-Review.zip" if is_review else "Research-Discussion.zip")
-            with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as zipped:
+            candidate_archive = temp / f"{name}.zip"
+            with zipfile.ZipFile(candidate_archive, "w", zipfile.ZIP_DEFLATED) as zipped:
                 zipped.write(ROOT / source, "main.tex")
                 for figure in figure_paths:
                     zipped.write(ROOT / figure, figure)
                 zipped.writestr("README.txt", "Entry point: main.tex\nCompiler: pdfLaTeX\nCompile twice for final cross-references.\nAll required relative-path assets are included.\n")
+            zip_preserved = baseline_zip.exists() and archive_payload(baseline_zip) == archive_payload(candidate_archive)
+            if args.preserve_paper_review and is_review:
+                assert zip_preserved, "Paper Review ZIP payload changed"
+            if not zip_preserved:
+                shutil.copy2(candidate_archive, archive)
             extracted = temp / f"{name}-package"
             extracted.mkdir()
             with zipfile.ZipFile(archive) as zipped:
@@ -165,6 +190,8 @@ def main():
                 "pages": len(local_doc), "titles": cfg["titles"], "pdf_sha256": sha(output_pdf),
                 "zip_sha256": sha(archive), "local_passes": 2, "zip_passes": 2,
                 "local_zip_text_pixel_match": matched, "internal_links": links,
+                "local_zip_link_match": links == package_links,
+                "prebuild_pdf_preserved": preserved, "prebuild_zip_preserved": zip_preserved,
                 "local_warning_count": len(local_warnings), "zip_warning_count": len(package_warnings),
                 "page_dimensions_pt": page_data[0]["dimensions_pt"],
                 "page_text": [entry["flat_text"] for entry in page_data],
@@ -178,18 +205,18 @@ def main():
     report = [
         "# Build and PDF validation", "",
         f"- PASS: Paper Review has {review['main_slides']} main slides and {review['backup_slides']} backup slides ({review['pages']} total).",
-        f"- PASS: Research Discussion retains {discussion['main_slides']} slides and zero backup slides.",
+        f"- PASS: Research Discussion has {discussion['main_slides']} main slides and zero backup slides.",
         "- PASS: each deck compiled twice with pdfLaTeX, locally and from its standalone ZIP.",
         "- PASS: local and extracted ZIP PDFs match in text and rendered pixels.",
         "- PASS: 16:9 page dimensions, declared page numbering, text/image bounds, and PDF readability checks.",
         f"- PASS: {len(review['internal_links'])} internal links resolve to valid PDF pages; every backup page has a return link.",
         "- PASS: no actionable overfull or missing-character LaTeX warnings in local or ZIP builds.",
-        "- PASS: Research Discussion source and pre-build PDF rendering remain unchanged.",
+        f"- Paper Review pre-build PDF text/pixels/link destinations preserved: {review['prebuild_pdf_preserved']}; original ZIP preserved: {review['prebuild_zip_preserved']}.",
         "- Visual montages and full-resolution page renders are in this directory.",
         "- Manual visual inspection is recorded in the execution report; automated checks do not replace it.", "",
     ]
     (qa / "validation.md").write_text("\n".join(report))
-    print(f"PASS: Paper Review {review['main_slides']}+{review['backup_slides']} pages; Research Discussion unchanged; local/ZIP build, bounds, and links validated.")
+    print(f"PASS: Paper Review {review['main_slides']}+{review['backup_slides']} pages; Research Discussion {discussion['pages']} pages; local/ZIP build, bounds, and links validated.")
 
 
 if __name__ == "__main__":

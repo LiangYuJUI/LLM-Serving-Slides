@@ -84,7 +84,15 @@ Conceptual TikZ diagrams: tiered HBM–DRAM–SSD hierarchy (Main 2); low-/high-
 
 ## Research Topic Discussion
 
-The independent 10-slide Research Discussion presentation is retained without source-content changes.
+The independent seven-page Research Discussion (one cover and six content slides) presents one unified candidate direction: **Carbon- and Power-Aware Multi-Tier KV Cache Management for Heterogeneous GPU LLM Serving**. It targets approximately five minutes, opens with a research-topic cover and has no backup slides. Initial scope is single-server HBM–DRAM–SSD serving. Novelty, simulator selection and optimization policy remain open.
+
+1. Research Discussion — cover
+2. Proposed Research Direction
+3. Prior Work and Potential Research Gaps
+4. Fine-Grained Performance and Power Modeling
+5. Carbon- and Power-Aware Cache Configuration
+6. Workload- and Hardware-Dependent Trade-offs
+7. Implementation Strategy: Reusable Simulators and Models
 
 - [PDF](output/pdf/2026-12-02-Research-Discussion.pdf)
 - [LaTeX source](2026-12-02-Research-Discussion.tex)
@@ -101,11 +109,13 @@ python3 -m venv .venv
 .venv/bin/python 2026-12-02-meeting/scripts/validate.py
 ```
 
-Expected page counts are declared in `deck_manifest.json` (16 main + 17 backup for Paper Review; 10 slides for Research Discussion). The builder compiles each local and extracted ZIP deck twice, checks warnings and page bounds, verifies internal PDF links, exports only declared figure dependencies, compares local and packaged text / rendered pixels, refreshes Paper Review PNGs, and writes `output/qa/validation.json` and `validation.md`.
+Expected page counts are declared in `deck_manifest.json` (16 main + 17 backup for Paper Review; 7 main (including cover) + 0 backup for Research Discussion). The builder compiles each local and extracted ZIP deck twice, checks warnings and page bounds, verifies internal PDF links, exports only declared figure dependencies, compares local and packaged text / rendered pixels, refreshes both decks’ PNGs and removes stale renders, and writes `output/qa/validation.json` and `validation.md`.
+
+Use `build.py --preserve-paper-review` when rebuilding only the discussion: it snapshots the existing review PDF/ZIP in a temporary directory and requires text, rendered-pixel, link and ZIP-payload equivalence. The option is task-specific; ordinary builds still permit future authorized Paper Review edits. Equivalent PDF/ZIP outputs retain their original bytes.
 
 ## QA status
 
-Build and visual QA are recorded in [validation.md](output/qa/validation.md). Full-size page renders are in `output/qa/pages/`; montage files are for fast review, while individual renders were inspected for title fit, diagram clipping, figure readability, and footer numbering. For the final Main 16 redesign, that slide was visually inspected; Main 1–15 content and layout remain unchanged, with page footers renumbered to /16.
+Build and visual QA are recorded in [validation.md](output/qa/validation.md). Full-size page renders are in `output/qa/pages/`; montage files are for fast review, while individual renders were inspected for title fit, diagram clipping, figure readability, and footer numbering. The cover and seven-page montage were visually inspected. The small source/disclaimer lines below the content-page takeaways were subsequently removed at the user’s request; supporting evidence remains in the SPEC and Evidence Register. The 33-page Paper Review is checked against its pre-change PDF for identical text, rendered pixels and internal links; its source, evidence, manifest entry, figures, PDF and ZIP are preserved.
 
 ## Known limits and unresolved checks
 

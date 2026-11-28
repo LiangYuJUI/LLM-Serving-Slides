@@ -50,9 +50,17 @@
     "pdf_filename": "2026-12-02-Kareto.pdf"
   },
   "2026-12-02-Research-Discussion": {
-    "main_slides": 10,
+    "main_slides": 7,
     "backup_slides": 0,
-    "titles": [],
+    "titles": [
+      "Research Discussion",
+      "Proposed Research Direction",
+      "Prior Work and Potential Research Gaps",
+      "Fine-Grained Performance and Power Modeling",
+      "Carbon- and Power-Aware Cache Configuration",
+      "Workload- and Hardware-Dependent Trade-offs",
+      "Implementation Strategy: Reusable Simulators and Models"
+    ],
     "figures": [],
     "footer_style": "legacy"
   }
