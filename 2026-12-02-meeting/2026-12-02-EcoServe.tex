@@ -80,25 +80,26 @@ Use consistent units for power, time, grid carbon intensity and lifetime. Power 
 
 \begin{frame}[t]{EcoServe: Four Strategies for Carbon-Aware Serving}
 \target{main-4r}\tagline{Hardware–software co-design across provisioning and runtime scheduling.}
-\begin{center}
-\includegraphics[width=\linewidth,keepaspectratio]{EcoServe-Carbon-Aware-AI-Inference-2025/Without-Caption/EcoServe_Fig07.png}
-\end{center}
-\vspace{.04cm}
 \begin{columns}[T,onlytextwidth]
-\begin{column}{.49\textwidth}\colorbox{SoftMint}{\parbox[t][.72cm][t]{\dimexpr\linewidth-.2cm}{\small\bfseries Reuse\par\footnotesize Idle CPUs for offline inference}}
+\begin{column}{.49\textwidth}
+\colorbox{SoftMint}{\parbox[t][1.18cm][t]{\dimexpr\linewidth-.2cm}{\small\bfseries 01 \quad Input \& Profiling\par\footnotesize Hardware specs, LLM models, workload traces and cache profiles.}}
 \end{column}
-\begin{column}{.49\textwidth}\colorbox{SoftLilac}{\parbox[t][.72cm][t]{\dimexpr\linewidth-.2cm}{\small\bfseries Rightsize\par\footnotesize Match GPU resources to phase and demand}}
+\begin{column}{.49\textwidth}
+\colorbox{SoftLilac}{\parbox[t][1.18cm][t]{\dimexpr\linewidth-.2cm}{\small\bfseries 02 \quad Optimization Framework\par\footnotesize Reuse, Rightsize, Reduce and Recycle.}}
 \end{column}
 \end{columns}
-\vspace{.24cm}
+\vspace{.16cm}
 \begin{columns}[T,onlytextwidth]
-\begin{column}{.49\textwidth}\colorbox{AccentBlue!12}{\parbox[t][.72cm][t]{\dimexpr\linewidth-.2cm}{\small\bfseries Reduce\par\footnotesize Avoid unnecessary host DRAM and SSD capacity}}
+\begin{column}{.49\textwidth}
+\colorbox{AccentBlue!12}{\parbox[t][1.18cm][t]{\dimexpr\linewidth-.2cm}{\small\bfseries 03 \quad Resource Management\par\footnotesize Resource allocation, workload scheduling and model sharding.}}
 \end{column}
-\begin{column}{.49\textwidth}\colorbox{Accent!12}{\parbox[t][.72cm][t]{\dimexpr\linewidth-.2cm}{\small\bfseries Recycle\par\footnotesize Extend host life; selectively upgrade accelerators}}
+\begin{column}{.49\textwidth}
+\colorbox{Accent!12}{\parbox[t][1.18cm][t]{\dimexpr\linewidth-.2cm}{\small\bfseries 04 \quad Resource Pools\par\footnotesize Online, offline and mixed inference on GPUs and CPUs.}}
 \end{column}
 \end{columns}
-\vspace{.04cm}{\scriptsize The four Rs are EcoServe\textquotesingle s optimization strategies.}
-\take{EcoServe spans runtime utilization and long-term hardware decisions.}
+\vspace{.16cm}
+\small\textbf{Periodic ILP Optimization}\par\footnotesize Updates resource pool allocations based on workload demand and carbon intensity.
+\take{The 4R framework guides resource provisioning and runtime scheduling.}
 \src{Source: §§4–4.1, Figure 7, p. 5.}
 \hyperlink{backup-architecture}{\beamergotobutton{Architecture + ILP}}
 \end{frame}
