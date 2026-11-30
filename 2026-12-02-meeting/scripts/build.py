@@ -61,7 +61,9 @@ def audit_pdf(path, cfg, name):
             if link.get("kind") in (fitz.LINK_GOTO, fitz.LINK_NAMED):
                 target = link.get("page", -1)
                 assert 0 <= target < len(doc), (path, number, link)
-                internal_links.append({"from": number, "to": target + 1})
+                internal_links.append({"from": number, "to": target + 1,
+                                       "rect_pt": [link["from"].x0, link["from"].y0,
+                                                   link["from"].x1, link["from"].y1]})
         pages.append({"page": number, "text": text, "flat_text": flat,
                       "dimensions_pt": [page.rect.width, page.rect.height]})
     if cfg["backup_slides"]:
@@ -74,6 +76,9 @@ def audit_pdf(path, cfg, name):
     for slide_number, title in enumerate(cfg["titles"], start=2 if cfg.get("cover_title") else 1):
         normalized = re.sub(r"\s+", " ", title).strip()
         assert normalized in pages[slide_number - 1]["flat_text"], ("title mismatch", slide_number, title)
+    for backup_no, title in enumerate(cfg.get("backup_titles", []), start=cfg["main_slides"] + 1):
+        normalized = re.sub(r"\s+", " ", title).strip()
+        assert normalized in pages[backup_no - 1]["flat_text"], ("backup title mismatch", backup_no, title)
     return doc, pages, internal_links
 
 
@@ -231,11 +236,12 @@ def main():
         "- PASS: no actionable overfull or missing-character LaTeX warnings in local or ZIP builds.",
         f"- Paper Review pre-build PDF text/pixels/link destinations preserved: {review['prebuild_pdf_preserved']}; original ZIP preserved: {review['prebuild_zip_preserved']}.",
         "- Visual montages and full-resolution page renders are in this directory.",
-        "- EcoServe pages 1–33 were manually inspected at full render resolution; automated checks do not replace visual review.", "",
+        f"- EcoServe pages 1–{previous.get('2026-12-02-EcoServe', {}).get('pages', 0)} were rendered for visual review; automated checks do not replace visual inspection.", "",
     ]
     if "2026-12-02-EcoServe" in previous:
         eco = previous["2026-12-02-EcoServe"]
         report.insert(2, f"- PASS: EcoServe has {eco['main_slides']} main slides and {eco['backup_slides']} backup slides ({eco['pages']} total).")
+        report.insert(3, f"- PASS: EcoServe {len(eco['internal_links'])} links match semantic targets; at most one per slide, placed above the page number; all backup returns validated.")
         report.insert(-2, "- EcoServe renders and full-resolution page renders are in this directory.")
         report.insert(-2, "- PASS: Kareto and Research Discussion PDF/ZIP hashes match the pre-task values.")
     (qa / "validation.md").write_text("\n".join(report))

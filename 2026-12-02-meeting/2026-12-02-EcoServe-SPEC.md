@@ -6,43 +6,50 @@
 
 ## Audience and purpose
 
-An English 16:9 Beamer review for a research advisor. The 16 main slides (including the cover) explain the motivation, component carbon model, four EcoServe strategies, implementation, evaluation, and a carefully qualified connection to a proposed dynamic KV cache research direction. Seventeen appendix slides preserve source figures and configuration details.
+An English 16:9 Beamer review for a research advisor. The deck has 8 main slides (including the cover) and 29 supplementary slides (37 pages total). Main 05 consolidates the four EcoServe strategies; the detailed evidence stays in strategy-specific appendix pages.
 
-## Design and navigation
+## Main 05: EcoServe: 4R Optimization Strategies
 
-Follow the 2 December Kareto deck: Madrid, the same ink/muted/teal palette, typography, margins, footer and takeaways. Main slide numbers are Main 01 / 16 through Main 16 / 16; appendix pages are B01–B17. Main slides link to relevant backup details, and every backup returns to its related main slide. Paper figures retain their aspect ratio. Main pages use caption-free assets; backups use captioned assets.
+Subtitle: “Reduce total carbon through workload-aware resource allocation and hardware provisioning.” A consistent 2 × 2 grid presents Reuse / Rightsize / Reduce / Recycle. Each block identifies its optimization layer, method, carbon benefit and relevant caveat. Reuse shows eligible offline CPU decoding; Rightsize gives the Gemma-27B low-request-rate example; Reduce shows a conceptual physical-capacity reduction without invented capacity values; Recycle shows the modeled host/GPU lifetime scenario. Main 05 retains one direct link to the Reuse detail on B20; other strategy evidence remains in the backup section. The takeaway states that the four strategies optimize carbon across system layers and timescales.
 
-## Content map
+## Main slide order
 
-| Main | Topic | Supporting backups |
-|---:|---|---|
-| 01 | Cover and source identity | — |
-| 02 | Motivation and observations | — |
-| 03 | Operational and embodied carbon model | B01–B02 |
-| 04 | GPU and host footprints | B03–B04 |
-| 05 | Grid carbon intensity | B05 |
-| 06 | CPU utilization and offline demand | B08 |
-| 07 | Four EcoServe strategies | B12 |
-| 08 | CPU reuse | B06–B08, B16 |
-| 09 | Heterogeneous GPU rightsizing | B09–B10, B17 |
-| 10 | Physical DRAM / SSD provisioning | B01, B12 |
-| 11 | Asymmetric replacement schedules | B11 |
-| 12 | ILP and runtime allocation | B12 |
-| 13 | Implementation and simulator | B13 |
-| 14 | End-to-end evaluation | B14 |
-| 15 | Carbon intensity, workload and scale | B15 |
-| 16 | Qualified research gap | — |
+1. Cover and source identity
+2. Motivation and key observations
+3. Operational and embodied carbon model
+4. EcoServe system architecture and resource allocation
+5. EcoServe 4R optimization strategies
+6. Periodic ILP-based resource allocation
+7. Runtime resource management
+8. Implementation and simulator
+
+The former slides 4–6 (GPU/host footprint, grid-carbon scenarios and offline CPU demand) are supplementary B24–B26. The former slides 12–14 (end-to-end evaluation, sensitivity results and research-gap interpretation) are supplementary B27–B29. Experimental results stay out of the main presentation.
+
+## Strategy backup map
+
+| Strategy | Backup slides | Evidence retained |
+|---|---|---|
+| Reuse | B06–B08, B16, B20 | Roofline, CPU tiling, offline demand, performance/carbon trade-offs, GPU-prefill/KV-transfer/CPU-decode path and maximum batch setup |
+| Rightsize | B09–B10, B17 | Figure 12 heatmaps, tensor parallelism, Figure 20 results and workload conditions |
+| Reduce | B18 | DRAM/SSD equations and minima, prefix reuse-distance profiling, the 36% configuration-specific embodied share, ~2.8 W/TB SSD idle estimate, and physical provisioning versus runtime KV allocation |
+| Recycle | B11, B19 | Figures 13–14 reliability context, Figure 21, lifetime assumptions, modeled ten-year result and embodied/operational trade-offs |
+
+All strategy backups return to Main 05. Architecture backup B12 returns to Main 04. Main 06 retains one direct link to the full ILP formulation on B21. B22 contains workload slicing and phase-load estimation, and B23 contains runtime scheduling inputs. The supplemental pages B24–B29 return to the closest related main slide. Navigation buttons are limited to one per slide, placed just above the page number; backup returns use semantic anchors.
 
 ## Scientific boundaries
 
-Energy, power, economic cost, operational carbon and allocated embodied carbon are distinct quantities. Figure 1's TDP comparison is a proxy under a stated utilization and grid-intensity assumption, not measured operational emissions. Reduce primarily changes physical hardware capacity; EcoServe as a whole also performs runtime scheduling and resource allocation. The paper's memory allocation variable should not be described as a per-GPU KV cache quota. Iso-power evaluation does not demonstrate an explicit runtime node-level power cap. Fixed-hardware cache resizing does not undo manufacturing emissions already incurred. The proposed research gap is a hypothesis for related-work validation, not an established novelty claim.
+Energy, power, economic cost, operational carbon and allocated embodied carbon are distinct. The Reuse block refers only to eligible offline workloads; CPU decoding may be less energy-efficient and can be beneficial through avoided GPU provisioning. The Rightsize allocations are a Gemma-27B low-request-rate example, not fixed assignment rules. Reduce is physical host-capacity planning, not runtime KV-quota adjustment; its diagram is conceptual and contains no invented quantities. Recycle lifetimes are a modeled scenario, not universal replacement intervals. The 16% result is modeled over ten years, not field deployment.
+
+## Design and navigation
+
+Keep the current Madrid theme, palette, type, margins, footer, takeaway and button language. Main numbering is Main 01 / 08 through Main 08 / 08; supplementary numbering is B01–B29. Figure assets retain their proportions. The Overleaf ZIP is standalone and contains only manifest-declared assets.
 
 ## Outputs
 
 - `2026-12-02-EcoServe.tex`
 - `2026-12-02-EcoServe-Evidence.md`
 - `output/pdf/2026-12-02-EcoServe.pdf`
-- `output/overleaf/EcoServe.zip` (standalone `main.tex` entry point)
-- `output/qa/ecoserve-montage.png` and `output/qa/pages/ecoserve-01.png` through `ecoserve-33.png`
+- `output/overleaf/EcoServe.zip`
+- `output/qa/ecoserve-montage.png` and all 37 full-page renders
 
-Build only this deck with `.venv/bin/python 2026-12-02-meeting/scripts/build.py --only 2026-12-02-EcoServe`; run manifest validation with `.venv/bin/python 2026-12-02-meeting/scripts/validate.py`.
+Build with `.venv/bin/python 2026-12-02-meeting/scripts/build.py --only 2026-12-02-EcoServe`; validate with `.venv/bin/python 2026-12-02-meeting/scripts/validate.py`.

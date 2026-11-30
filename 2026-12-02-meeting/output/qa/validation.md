@@ -1,6 +1,7 @@
 # Build and PDF validation
 
-- PASS: EcoServe has 16 main slides and 17 backup slides (33 total).
+- PASS: EcoServe has 8 main slides and 29 backup slides (37 total).
+- PASS: EcoServe 35 links match semantic targets; at most one per slide, placed above the page number; all backup returns validated.
 - PASS: Paper Review has 16 main slides and 17 backup slides (33 total).
 - PASS: Research Discussion has 7 main slides and zero backup slides.
 - PASS: each deck compiled twice with pdfLaTeX, locally and from its standalone ZIP.
@@ -12,4 +13,4 @@
 - Visual montages and full-resolution page renders are in this directory.
 - EcoServe renders and full-resolution page renders are in this directory.
 - PASS: Kareto and Research Discussion PDF/ZIP hashes match the pre-task values.
-- EcoServe pages 1–33 were manually inspected at full render resolution; automated checks do not replace visual review.
+- EcoServe pages 1–37 were rendered for visual review; automated checks do not replace visual inspection.

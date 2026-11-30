@@ -295,187 +295,373 @@
     ]
   },
   "2026-12-02-EcoServe": {
-    "main_slides": 16,
-    "backup_slides": 17,
-    "pages": 33,
+    "main_slides": 8,
+    "backup_slides": 29,
+    "pages": 37,
     "titles": [
       "Motivation & Key Observations",
       "Modeling Operational and Embodied Carbon",
-      "GPUs and Host Systems Have Different Carbon Footprints",
-      "Carbon Intensity Changes the Optimization Objective",
-      "Underutilized CPUs and Offline Inference Demand",
-      "EcoServe: Four Strategies for Carbon-Aware Serving",
-      "Reuse: Utilizing Idle CPUs for Offline Decoding",
-      "Rightsize: Workload-Aware Heterogeneous GPU Provisioning",
-      "Reduce: Cache-Aware DRAM and SSD Provisioning",
-      "Recycle: Asymmetric Hardware Lifetimes",
-      "Joint Resource Provisioning and Runtime Scheduling",
-      "Implementation and Simulation Infrastructure",
-      "End-to-End Carbon and Performance Results",
-      "Carbon Savings under Different Power and Workload Conditions",
-      "Research Gaps: From Physical Provisioning to Dynamic KV Cache Management"
+      "EcoServe: System Architecture and Resource Allocation",
+      "EcoServe: 4R Optimization Strategies",
+      "EcoServe: Periodic ILP-Based Resource Allocation",
+      "EcoServe: Runtime Resource Management",
+      "Implementation and Simulation Infrastructure"
     ],
-    "pdf_sha256": "57e0a2b2830156c6a8d4ba54487e7ae2689cb994aad7dab7b158eee5aa833184",
-    "zip_sha256": "18d64e0164ded6f8818da871622fdf20f52f8c354976f268f89fb56f2350d6b0",
+    "pdf_sha256": "e6c99e263f4bf056dbb1c370593c553fa501266b87f06a95033438f08cc0b7d7",
+    "zip_sha256": "a57087db4ebbd7dc9e39eff3678c859c5ddc1b4119edd4a2f6d6b7d1c4f6c5c6",
     "local_passes": 2,
     "zip_passes": 2,
     "local_zip_text_pixel_match": true,
     "internal_links": [
       {
         "from": 3,
-        "to": 17
-      },
-      {
-        "from": 3,
-        "to": 18
+        "to": 9,
+        "rect_pt": [
+          399.25201416015625,
+          221.20700073242188,
+          441.78399658203125,
+          231.1699981689453
+        ]
       },
       {
         "from": 4,
-        "to": 19
-      },
-      {
-        "from": 4,
-        "to": 20
+        "to": 20,
+        "rect_pt": [
+          384.3590087890625,
+          221.20700073242188,
+          441.78399658203125,
+          231.1699981689453
+        ]
       },
       {
         "from": 5,
-        "to": 21
+        "to": 28,
+        "rect_pt": [
+          401.78900146484375,
+          221.20700073242188,
+          441.78399658203125,
+          231.1699981689453
+        ]
       },
       {
         "from": 6,
-        "to": 24
+        "to": 29,
+        "rect_pt": [
+          380.96099853515625,
+          221.20700073242188,
+          441.78399658203125,
+          231.1699981689453
+        ]
       },
       {
         "from": 7,
-        "to": 28
+        "to": 20,
+        "rect_pt": [
+          382.09698486328125,
+          221.20700073242188,
+          441.78399658203125,
+          231.1699981689453
+        ]
       },
       {
         "from": 8,
-        "to": 22
-      },
-      {
-        "from": 8,
-        "to": 23
-      },
-      {
-        "from": 8,
-        "to": 24
-      },
-      {
-        "from": 8,
-        "to": 32
+        "to": 21,
+        "rect_pt": [
+          371.6759948730469,
+          221.20700073242188,
+          441.78399658203125,
+          231.1699981689453
+        ]
       },
       {
         "from": 9,
-        "to": 25
-      },
-      {
-        "from": 9,
-        "to": 26
-      },
-      {
-        "from": 9,
-        "to": 33
+        "to": 3,
+        "rect_pt": [
+          377.427001953125,
+          221.20700073242188,
+          441.78399658203125,
+          231.1699981689453
+        ]
       },
       {
         "from": 10,
-        "to": 17
-      },
-      {
-        "from": 10,
-        "to": 28
+        "to": 3,
+        "rect_pt": [
+          377.427001953125,
+          221.20700073242188,
+          441.78399658203125,
+          231.1699981689453
+        ]
       },
       {
         "from": 11,
-        "to": 27
+        "to": 32,
+        "rect_pt": [
+          377.427001953125,
+          221.20700073242188,
+          441.78399658203125,
+          231.1699981689453
+        ]
       },
       {
         "from": 12,
-        "to": 28
+        "to": 32,
+        "rect_pt": [
+          377.427001953125,
+          221.20700073242188,
+          441.78399658203125,
+          231.1699981689453
+        ]
       },
       {
         "from": 13,
-        "to": 29
+        "to": 33,
+        "rect_pt": [
+          377.427001953125,
+          221.20700073242188,
+          441.78399658203125,
+          231.1699981689453
+        ]
       },
       {
         "from": 14,
-        "to": 30
-      },
-      {
-        "from": 14,
-        "to": 33
+        "to": 5,
+        "rect_pt": [
+          377.427001953125,
+          221.20700073242188,
+          441.78399658203125,
+          231.1699981689453
+        ]
       },
       {
         "from": 15,
-        "to": 31
+        "to": 5,
+        "rect_pt": [
+          377.427001953125,
+          221.20700073242188,
+          441.78399658203125,
+          231.1699981689453
+        ]
+      },
+      {
+        "from": 16,
+        "to": 5,
+        "rect_pt": [
+          377.427001953125,
+          221.20700073242188,
+          441.78399658203125,
+          231.1699981689453
+        ]
       },
       {
         "from": 17,
-        "to": 3
+        "to": 5,
+        "rect_pt": [
+          377.427001953125,
+          221.20700073242188,
+          441.78399658203125,
+          231.1699981689453
+        ]
       },
       {
         "from": 18,
-        "to": 3
+        "to": 5,
+        "rect_pt": [
+          377.427001953125,
+          221.20700073242188,
+          441.78399658203125,
+          231.1699981689453
+        ]
       },
       {
         "from": 19,
-        "to": 4
+        "to": 5,
+        "rect_pt": [
+          377.427001953125,
+          221.20700073242188,
+          441.78399658203125,
+          231.1699981689453
+        ]
       },
       {
         "from": 20,
-        "to": 4
+        "to": 4,
+        "rect_pt": [
+          377.427001953125,
+          221.20700073242188,
+          441.78399658203125,
+          231.1699981689453
+        ]
       },
       {
         "from": 21,
-        "to": 5
+        "to": 8,
+        "rect_pt": [
+          377.427001953125,
+          221.20700073242188,
+          441.78399658203125,
+          231.1699981689453
+        ]
       },
       {
         "from": 22,
-        "to": 8
+        "to": 35,
+        "rect_pt": [
+          377.427001953125,
+          221.20700073242188,
+          441.78399658203125,
+          231.1699981689453
+        ]
       },
       {
         "from": 23,
-        "to": 8
+        "to": 36,
+        "rect_pt": [
+          377.427001953125,
+          221.20700073242188,
+          441.78399658203125,
+          231.1699981689453
+        ]
       },
       {
         "from": 24,
-        "to": 6
+        "to": 5,
+        "rect_pt": [
+          377.427001953125,
+          221.20700073242188,
+          441.78399658203125,
+          231.1699981689453
+        ]
       },
       {
         "from": 25,
-        "to": 9
+        "to": 5,
+        "rect_pt": [
+          377.427001953125,
+          221.20700073242188,
+          441.78399658203125,
+          231.1699981689453
+        ]
       },
       {
         "from": 26,
-        "to": 9
+        "to": 5,
+        "rect_pt": [
+          385.5790100097656,
+          221.20700073242188,
+          441.78399658203125,
+          231.1699981689453
+        ]
       },
       {
         "from": 27,
-        "to": 11
+        "to": 5,
+        "rect_pt": [
+          385.5790100097656,
+          221.20700073242188,
+          441.78399658203125,
+          231.1699981689453
+        ]
       },
       {
         "from": 28,
-        "to": 7
+        "to": 5,
+        "rect_pt": [
+          385.5790100097656,
+          221.20700073242188,
+          441.78399658203125,
+          231.1699981689453
+        ]
       },
       {
         "from": 29,
-        "to": 13
+        "to": 6,
+        "rect_pt": [
+          385.5790100097656,
+          221.20700073242188,
+          441.78399658203125,
+          231.1699981689453
+        ]
       },
       {
         "from": 30,
-        "to": 14
+        "to": 6,
+        "rect_pt": [
+          385.5790100097656,
+          221.20700073242188,
+          441.78399658203125,
+          231.1699981689453
+        ]
       },
       {
         "from": 31,
-        "to": 15
+        "to": 7,
+        "rect_pt": [
+          385.5790100097656,
+          221.20700073242188,
+          441.78399658203125,
+          231.1699981689453
+        ]
       },
       {
         "from": 32,
-        "to": 8
+        "to": 3,
+        "rect_pt": [
+          385.5790100097656,
+          221.20700073242188,
+          441.78399658203125,
+          231.1699981689453
+        ]
       },
       {
         "from": 33,
-        "to": 9
+        "to": 3,
+        "rect_pt": [
+          385.5790100097656,
+          221.20700073242188,
+          441.78399658203125,
+          231.1699981689453
+        ]
+      },
+      {
+        "from": 34,
+        "to": 5,
+        "rect_pt": [
+          385.5790100097656,
+          221.20700073242188,
+          441.78399658203125,
+          231.1699981689453
+        ]
+      },
+      {
+        "from": 35,
+        "to": 5,
+        "rect_pt": [
+          385.5790100097656,
+          221.20700073242188,
+          441.78399658203125,
+          231.1699981689453
+        ]
+      },
+      {
+        "from": 36,
+        "to": 5,
+        "rect_pt": [
+          385.5790100097656,
+          221.20700073242188,
+          441.78399658203125,
+          231.1699981689453
+        ]
+      },
+      {
+        "from": 37,
+        "to": 7,
+        "rect_pt": [
+          385.5790100097656,
+          221.20700073242188,
+          441.78399658203125,
+          231.1699981689453
+        ]
       }
     ],
     "local_zip_link_match": true,
@@ -488,22 +674,14 @@
       255.1179962158203
     ],
     "page_text": [
-      "EcoServe: Designing Carbon-Aware AI Inference Systems Yueying Li et al. Cornell Tech / Microsoft Azure Research / Cornell / NVIDIA Research arXiv:2502.05043v2 15 March 2025 Research meeting: 2 December 2026 Yu-Jui Liang Advisor: Hsiang-Yun Cheng National Taiwan University / Academia Sinica Source: EcoServe v2, arXiv:2502.05043, 15 March 2025. Main 01 / 16",
-      "Motivation & Key Observations Energy-efficient inference is not necessarily carbon-efficient inference. Three observations 1 GPUs dominate operational carbon; host systems contribute heavily to embodied carbon. 2 Offline inference uses up to 55% of serving capacity in profiled services. 3 Hardware and workload heterogeneity create allocation opportunities. Carbon-aware inference must account for both operational and embodied emissions. Source: Abstract, §1, Figure 1, pp. 1–2. Main 02 / 16",
-      "Modeling Operational and Embodied Carbon A component-level carbon accounting framework for AI inference systems. Ctotal = Coperational + Cembodied,allocated Coperational = (Phost + PGPU)t CI Cembodied,allocated = C emb host t LT + C emb GPU t LT Use consistent units for power, time, grid carbon intensity and lifetime. Power is measured with RAPL/NVML; carbon intensity varies by grid and time. Component DDR4 / LPDDR5 GDDR6 HBM2 HBM3e SSD kgCO2e/GB 0.29 0.36 0.28 0.24 0.110 Memory coefficients are modeled estimates, not universal measured product values. CPU/GPU dies use ACT-based modeling; other parts combine LCA and engineering estimates. Include memory, storage and host components—not only GPU power. Model detail Memory factors Source: §3, Figure 2, Table 1, pp. 2–3. Main 03 / 16",
-      "GPUs and Host Systems Have Different Carbon Footprints Higher GPU performance does not necessarily imply lower embodied carbon. GPU Embodied kgCO2e L4 41.2 A100 PCIe 40GB 93.6 H100 PCIe 124.9 GPU performance, power, cost and embodied carbon do not move in lockstep. Host DRAM, storage and mainboards also contribute substantially. The carbon-optimal hardware depends on the full system and workload. GPU breakdown Host + GPU system Source: §3.2, Figures 4–5, pp. 3–4. Main 04 / 16",
-      "Carbon Intensity Changes the Optimization Objective Cleaner electricity increases the relative importance of embodied carbon. Fixed hardware + allocation time Embodied allocation stays fixed. Higher grid CI Operational emissions weigh more; favor energy-efficient execution. Lower grid CI Embodied emissions weigh more; reduce hardware demand or extend lifetime. Setup: A100, Llama-13B, four-year lifetime. Carbon-optimal strategies depend on hardware efficiency and electricity carbon intensity. Grid scenarios Source: §3.2, Figure 6, p. 4. Main 05 / 16",
-      "Underutilized CPUs and Offline Inference Demand Existing host resources can reduce additional GPU provisioning. Service A Service B Offline capacity, avg. 21% 45% Peak 27% 55% About 6% average CPU use in a profiled 16-core setup. Offline workloads can have relaxed SLOs (e.g., 24 hours). Percentages describe serving capacity demand, not request shares. Idle host CPUs and latency-tolerant workloads create a resource-reuse opportunity. Demand + CPU reuse Source: §§3.2, 4.1.1, Figure 10, pp. 4–6. Main 06 / 16",
-      "EcoServe: Four Strategies for Carbon-Aware Serving Hardware–software co-design across provisioning and runtime scheduling. 01 Input & Profiling Hardware specs, LLM models, workload traces and cache profiles. 02 Optimization Framework Reuse, Rightsize, Reduce and Recycle. 03 Resource Management Resource allocation, workload scheduling and model sharding. 04 Resource Pools Online, offline and mixed inference on GPUs and CPUs. Periodic ILP Optimization Updates resource pool allocations based on workload demand and carbon intensity. The 4R framework guides resource provisioning and runtime scheduling. Architecture + ILP Source: §§4–4.1, Figure 7, p. 5. Main 07 / 16",
-      "Reuse: Utilizing Idle CPUs for Offline Decoding CPU reuse trades operational efficiency for reduced GPU capacity demand. GPU prefill GPU decode online KV transfer CPU decode eligible offline Prefill remains GPU-favorable. Selected offline decode can use idle CPUs and larger host memory. CPU decoding may use more energy per token; savings can come from avoided GPU provisioning. Reuse pays when it avoids GPU capacity. Roofline CPU tiling Offline demand Reuse trade-offs Source: §4.1.1, Figures 8–11, pp. 5–6. Main 08 / 16",
-      "Rightsize: Workload-Aware Heterogeneous GPU Provisioning The best GPU depends on workload and inference phase. Small prompts may favor A100. Larger prompts may favor H100. Figure 12 decode favors A100. Workload Prefill Decode Medium A100 L4 Long prompt H100 A100 Phase-aware provisioning can outperform homogeneous GPU allocation. Phase efficiency Tensor parallelism Rightsizing results Source: §4.1.2, Figure 12, pp. 6–7; §6.4, p. 12. Main 09 / 16",
-      "Reduce: Cache-Aware DRAM and SSD Provisioning Reduce unnecessary physical memory and storage during provisioning. Prefix reuse aware DRAM planning CDRAM = CWeight + CKV /Activation Offload + CKV ,Offline Profile reuse distance and context length; estimate host cache need; reduce excess physical capacity. KV-offload aware SSD planning CSSD = 1.2CGPU + CModel Buffer + CKV ,Offline CSSD,min = 1.2CGPU SSD idle estimate: about 2.8 W/TB. Memory + storage are 36% of embodied emissions in the studied Azure A100 offering. Reduce primarily changes physical hardware provisioning. EcoServe also allocates runtime resources; this is not a per-GPU KV quota. Physical sizing and runtime KV quotas are distinct. Carbon model Allocation formulation Source: §4.1.3, Eqs. 1–2, p. 7; §3.2, p. 4. Main 10 / 16",
-      "Recycle: Asymmetric Hardware Lifetimes Host and GPU components need not be replaced together. Fixed EcoServe Host lifetime 4 y 9 y GPU lifetime 4 y 3 y Modeled ten-year lifetime scenario: approximately 16% cumulative carbon savings. Not a ten-year field measurement. Asymmetric lifetimes balance carbon sources. Upgrade assumptions Source: §§4.1.4, 6.5, Figure 21, pp. 7–8, 12. Main 11 / 16",
-      "Joint Resource Provisioning and Runtime Scheduling Workload slicing connects profiling to periodic allocation. Workload histogram Input/output length slices Performance + carbon models ILP resource allocation Online / Mixed / Offline pools Objective: min[(1 −α)Cost + αCarbon]; carbon-focused runs use α = 1. Variables: GPU assignment/count, CPU cores and memory. Constraints: assignment, capacity, and TTFT/TPOT SLOs. No explicit node power cap or per-GPU KV quota decision is specified. Workload models connect provisioning and runtime allocation. Full ILP Source: §4.2, p. 8. Main 12 / 16",
-      "Implementation and Simulation Infrastructure Real-system profiling plus an extended serving simulator. Component Implementation GPU inference vLLM v0.6.2 CPU inference llama.cpp, commit d5ed2b9 Serving simulation Splitwise simulator, extended with carbon models Performance / energy Profiling-based Python models Embodied carbon ACT, SCARIF, GreenSKU and industry LCA Optimization CVXPY-based ILP Carbon intensity WattTime and GreenSKU Hardware: H100, A100, A6000, L4, A40 and dual-socket Sapphire Rapids. Traces: ShareGPT, Azure Functions, offline production and LongBench. Public source availability is unconfirmed. EcoServe extends the Splitwise simulator with carbon models. Hardware + trace details Source: §5, p. 9. Main 13 / 16",
-      "End-to-End Carbon and Performance Results Joint optimization reduces carbon with comparable serving performance. Reported outcomes Up to 47% total carbon reduction Most variants within about 3% of performance-optimized baseline CPU Reuse can add about 5% TPOT overhead Figure 15 comparisons are iso-throughput. Strategy-level savings vary by conditions and are not additive. Carbon-aware co-design improves total carbon while meeting stated performance targets. Full evaluation Strategy breakdown Source: §6.1, Figure 15, pp. 9–10. Main 14 / 16",
-      "Carbon Savings under Different Power and Workload Conditions Grid carbon intensity and workload mix shape allocation. CI scenarios: 17 / 261 / 501 gCO2/kWh. EcoServe reports average 26.5% savings in the specified trace comparison with Splitwise. Under lower load, iso-power deployment reports up to 38% and 36% savings for large and medium models. Control-plane overhead: up to 1.315 s at 160 nodes in evaluated settings. Iso-power comparison is not explicit runtime node-level power-cap enforcement. Carbon intensity and workload demand change the best resource configuration. Sensitivity + scale Source: §6.2, Figures 16–17, Table 3, pp. 10–11. Main 15 / 16",
-      "Research Gaps: From Physical Provisioning to Dynamic KV Cache Management Extending carbon-aware provisioning toward fine-grained runtime cache optimization. EcoServe: physical provisioning + runtime allocation Select GPU types and counts Profile memory needs; reduce excess physical DRAM/SSD Runtime assignment and memory allocation under modeled SLOs Proposed direction: dynamic KV configuration Fixed heterogeneous GPUs and memory tiers Configure per-GPU/shared-tier cache quotas Model transfer energy, retention, offload and recomputation Explicit node-level power and SLO constraints Proposed gap: joint runtime KV configuration across GPU memory, DRAM and SSD under node-power/SLO constraints. Cache resizing does not erase past manufacturing emissions. EcoServe provisions resources; proposed work configures cache use. Source: EcoServe §§4.1.2–4.1.3, 4.2.2, 6.2.1. Proposed direction; novelty needs related-work validation. Main 16 / 16",
+      "EcoServe: Designing Carbon-Aware AI Inference Systems Yueying Li et al. Cornell Tech / Microsoft Azure Research / Cornell / NVIDIA Research arXiv:2502.05043v2 15 March 2025 Research meeting: 2 December 2026 Yu-Jui Liang Advisor: Hsiang-Yun Cheng National Taiwan University / Academia Sinica Source: EcoServe v2, arXiv:2502.05043, 15 March 2025. Main 01 / 08",
+      "Motivation & Key Observations Energy-efficient inference is not necessarily carbon-efficient inference. Three observations 1 GPUs dominate operational carbon; host systems contribute heavily to embodied carbon. 2 Offline inference uses up to 55% of serving capacity in profiled services. 3 Hardware and workload heterogeneity create allocation opportunities. Carbon-aware inference must account for both operational and embodied emissions. Source: Abstract, §1, Figure 1, pp. 1–2. Main 02 / 08",
+      "Modeling Operational and Embodied Carbon A component-level carbon accounting framework for AI inference systems. Ctotal = Coperational + Cembodied,allocated Coperational = (Phost + PGPU)t CI Cembodied,allocated = C emb host t LT + C emb GPU t LT Use consistent units for power, time, grid carbon intensity and lifetime. Power is measured with RAPL/NVML; carbon intensity varies by grid and time. Component DDR4 / LPDDR5 GDDR6 HBM2 HBM3e SSD kgCO2e/GB 0.29 0.36 0.28 0.24 0.110 Memory coefficients are modeled estimates, not universal measured product values. CPU/GPU dies use ACT-based modeling; other parts combine LCA and engineering estimates. Include memory, storage and host components—not only GPU power. Model detail Source: §3, Figure 2, Table 1, pp. 2–3. Main 03 / 08",
+      "EcoServe: System Architecture and Resource Allocation Hardware–software co-design across provisioning and runtime scheduling. 01 Input & Profiling Hardware specs, LLMs, workload traces, cache profiles. 02 Optimization Framework Reuse, Rightsize, Reduce, Recycle. 03 Resource Management Allocation, scheduling, model sharding. 04 Resource Pools Online, offline, mixed GPU/CPU inference. Periodic ILP Optimization Updates resource pool allocations based on workload demand and carbon intensity. The 4R framework guides resource provisioning and runtime scheduling. Architecture + ILP Source: §§4–4.1, Figure 7, p. 5. Main 04 / 08",
+      "EcoServe: 4R Optimization Strategies Reduce total carbon through workload-aware resource allocation and hardware provisioning. Reuse Software Scheduling GPU Prefill KV Transfer CPU Decode Eligible offline workloads Method: Schedule eligible offline decode on idle CPUs. Benefit: Avoid added GPU capacity and embodied carbon. Caveat: CPU decode may use more energy. Rightsize Software Provisioning Workload Prefill Decode Medium A100 L4 Long prompt H100 A100 Gemma-27B, low-request-rate example. Method: Match GPU type/count to each phase. Benefit: Improve workload-specific energy and carbon efficiency. Reduce Hardware Capacity Planning DRAM SSD Conceptual capacity: original physical size →right-sized Method: Size DRAM/SSD for model and KV needs. Benefit: Less embodied carbon and idle power. Scope: Physical capacity, not runtime KV quota. Recycle Hardware Lifetime Planning Lifetime Baseline EcoServe Host 4 years 9 years GPU 4 years 3 years Modeled lifetime scenario. Method: Extend host life; upgrade GPUs selectively. Benefit: Balance embodied and operational carbon over time. The four strategies optimize carbon across different system layers and timescales. CPU Reuse Source: §§4.1.1–4.1.4, pp. 5–8; §§6.4–6.5, p. 12. Main 05 / 08",
+      "EcoServe: Periodic ILP-Based Resource Allocation Translate workload profiles into carbon-aware resource allocation decisions. Workload Request arrival rates Input/output length slices Hardware Profiles Performance models Power and carbon models System State Grid carbon intensity Available hardware resources ILP Objective min [(1 −α)Cost + αCarbon] Carbon-focused optimization: α = 1. Decision Variables GPU assignment and count CPU core allocation Per-slice memory allocation Constraints Workload assignment Resource capacity TTFT / TPOT SLOs Optimized Resource Allocation GPU types and counts, CPU cores, and memory allocation Full ILP Formulation Source: §§4.2.1–4.2.2, p. 8. Main 06 / 08",
+      "EcoServe: Runtime Resource Management Translate periodic allocation decisions into runtime inference execution. Periodic ILP Optimization Optimized resource allocation decisions Resource Management Components Resource Allocator Allocates GPU, CPU and memory Workload Scheduler Routes requests to serving resources Model Sharder Partitions and de- ploys model weights Resource Pools Online Resource Pool Latency-sensitive inference GPU / CPU resources Mixed Resource Pool Mixed online and offline workloads GPU / CPU resources Offline Resource Pool Deadline-oriented batch inference GPU / CPU resources Periodic provisioning: ILP sets pool sizes from demand and grid carbon intensity; interval unspecified. Runtime scheduling: Routes by server profiles, current load and KV-transfer cost. System Architecture Source: §4.2.1, Figure 7, pp. 5, 8. Main 07 / 08",
+      "Implementation and Simulation Infrastructure Real-system profiling plus an extended serving simulator. Component Implementation GPU inference vLLM v0.6.2 CPU inference llama.cpp, commit d5ed2b9 Serving simulation Splitwise simulator, extended with carbon models Performance / energy Profiling-based Python models Embodied carbon ACT, SCARIF, GreenSKU and industry LCA Optimization CVXPY-based ILP Carbon intensity WattTime and GreenSKU Hardware: H100, A100, A6000, L4, A40 and dual-socket Sapphire Rapids. Traces: ShareGPT, Azure Functions, offline production and LongBench. Public source availability is unconfirmed. EcoServe extends the Splitwise simulator with carbon models. Hardware + trace details Source: §5, p. 9. Main 08 / 08",
       "Component-Level Carbon Modeling Return to related slide Source: EcoServe v2, §3, Figure 2, Table 1, pp. 2–3. B01",
       "Memory Technology and Embodied Carbon Return to related slide Source: EcoServe v2, §3.1.2, Figure 3, p. 3. B02",
       "GPU Embodied Carbon Breakdown Return to related slide Source: EcoServe v2, §3.2, Figure 4, p. 3. B03",
@@ -515,12 +693,24 @@
       "H100 and A100 Phase-Specific Efficiency Return to related slide Source: EcoServe v2, §4.1.2, Figure 12, pp. 6–7. B09",
       "Tensor Parallelism and Carbon Trade-offs Table 2 reports tensor-parallelism configurations and their modeled carbon/performance trade-offs. Return to related slide Source: EcoServe v2, §4.1.2, Table 2, p. 7. B10",
       "Hardware Upgrade and Reliability Modeling Return to related slide Source: EcoServe v2, §§4.1.4, 6.5, Figures 13–14, pp. 7–8, 12. B11",
-      "EcoServe Architecture and ILP Formulation Return to related slide Source: EcoServe v2, §§4.1–4.2, Figure 7, p. 5; formulation §4.2, p. 8. B12",
+      "EcoServe System Architecture Full ILP objective and constraints are detailed on B21. Return to related slide Source: EcoServe v2, §§4.1–4.2, Figure 7, p. 5; formulation §4.2, p. 8. B12",
       "Experimental Hardware, Models and SLOs Full SLO and experimental configuration details are in Section 5. Return to related slide Source: EcoServe v2, §5, p. 9. B13",
       "Full End-to-End Evaluation Return to related slide Source: EcoServe v2, §6.1, Figure 15, pp. 9–10. B14",
       "Sensitivity and Control-Plane Scalability Return to related slide Source: EcoServe v2, §6.2, Figure 16, Table 3, pp. 10–11; Figure 17, p. 11. B15",
       "CPU Reuse Performance and Carbon Trade-offs Return to related slide Source: EcoServe v2, §6.3, Figures 18–19, pp. 11–12. B16",
-      "Heterogeneous GPU Rightsizing Evaluation Return to related slide Source: EcoServe v2, §6.4, Figure 20, p. 12. B17"
+      "Heterogeneous GPU Rightsizing Evaluation Return to related slide Source: EcoServe v2, §6.4, Figure 20, p. 12. B17",
+      "Memory and Storage Capacity Provisioning Reduce provisions physical host memory and storage for workload needs. DRAM capacity CDRAM = CWeight(layer) + CKV /activation offload,online + CKV ,offline CDRAM,min = Mkv(n) = 4ndhkvl Here n is the P90 aggregated context length with zero reuse distance; d is model dimension, l is layer count, and hkv is KV-head dimension. Prefix reuse distance profiling estimates host cache space; longer-context requests can be routed to DRAM-abundant servers or offloaded. SSD capacity CSSD = 1.2CGPU + CModel buffer + CKV ,offload,offline CSSD,min = 1.2CGPU SSD idle power is estimated at about 2.8 W/TB. Memory and storage account for 36% of embodied emissions in the studied Azure A100 offering. These are physical provisioning decisions, distinct from runtime KV cache allocation. Capacity equations and estimates are configuration-dependent modeled inputs. Return to Main 05 Source: §3.2, p. 4; §4.1.3, Eqs. 1–2, p. 7. B18",
+      "Asymmetric Hardware Lifetimes Modeled lifetime scenario; not a universal replacement interval. Baseline: host and GPU replaced every four years. EcoServe scenario: host nine years, GPU three years. The paper models GPU energy efficiency doubling about every 3.5 years. Over ten years, the asymmetric schedule yields about 16% cumulative carbon savings in this modeled scenario. Balance embodied and operational carbon over hardware lifetimes. Return to Main 05 Source: §§4.1.4, 6.5, Figure 21, pp. 7–8, 12. B19",
+      "CPU Reuse Architecture and Batch Capacity CPU decoding is eligible for selected offline workloads. GPU Prefill KV Transfer CPU Decode Eligible offline requests only Configuration Maximum batch size NVIDIA A100 40GB 16 Intel Sapphire Rapids, 112 cores 512 Setting: Llama-3-8B, FP16, context 2048. Figure 8 roofline and capacity analysis is on B06; CPU tiling is on B07. CPU decode can use more energy per token, so the carbon case may come from avoiding additional GPU provisioning. Return to Main 05 Source: §4.1.1, Figures 8–9, pp. 5–6. B20",
+      "Full ILP Formulation Workload-slice assignment, resource budgets and service-level constraints. Decision variables and modeled costs A ∈{0, 1}N×M, B ∈ZM ≥0, Φs, Ms Asj assigns slice s to GPU type j; Bj is the GPU count. Φs and Ms are allocated CPU cores and memory. Hourly costs are cj, cϕ, and cm. Carbon(s, j, l, Φs, Ms) = X k∈{p,d} γj(t) · Latk(s, j, l, Φs, Ms) Assignment and capacity constraints X j Asj = 1 ∀s X s Asj(Loadp + Loadd) ≤Bj ∀j X s Φs ≤Φ, X s Ms ≤M Φs ≥ϕs, Ms ≥ms ∀s Latp/d(s, j, l, Φs, Ms) ≤SLOp/d ∀s, j with Asj = 1 Weighted cost–carbon objective min A,B,Φ,M (1 −α) \"X j Bjcj + X s (Φscϕ + Mscm) # + α X s X j Asj Carbon(s, j, l, Φs, Ms) EcoServe sets α = 1 unless stated otherwise; α = 0 minimizes cost. Return to Main 06 Source: §4.2.2, p. 8. Notation follows the paper; p/d denotes prompt/decode phase. B21",
+      "Workload Slicing and Phase-Load Estimation Length-pair demand is divided into slices for fine-grained allocation. Request-rate histogram H(i, o) Length buckets b with rate λb S slices per bucket slice factor f Per-slice request rate λs = λb/f For slice s, size(s) is its input/output length pair. The phase-specific offered GPU load is: Loadp/d(s, g) = λs MaxTputp/d(g, size(s), SLO) Prompt load Request rate divided by profiled prompt throughput for the GPU, slice size and SLO. Decode load Request rate divided by profiled decode throughput for the GPU, slice size and SLO. The ILP also uses expected phase latency Lat(s, g, l, ϕs, ms) and minimum CPU cores ϕs and memory ms for each slice. Length-aware slices connect arrival rates to prompt and decode resource demand. Return to Main 06 Source: §4.2.2, p. 8. B22",
+      "Runtime Scheduling Inputs The carbon-aware load balancer uses profiled server options and current serving conditions. Server configuration profiles Available heterogeneous serving configurations. Workload and system load Real-time workload characteristics and current system load. KV cache transfer costs Dynamic transfer costs inform placement across serving resources. Carbon-aware load balancer: work- load placement and request scheduling Scheduling inputs are named; the paper does not specify a full routing algorithm. Return to Main 07 Source: §4.2.1, Figure 7, pp. 5, 8. B23",
+      "GPUs and Host Systems Have Different Carbon Footprints Higher GPU performance does not necessarily imply lower embodied carbon. GPU Embodied kgCO2e L4 41.2 A100 PCIe 40GB 93.6 H100 PCIe 124.9 GPU performance, power, cost and embodied carbon do not move in lockstep. Host DRAM, storage and mainboards also contribute substantially. The carbon-optimal hardware depends on the full system and workload. Return to Main 03 Source: §3.2, Figures 4–5, pp. 3–4. B24",
+      "Carbon Intensity Changes the Optimization Objective Cleaner electricity increases the relative importance of embodied carbon. Fixed hardware + allocation time Embodied allocation stays fixed. Higher grid CI Operational emissions weigh more; favor energy-efficient execution. Lower grid CI Embodied emissions weigh more; reduce hardware demand or extend lifetime. Setup: A100, Llama-13B, four-year lifetime. Carbon-optimal strategies depend on hardware efficiency and electricity carbon intensity. Return to Main 03 Source: §3.2, Figure 6, p. 4. B25",
+      "Underutilized CPUs and Offline Inference Demand Existing host resources can reduce additional GPU provisioning. Service A Service B Offline capacity, avg. 21% 45% Peak 27% 55% About 6% average CPU use in a profiled 16-core setup. Offline workloads can have relaxed SLOs (e.g., 24 hours). Percentages describe serving capacity demand, not request shares. Idle host CPUs and latency-tolerant workloads create a resource-reuse opportunity. Return to Main 05 Source: §§3.2, 4.1.1, Figure 10, pp. 4–6. B26",
+      "End-to-End Carbon and Performance Results Joint optimization reduces carbon with comparable serving performance. Reported outcomes Up to 47% total carbon reduction Most variants within about 3% of performance-optimized baseline CPU Reuse can add about 5% TPOT overhead Figure 15 comparisons are iso-throughput. Strategy-level savings vary by conditions and are not additive. Carbon-aware co-design improves total carbon while meeting stated performance targets. Return to Main 05 Source: §6.1, Figure 15, pp. 9–10. B27",
+      "Carbon Savings under Different Power and Workload Conditions Grid carbon intensity and workload mix shape allocation. CI scenarios: 17 / 261 / 501 gCO2/kWh. EcoServe reports average 26.5% savings in the specified trace comparison with Splitwise. Under lower load, iso-power deployment reports up to 38% and 36% savings for large and medium models. Control-plane overhead: up to 1.315 s at 160 nodes in evaluated settings. Iso-power comparison is not explicit runtime node-level power-cap enforcement. Carbon intensity and workload demand change the best resource configuration. Return to Main 05 Source: §6.2, Figures 16–17, Table 3, pp. 10–11. B28",
+      "Research Gaps: From Physical Provisioning to Dynamic KV Cache Management Extending carbon-aware provisioning toward fine-grained runtime cache optimization. EcoServe: physical provisioning + runtime allocation Select GPU types and counts Profile memory needs; reduce excess physical DRAM/SSD Runtime assignment and memory allocation under modeled SLOs Proposed direction: dynamic KV configuration Fixed heterogeneous GPUs and memory tiers Configure per-GPU/shared-tier cache quotas Model transfer energy, retention, offload and recomputation Explicit node-level power and SLO constraints Proposed gap: joint runtime KV configuration across GPU memory, DRAM and SSD under node-power/SLO constraints. Cache resizing does not erase past manufacturing emissions. EcoServe provisions resources; proposed work configures cache use. Return to Main 07 Source: EcoServe §§4.1.2–4.1.3, 4.2.2, 6.2.1. Proposed direction; novelty needs related-work validation. B29"
     ],
     "protected_artifacts_unchanged": {
       "output/pdf/2026-12-02-Kareto.pdf": "72a02a09852a3cf5310cde270e172c44cd71321a696c471f380463755e61fc98",

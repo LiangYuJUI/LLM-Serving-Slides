@@ -2,7 +2,7 @@
 
 ## Paper Review — Kareto
 
-The Paper Review is a 16-slide English main presentation followed by 17 backup slides. The main section reviews Kareto v1 and presents a clearly labeled, proposed energy / carbon research direction. Backup slides hold source figures, implementation detail, ablations, and proposed analysis. Main slides use semantic PDF links to the relevant appendix pages; every backup page has return navigation.
+The Paper Review is a 16-slide English main presentation followed by 17 backup slides. The main section reviews Kareto v1 and presents a clearly labeled, proposed energy / carbon research direction. Backup slides hold source figures, implementation detail, ablations, and proposed analysis. Main slides use semantic PDF links to relevant appendix pages; every backup page has return navigation.
 
 ### Main slides
 
@@ -100,26 +100,36 @@ The independent seven-page Research Discussion (one cover and six content slides
 
 ## Paper Review — EcoServe
 
-EcoServe has 16 English main slides (including the cover) and 17 backup slides, for 33 pages total. It follows the Kareto Madrid style and reviews arXiv:2502.05043v2 (15 March 2025). Main slides link to related appendix detail; every appendix page returns to its relevant main slide.
+EcoServe has 8 main slides including the cover and 29 supplementary slides, for 37 pages total. It follows the Kareto Madrid style and reviews arXiv:2502.05043v2 (15 March 2025). The main presentation focuses on motivation, carbon accounting, architecture, 4R strategies and system operation. Hardware comparison and experimental results are in the supplementary section.
 
 ### Main slides
 
 1. Cover — EcoServe: Designing Carbon-Aware AI Inference Systems
 2. Motivation & Key Observations
 3. Modeling Operational and Embodied Carbon
-4. GPUs and Host Systems Have Different Carbon Footprints
-5. Carbon Intensity Changes the Optimization Objective
-6. Underutilized CPUs and Offline Inference Demand
-7. EcoServe: Four Strategies for Carbon-Aware Serving
-8. Reuse: Utilizing Idle CPUs for Offline Decoding
-9. Rightsize: Workload-Aware Heterogeneous GPU Provisioning
-10. Reduce: Cache-Aware DRAM and SSD Provisioning
-11. Recycle: Asymmetric Hardware Lifetimes
-12. Joint Resource Provisioning and Runtime Scheduling
-13. Implementation and Simulation Infrastructure
-14. End-to-End Carbon and Performance Results
-15. Carbon Savings under Different Power and Workload Conditions
-16. Research Gaps: From Physical Provisioning to Dynamic KV Cache Management
+4. EcoServe: System Architecture and Resource Allocation
+5. EcoServe: 4R Optimization Strategies
+6. EcoServe: Periodic ILP-Based Resource Allocation
+7. EcoServe: Runtime Resource Management
+8. Implementation and Simulation Infrastructure
+
+The previous slides 4–6 and 12–14 are now supplementary pages B24–B29. End-to-end evaluation and sensitivity results are not part of the main presentation.
+
+### ILP and runtime backup detail
+
+- Full ILP formulation: B21
+- Workload slicing and phase-load estimation: B22
+- Runtime scheduling inputs: B23
+- System architecture: B12
+
+The paper specifies periodic ILP updates but not their exact interval; Main 07 states this explicitly. Each page has at most one navigation link, placed compactly above its page number.
+
+### 4R backup detail
+
+- Reuse: B06–B08, B16, B20
+- Rightsize: B09–B10, B17
+- Reduce: B18
+- Recycle: B11, B19
 
 ### Outputs
 
@@ -129,8 +139,6 @@ EcoServe has 16 English main slides (including the cover) and 17 backup slides, 
 - [Evidence Register](2026-12-02-EcoServe-Evidence.md)
 - [Specification](2026-12-02-EcoServe-SPEC.md)
 - [QA montage](output/qa/ecoserve-montage.png)
-
-Main pages use caption-free Figures 1, 5–7, 10, 12, 15, 17 and 21. Backups use the captioned figures and Table 1–3 / experimental inventory assets declared in `deck_manifest.json`.
 
 Build only EcoServe without rebuilding Kareto or Research Discussion:
 
@@ -149,13 +157,13 @@ python3 -m venv .venv
 .venv/bin/python 2026-12-02-meeting/scripts/validate.py
 ```
 
-Expected page counts are declared in `deck_manifest.json` (Kareto and EcoServe: 16 main + 17 backup; Research Discussion: 7 main + 0 backup). The builder compiles each selected local and extracted ZIP deck twice, checks warnings and page bounds, verifies internal PDF links, exports only declared figure dependencies, compares local and packaged text / rendered pixels, refreshes that deck’s PNG renders, and updates `output/qa/validation.json` and `validation.md`. Use `build.py --only <manifest-key>` to build one deck.
+Expected page counts are declared in `deck_manifest.json` (Kareto: 16 + 17; EcoServe: 14 + 23; Research Discussion: 7 + 0). The builder compiles each selected local and extracted ZIP deck twice, checks warnings and page bounds, verifies internal PDF links, exports only declared figure dependencies, compares local and packaged text / rendered pixels, refreshes that deck’s PNG renders, and updates `output/qa/validation.json` and `validation.md`. Use `build.py --only <manifest-key>` to build one deck.
 
 Use `build.py --preserve-paper-review` when rebuilding only the discussion: it snapshots the existing review PDF/ZIP in a temporary directory and requires text, rendered-pixel, link and ZIP-payload equivalence. The option is task-specific; ordinary builds still permit future authorized Paper Review edits. Equivalent PDF/ZIP outputs retain their original bytes.
 
 ## QA status
 
-Build and visual QA are recorded in [validation.md](output/qa/validation.md). Full-size page renders are in `output/qa/pages/`; montage files are for fast review, while individual renders were inspected for title fit, diagram clipping, figure readability, and footer numbering. The EcoServe 33-page deck was inspected at full render resolution; its montage is available for quick review. The small source/disclaimer lines below the content-page takeaways were subsequently removed at the user’s request; supporting evidence remains in the SPEC and Evidence Register. The 33-page Paper Review is checked against its pre-change PDF for identical text, rendered pixels and internal links; its source, evidence, manifest entry, figures, PDF and ZIP are preserved.
+Build and visual QA are recorded in [validation.md](output/qa/validation.md). Full-size page renders are in `output/qa/pages/`; montage files are for fast review, while individual renders were inspected for title fit, diagram clipping, figure readability, and footer numbering. The EcoServe 37-page deck was inspected at full render resolution; its montage is available for quick review. The small source/disclaimer lines below the content-page takeaways were subsequently removed at the user’s request; supporting evidence remains in the SPEC and Evidence Register. The 33-page Paper Review is checked against its pre-change PDF for identical text, rendered pixels and internal links; its source, evidence, manifest entry, figures, PDF and ZIP are preserved.
 
 ## Known limits and unresolved checks
 

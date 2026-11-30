@@ -65,8 +65,8 @@
     "footer_style": "legacy"
   },
   "2026-12-02-EcoServe": {
-    "main_slides": 16,
-    "backup_slides": 17,
+    "main_slides": 8,
+    "backup_slides": 29,
     "cover_title": "EcoServe: Designing Carbon-Aware AI Inference Systems",
     "pdf_filename": "2026-12-02-EcoServe.pdf",
     "zip_filename": "EcoServe.zip",
@@ -74,19 +74,11 @@
     "titles": [
       "Motivation & Key Observations",
       "Modeling Operational and Embodied Carbon",
-      "GPUs and Host Systems Have Different Carbon Footprints",
-      "Carbon Intensity Changes the Optimization Objective",
-      "Underutilized CPUs and Offline Inference Demand",
-      "EcoServe: Four Strategies for Carbon-Aware Serving",
-      "Reuse: Utilizing Idle CPUs for Offline Decoding",
-      "Rightsize: Workload-Aware Heterogeneous GPU Provisioning",
-      "Reduce: Cache-Aware DRAM and SSD Provisioning",
-      "Recycle: Asymmetric Hardware Lifetimes",
-      "Joint Resource Provisioning and Runtime Scheduling",
-      "Implementation and Simulation Infrastructure",
-      "End-to-End Carbon and Performance Results",
-      "Carbon Savings under Different Power and Workload Conditions",
-      "Research Gaps: From Physical Provisioning to Dynamic KV Cache Management"
+      "EcoServe: System Architecture and Resource Allocation",
+      "EcoServe: 4R Optimization Strategies",
+      "EcoServe: Periodic ILP-Based Resource Allocation",
+      "EcoServe: Runtime Resource Management",
+      "Implementation and Simulation Infrastructure"
     ],
     "figures": [
       "EcoServe-Carbon-Aware-AI-Inference-2025/With-Caption/EcoServe_Fig02.png",
@@ -98,7 +90,6 @@
       "EcoServe-Carbon-Aware-AI-Inference-2025/With-Caption/EcoServe_Fig09.png",
       "EcoServe-Carbon-Aware-AI-Inference-2025/Without-Caption/EcoServe_Fig10.png",
       "EcoServe-Carbon-Aware-AI-Inference-2025/With-Caption/EcoServe_Fig11.png",
-      "EcoServe-Carbon-Aware-AI-Inference-2025/Without-Caption/EcoServe_Fig12.png",
       "EcoServe-Carbon-Aware-AI-Inference-2025/With-Caption/EcoServe_Fig13.png",
       "EcoServe-Carbon-Aware-AI-Inference-2025/With-Caption/EcoServe_Fig14.png",
       "EcoServe-Carbon-Aware-AI-Inference-2025/Without-Caption/EcoServe_Fig15.png",
@@ -106,7 +97,6 @@
       "EcoServe-Carbon-Aware-AI-Inference-2025/Without-Caption/EcoServe_Fig17.png",
       "EcoServe-Carbon-Aware-AI-Inference-2025/With-Caption/EcoServe_Fig19.png",
       "EcoServe-Carbon-Aware-AI-Inference-2025/With-Caption/EcoServe_Fig20.png",
-      "EcoServe-Carbon-Aware-AI-Inference-2025/Without-Caption/EcoServe_Fig21.png",
       "EcoServe-Carbon-Aware-AI-Inference-2025/With-Caption/EcoServe_Table01.png",
       "EcoServe-Carbon-Aware-AI-Inference-2025/With-Caption/EcoServe_Table02.png",
       "EcoServe-Carbon-Aware-AI-Inference-2025/With-Caption/EcoServe_Table03.png",
@@ -116,7 +106,76 @@
       "EcoServe-Carbon-Aware-AI-Inference-2025/With-Caption/EcoServe_Fig07.png",
       "EcoServe-Carbon-Aware-AI-Inference-2025/With-Caption/EcoServe_Fig12.png",
       "EcoServe-Carbon-Aware-AI-Inference-2025/With-Caption/EcoServe_Fig15.png",
-      "EcoServe-Carbon-Aware-AI-Inference-2025/Without-Caption/EcoServe_Fig07.png"
-    ]
+      "EcoServe-Carbon-Aware-AI-Inference-2025/Without-Caption/EcoServe_Fig07.png",
+      "EcoServe-Carbon-Aware-AI-Inference-2025/With-Caption/EcoServe_Fig21.png"
+    ],
+    "backup_titles": [
+      "Component-Level Carbon Modeling",
+      "Memory Technology and Embodied Carbon",
+      "GPU Embodied Carbon Breakdown",
+      "Full-System Embodied Carbon Breakdown",
+      "Carbon Footprints across Electricity Sources",
+      "CPU and GPU Roofline Analysis",
+      "CPU Tiling and Parallelism",
+      "Offline Demand and Load-Aware CPU Reuse",
+      "H100 and A100 Phase-Specific Efficiency",
+      "Tensor Parallelism and Carbon Trade-offs",
+      "Hardware Upgrade and Reliability Modeling",
+      "EcoServe System Architecture",
+      "Experimental Hardware, Models and SLOs",
+      "Full End-to-End Evaluation",
+      "Sensitivity and Control-Plane Scalability",
+      "CPU Reuse Performance and Carbon Trade-offs",
+      "Heterogeneous GPU Rightsizing Evaluation",
+      "Memory and Storage Capacity Provisioning",
+      "Asymmetric Hardware Lifetimes",
+      "CPU Reuse Architecture and Batch Capacity",
+      "Full ILP Formulation",
+      "Workload Slicing and Phase-Load Estimation",
+      "Runtime Scheduling Inputs",
+      "GPUs and Host Systems Have Different Carbon Footprints",
+      "Carbon Intensity Changes the Optimization Objective",
+      "Underutilized CPUs and Offline Inference Demand",
+      "End-to-End Carbon and Performance Results",
+      "Carbon Savings under Different Power and Workload Conditions",
+      "Research Gaps: From Physical Provisioning to Dynamic KV Cache Management"
+    ],
+    "strategy_navigation": {
+      "main_target": "main-4r",
+      "button_backup_targets": {
+        "CPU Reuse": "backup-reuse-architecture"
+      },
+      "return_backup_targets": [
+        "backup-roofline",
+        "backup-tiling",
+        "backup-demand",
+        "backup-phases",
+        "backup-tp",
+        "backup-lifetime",
+        "backup-reuse",
+        "backup-rightsize",
+        "backup-memory-provisioning",
+        "backup-lifetimes",
+        "backup-reuse-architecture"
+      ]
+    },
+    "resource_navigation": {
+      "main_ilp_target": "main-ilp",
+      "main_runtime_target": "main-runtime-management",
+      "button_backup_targets": {
+        "main-ilp": {
+          "Full ILP Formulation": "backup-ilp-formulation"
+        },
+        "main-runtime-management": {
+          "System Architecture": "backup-architecture"
+        }
+      },
+      "return_backup_targets": {
+        "backup-ilp-formulation": "main-ilp",
+        "backup-workload-slicing": "main-ilp",
+        "backup-runtime-scheduling": "main-runtime-management"
+      },
+      "architecture_reference_target": "backup-architecture"
+    }
   }
 }

@@ -64,14 +64,58 @@ print(f"PASS: {review['main_slides']} main + {review['backup_slides']} backup sl
 if "2026-12-02-EcoServe" in report:
     eco = report["2026-12-02-EcoServe"]
     cfg = manifest["2026-12-02-EcoServe"]
-    assert eco["main_slides"] == cfg["main_slides"] == 16
-    assert eco["backup_slides"] == cfg["backup_slides"] == 17
-    assert eco["pages"] == 33 and eco["local_zip_text_pixel_match"] and eco["local_zip_link_match"]
+    assert eco["main_slides"] == cfg["main_slides"] == 8
+    assert eco["backup_slides"] == cfg["backup_slides"] == 29
+    assert eco["pages"] == 37 and eco["local_zip_text_pixel_match"] and eco["local_zip_link_match"]
     assert eco["local_warning_count"] == eco["zip_warning_count"] == 0
     assert len(eco["protected_artifacts_unchanged"]) == 4
-    assert len(eco["internal_links"]) >= 17
-    for page in range(17, 34):
+    assert len(eco["internal_links"]) >= cfg["backup_slides"]
+    for page in range(cfg["main_slides"] + 1, eco["pages"] + 1):
         assert any(link["from"] == page for link in eco["internal_links"]), page
+
+    tex = (root / "2026-12-02-EcoServe.tex").read_text()
+    frames = re.findall(r"\\begin\{frame\}([\s\S]*?)\\end\{frame\}", tex)
+    assert len(frames) == eco["pages"]
+    anchor_page, expected_links = {}, {}
+    for page, frame in enumerate(frames, start=1):
+        for anchor in re.findall(r"\\target\{([^}]+)\}", frame):
+            assert anchor not in anchor_page, ("duplicate semantic frame target", anchor)
+            anchor_page[anchor] = page
+        links = re.findall(r"\\(?:hyperlink|back|setnavbutton|setnavreturn)\{([^}]+)\}", frame)
+        assert len(links) <= 1, ("more than one source hyperlink on slide", page, links)
+        expected_links[page] = links
+        for target in links:
+            assert target in anchor_page or re.search(r"\\target\{" + re.escape(target) + r"\}", tex), (page, target)
+    actual_links = {(link["from"], link["to"]) for link in eco["internal_links"]}
+    page_width, page_height = eco["page_dimensions_pt"]
+    for link in eco["internal_links"]:
+        x0, y0, x1, y1 = link["rect_pt"]
+        assert x0 >= -1 and x1 <= page_width - 10, ("footer link horizontal placement", link)
+        assert page_height - 40 <= y0 < y1 <= page_height - 8, ("footer link vertical placement", link)
+    for source_page, targets in expected_links.items():
+        for target in targets:
+            assert (source_page, anchor_page[target]) in actual_links, ("semantic link mismatch", source_page, target, anchor_page[target])
+    for page in range(cfg["main_slides"] + 1, eco["pages"] + 1):
+        assert re.search(r"\\back\{", frames[page - 1]), ("backup page lacks semantic return link", page)
+
+    nav = cfg["strategy_navigation"]
+    strategy_main = anchor_page[nav["main_target"]]
+    for target in nav["button_backup_targets"].values():
+        assert (strategy_main, anchor_page[target]) in actual_links, ("4R button destination", target)
+    for target in nav["return_backup_targets"]:
+        assert (anchor_page[target], strategy_main) in actual_links, ("4R backup return", target)
+    resource = cfg["resource_navigation"]
+    for main_target, buttons in resource["button_backup_targets"].items():
+        for target in buttons.values():
+            assert (anchor_page[main_target], anchor_page[target]) in actual_links, ("resource slide button destination", main_target, target)
+    for backup_target, main_target in resource["return_backup_targets"].items():
+        assert (anchor_page[backup_target], anchor_page[main_target]) in actual_links, ("resource backup return", backup_target, main_target)
+    assert (anchor_page["main-architecture"], anchor_page[resource["architecture_reference_target"]]) in actual_links, "Main architecture link"
+
+    assert len(cfg["titles"]) == 7 and len(cfg["backup_titles"]) == 29
     for path in ["2026-12-02-EcoServe.tex", "2026-12-02-EcoServe-SPEC.md", "2026-12-02-EcoServe-Evidence.md"]:
         assert (root / path).is_file(), path
-    print("PASS: EcoServe 16+17 pages, standalone package, links, renders and evidence register valid.")
+    eco_evidence = (root / "2026-12-02-EcoServe-Evidence.md").read_text()
+    for phrase in ["Main 06; B21–B22", "Main 07; B12, B23", "does not state a minutes-to-hours interval"]:
+        assert phrase in eco_evidence, phrase
+    print("PASS: EcoServe 8+29 pages, semantic links/returns, standalone package, renders and evidence register valid.")
