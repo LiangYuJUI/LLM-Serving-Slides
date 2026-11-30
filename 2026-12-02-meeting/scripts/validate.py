@@ -33,7 +33,8 @@ assert not re.search(r"Topic [ABC]:|Rank [123]|Heterogeneous GPU Racks|Revised R
 for key, cfg in manifest.items():
     data = report[key]
     pdf = root / "output/pdf" / cfg.get("pdf_filename", f"{key}.pdf")
-    archive = root / "output/overleaf" / ("Paper-Review.zip" if key == review_key else "Research-Discussion.zip")
+    default_zip = "Paper-Review.zip" if key == review_key else "Research-Discussion.zip"
+    archive = root / "output/overleaf" / cfg.get("zip_filename", default_zip)
     assert hashlib.sha256(pdf.read_bytes()).hexdigest() == data["pdf_sha256"]
     assert hashlib.sha256(archive.read_bytes()).hexdigest() == data["zip_sha256"]
     assert data["local_zip_link_match"]
@@ -46,7 +47,11 @@ for path in [
     "output/qa/research-discussion-montage.png",
 ]:
     assert (root / path).is_file(), path
-for prefix, count in [("paper-review", review["pages"]), ("research-discussion", discussion["pages"])]:
+for prefix, count in [("paper-review", review["pages"]), ("research-discussion", discussion["pages"]),
+                      (manifest.get("2026-12-02-EcoServe", {}).get("qa_prefix", "ecoserve"),
+                       report.get("2026-12-02-EcoServe", {}).get("pages", 0))]:
+    if not count:
+        continue
     renders = list((root / "output/qa/pages").glob(f"{prefix}-*.png"))
     assert len(renders) == count, (prefix, len(renders), count)
     for page in range(1, count + 1):
@@ -56,3 +61,17 @@ for status in ["Verified from primary source", "Conceptual illustration", "Propo
     assert status in evidence, status
     assert status in (root / "2026-12-02-Research-Discussion-Evidence.md").read_text(), status
 print(f"PASS: {review['main_slides']} main + {review['backup_slides']} backup slides, Research Discussion {discussion['pages']} pages, links and deliverables valid.")
+if "2026-12-02-EcoServe" in report:
+    eco = report["2026-12-02-EcoServe"]
+    cfg = manifest["2026-12-02-EcoServe"]
+    assert eco["main_slides"] == cfg["main_slides"] == 16
+    assert eco["backup_slides"] == cfg["backup_slides"] == 17
+    assert eco["pages"] == 33 and eco["local_zip_text_pixel_match"] and eco["local_zip_link_match"]
+    assert eco["local_warning_count"] == eco["zip_warning_count"] == 0
+    assert len(eco["protected_artifacts_unchanged"]) == 4
+    assert len(eco["internal_links"]) >= 17
+    for page in range(17, 34):
+        assert any(link["from"] == page for link in eco["internal_links"]), page
+    for path in ["2026-12-02-EcoServe.tex", "2026-12-02-EcoServe-SPEC.md", "2026-12-02-EcoServe-Evidence.md"]:
+        assert (root / path).is_file(), path
+    print("PASS: EcoServe 16+17 pages, standalone package, links, renders and evidence register valid.")

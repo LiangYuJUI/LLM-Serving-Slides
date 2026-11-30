@@ -293,5 +293,240 @@
       "Workload- and Hardware-Dependent Trade-offs Test whether different serving scenarios require different cache configurations Workload Characteristics Trade-offs to Explore Interactive Chatbot Multi-turn, diverse reuse intervals Group-specific TTL Shared-Prompt API Concentrated prefix reuse Cache capacity and retention Long-Input Requests High prefill demand Restore vs. recompute Long-Output Requests High decode demand; active KV growth Active KV vs. prefix cache Agentic Workloads Repeated context; variable reuse Dynamic capacity and TTL Candidate categories and expected characteristics; validate with traces and controlled synthetic scenarios. GPU A: higher recomputation energy May favor cache retention. GPU B: lower recomputation energy May favor recomputation. Conceptual illustration — not measured results. Restore requires valid, compatible KV data. Do GPU energy efficiency and workload reuse patterns change the optimal cache capacity and TTL? Evaluate hardware- and workload-dependent trade-offs under equal service requirements. 6 / 7",
       "Implementation Strategy: Reusable Simulators and Models Extend existing implementations rather than build a simulator from scratch Existing Work Tool Availability Components to Reuse or Adapt LLMServingSim 2.0 Public simulator Heterogeneous serving, scheduling, KV cache, component power models Kareto Custom simulator; code unconfirmed SSD cache behavior, capacity search, group TTL Carbon–SLO Public simulator Phase-aware power models, batch energy, operational carbon GreenCache Prototype and public experiment tools Carbon accounting, cache policies, real-system profiling Evaluate code availability and model compatibility, then check calibration requirements before integration. Proposed integration strategy; compatibility remains to be verified. Reuse proven components after compatibility and calibration checks. 7 / 7"
     ]
+  },
+  "2026-12-02-EcoServe": {
+    "main_slides": 16,
+    "backup_slides": 17,
+    "pages": 33,
+    "titles": [
+      "Motivation & Key Observations",
+      "Modeling Operational and Embodied Carbon",
+      "GPUs and Host Systems Have Different Carbon Footprints",
+      "Carbon Intensity Changes the Optimization Objective",
+      "Underutilized CPUs and Offline Inference Demand",
+      "EcoServe: Four Strategies for Carbon-Aware Serving",
+      "Reuse: Utilizing Idle CPUs for Offline Decoding",
+      "Rightsize: Workload-Aware Heterogeneous GPU Provisioning",
+      "Reduce: Cache-Aware DRAM and SSD Provisioning",
+      "Recycle: Asymmetric Hardware Lifetimes",
+      "Joint Resource Provisioning and Runtime Scheduling",
+      "Implementation and Simulation Infrastructure",
+      "End-to-End Carbon and Performance Results",
+      "Carbon Savings under Different Power and Workload Conditions",
+      "Research Gaps: From Physical Provisioning to Dynamic KV Cache Management"
+    ],
+    "pdf_sha256": "85d9857e05c607f6b9fd483c3677b32ee9e638eb54a959f78cb42836aa85a1a3",
+    "zip_sha256": "bead5b33457ed02275c1f8330c15b35aaea5bbfbdd132b7d3387f6ad2c502c56",
+    "local_passes": 2,
+    "zip_passes": 2,
+    "local_zip_text_pixel_match": true,
+    "internal_links": [
+      {
+        "from": 3,
+        "to": 17
+      },
+      {
+        "from": 3,
+        "to": 18
+      },
+      {
+        "from": 4,
+        "to": 19
+      },
+      {
+        "from": 4,
+        "to": 20
+      },
+      {
+        "from": 5,
+        "to": 21
+      },
+      {
+        "from": 6,
+        "to": 24
+      },
+      {
+        "from": 7,
+        "to": 28
+      },
+      {
+        "from": 8,
+        "to": 22
+      },
+      {
+        "from": 8,
+        "to": 23
+      },
+      {
+        "from": 8,
+        "to": 24
+      },
+      {
+        "from": 8,
+        "to": 32
+      },
+      {
+        "from": 9,
+        "to": 25
+      },
+      {
+        "from": 9,
+        "to": 26
+      },
+      {
+        "from": 9,
+        "to": 33
+      },
+      {
+        "from": 10,
+        "to": 17
+      },
+      {
+        "from": 10,
+        "to": 28
+      },
+      {
+        "from": 11,
+        "to": 27
+      },
+      {
+        "from": 12,
+        "to": 28
+      },
+      {
+        "from": 13,
+        "to": 29
+      },
+      {
+        "from": 14,
+        "to": 30
+      },
+      {
+        "from": 14,
+        "to": 33
+      },
+      {
+        "from": 15,
+        "to": 31
+      },
+      {
+        "from": 17,
+        "to": 3
+      },
+      {
+        "from": 18,
+        "to": 3
+      },
+      {
+        "from": 19,
+        "to": 4
+      },
+      {
+        "from": 20,
+        "to": 4
+      },
+      {
+        "from": 21,
+        "to": 5
+      },
+      {
+        "from": 22,
+        "to": 8
+      },
+      {
+        "from": 23,
+        "to": 8
+      },
+      {
+        "from": 24,
+        "to": 6
+      },
+      {
+        "from": 25,
+        "to": 9
+      },
+      {
+        "from": 26,
+        "to": 9
+      },
+      {
+        "from": 27,
+        "to": 11
+      },
+      {
+        "from": 28,
+        "to": 7
+      },
+      {
+        "from": 29,
+        "to": 13
+      },
+      {
+        "from": 30,
+        "to": 14
+      },
+      {
+        "from": 31,
+        "to": 15
+      },
+      {
+        "from": 32,
+        "to": 8
+      },
+      {
+        "from": 33,
+        "to": 9
+      }
+    ],
+    "local_zip_link_match": true,
+    "prebuild_pdf_preserved": true,
+    "prebuild_zip_preserved": true,
+    "local_warning_count": 0,
+    "zip_warning_count": 0,
+    "page_dimensions_pt": [
+      453.5429992675781,
+      255.1179962158203
+    ],
+    "page_text": [
+      "EcoServe: Designing Carbon-Aware AI Inference Systems Yueying Li et al. Cornell Tech / Microsoft Azure Research / Cornell / NVIDIA Research arXiv:2502.05043v2 15 March 2025 Research meeting: 2 December 2026 Yu-Jui Liang Advisor: Hsiang-Yun Cheng National Taiwan University / Academia Sinica Source: EcoServe v2, arXiv:2502.05043, 15 March 2025. Main 01 / 16",
+      "Motivation & Key Observations Energy-efficient inference is not necessarily carbon-efficient inference. Three observations 1 GPUs dominate operational carbon; host systems contribute heavily to embodied carbon. 2 Offline inference uses up to 55% of serving capacity in profiled services. 3 Hardware and workload heterogeneity create allocation opportunities. Operational carbon comes from energy use; embodied carbon is manufacturing impact allocated over hardware lifetime. Figure 1 uses TDP only as an operational proxy under stated utilization and CI assumptions. Carbon-aware inference must account for both operational and embodied emissions. Source: Abstract, §1, Figure 1, pp. 1–2. Main 02 / 16",
+      "Modeling Operational and Embodied Carbon A component-level carbon accounting framework for AI inference systems. Ctotal = Coperational + Cembodied,allocated Coperational = (Phost + PGPU)t CI Cembodied,allocated = C emb host t LT + C emb GPU t LT Use consistent units for power, time, grid carbon intensity and lifetime. Power is measured with RAPL/NVML; carbon intensity is grid- and time-dependent. Component kgCO2e/GB DDR4 / LPDDR5 0.29 GDDR6 0.36 HBM2 0.28 HBM3e 0.24 SSD 0.110 Memory coefficients are modeled estimates; not universal measured product values. CPU/GPU dies use ACT-based modeling; other parts combine LCA and engineering estimates. Include memory, storage and host components—not only GPU power. Model detail Memory factors Source: §3, Figure 2, Table 1, pp. 2–3. Main 03 / 16",
+      "GPUs and Host Systems Have Different Carbon Footprints Higher GPU performance does not necessarily imply lower embodied carbon. GPU Embodied kgCO2e L4 41.2 A100 PCIe 40GB 93.6 H100 PCIe 124.9 GPU performance, power, cost and embodied carbon do not move in lockstep. Host DRAM, storage and mainboards also contribute substantially. The carbon-optimal hardware depends on the full system and workload. GPU breakdown Host + GPU system Source: §3.2, Figures 4–5, pp. 3–4. Main 04 / 16",
+      "Carbon Intensity Changes the Optimization Objective Cleaner electricity increases the relative importance of embodied carbon. Fixed hardware + allocation time Embodied allocation stays fixed. Higher grid CI Operational emissions weigh more; favor energy-efficient execution. Lower grid CI Embodied emissions weigh more; reduce hardware demand or extend lifetime. Setup: A100, Llama-13B, four-year lifetime. Carbon-optimal strategies depend on hardware efficiency and electricity carbon intensity. Grid scenarios Source: §3.2, Figure 6, p. 4. Main 05 / 16",
+      "Underutilized CPUs and Offline Inference Demand Existing host resources can reduce additional GPU provisioning. Service A Service B Offline capacity, avg. 21% 45% Peak 27% 55% About 6% average CPU use in a profiled 16-core setup. Offline workloads can have relaxed SLOs (e.g., 24 hours). Percentages describe serving capacity demand, not request shares. Idle host CPUs and latency-tolerant workloads create a resource-reuse opportunity. Demand + CPU reuse Source: §§3.2, 4.1.1, Figure 10, pp. 4–6. Main 06 / 16",
+      "EcoServe: Four Strategies for Carbon-Aware Serving Hardware–software co-design across provisioning and runtime scheduling. Reuse Idle CPUs for offline inference Rightsize Match GPU resources to phase and demand Reduce Avoid unnecessary host DRAM and SSD capacity Recycle Extend host life; selectively upgrade accelerators Reuse: runtime. Rightsize: resource provisioning. Reduce: hardware SKU design. Recycle: lifetime planning. EcoServe spans runtime utilization and long-term hardware decisions. Architecture + ILP Source: §§4–4.1, Figure 7, p. 5. Main 07 / 16",
+      "Reuse: Utilizing Idle CPUs for Offline Decoding CPU reuse trades operational efficiency for reduced GPU capacity demand. GPU prefill GPU decode online KV transfer CPU decode eligible offline Prefill remains GPU-favorable. Selected offline decode can use idle CPUs and larger host memory. CPU decoding may use more energy per token; savings can come from avoided GPU provisioning. Figure 8: Llama-3-8B, FP16, context 2048. Max batch: A100 40GB, 16; 112-core Sapphire Rapids, 512. Reuse pays when it avoids GPU capacity. Roofline CPU tiling Offline demand Reuse trade-offs Source: §4.1.1, Figures 8–11, pp. 5–6. Main 08 / 16",
+      "Rightsize: Workload-Aware Heterogeneous GPU Provisioning The best GPU depends on workload and inference phase. Smaller prompts may favor A100; larger prompts may favor H100; A100 is favorable for decode in Figure 12 conditions. Workload Prefill Decode Medium A100 L4 Long prompt H100 A100 Illustrative Gemma-27B, low-request-rate configuration; not a fixed assignment rule. SLO, model, batch and context matter. Phase-aware provisioning can outperform homogeneous GPU allocation. Phase efficiency Tensor parallelism Rightsizing results Source: §4.1.2, Figure 12, pp. 6–7; §6.4, p. 12. Main 09 / 16",
+      "Reduce: Cache-Aware DRAM and SSD Provisioning Reduce unnecessary physical memory and storage during provisioning. Prefix reuse aware DRAM planning CDRAM = CWeight + CKV /Activation Offload + CKV ,Offline Profile reuse distance and context length; estimate host cache need; reduce excess physical capacity. KV-offload aware SSD planning CSSD = 1.2CGPU + CModel Buffer + CKV ,Offline CSSD,min = 1.2CGPU SSD idle estimate: about 2.8 W/TB. Memory + storage are 36% of embodied emissions in the studied Azure A100 offering. Reduce primarily changes physical hardware provisioning. EcoServe also allocates runtime resources; this is not a per-GPU KV quota. Physical sizing and runtime KV quotas are distinct. Carbon model Allocation formulation Source: §4.1.3, Eqs. 1–2, p. 7; §3.2, p. 4. Main 10 / 16",
+      "Recycle: Asymmetric Hardware Lifetimes Host and GPU components need not be replaced together. Fixed EcoServe Host lifetime 4 y 9 y GPU lifetime 4 y 3 y Modeled ten-year lifetime scenario: approximately 16% cumulative carbon savings. Not a ten-year field measurement. Asymmetric lifetimes balance carbon sources. Upgrade assumptions Source: §§4.1.4, 6.5, Figure 21, pp. 7–8, 12. Main 11 / 16",
+      "Joint Resource Provisioning and Runtime Scheduling Workload slicing connects profiling to periodic allocation. Workload histogram Input/output length slices Performance + carbon models ILP resource allocation Online / Mixed / Offline pools Objective: min[(1 −α)Cost + αCarbon]; carbon-focused runs use α = 1. Variables: GPU assignment/count, CPU cores and memory. Constraints: assignment, capacity, and TTFT/TPOT SLOs. No explicit node power cap or per-GPU KV quota decision is specified. Workload models connect provisioning and runtime allocation. Full ILP Source: §4.2, p. 8. Main 12 / 16",
+      "Implementation and Simulation Infrastructure Real-system profiling plus an extended serving simulator. Component Implementation GPU inference vLLM v0.6.2 CPU inference llama.cpp, commit d5ed2b9 Serving simulation Splitwise simulator, extended with carbon models Performance / energy Profiling-based Python models Embodied carbon ACT, SCARIF, GreenSKU and industry LCA Optimization CVXPY-based ILP Carbon intensity WattTime and GreenSKU Hardware: H100, A100, A6000, L4, A40 and dual-socket Sapphire Rapids. Traces: ShareGPT, Azure Functions, offline production and LongBench. Public source availability is unconfirmed. EcoServe extends the Splitwise simulator with carbon models. Hardware + trace details Source: §5, p. 9. Main 13 / 16",
+      "End-to-End Carbon and Performance Results Joint optimization reduces carbon with comparable serving performance. Reported outcomes Up to 47% total carbon reduction Most variants within about 3% of performance-optimized baseline CPU Reuse can add about 5% TPOT overhead Figure 15 comparisons are iso-throughput. Strategy-level savings vary by conditions and are not additive. Carbon-aware co-design improves total carbon while meeting stated performance targets. Full evaluation Strategy breakdown Source: §6.1, Figure 15, pp. 9–10. Main 14 / 16",
+      "Carbon Savings under Different Power and Workload Conditions Grid carbon intensity and workload mix shape allocation. CI scenarios: 17 / 261 / 501 gCO2/kWh. EcoServe reports average 26.5% savings in the specified trace comparison with Splitwise. Under lower load, iso-power deployment reports up to 38% and 36% savings for large and medium models. Control-plane overhead: up to 1.315 s at 160 nodes in evaluated settings. Iso-power comparison is not explicit runtime node-level power-cap enforcement. Carbon intensity and workload demand change the best resource configuration. Sensitivity + scale Source: §6.2, Figures 16–17, Table 3, pp. 10–11. Main 15 / 16",
+      "Research Gaps: From Physical Provisioning to Dynamic KV Cache Management Extending carbon-aware provisioning toward fine-grained runtime cache optimization. EcoServe: physical provisioning + runtime allocation Select GPU types and counts Profile memory needs; reduce excess physical DRAM/SSD Runtime assignment and memory allocation under modeled SLOs Proposed direction: dynamic KV configuration Fixed heterogeneous GPUs and memory tiers Configure per-GPU/shared-tier cache quotas Model transfer energy, retention, offload and recomputation Explicit node-level power and SLO constraints Proposed gap: joint runtime KV configuration across GPU memory, DRAM and SSD under node-power/SLO constraints. Cache resizing does not erase past manufacturing emissions. EcoServe provisions resources; proposed work configures cache use. Source: EcoServe §§4.1.2–4.1.3, 4.2.2, 6.2.1. Proposed direction; novelty needs related-work validation. Main 16 / 16",
+      "Component-Level Carbon Modeling Return to related slide Source: EcoServe v2, §3, Figure 2, Table 1, pp. 2–3. B01",
+      "Memory Technology and Embodied Carbon Return to related slide Source: EcoServe v2, §3.1.2, Figure 3, p. 3. B02",
+      "GPU Embodied Carbon Breakdown Return to related slide Source: EcoServe v2, §3.2, Figure 4, p. 3. B03",
+      "Full-System Embodied Carbon Breakdown Return to related slide Source: EcoServe v2, §3.2, Figure 5, p. 4. B04",
+      "Carbon Footprints across Electricity Sources Return to related slide Source: EcoServe v2, §3.2, Figure 6, p. 4. B05",
+      "CPU and GPU Roofline Analysis Return to related slide Source: EcoServe v2, §4.1.1, Figure 8, pp. 5–6. B06",
+      "CPU Tiling and Parallelism Return to related slide Source: EcoServe v2, §4.1.1, Figure 9, p. 6. B07",
+      "Offline Demand and Load-Aware CPU Reuse Return to related slide Source: EcoServe v2, §§3.2, 4.1.1, Figures 10–11, pp. 4–6. B08",
+      "H100 and A100 Phase-Specific Efficiency Return to related slide Source: EcoServe v2, §4.1.2, Figure 12, pp. 6–7. B09",
+      "Tensor Parallelism and Carbon Trade-offs Table 2 reports tensor-parallelism configurations and their modeled carbon/performance trade-offs. Return to related slide Source: EcoServe v2, §4.1.2, Table 2, p. 7. B10",
+      "Hardware Upgrade and Reliability Modeling Return to related slide Source: EcoServe v2, §§4.1.4, 6.5, Figures 13–14, pp. 7–8, 12. B11",
+      "EcoServe Architecture and ILP Formulation Return to related slide Source: EcoServe v2, §§4.1–4.2, Figure 7, p. 5; formulation §4.2, p. 8. B12",
+      "Experimental Hardware, Models and SLOs Full SLO and experimental configuration details are in Section 5. Return to related slide Source: EcoServe v2, §5, p. 9. B13",
+      "Full End-to-End Evaluation Return to related slide Source: EcoServe v2, §6.1, Figure 15, pp. 9–10. B14",
+      "Sensitivity and Control-Plane Scalability Return to related slide Source: EcoServe v2, §6.2, Figure 16, Table 3, pp. 10–11; Figure 17, p. 11. B15",
+      "CPU Reuse Performance and Carbon Trade-offs Return to related slide Source: EcoServe v2, §6.3, Figures 18–19, pp. 11–12. B16",
+      "Heterogeneous GPU Rightsizing Evaluation Return to related slide Source: EcoServe v2, §6.4, Figure 20, p. 12. B17"
+    ],
+    "protected_artifacts_unchanged": {
+      "output/pdf/2026-12-02-Kareto.pdf": "72a02a09852a3cf5310cde270e172c44cd71321a696c471f380463755e61fc98",
+      "output/pdf/2026-12-02-Research-Discussion.pdf": "49caf8cb4a11213c190016ae69a512b4444f8d26aa82fcb5618786f1c2bf1da0",
+      "output/overleaf/Paper-Review.zip": "bceda4cdbf9fe2a314f4a2f7a01b487998e23482728d8e8def529d481388956a",
+      "output/overleaf/Research-Discussion.zip": "b485c97e9b915cdfdd2fa307c681e154f60aef720feab03202eae99c1a4aa27e"
+    }
   }
 }

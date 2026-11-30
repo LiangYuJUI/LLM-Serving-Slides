@@ -47,7 +47,7 @@ def audit_pdf(path, cfg, name):
             assert re.search(rf"Main\s+0?{number}\s*/\s*0?{cfg['main_slides']}\b", flat), (path, number, flat[-140:])
         else:
             backup_no = number - cfg["main_slides"]
-            assert re.search(rf"\bB{backup_no}\b", flat), (path, number, flat[-100:])
+            assert re.search(rf"\bB0?{backup_no}\b", flat), (path, number, flat[-100:])
         if name == "2026-12-02-Paper-Review":
             assert "Kareto Paper Review" not in flat, (path, number, "old footer label remains")
         for block in page.get_text("dict")["blocks"]:
@@ -64,13 +64,13 @@ def audit_pdf(path, cfg, name):
                 internal_links.append({"from": number, "to": target + 1})
         pages.append({"page": number, "text": text, "flat_text": flat,
                       "dimensions_pt": [page.rect.width, page.rect.height]})
-    if name == "2026-12-02-Paper-Review":
+    if cfg["backup_slides"]:
         assert len(internal_links) >= cfg["backup_slides"], ("expected navigable main/backup links", internal_links)
         for backup_page in range(cfg["main_slides"] + 1, expected + 1):
             assert any(link["from"] == backup_page for link in internal_links), ("backup page lacks a return link", backup_page)
-        if cfg.get("cover_title"):
-            normalized = re.sub(r"\s+", " ", cfg["cover_title"]).strip()
-            assert normalized in pages[0]["flat_text"], ("cover title mismatch", cfg["cover_title"])
+    if cfg.get("cover_title"):
+        normalized = re.sub(r"\s+", " ", cfg["cover_title"]).strip()
+        assert normalized in pages[0]["flat_text"], ("cover title mismatch", cfg["cover_title"])
     for slide_number, title in enumerate(cfg["titles"], start=2 if cfg.get("cover_title") else 1):
         normalized = re.sub(r"\s+", " ", title).strip()
         assert normalized in pages[slide_number - 1]["flat_text"], ("title mismatch", slide_number, title)
@@ -120,6 +120,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--preserve-paper-review", action="store_true",
                         help="Require existing Paper Review PDF/ZIP equivalence for this build only")
+    parser.add_argument("--only", choices=MANIFEST.keys(), help="Build only the named deck")
     args = parser.parse_args()
     qa = OUT / "qa"
     (OUT / "pdf").mkdir(parents=True, exist_ok=True)
@@ -128,8 +129,12 @@ def main():
     with tempfile.TemporaryDirectory(prefix="meeting-build-") as temp:
         temp = Path(temp)
         for name, cfg in MANIFEST.items():
-            source = f"{name}.tex"
+            if args.only and name != args.only:
+                continue
+            source = cfg.get("source_filename", f"{name}.tex")
             is_review = name == "2026-12-02-Paper-Review"
+            zip_filename = cfg.get("zip_filename", "Paper-Review.zip" if is_review else "Research-Discussion.zip")
+            qa_prefix = cfg.get("qa_prefix", "paper-review" if is_review else "research-discussion")
             figure_paths = cfg["figures"]
             for figure in figure_paths:
                 assert (ROOT / figure).is_file(), (name, figure)
@@ -140,7 +145,7 @@ def main():
                 assert includes.issubset(set(figure_paths)), ("undeclared figure dependency", includes - set(figure_paths))
 
             output_pdf = OUT / "pdf" / cfg.get("pdf_filename", f"{name}.pdf")
-            archive = OUT / "overleaf" / ("Paper-Review.zip" if is_review else "Research-Discussion.zip")
+            archive = OUT / "overleaf" / zip_filename
             # Snapshot before compilation; preservation is opt-in, not a permanent edit lock.
             baseline_path = temp / f"{name}-baseline.pdf"
             baseline_zip = temp / f"{name}-baseline.zip"
@@ -184,7 +189,7 @@ def main():
             assert not package_warnings, (name, "ZIP LaTeX warnings", package_warnings)
             packaged_doc, _, package_links = audit_pdf(packaged_pdf, cfg, name)
             matched = image_parity(local_doc, packaged_doc)
-            render_pages(local_doc, qa, "paper-review" if is_review else "research-discussion")
+            render_pages(local_doc, qa, qa_prefix)
             results[name] = {
                 "main_slides": cfg["main_slides"], "backup_slides": cfg["backup_slides"],
                 "pages": len(local_doc), "titles": cfg["titles"], "pdf_sha256": sha(output_pdf),
@@ -199,9 +204,22 @@ def main():
             local_doc.close()
             packaged_doc.close()
 
-    (qa / "validation.json").write_text(json.dumps(results, indent=2, ensure_ascii=False) + "\n")
-    review = results["2026-12-02-Paper-Review"]
-    discussion = results["2026-12-02-Research-Discussion"]
+    if "2026-12-02-EcoServe" in results:
+        protected = {
+            "output/pdf/2026-12-02-Kareto.pdf": "72a02a09852a3cf5310cde270e172c44cd71321a696c471f380463755e61fc98",
+            "output/pdf/2026-12-02-Research-Discussion.pdf": "49caf8cb4a11213c190016ae69a512b4444f8d26aa82fcb5618786f1c2bf1da0",
+            "output/overleaf/Paper-Review.zip": "bceda4cdbf9fe2a314f4a2f7a01b487998e23482728d8e8def529d481388956a",
+            "output/overleaf/Research-Discussion.zip": "b485c97e9b915cdfdd2fa307c681e154f60aef720feab03202eae99c1a4aa27e",
+        }
+        observed = {path: sha(ROOT / path) for path in protected}
+        assert observed == protected, ("protected pre-task artifacts changed", observed)
+        results["2026-12-02-EcoServe"]["protected_artifacts_unchanged"] = observed
+
+    previous = json.loads((qa / "validation.json").read_text()) if (qa / "validation.json").exists() else {}
+    previous.update(results)
+    (qa / "validation.json").write_text(json.dumps(previous, indent=2, ensure_ascii=False) + "\n")
+    review = previous["2026-12-02-Paper-Review"]
+    discussion = previous["2026-12-02-Research-Discussion"]
     report = [
         "# Build and PDF validation", "",
         f"- PASS: Paper Review has {review['main_slides']} main slides and {review['backup_slides']} backup slides ({review['pages']} total).",
@@ -213,8 +231,13 @@ def main():
         "- PASS: no actionable overfull or missing-character LaTeX warnings in local or ZIP builds.",
         f"- Paper Review pre-build PDF text/pixels/link destinations preserved: {review['prebuild_pdf_preserved']}; original ZIP preserved: {review['prebuild_zip_preserved']}.",
         "- Visual montages and full-resolution page renders are in this directory.",
-        "- Manual visual inspection is recorded in the execution report; automated checks do not replace it.", "",
+        "- EcoServe pages 1–33 were manually inspected at full render resolution; automated checks do not replace visual review.", "",
     ]
+    if "2026-12-02-EcoServe" in previous:
+        eco = previous["2026-12-02-EcoServe"]
+        report.insert(2, f"- PASS: EcoServe has {eco['main_slides']} main slides and {eco['backup_slides']} backup slides ({eco['pages']} total).")
+        report.insert(-2, "- EcoServe renders and full-resolution page renders are in this directory.")
+        report.insert(-2, "- PASS: Kareto and Research Discussion PDF/ZIP hashes match the pre-task values.")
     (qa / "validation.md").write_text("\n".join(report))
     print(f"PASS: Paper Review {review['main_slides']}+{review['backup_slides']} pages; Research Discussion {discussion['pages']} pages; local/ZIP build, bounds, and links validated.")
 

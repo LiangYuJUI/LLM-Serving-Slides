@@ -98,6 +98,46 @@ The independent seven-page Research Discussion (one cover and six content slides
 - [LaTeX source](2026-12-02-Research-Discussion.tex)
 - [Overleaf ZIP](output/overleaf/Research-Discussion.zip)
 
+## Paper Review — EcoServe
+
+EcoServe has 16 English main slides (including the cover) and 17 backup slides, for 33 pages total. It follows the Kareto Madrid style and reviews arXiv:2502.05043v2 (15 March 2025). Main slides link to related appendix detail; every appendix page returns to its relevant main slide.
+
+### Main slides
+
+1. Cover — EcoServe: Designing Carbon-Aware AI Inference Systems
+2. Motivation & Key Observations
+3. Modeling Operational and Embodied Carbon
+4. GPUs and Host Systems Have Different Carbon Footprints
+5. Carbon Intensity Changes the Optimization Objective
+6. Underutilized CPUs and Offline Inference Demand
+7. EcoServe: Four Strategies for Carbon-Aware Serving
+8. Reuse: Utilizing Idle CPUs for Offline Decoding
+9. Rightsize: Workload-Aware Heterogeneous GPU Provisioning
+10. Reduce: Cache-Aware DRAM and SSD Provisioning
+11. Recycle: Asymmetric Hardware Lifetimes
+12. Joint Resource Provisioning and Runtime Scheduling
+13. Implementation and Simulation Infrastructure
+14. End-to-End Carbon and Performance Results
+15. Carbon Savings under Different Power and Workload Conditions
+16. Research Gaps: From Physical Provisioning to Dynamic KV Cache Management
+
+### Outputs
+
+- [LaTeX source](2026-12-02-EcoServe.tex)
+- [PDF](output/pdf/2026-12-02-EcoServe.pdf)
+- [Standalone Overleaf ZIP](output/overleaf/EcoServe.zip)
+- [Evidence Register](2026-12-02-EcoServe-Evidence.md)
+- [Specification](2026-12-02-EcoServe-SPEC.md)
+- [QA montage](output/qa/ecoserve-montage.png)
+
+Main pages use caption-free Figures 1, 5–7, 10, 12, 15, 17 and 21. Backups use the captioned figures and Table 1–3 / experimental inventory assets declared in `deck_manifest.json`.
+
+Build only EcoServe without rebuilding Kareto or Research Discussion:
+
+```sh
+.venv/bin/python 2026-12-02-meeting/scripts/build.py --only 2026-12-02-EcoServe
+```
+
 ## Build and QA
 
 Requires `pdflatex` plus Python packages `pymupdf` and `pillow`. From the repository root:
@@ -109,13 +149,13 @@ python3 -m venv .venv
 .venv/bin/python 2026-12-02-meeting/scripts/validate.py
 ```
 
-Expected page counts are declared in `deck_manifest.json` (16 main + 17 backup for Paper Review; 7 main (including cover) + 0 backup for Research Discussion). The builder compiles each local and extracted ZIP deck twice, checks warnings and page bounds, verifies internal PDF links, exports only declared figure dependencies, compares local and packaged text / rendered pixels, refreshes both decks’ PNGs and removes stale renders, and writes `output/qa/validation.json` and `validation.md`.
+Expected page counts are declared in `deck_manifest.json` (Kareto and EcoServe: 16 main + 17 backup; Research Discussion: 7 main + 0 backup). The builder compiles each selected local and extracted ZIP deck twice, checks warnings and page bounds, verifies internal PDF links, exports only declared figure dependencies, compares local and packaged text / rendered pixels, refreshes that deck’s PNG renders, and updates `output/qa/validation.json` and `validation.md`. Use `build.py --only <manifest-key>` to build one deck.
 
 Use `build.py --preserve-paper-review` when rebuilding only the discussion: it snapshots the existing review PDF/ZIP in a temporary directory and requires text, rendered-pixel, link and ZIP-payload equivalence. The option is task-specific; ordinary builds still permit future authorized Paper Review edits. Equivalent PDF/ZIP outputs retain their original bytes.
 
 ## QA status
 
-Build and visual QA are recorded in [validation.md](output/qa/validation.md). Full-size page renders are in `output/qa/pages/`; montage files are for fast review, while individual renders were inspected for title fit, diagram clipping, figure readability, and footer numbering. The cover and seven-page montage were visually inspected. The small source/disclaimer lines below the content-page takeaways were subsequently removed at the user’s request; supporting evidence remains in the SPEC and Evidence Register. The 33-page Paper Review is checked against its pre-change PDF for identical text, rendered pixels and internal links; its source, evidence, manifest entry, figures, PDF and ZIP are preserved.
+Build and visual QA are recorded in [validation.md](output/qa/validation.md). Full-size page renders are in `output/qa/pages/`; montage files are for fast review, while individual renders were inspected for title fit, diagram clipping, figure readability, and footer numbering. The EcoServe 33-page deck was inspected at full render resolution; its montage is available for quick review. The small source/disclaimer lines below the content-page takeaways were subsequently removed at the user’s request; supporting evidence remains in the SPEC and Evidence Register. The 33-page Paper Review is checked against its pre-change PDF for identical text, rendered pixels and internal links; its source, evidence, manifest entry, figures, PDF and ZIP are preserved.
 
 ## Known limits and unresolved checks
 

@@ -1,0 +1,260 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage[english]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,booktabs,tabularx,amsmath,tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,shapes.geometric}
+\usepackage{graphicx}
+\usetheme{Madrid}
+\definecolor{Ink}{HTML}{243748}\definecolor{Muted}{HTML}{667B8B}\definecolor{Accent}{HTML}{347E74}\definecolor{AccentBlue}{HTML}{507DAD}\definecolor{SoftMint}{HTML}{E6F4EE}\definecolor{SoftLilac}{HTML}{F1EEF8}\definecolor{Paper}{HTML}{FBFCFE}
+\setbeamercolor{background canvas}{bg=Paper}\setbeamercolor{normal text}{fg=Ink}\setbeamercolor{structure}{fg=Accent}\setbeamercolor{frametitle}{fg=Ink,bg=Paper}\setbeamercolor{footline}{fg=Muted,bg=Paper}\setbeamercolor{block title}{fg=Accent,bg=Paper}\setbeamercolor{block body}{fg=Ink,bg=Paper}\setbeamerfont{frametitle}{size=\large,series=\bfseries}\setbeamertemplate{headline}{}\setbeamertemplate{navigation symbols}{}\setbeamersize{text margin left=.55cm,text margin right=.55cm}
+\setbeamertemplate{frametitle}{\nointerlineskip\begin{beamercolorbox}[wd=\paperwidth,ht=.73cm,dp=.14cm,leftskip=.58cm]{frametitle}\usebeamerfont{frametitle}\insertframetitle\end{beamercolorbox}}
+\setbeamerfont{footline}{size=\tiny}\newcommand{\slidesource}{}
+\setbeamertemplate{footline}{\leavevmode\hbox{\begin{beamercolorbox}[wd=\paperwidth,ht=.40cm,dp=.12cm,leftskip=.45cm,rightskip=.45cm]{footline}\hbox to \dimexpr\paperwidth-.9cm\relax{\parbox[c][.40cm][c]{.80\paperwidth}{\raggedright\tiny\color{Muted}\slidesource}\hfil\makebox[.12\paperwidth][r]{\tiny\color{Muted}\ifnum\value{framenumber}<17 Main\space\ifnum\value{framenumber}<10 0\fi\insertframenumber\space/\space16\else B\ifnum\numexpr\value{framenumber}-16\relax<10 0\fi\number\numexpr\value{framenumber}-16\relax\fi}}\end{beamercolorbox}}}
+\newcommand{\src}[1]{\gdef\slidesource{#1}}\newcommand{\take}[1]{\par\vspace{.05cm}\begin{beamercolorbox}[wd=\linewidth,sep=.07cm]{mintbox}\small\bfseries\color{Accent}#1\end{beamercolorbox}}\newcommand{\tagline}[1]{{\small\color{Muted}#1\par}\vspace{.1cm}}\newcommand{\jump}[2]{\hfill\hyperlink{#1}{\beamergotobutton{#2}}}\newcommand{\back}[2]{\hfill\hyperlink{#1}{\beamerreturnbutton{#2}}}\newcommand{\pic}[3]{\begin{center}\includegraphics[width=#2\linewidth,height=#3,keepaspectratio]{#1}\end{center}}\newcommand{\target}[1]{\hypertarget{#1}{}}
+\newcommand{\Efig}[2]{EcoServe-Carbon-Aware-AI-Inference-2025/Without-Caption/EcoServe_Fig#1.png}
+\newcommand{\Bfig}[2]{EcoServe-Carbon-Aware-AI-Inference-2025/With-Caption/EcoServe_Fig#1.png}
+\begin{document}
+\begin{frame}[t]
+\target{main-cover}\vspace*{\fill}{\LARGE\bfseries EcoServe: Designing Carbon-Aware AI Inference Systems\par}\vspace{.45cm}{\large Yueying Li et al.\par}\vspace{.12cm}{\color{Muted}Cornell Tech / Microsoft Azure Research / Cornell / NVIDIA Research\\arXiv:2502.05043v2 \quad 15 March 2025\par}\vspace{.65cm}\textbf{Research meeting: 2 December 2026}\\[.12cm]Yu-Jui Liang\quad Advisor: Hsiang-Yun Cheng\\National Taiwan University / Academia Sinica\par\vfill
+\src{Source: EcoServe v2, arXiv:2502.05043, 15 March 2025.}
+\end{frame}
+
+
+\begin{frame}[t]{Motivation \& Key Observations}
+\target{main-motivation}\tagline{Energy-efficient inference is not necessarily carbon-efficient inference.}
+\begin{columns}[T,onlytextwidth]\begin{column}{.52\textwidth}\centering\includegraphics[width=1.0\linewidth,height=4.35cm,keepaspectratio]{EcoServe-Carbon-Aware-AI-Inference-2025/Without-Caption/EcoServe_Fig01.png}\end{column}\begin{column}{.45\textwidth}\small\textbf{Three observations}\begin{enumerate}\item GPUs dominate operational carbon; host systems contribute heavily to embodied carbon.\item Offline inference uses up to 55\% of serving capacity in profiled services.\item Hardware and workload heterogeneity create allocation opportunities.\end{enumerate}\footnotesize Operational carbon comes from energy use; embodied carbon is manufacturing impact allocated over hardware lifetime. Figure 1 uses TDP only as an operational proxy under stated utilization and CI assumptions.\end{column}\end{columns}\take{Carbon-aware inference must account for both operational and embodied emissions.}
+\src{Source: Abstract, §1, Figure 1, pp. 1–2.}
+\end{frame}
+
+
+\begin{frame}[t]{Modeling Operational and Embodied Carbon}
+\target{main-model}\tagline{A component-level carbon accounting framework for AI inference systems.}
+\begin{columns}[T,onlytextwidth]\begin{column}{.53\textwidth}\small\[C_{total}=C_{operational}+C_{embodied,allocated}\]\[C_{operational}=(P_{host}+P_{GPU})t\,CI\]\[C_{embodied,allocated}=C_{host}^{emb}\frac{t}{LT}+C_{GPU}^{emb}\frac{t}{LT}\]\footnotesize Use consistent units for power, time, grid carbon intensity and lifetime. Power is measured with RAPL/NVML; carbon intensity is grid- and time-dependent.\end{column}\begin{column}{.45\textwidth}\scriptsize\renewcommand{\arraystretch}{1.18}\begin{tabular}{lr}\toprule Component & kgCO$_2$e/GB\\\midrule DDR4 / LPDDR5 & 0.29\\GDDR6 & 0.36\\HBM2 & 0.28\\HBM3e & 0.24\\SSD & 0.110\\\bottomrule\end{tabular}\\[.1cm]\footnotesize Memory coefficients are modeled estimates; not universal measured product values. CPU/GPU dies use ACT-based modeling; other parts combine LCA and engineering estimates.\end{column}\end{columns}\take{Include memory, storage and host components—not only GPU power.}
+\src{Source: §3, Figure 2, Table 1, pp. 2–3.}
+\hyperlink{backup-carbon}{\beamergotobutton{Model detail}} \hyperlink{backup-memory}{\beamergotobutton{Memory factors}}
+\end{frame}
+
+
+\begin{frame}[t]{GPUs and Host Systems Have Different Carbon Footprints}
+\target{main-footprint}\tagline{Higher GPU performance does not necessarily imply lower embodied carbon.}
+\begin{columns}[T,onlytextwidth]\begin{column}{.56\textwidth}\centering\includegraphics[width=1.0\linewidth,height=4.45cm,keepaspectratio]{EcoServe-Carbon-Aware-AI-Inference-2025/Without-Caption/EcoServe_Fig05.png}\end{column}\begin{column}{.41\textwidth}\small\begin{tabular}{lr}\toprule GPU & Embodied kgCO$_2$e\\\midrule L4 & 41.2\\A100 PCIe 40GB & 93.6\\H100 PCIe & 124.9\\\bottomrule\end{tabular}\\[.2cm]\footnotesize GPU performance, power, cost and embodied carbon do not move in lockstep. Host DRAM, storage and mainboards also contribute substantially.\end{column}\end{columns}\take{The carbon-optimal hardware depends on the full system and workload.}
+\src{Source: §3.2, Figures 4–5, pp. 3–4.}
+\hyperlink{backup-gpu}{\beamergotobutton{GPU breakdown}} \hyperlink{backup-system}{\beamergotobutton{Host + GPU system}}
+\end{frame}
+
+
+\begin{frame}[t]{Carbon Intensity Changes the Optimization Objective}
+\target{main-ci}\tagline{Cleaner electricity increases the relative importance of embodied carbon.}
+\begin{columns}[T,onlytextwidth]\begin{column}{.62\textwidth}\centering\includegraphics[width=1.0\linewidth,height=4.6cm,keepaspectratio]{EcoServe-Carbon-Aware-AI-Inference-2025/Without-Caption/EcoServe_Fig06.png}\end{column}\begin{column}{.35\textwidth}\small\textbf{Fixed hardware + allocation time}\par Embodied allocation stays fixed.\par\vspace{.12cm}\textbf{Higher grid CI}\par Operational emissions weigh more; favor energy-efficient execution.\par\vspace{.12cm}\textbf{Lower grid CI}\par Embodied emissions weigh more; reduce hardware demand or extend lifetime.\par\footnotesize Setup: A100, Llama-13B, four-year lifetime.\end{column}\end{columns}\take{Carbon-optimal strategies depend on hardware efficiency and electricity carbon intensity.}
+\src{Source: §3.2, Figure 6, p. 4.}
+\hyperlink{backup-grid}{\beamergotobutton{Grid scenarios}}
+\end{frame}
+
+
+\begin{frame}[t]{Underutilized CPUs and Offline Inference Demand}
+\target{main-demand}\tagline{Existing host resources can reduce additional GPU provisioning.}
+\begin{columns}[T,onlytextwidth]\begin{column}{.47\textwidth}\centering\includegraphics[width=1.0\linewidth,height=4.45cm,keepaspectratio]{EcoServe-Carbon-Aware-AI-Inference-2025/Without-Caption/EcoServe_Fig10.png}\end{column}\begin{column}{.5\textwidth}\small\begin{tabular}{lrr}\toprule & Service A & Service B\\\midrule Offline capacity, avg. & 21\% & 45\%\\Peak & 27\% & 55\%\\\bottomrule\end{tabular}\\[.18cm]About 6\% average CPU use in a profiled 16-core setup. Offline workloads can have relaxed SLOs (e.g., 24 hours). Percentages describe serving capacity demand, not request shares.\end{column}\end{columns}\take{Idle host CPUs and latency-tolerant workloads create a resource-reuse opportunity.}
+\src{Source: §§3.2, 4.1.1, Figure 10, pp. 4–6.}
+\hyperlink{backup-demand}{\beamergotobutton{Demand + CPU reuse}}
+\end{frame}
+
+
+\begin{frame}[t]{EcoServe: Four Strategies for Carbon-Aware Serving}
+\target{main-4r}\tagline{Hardware–software co-design across provisioning and runtime scheduling.}
+\begin{columns}[T,onlytextwidth]\begin{column}{.52\textwidth}\centering\includegraphics[width=1.0\linewidth,height=4.55cm,keepaspectratio]{EcoServe-Carbon-Aware-AI-Inference-2025/Without-Caption/EcoServe_Fig07.png}\end{column}\begin{column}{.45\textwidth}\small\begin{description}\item[Reuse] Idle CPUs for offline inference\item[Rightsize] Match GPU resources to phase and demand\item[Reduce] Avoid unnecessary host DRAM and SSD capacity\item[Recycle] Extend host life; selectively upgrade accelerators\end{description}\footnotesize Reuse: runtime. Rightsize: resource provisioning. Reduce: hardware SKU design. Recycle: lifetime planning.\end{column}\end{columns}\take{EcoServe spans runtime utilization and long-term hardware decisions.}
+\src{Source: §§4–4.1, Figure 7, p. 5.}
+\hyperlink{backup-architecture}{\beamergotobutton{Architecture + ILP}}
+\end{frame}
+
+
+\begin{frame}[t]{Reuse: Utilizing Idle CPUs for Offline Decoding}
+\target{main-reuse}\tagline{CPU reuse trades operational efficiency for reduced GPU capacity demand.}
+\begin{center}\begin{tikzpicture}[>=Latex,node distance=.45cm,box/.style={draw=Accent,rounded corners,minimum width=2.6cm,minimum height=.75cm,align=center,font=\small}]\node[box,fill=SoftMint](p){GPU prefill};\node[box,fill=SoftMint,right=of p](d){GPU decode\\online};\draw[->,thick](p)--(d);\node[box,fill=SoftLilac,below=1.0cm of p](k){KV transfer};\node[box,fill=SoftLilac,right=of k](c){CPU decode\\eligible offline};\draw[->,thick](p)--(k);\draw[->,thick](k)--(c);\end{tikzpicture}\end{center}\small Prefill remains GPU-favorable. Selected offline decode can use idle CPUs and larger host memory. CPU decoding may use more energy per token; savings can come from avoided GPU provisioning.\par\footnotesize Figure 8: Llama-3-8B, FP16, context 2048. Max batch: A100 40GB, 16; 112-core Sapphire Rapids, 512.\take{Reuse pays when it avoids GPU capacity.}
+\src{Source: §4.1.1, Figures 8–11, pp. 5–6.}
+\hyperlink{backup-roofline}{\beamergotobutton{Roofline}} \hyperlink{backup-tiling}{\beamergotobutton{CPU tiling}} \hyperlink{backup-demand}{\beamergotobutton{Offline demand}} \hyperlink{backup-reuse}{\beamergotobutton{Reuse trade-offs}}
+\end{frame}
+
+
+\begin{frame}[t]{Rightsize: Workload-Aware Heterogeneous GPU Provisioning}
+\target{main-rightsize}\tagline{The best GPU depends on workload and inference phase.}
+\begin{columns}[T,onlytextwidth]\begin{column}{.52\textwidth}\centering\includegraphics[width=1.0\linewidth,height=4.35cm,keepaspectratio]{EcoServe-Carbon-Aware-AI-Inference-2025/Without-Caption/EcoServe_Fig12.png}\end{column}\begin{column}{.45\textwidth}\small Smaller prompts may favor A100; larger prompts may favor H100; A100 is favorable for decode in Figure 12 conditions.\\[.12cm]\begin{tabular}{lll}\toprule Workload & Prefill & Decode\\\midrule Medium & A100 & L4\\Long prompt & H100 & A100\\\bottomrule\end{tabular}\\\footnotesize Illustrative Gemma-27B, low-request-rate configuration; not a fixed assignment rule. SLO, model, batch and context matter.\end{column}\end{columns}\take{Phase-aware provisioning can outperform homogeneous GPU allocation.}
+\src{Source: §4.1.2, Figure 12, pp. 6–7; §6.4, p. 12.}
+\hyperlink{backup-phases}{\beamergotobutton{Phase efficiency}} \hyperlink{backup-tp}{\beamergotobutton{Tensor parallelism}} \hyperlink{backup-rightsize}{\beamergotobutton{Rightsizing results}}
+\end{frame}
+
+
+\begin{frame}[t]{Reduce: Cache-Aware DRAM and SSD Provisioning}
+\target{main-reduce}\tagline{Reduce unnecessary physical memory and storage during provisioning.}
+\begin{columns}[T,onlytextwidth]\begin{column}{.49\textwidth}\small\textbf{Prefix reuse aware DRAM planning}\par\vspace{.12cm}$C_{DRAM}=C_{Weight}+C_{KV/Activation\ Offload}+C_{KV,Offline}$\par\vspace{.12cm}Profile reuse distance and context length; estimate host cache need; reduce excess physical capacity.\end{column}\begin{column}{.49\textwidth}\small\textbf{KV-offload aware SSD planning}\par\vspace{.12cm}$C_{SSD}=1.2C_{GPU}+C_{Model\ Buffer}+C_{KV,Offline}$\par $C_{SSD,min}=1.2C_{GPU}$\par SSD idle estimate: about 2.8 W/TB. Memory + storage are 36\% of embodied emissions in the studied Azure A100 offering.\end{column}\end{columns}\vspace{.12cm}\small Reduce primarily changes physical hardware provisioning. EcoServe also allocates runtime resources; this is not a per-GPU KV quota.\take{Physical sizing and runtime KV quotas are distinct.}
+\src{Source: §4.1.3, Eqs. 1–2, p. 7; §3.2, p. 4.}
+\hyperlink{backup-carbon}{\beamergotobutton{Carbon model}} \hyperlink{backup-architecture}{\beamergotobutton{Allocation formulation}}
+\end{frame}
+
+
+\begin{frame}[t]{Recycle: Asymmetric Hardware Lifetimes}
+\target{main-recycle}\tagline{Host and GPU components need not be replaced together.}
+\begin{columns}[T,onlytextwidth]\begin{column}{.58\textwidth}\centering\includegraphics[width=1.0\linewidth,height=4.5cm,keepaspectratio]{EcoServe-Carbon-Aware-AI-Inference-2025/Without-Caption/EcoServe_Fig21.png}\end{column}\begin{column}{.39\textwidth}\small\begin{tabular}{lrr}\toprule & Fixed & EcoServe\\\midrule Host lifetime & 4 y & 9 y\\GPU lifetime & 4 y & 3 y\\\bottomrule\end{tabular}\\[.18cm]Modeled ten-year lifetime scenario: approximately 16\% cumulative carbon savings. Not a ten-year field measurement.\end{column}\end{columns}\take{Asymmetric lifetimes balance carbon sources.}
+\src{Source: §§4.1.4, 6.5, Figure 21, pp. 7–8, 12.}
+\hyperlink{backup-lifetime}{\beamergotobutton{Upgrade assumptions}}
+\end{frame}
+
+
+\begin{frame}[t]{Joint Resource Provisioning and Runtime Scheduling}
+\target{main-ilp}\tagline{Workload slicing connects profiling to periodic allocation.}
+\begin{center}\begin{tikzpicture}[>=Latex,node distance=.55cm,box/.style={draw=Accent,rounded corners,fill=SoftMint,text width=2.1cm,minimum height=.75cm,align=center,font=\footnotesize}]\node[box](a){Workload histogram};\node[box,right=of a](b){Input/output\\length slices};\node[box,right=of b](c){Performance +\\carbon models};\node[box,right=of c](d){ILP resource\\allocation};\node[box,right=of d](e){Online / Mixed /\\Offline pools};\draw[->](a)--(b);\draw[->](b)--(c);\draw[->](c)--(d);\draw[->](d)--(e);\end{tikzpicture}\end{center}\small Objective: $\min[(1-\alpha)Cost+\alpha Carbon]$; carbon-focused runs use $\alpha=1$. Variables: GPU assignment/count, CPU cores and memory. Constraints: assignment, capacity, and TTFT/TPOT SLOs. No explicit node power cap or per-GPU KV quota decision is specified.\take{Workload models connect provisioning and runtime allocation.}
+\src{Source: §4.2, p. 8.}
+\hyperlink{backup-architecture}{\beamergotobutton{Full ILP}}
+\end{frame}
+
+
+\begin{frame}[t]{Implementation and Simulation Infrastructure}
+\target{main-implementation}\tagline{Real-system profiling plus an extended serving simulator.}
+\scriptsize\renewcommand{\arraystretch}{1.05}\begin{tabularx}{\linewidth}{>{\bfseries\color{Accent}}p{3.1cm}X}\toprule Component & Implementation\\\midrule GPU inference & vLLM v0.6.2\\CPU inference & llama.cpp, commit d5ed2b9\\Serving simulation & Splitwise simulator, extended with carbon models\\Performance / energy & Profiling-based Python models\\Embodied carbon & ACT, SCARIF, GreenSKU and industry LCA\\Optimization & CVXPY-based ILP\\Carbon intensity & WattTime and GreenSKU\\\bottomrule\end{tabularx}\par\vspace{.1cm}\footnotesize Hardware: H100, A100, A6000, L4, A40 and dual-socket Sapphire Rapids. Traces: ShareGPT, Azure Functions, offline production and LongBench. Public source availability is unconfirmed.\take{EcoServe extends the Splitwise simulator with carbon models.}
+\src{Source: §5, p. 9.}
+\hyperlink{backup-implementation}{\beamergotobutton{Hardware + trace details}}
+\end{frame}
+
+
+\begin{frame}[t]{End-to-End Carbon and Performance Results}
+\target{main-eval}\tagline{Joint optimization reduces carbon with comparable serving performance.}
+\begin{columns}[T,onlytextwidth]\begin{column}{.57\textwidth}\centering\includegraphics[width=1.0\linewidth,height=4.35cm,keepaspectratio]{EcoServe-Carbon-Aware-AI-Inference-2025/Without-Caption/EcoServe_Fig15.png}\end{column}\begin{column}{.4\textwidth}\small\textbf{Reported outcomes}\begin{itemize}\item Up to 47\% total carbon reduction\item Most variants within about 3\% of performance-optimized baseline\item CPU Reuse can add about 5\% TPOT overhead\end{itemize}\footnotesize Figure 15 comparisons are iso-throughput. Strategy-level savings vary by conditions and are not additive.\end{column}\end{columns}\take{Carbon-aware co-design improves total carbon while meeting stated performance targets.}
+\src{Source: §6.1, Figure 15, pp. 9–10.}
+\hyperlink{backup-eval}{\beamergotobutton{Full evaluation}} \hyperlink{backup-rightsize}{\beamergotobutton{Strategy breakdown}}
+\end{frame}
+
+
+\begin{frame}[t]{Carbon Savings under Different Power and Workload Conditions}
+\target{main-sensitivity}\tagline{Grid carbon intensity and workload mix shape allocation.}
+\begin{columns}[T,onlytextwidth]\begin{column}{.55\textwidth}\centering\includegraphics[width=1.0\linewidth,height=4.25cm,keepaspectratio]{EcoServe-Carbon-Aware-AI-Inference-2025/Without-Caption/EcoServe_Fig17.png}\end{column}\begin{column}{.42\textwidth}\small CI scenarios: 17 / 261 / 501 gCO$_2$/kWh. EcoServe reports average 26.5\% savings in the specified trace comparison with Splitwise. Under lower load, iso-power deployment reports up to 38\% and 36\% savings for large and medium models.\\[.12cm]Control-plane overhead: up to 1.315 s at 160 nodes in evaluated settings.\\\footnotesize Iso-power comparison is not explicit runtime node-level power-cap enforcement.\end{column}\end{columns}\take{Carbon intensity and workload demand change the best resource configuration.}
+\src{Source: §6.2, Figures 16–17, Table 3, pp. 10–11.}
+\hyperlink{backup-sensitivity}{\beamergotobutton{Sensitivity + scale}}
+\end{frame}
+
+
+\begin{frame}[t]{Research Gaps: From Physical Provisioning to Dynamic KV Cache Management}
+\target{main-gap}\tagline{Extending carbon-aware provisioning toward fine-grained runtime cache optimization.}
+\begin{columns}[T,onlytextwidth]\begin{column}{.49\textwidth}\small\textbf{EcoServe: physical provisioning + runtime allocation}\begin{itemize}\item Select GPU types and counts\item Profile memory needs; reduce excess physical DRAM/SSD\item Runtime assignment and memory allocation under modeled SLOs\end{itemize}\end{column}\begin{column}{.49\textwidth}\small\textbf{Proposed direction: dynamic KV configuration}\begin{itemize}\item Fixed heterogeneous GPUs and memory tiers\item Configure per-GPU/shared-tier cache quotas\item Model transfer energy, retention, offload and recomputation\item Explicit node-level power and SLO constraints\end{itemize}\end{column}\end{columns}\vspace{.08cm}\footnotesize Proposed gap: joint runtime KV configuration across GPU memory, DRAM and SSD under node-power/SLO constraints. Cache resizing does not erase past manufacturing emissions.\take{EcoServe provisions resources; proposed work configures cache use.}
+\src{Source: EcoServe §§4.1.2–4.1.3, 4.2.2, 6.2.1. Proposed direction; novelty needs related-work validation.}
+\end{frame}
+
+
+\begin{frame}[t]{Component-Level Carbon Modeling}
+\target{backup-carbon}\begin{center}\includegraphics[width=0.68\linewidth,height=4.6cm,keepaspectratio]{EcoServe-Carbon-Aware-AI-Inference-2025/With-Caption/EcoServe_Fig02.png}\\\includegraphics[width=0.78\linewidth,height=1.8cm,keepaspectratio]{EcoServe-Carbon-Aware-AI-Inference-2025/With-Caption/EcoServe_Table01.png}\end{center}
+\src{Source: EcoServe v2, §3, Figure 2, Table 1, pp. 2–3.}
+\back{main-model}{Return to related slide}
+\end{frame}
+
+
+\begin{frame}[t]{Memory Technology and Embodied Carbon}
+\target{backup-memory}\begin{center}\includegraphics[width=0.97\linewidth,height=5.45cm,keepaspectratio]{EcoServe-Carbon-Aware-AI-Inference-2025/With-Caption/EcoServe_Fig03.png}\end{center}
+\src{Source: EcoServe v2, §3.1.2, Figure 3, p. 3.}
+\back{main-model}{Return to related slide}
+\end{frame}
+
+
+\begin{frame}[t]{GPU Embodied Carbon Breakdown}
+\target{backup-gpu}\begin{center}\includegraphics[width=0.97\linewidth,height=5.45cm,keepaspectratio]{EcoServe-Carbon-Aware-AI-Inference-2025/With-Caption/EcoServe_Fig04.png}\end{center}
+\src{Source: EcoServe v2, §3.2, Figure 4, p. 3.}
+\back{main-footprint}{Return to related slide}
+\end{frame}
+
+
+\begin{frame}[t]{Full-System Embodied Carbon Breakdown}
+\target{backup-system}\begin{center}\includegraphics[width=0.97\linewidth,height=5.45cm,keepaspectratio]{EcoServe-Carbon-Aware-AI-Inference-2025/With-Caption/EcoServe_Fig05.png}\end{center}
+\src{Source: EcoServe v2, §3.2, Figure 5, p. 4.}
+\back{main-footprint}{Return to related slide}
+\end{frame}
+
+
+\begin{frame}[t]{Carbon Footprints across Electricity Sources}
+\target{backup-grid}\begin{center}\includegraphics[width=0.97\linewidth,height=5.45cm,keepaspectratio]{EcoServe-Carbon-Aware-AI-Inference-2025/With-Caption/EcoServe_Fig06.png}\end{center}
+\src{Source: EcoServe v2, §3.2, Figure 6, p. 4.}
+\back{main-ci}{Return to related slide}
+\end{frame}
+
+
+\begin{frame}[t]{CPU and GPU Roofline Analysis}
+\target{backup-roofline}\begin{center}\includegraphics[width=0.97\linewidth,height=5.45cm,keepaspectratio]{EcoServe-Carbon-Aware-AI-Inference-2025/With-Caption/EcoServe_Fig08.png}\end{center}
+\src{Source: EcoServe v2, §4.1.1, Figure 8, pp. 5–6.}
+\back{main-reuse}{Return to related slide}
+\end{frame}
+
+
+\begin{frame}[t]{CPU Tiling and Parallelism}
+\target{backup-tiling}\begin{center}\includegraphics[width=0.97\linewidth,height=5.45cm,keepaspectratio]{EcoServe-Carbon-Aware-AI-Inference-2025/With-Caption/EcoServe_Fig09.png}\end{center}
+\src{Source: EcoServe v2, §4.1.1, Figure 9, p. 6.}
+\back{main-reuse}{Return to related slide}
+\end{frame}
+
+
+\begin{frame}[t]{Offline Demand and Load-Aware CPU Reuse}
+\target{backup-demand}\begin{center}\includegraphics[width=0.97\linewidth,height=5.45cm,keepaspectratio]{EcoServe-Carbon-Aware-AI-Inference-2025/With-Caption/EcoServe_Fig11.png}\end{center}
+\src{Source: EcoServe v2, §§3.2, 4.1.1, Figures 10–11, pp. 4–6.}
+\back{main-demand}{Return to related slide}
+\end{frame}
+
+
+\begin{frame}[t]{H100 and A100 Phase-Specific Efficiency}
+\target{backup-phases}\begin{center}\includegraphics[width=0.97\linewidth,height=5.45cm,keepaspectratio]{EcoServe-Carbon-Aware-AI-Inference-2025/With-Caption/EcoServe_Fig12.png}\end{center}
+\src{Source: EcoServe v2, §4.1.2, Figure 12, pp. 6–7.}
+\back{main-rightsize}{Return to related slide}
+\end{frame}
+
+
+\begin{frame}[t]{Tensor Parallelism and Carbon Trade-offs}
+\target{backup-tp}\begin{center}\includegraphics[width=.94\linewidth,height=4.25cm,keepaspectratio]{EcoServe-Carbon-Aware-AI-Inference-2025/With-Caption/EcoServe_Table02.png}\end{center}\par\footnotesize Table 2 reports tensor-parallelism configurations and their modeled carbon/performance trade-offs.
+\src{Source: EcoServe v2, §4.1.2, Table 2, p. 7.}
+\back{main-rightsize}{Return to related slide}
+\end{frame}
+
+
+\begin{frame}[t]{Hardware Upgrade and Reliability Modeling}
+\target{backup-lifetime}\begin{center}\begin{columns}[T,onlytextwidth]\begin{column}{.49\textwidth}\includegraphics[width=\linewidth,height=4.9cm,keepaspectratio]{EcoServe-Carbon-Aware-AI-Inference-2025/With-Caption/EcoServe_Fig13.png}\end{column}\begin{column}{.49\textwidth}\includegraphics[width=\linewidth,height=4.9cm,keepaspectratio]{EcoServe-Carbon-Aware-AI-Inference-2025/With-Caption/EcoServe_Fig14.png}\end{column}\end{columns}\end{center}
+\src{Source: EcoServe v2, §§4.1.4, 6.5, Figures 13–14, pp. 7–8, 12.}
+\back{main-recycle}{Return to related slide}
+\end{frame}
+
+
+\begin{frame}[t]{EcoServe Architecture and ILP Formulation}
+\target{backup-architecture}\begin{center}\includegraphics[width=0.97\linewidth,height=5.45cm,keepaspectratio]{EcoServe-Carbon-Aware-AI-Inference-2025/With-Caption/EcoServe_Fig07.png}\end{center}
+\src{Source: EcoServe v2, §§4.1–4.2, Figure 7, p. 5; formulation §4.2, p. 8.}
+\back{main-4r}{Return to related slide}
+\end{frame}
+
+
+\begin{frame}[t]{Experimental Hardware, Models and SLOs}
+\target{backup-implementation}\begin{center}\includegraphics[width=.95\linewidth,height=4.9cm,keepaspectratio]{EcoServe-Carbon-Aware-AI-Inference-2025/With-Caption/EcoServe_Table-Unnumbered-p09.png}\end{center}\par\footnotesize Full SLO and experimental configuration details are in Section 5.
+\src{Source: EcoServe v2, §5, p. 9.}
+\back{main-implementation}{Return to related slide}
+\end{frame}
+
+
+\begin{frame}[t]{Full End-to-End Evaluation}
+\target{backup-eval}\begin{center}\includegraphics[width=0.97\linewidth,height=5.45cm,keepaspectratio]{EcoServe-Carbon-Aware-AI-Inference-2025/With-Caption/EcoServe_Fig15.png}\end{center}
+\src{Source: EcoServe v2, §6.1, Figure 15, pp. 9–10.}
+\back{main-eval}{Return to related slide}
+\end{frame}
+
+
+\begin{frame}[t]{Sensitivity and Control-Plane Scalability}
+\target{backup-sensitivity}\begin{center}\includegraphics[width=0.88\linewidth,height=4.3cm,keepaspectratio]{EcoServe-Carbon-Aware-AI-Inference-2025/With-Caption/EcoServe_Fig16.png}\\\includegraphics[width=0.8\linewidth,height=1.8cm,keepaspectratio]{EcoServe-Carbon-Aware-AI-Inference-2025/With-Caption/EcoServe_Table03.png}\end{center}
+\src{Source: EcoServe v2, §6.2, Figure 16, Table 3, pp. 10–11; Figure 17, p. 11.}
+\back{main-sensitivity}{Return to related slide}
+\end{frame}
+
+
+\begin{frame}[t]{CPU Reuse Performance and Carbon Trade-offs}
+\target{backup-reuse}\begin{center}\includegraphics[width=0.97\linewidth,height=5.45cm,keepaspectratio]{EcoServe-Carbon-Aware-AI-Inference-2025/With-Caption/EcoServe_Fig19.png}\end{center}
+\src{Source: EcoServe v2, §6.3, Figures 18–19, pp. 11–12.}
+\back{main-reuse}{Return to related slide}
+\end{frame}
+
+
+\begin{frame}[t]{Heterogeneous GPU Rightsizing Evaluation}
+\target{backup-rightsize}\begin{center}\includegraphics[width=0.97\linewidth,height=5.45cm,keepaspectratio]{EcoServe-Carbon-Aware-AI-Inference-2025/With-Caption/EcoServe_Fig20.png}\end{center}
+\src{Source: EcoServe v2, §6.4, Figure 20, p. 12.}
+\back{main-rightsize}{Return to related slide}
+\end{frame}
+
+\end{document}
