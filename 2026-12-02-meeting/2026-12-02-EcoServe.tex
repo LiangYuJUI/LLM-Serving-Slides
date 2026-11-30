@@ -30,7 +30,25 @@
 
 \begin{frame}[t]{Modeling Operational and Embodied Carbon}
 \target{main-model}\tagline{A component-level carbon accounting framework for AI inference systems.}
-\begin{columns}[T,onlytextwidth]\begin{column}{.53\textwidth}\small\[C_{total}=C_{operational}+C_{embodied,allocated}\]\[C_{operational}=(P_{host}+P_{GPU})t\,CI\]\[C_{embodied,allocated}=C_{host}^{emb}\frac{t}{LT}+C_{GPU}^{emb}\frac{t}{LT}\]\footnotesize Use consistent units for power, time, grid carbon intensity and lifetime. Power is measured with RAPL/NVML; carbon intensity is grid- and time-dependent.\end{column}\begin{column}{.45\textwidth}\scriptsize\renewcommand{\arraystretch}{1.18}\begin{tabular}{lr}\toprule Component & kgCO$_2$e/GB\\\midrule DDR4 / LPDDR5 & 0.29\\GDDR6 & 0.36\\HBM2 & 0.28\\HBM3e & 0.24\\SSD & 0.110\\\bottomrule\end{tabular}\\[.1cm]\footnotesize Memory coefficients are modeled estimates; not universal measured product values. CPU/GPU dies use ACT-based modeling; other parts combine LCA and engineering estimates.\end{column}\end{columns}\take{Include memory, storage and host components—not only GPU power.}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.55\textwidth}\small
+\[C_{total}=C_{operational}+C_{embodied,allocated}\]
+\[C_{operational}=(P_{host}+P_{GPU})t\,CI\]
+\[C_{embodied,allocated}=C_{host}^{emb}\frac{t}{LT}+C_{GPU}^{emb}\frac{t}{LT}\]
+\end{column}
+\begin{column}{.42\textwidth}\small
+Use consistent units for power, time, grid carbon intensity and lifetime. Power is measured with RAPL/NVML; carbon intensity varies by grid and time.
+\end{column}
+\end{columns}
+\vspace{.05cm}
+\scriptsize\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\linewidth}{>{\bfseries}lXXXXX}
+\toprule Component & DDR4 / LPDDR5 & GDDR6 & HBM2 & HBM3e & SSD\\
+\midrule kgCO$_2$e/GB & 0.29 & 0.36 & 0.28 & 0.24 & 0.110\\
+\bottomrule
+\end{tabularx}
+\vspace{.04cm}\footnotesize Memory coefficients are modeled estimates, not universal measured product values. CPU/GPU dies use ACT-based modeling; other parts combine LCA and engineering estimates.
+\take{Include memory, storage and host components—not only GPU power.}
 \src{Source: §3, Figure 2, Table 1, pp. 2–3.}
 \hyperlink{backup-carbon}{\beamergotobutton{Model detail}} \hyperlink{backup-memory}{\beamergotobutton{Memory factors}}
 \end{frame}
