@@ -80,7 +80,25 @@ Use consistent units for power, time, grid carbon intensity and lifetime. Power 
 
 \begin{frame}[t]{EcoServe: Four Strategies for Carbon-Aware Serving}
 \target{main-4r}\tagline{Hardware–software co-design across provisioning and runtime scheduling.}
-\begin{columns}[T,onlytextwidth]\begin{column}{.52\textwidth}\centering\includegraphics[width=1.0\linewidth,height=4.55cm,keepaspectratio]{EcoServe-Carbon-Aware-AI-Inference-2025/Without-Caption/EcoServe_Fig07.png}\end{column}\begin{column}{.45\textwidth}\small\begin{description}\item[Reuse] Idle CPUs for offline inference\item[Rightsize] Match GPU resources to phase and demand\item[Reduce] Avoid unnecessary host DRAM and SSD capacity\item[Recycle] Extend host life; selectively upgrade accelerators\end{description}\footnotesize Reuse: runtime. Rightsize: resource provisioning. Reduce: hardware SKU design. Recycle: lifetime planning.\end{column}\end{columns}\take{EcoServe spans runtime utilization and long-term hardware decisions.}
+\begin{center}
+\includegraphics[width=\linewidth,keepaspectratio]{EcoServe-Carbon-Aware-AI-Inference-2025/Without-Caption/EcoServe_Fig07.png}
+\end{center}
+\vspace{.04cm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.49\textwidth}\colorbox{SoftMint}{\parbox[t][.72cm][t]{\dimexpr\linewidth-.2cm}{\small\bfseries Reuse\par\footnotesize Idle CPUs for offline inference}}
+\end{column}
+\begin{column}{.49\textwidth}\colorbox{SoftLilac}{\parbox[t][.72cm][t]{\dimexpr\linewidth-.2cm}{\small\bfseries Rightsize\par\footnotesize Match GPU resources to phase and demand}}
+\end{column}
+\end{columns}
+\vspace{.04cm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.49\textwidth}\colorbox{AccentBlue!12}{\parbox[t][.72cm][t]{\dimexpr\linewidth-.2cm}{\small\bfseries Reduce\par\footnotesize Avoid unnecessary host DRAM and SSD capacity}}
+\end{column}
+\begin{column}{.49\textwidth}\colorbox{Accent!12}{\parbox[t][.72cm][t]{\dimexpr\linewidth-.2cm}{\small\bfseries Recycle\par\footnotesize Extend host life; selectively upgrade accelerators}}
+\end{column}
+\end{columns}
+\vspace{.04cm}{\scriptsize Reuse: runtime. Rightsize: resource provisioning. Reduce: hardware SKU design. Recycle: lifetime planning.}
+\take{EcoServe spans runtime utilization and long-term hardware decisions.}
 \src{Source: §§4–4.1, Figure 7, p. 5.}
 \hyperlink{backup-architecture}{\beamergotobutton{Architecture + ILP}}
 \end{frame}
