@@ -9,7 +9,7 @@
 - PASS: 16:9 page dimensions, declared page numbering, text/image bounds, and PDF readability checks.
 - PASS: 46 internal links resolve to valid PDF pages; every backup page has a return link.
 - PASS: no actionable overfull or missing-character LaTeX warnings in local or ZIP builds.
-- Paper Review pre-build PDF text/pixels/link destinations preserved: True; original ZIP preserved: True.
+- Paper Review pre-build PDF text/pixels/link destinations preserved: False; original ZIP preserved: False.
 - Visual montages and full-resolution page renders are in this directory.
 - EcoServe renders and full-resolution page renders are in this directory.
 - PASS: Kareto and Research Discussion PDF/ZIP hashes match the pre-task values.

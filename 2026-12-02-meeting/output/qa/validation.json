@@ -20,200 +20,476 @@
       "Phase- and Operation-Aware GPU Energy Modeling",
       "System-Level Energy and Carbon Modeling"
     ],
-    "pdf_sha256": "72a02a09852a3cf5310cde270e172c44cd71321a696c471f380463755e61fc98",
-    "zip_sha256": "bceda4cdbf9fe2a314f4a2f7a01b487998e23482728d8e8def529d481388956a",
+    "pdf_sha256": "f5a88ea224d5eb9fe66d56f4bcefd4c1e8e4985bc2640890304fdc2651b578d2",
+    "zip_sha256": "d483086e78742de2c14b5f476a0ac9997c6126c9d896a2e99780bc898abaec4b",
     "local_passes": 2,
     "zip_passes": 2,
     "local_zip_text_pixel_match": true,
     "internal_links": [
       {
         "from": 3,
-        "to": 17
+        "to": 17,
+        "rect_pt": [
+          400.0669860839844,
+          201.41400146484375,
+          438.9490051269531,
+          211.3769989013672
+        ]
       },
       {
         "from": 4,
-        "to": 17
+        "to": 17,
+        "rect_pt": [
+          386.1340026855469,
+          214.28500366210938,
+          438.9490051269531,
+          224.2480010986328
+        ]
       },
       {
         "from": 5,
-        "to": 20
+        "to": 20,
+        "rect_pt": [
+          398.4440002441406,
+          207.40199279785156,
+          438.9490051269531,
+          217.364990234375
+        ]
       },
       {
         "from": 6,
-        "to": 20
+        "to": 20,
+        "rect_pt": [
+          180.75599670410156,
+          227.427001953125,
+          227.76800537109375,
+          237.3889923095703
+        ]
       },
       {
         "from": 6,
-        "to": 21
+        "to": 21,
+        "rect_pt": [
+          391.93701171875,
+          227.427001953125,
+          438.9490051269531,
+          237.3889923095703
+        ]
       },
       {
         "from": 7,
-        "to": 18
+        "to": 18,
+        "rect_pt": [
+          376.9649963378906,
+          212.6409912109375,
+          438.9490051269531,
+          222.60400390625
+        ]
       },
       {
         "from": 8,
-        "to": 23
+        "to": 23,
+        "rect_pt": [
+          383.0719909667969,
+          214.2989959716797,
+          438.9490051269531,
+          224.26199340820312
+        ]
       },
       {
         "from": 9,
-        "to": 22
+        "to": 22,
+        "rect_pt": [
+          177.35899353027344,
+          190.20899963378906,
+          229.25399780273438,
+          200.1719970703125
+        ]
       },
       {
         "from": 9,
-        "to": 24
+        "to": 24,
+        "rect_pt": [
+          390.0260009765625,
+          190.20899963378906,
+          438.9490051269531,
+          200.1719970703125
+        ]
       },
       {
         "from": 10,
-        "to": 25
+        "to": 25,
+        "rect_pt": [
+          182.25999450683594,
+          227.427001953125,
+          226.45399475097656,
+          237.3889923095703
+        ]
       },
       {
         "from": 10,
-        "to": 27
+        "to": 27,
+        "rect_pt": [
+          392.12799072265625,
+          227.427001953125,
+          438.9490051269531,
+          237.3889923095703
+        ]
       },
       {
         "from": 11,
-        "to": 18
+        "to": 18,
+        "rect_pt": [
+          14.593999862670898,
+          226.60299682617188,
+          69.48600006103516,
+          236.56500244140625
+        ]
       },
       {
         "from": 12,
-        "to": 31
+        "to": 31,
+        "rect_pt": [
+          14.593999862670898,
+          214.77099609375,
+          67.67400360107422,
+          224.73399353027344
+        ]
       },
       {
         "from": 12,
-        "to": 28
+        "to": 28,
+        "rect_pt": [
+          373.9010009765625,
+          214.77099609375,
+          438.9490051269531,
+          224.73399353027344
+        ]
       },
       {
         "from": 13,
-        "to": 33
+        "to": 33,
+        "rect_pt": [
+          373.9169921875,
+          225.343994140625,
+          438.9490051269531,
+          235.30599975585938
+        ]
       },
       {
         "from": 14,
-        "to": 32
+        "to": 32,
+        "rect_pt": [
+          180.6649932861328,
+          214.08700561523438,
+          235.1750030517578,
+          224.0489959716797
+        ]
       },
       {
         "from": 14,
-        "to": 33
+        "to": 33,
+        "rect_pt": [
+          399.25299072265625,
+          214.08700561523438,
+          438.9490051269531,
+          224.0489959716797
+        ]
       },
       {
         "from": 15,
-        "to": 33
+        "to": 33,
+        "rect_pt": [
+          14.593999862670898,
+          227.08299255371094,
+          70.36699676513672,
+          237.0449981689453
+        ]
       },
       {
         "from": 16,
-        "to": 33
+        "to": 33,
+        "rect_pt": [
+          382.3059997558594,
+          204.63198852539062,
+          438.9490051269531,
+          214.59500122070312
+        ]
       },
       {
         "from": 17,
-        "to": 3
+        "to": 3,
+        "rect_pt": [
+          379.3659973144531,
+          200.1409912109375,
+          438.9490051269531,
+          211.8470001220703
+        ]
       },
       {
         "from": 17,
-        "to": 4
+        "to": 4,
+        "rect_pt": [
+          14.593999862670898,
+          211.09999084472656,
+          72.43900299072266,
+          221.06199645996094
+        ]
       },
       {
         "from": 18,
-        "to": 6
+        "to": 6,
+        "rect_pt": [
+          344.8699951171875,
+          214.31199645996094,
+          392.1050109863281,
+          226.0179901123047
+        ]
       },
       {
         "from": 18,
-        "to": 7
+        "to": 7,
+        "rect_pt": [
+          401.2550048828125,
+          214.31199645996094,
+          438.9490051269531,
+          226.0179901123047
+        ]
       },
       {
         "from": 19,
-        "to": 6
+        "to": 6,
+        "rect_pt": [
+          332.3210144042969,
+          204.88499450683594,
+          379.5559997558594,
+          216.59100341796875
+        ]
       },
       {
         "from": 19,
-        "to": 7
+        "to": 7,
+        "rect_pt": [
+          401.8689880371094,
+          204.88499450683594,
+          438.9490051269531,
+          216.59100341796875
+        ]
       },
       {
         "from": 20,
-        "to": 5
+        "to": 5,
+        "rect_pt": [
+          14.593999862670898,
+          218.177001953125,
+          67.1500015258789,
+          228.13999938964844
+        ]
       },
       {
         "from": 20,
-        "to": 6
+        "to": 6,
+        "rect_pt": [
+          399.0790100097656,
+          218.177001953125,
+          438.9490051269531,
+          228.13999938964844
+        ]
       },
       {
         "from": 21,
-        "to": 6
+        "to": 6,
+        "rect_pt": [
+          375.4309997558594,
+          188.69000244140625,
+          438.9490051269531,
+          200.39700317382812
+        ]
       },
       {
         "from": 22,
-        "to": 10
+        "to": 10,
+        "rect_pt": [
+          234.781005859375,
+          211.47999572753906,
+          293.5369873046875,
+          223.18600463867188
+        ]
       },
       {
         "from": 22,
-        "to": 9
+        "to": 9,
+        "rect_pt": [
+          394.2239990234375,
+          211.47999572753906,
+          438.9490051269531,
+          223.18600463867188
+        ]
       },
       {
         "from": 23,
-        "to": 8
+        "to": 8,
+        "rect_pt": [
+          305.0090026855469,
+          212.88099670410156,
+          361.7929992675781,
+          224.5869903564453
+        ]
       },
       {
         "from": 23,
-        "to": 1
+        "to": 1,
+        "rect_pt": [
+          405.4289855957031,
+          212.88099670410156,
+          438.9490051269531,
+          224.5869903564453
+        ]
       },
       {
         "from": 24,
-        "to": 9
+        "to": 9,
+        "rect_pt": [
+          390.9339904785156,
+          202.97000122070312,
+          438.9490051269531,
+          214.67599487304688
+        ]
       },
       {
         "from": 25,
-        "to": 26
+        "to": 26,
+        "rect_pt": [
+          346.1809997558594,
+          183.18299865722656,
+          394.1199951171875,
+          194.8889923095703
+        ]
       },
       {
         "from": 25,
-        "to": 27
+        "to": 27,
+        "rect_pt": [
+          392.12799072265625,
+          183.18299865722656,
+          438.9490051269531,
+          194.8889923095703
+        ]
       },
       {
         "from": 25,
-        "to": 10
+        "to": 10,
+        "rect_pt": [
+          14.593999862670898,
+          194.14199829101562,
+          75.53800201416016,
+          204.10400390625
+        ]
       },
       {
         "from": 26,
-        "to": 10
+        "to": 10,
+        "rect_pt": [
+          378.0050048828125,
+          187.75799560546875,
+          438.9490051269531,
+          199.4639892578125
+        ]
       },
       {
         "from": 27,
-        "to": 10
+        "to": 10,
+        "rect_pt": [
+          14.593999862670898,
+          150.40699768066406,
+          75.53800201416016,
+          160.3699951171875
+        ]
       },
       {
         "from": 28,
-        "to": 12
+        "to": 12,
+        "rect_pt": [
+          394.1109924316406,
+          202.96798706054688,
+          438.9490051269531,
+          212.93099975585938
+        ]
       },
       {
         "from": 29,
-        "to": 12
+        "to": 12,
+        "rect_pt": [
+          394.1109924316406,
+          201.552001953125,
+          438.9490051269531,
+          213.25799560546875
+        ]
       },
       {
         "from": 30,
-        "to": 12
+        "to": 12,
+        "rect_pt": [
+          394.1109924316406,
+          201.55499267578125,
+          438.9490051269531,
+          213.26100158691406
+        ]
       },
       {
         "from": 31,
-        "to": 12
+        "to": 12,
+        "rect_pt": [
+          14.593999862670898,
+          215.3489990234375,
+          73.38999938964844,
+          225.31199645996094
+        ]
       },
       {
         "from": 32,
-        "to": 14
+        "to": 14,
+        "rect_pt": [
+          213.78500366210938,
+          168.20700073242188,
+          271.0299987792969,
+          179.91299438476562
+        ]
       },
       {
         "from": 32,
-        "to": 15
+        "to": 15,
+        "rect_pt": [
+          382.260009765625,
+          168.20700073242188,
+          438.9490051269531,
+          179.91299438476562
+        ]
       },
       {
         "from": 33,
-        "to": 13
+        "to": 13,
+        "rect_pt": [
+          182.93099975585938,
+          182.69000244140625,
+          220.75799560546875,
+          192.6529998779297
+        ]
       },
       {
         "from": 33,
-        "to": 16
+        "to": 16,
+        "rect_pt": [
+          387.1029968261719,
+          182.69000244140625,
+          438.9490051269531,
+          192.6529998779297
+        ]
       }
     ],
     "local_zip_link_match": true,
-    "prebuild_pdf_preserved": true,
-    "prebuild_zip_preserved": true,
+    "prebuild_pdf_preserved": false,
+    "prebuild_zip_preserved": false,
     "local_warning_count": 0,
     "zip_warning_count": 0,
     "page_dimensions_pt": [
@@ -226,7 +502,7 @@
       "Workload-Dependent KV Cache Reuse Share of KV blocks that accounts for 90% of reuse hits 0% 10% 20% 30% 35% Trace A — Interactive Chatbot 31.95% Trace B — Programmatic API 0.67% Green bars show the KV-block share that contributes 90% of reuse hits. Reuse hits are concentrated in a much smaller share of Trace B’s KV blocks. TTL detail Source: Kareto v1, Section 3.1, Figure 2, p. 3. Main 03 / 16",
       "Cache Capacity Saturation and Diminishing Returns Capacity adds reuse, but marginal gains fall after the working set is covered Capacity and reuse Cache capacity can grow without a proportional increase in reuse ratio. As capacity gets larger, the reuse gains gradually taper. More cache capacity helps, but reuse gains taper as the cache grows. TTL and lifetime Source: Kareto v1, Section 3.1.2, Figure 3, p. 4. Main 04 / 16",
       "Workload Density Changes the Value of SSD Prefetching Kareto uses existing queue time as a prefetch window; it does not add queueing deliberately Compute-abundant / low density time short queue I/O wait GPU work SSD read Short queues cannot hide disk reads, so the request waits for I/O or recomputes. Compute-constrained / high density time existing queue GPU work SSD read ready before use Longer existing queues can hide more disk I/O and enable cache reuse. SSD caching helps when its data becomes ready before dependent GPU computation. Figures 5–6 Source: Kareto v1, Section 3.3, observations 1–4, pp. 5–6. Main 05 / 16",
-      "Density Changes Reuse, Throughput, and TTFT The same capacity increase affects service metrics differently across workload densities Metric Compute-Constrained (Low Density) Compute-Abundant (High Density) Reuse Ratio Increasing capacity usually raises reuse. Increasing capacity can also raise reuse. Throughput Less recomputation may improve throughput. Workload arrivals limit throughput gains. TTFT Less prefill and queueing can improve TTFT. Capacity mainly improves individual request latency. Workload density changes how capacity gains translate into performance. Figure 5 detail Figure 6 detail Original Figure 5, Kareto v1, Section 3.3, p. 5. Main 06 / 16",
+      "Density Changes Reuse, Throughput, and TTFT The same capacity increase affects service metrics differently across workload densities Metric Compute-Constrained (High Density) Compute-Abundant (Low Density) GPU Resources Relatively scarce. Relatively abundant. Queueing Time Longer. Shorter. Reuse Ratio More capacity usually helps. More capacity can help, but SSD reuse may be limited. Throughput Less recomputation can improve throughput. Limited by request arrival rate. TTFT Reduces prefill computation and queueing delay. Mainly reduces per-request processing latency. Workload density changes how capacity gains translate into performance. Figure 5 detail Figure 6 detail Original Figure 5, Kareto v1, Section 3.3, p. 5. Main 06 / 16",
       "Kareto Optimizes Throughput, Latency, and Economic Cost The objectives define a Pareto set, not one universal optimum Multi-objective formulation minx∈X (E[L(x)], −E[T(x)], C(x)) Objective Optimization Direction Latency Lower is better Throughput Higher is better Economic Cost Lower is better Storage configurations The authors compare pure DRAM, pure disk, and hybrid configurations using 256 GB DRAM with different disk capacities. Hybrid storage can combine DRAM’s faster access with SSD’s lower capacity cost, offering different cost-performance trade-offs. Different service objectives favor different non-dominated storage configurations. Bandwidth sensitivity Source: Kareto v1, Section 3.1, Eqs. 1–2 and Figure 8, pp. 3–4, 7. Cost is economic expenditure, not energy. Main 07 / 16",
       "Kareto Uses an End-to-End Discrete-Event Simulator The authors develop their own trace-driven simulator; it is not LLMServingSim KV Cache Simulator Tracks prefix-tree reuse and KV placement across DRAM and disk/SSD, including cache hits, insertions, and evictions. Request Metadata Replays timestamps, input length, cache-hit length, and decode length. Scheduler & Queue Models waiting and running requests, scheduling decisions, and batch formation. Performance Modeling Uses offline profiling samples to predict execution latency and cache-transfer time. Architecture detail Figure 4 and Section 3.2, p. 4. Figure 4 is displayed with original panels and labels. Main 08 / 16",
       "Adaptive Pareto Search for Storage Configuration Simulation-driven configuration planning using historical workload traces Workload Traces Recent requests seed planning and replay. Parameter Planner Proposes DRAM-capacity and disk-TTL configurations. Group TTL Manager Assigns retention TTLs to reused prefix groups. Adaptive Searcher Prunes weak regions and refines valuable candidates. Performance Simulator Evaluates throughput, latency, and economic cost. Pareto Selector Keeps non-dominated configurations. Online Serving System Applies the selected configuration and tracks outcomes. System workflow Search ablation Original Figure 9. Kareto v1, Sections 4.1–4.2; Algorithm 1 and Section 5.3.1, Figure 13. Main 09 / 16",

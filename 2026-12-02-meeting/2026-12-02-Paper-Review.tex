@@ -162,21 +162,23 @@ National Taiwan University / Academia Sinica
 
 \begin{frame}[t]{Density Changes Reuse, Throughput, and TTFT}
 \target{main-density-data}\tagline{The same capacity increase affects service metrics differently across workload densities}
-\vspace{.55cm}
+\vspace{.18cm}
 \begin{center}
-\small
-\renewcommand{\arraystretch}{1.5}
-\begin{tabularx}{\linewidth}{>{\bfseries\color{Accent}}p{2.3cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\footnotesize
+\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\linewidth}{>{\centering\arraybackslash\bfseries\color{Accent}}p{2.15cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
 \toprule
-\textbf{Metric} & \textbf{Compute-Constrained (Low Density)} & \textbf{Compute-Abundant (High Density)} \\
+\textbf{Metric} & \textbf{Compute-Constrained (High Density)} & \textbf{Compute-Abundant (Low Density)} \\
 \midrule
-Reuse Ratio & Increasing capacity usually raises reuse. & Increasing capacity can also raise reuse. \\
-Throughput & Less recomputation may improve throughput. & Workload arrivals limit throughput gains. \\
-TTFT & Less prefill and queueing can improve TTFT. & Capacity mainly improves individual request latency. \\
+GPU Resources & Relatively scarce. & Relatively abundant. \\
+Queueing Time & Longer. & Shorter. \\
+Reuse Ratio & More capacity usually helps. & More capacity can help, but SSD reuse may be limited. \\
+Throughput & Less recomputation can improve throughput. & Limited by request arrival rate. \\
+TTFT & Reduces prefill computation and queueing delay. & Mainly reduces per-request processing latency. \\
 \bottomrule
 \end{tabularx}
 \end{center}
-\vspace{.3cm}
+\vspace{.12cm}
 \take{Workload density changes how capacity gains translate into performance.}
 \src{Original Figure 5, Kareto v1, Section 3.3, p. 5.}\jump{backup-density}{Figure 5 detail}\jump{backup-density-full}{Figure 6 detail}
 \end{frame}
