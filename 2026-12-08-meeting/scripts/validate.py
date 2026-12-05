@@ -9,7 +9,7 @@ report = json.loads((root / "output/qa/validation.json").read_text())
 key = "2026-12-08-Motivation"
 cfg = manifest[key]
 data = report[key]
-assert data["pages"] == cfg["main_slides"] == 3
+assert data["pages"] == cfg["main_slides"] == 6
 assert data["backup_slides"] == cfg["backup_slides"] == 0
 assert data["local_zip_text_pixel_match"]
 assert data["local_warning_count"] == data["zip_warning_count"] == 0
@@ -21,7 +21,9 @@ assert hashlib.sha256(archive.read_bytes()).hexdigest() == data["zip_sha256"]
 for phrase in cfg["required_text"]:
     assert any(phrase in page for page in data["page_text"]), phrase
 assert data["page_text"][1].count("This Week's Focus") == 1
-assert "This Week's Focus" not in data["page_text"][2]
+for index, page in enumerate(data["page_text"]):
+    if index != 1:
+        assert "This Week's Focus" not in page, index
 for path in [
     "2026-12-08-Motivation.tex",
     "2026-12-08-Motivation-SPEC.md",
@@ -35,6 +37,9 @@ for path in [
     "output/qa/pages/motivation-01.png",
     "output/qa/pages/motivation-02.png",
     "output/qa/pages/motivation-03.png",
+    "output/qa/pages/motivation-04.png",
+    "output/qa/pages/motivation-05.png",
+    "output/qa/pages/motivation-06.png",
 ]:
     assert (root / path).is_file(), path
-print("PASS: 3-page motivation deck, evidence, ZIP, and renders are present.")
+print("PASS: 6-page motivation deck, evidence, ZIP, and renders are present.")

@@ -1,6 +1,6 @@
 {
   "2026-12-08-Motivation": {
-    "main_slides": 3,
+    "main_slides": 6,
     "backup_slides": 0,
     "cover_title": "Research Motivations for Carbon-Aware Multi-Model LLM Serving",
     "source_filename": "2026-12-08-Motivation.tex",
@@ -10,7 +10,10 @@
     "footer_style": "legacy",
     "titles": [
       "Research Motivations",
-      "Research Motivations"
+      "Research Motivations",
+      "Workload Characterization for Multi-LLM Serving",
+      "Controlled and Application-Level Workloads",
+      "Production Traces for Dynamic and Cache-Aware Serving"
     ],
     "figures": [],
     "required_text": [
@@ -26,7 +29,14 @@
       "Data Movement, Energy, Carbon and SLO Trade-offs",
       "Digital Twin and State-Aware Decision Making",
       "Characterize resource demands before designing allocation policies.",
-      "Evaluate dynamic resource allocation under energy, carbon, and service constraints."
+      "Evaluate dynamic resource allocation under energy, carbon, and service constraints.",
+      "Workload characteristics beyond application categories",
+      "Heterogeneous Resource and Energy Demands",
+      "Characterize model and workload demands before selecting resource configurations.",
+      "Proposed initial profiling settings.",
+      "Combine controlled experiments with realistic application workloads.",
+      "Published trace statistics",
+      "Replay dynamic workloads while preserving realistic request and cache reuse patterns."
     ]
   }
 }

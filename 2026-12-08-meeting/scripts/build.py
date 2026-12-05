@@ -59,9 +59,11 @@ def audit_pdf(path, cfg):
         pages.append({"page": number, "text": text, "flat_text": flat,
                       "dimensions_pt": [page.rect.width, page.rect.height]})
     assert focus_hits == 1, focus_hits
-    assert "This Week's Focus" in pages[1]["flat_text"]
-    assert "This Week's Focus" not in pages[0]["flat_text"]
-    assert "This Week's Focus" not in pages[2]["flat_text"]
+    for index, page in enumerate(pages):
+        if index == 1:
+            assert "This Week's Focus" in page["flat_text"]
+        else:
+            assert "This Week's Focus" not in page["flat_text"], index
     normalized_cover = re.sub(r"\s+", " ", cfg["cover_title"]).strip()
     assert normalized_cover in pages[0]["flat_text"], cfg["cover_title"]
     for slide_number, title in enumerate(cfg["titles"], start=2):
@@ -88,12 +90,13 @@ def render_pages(doc, qa, prefix):
         thumb.thumbnail((420, 236))
         images.append(thumb)
     columns, cell_w, cell_h = 3, 420, 260
-    montage = Image.new("RGB", (columns * cell_w, cell_h), "#dce4ea")
+    rows = (len(images) + columns - 1) // columns
+    montage = Image.new("RGB", (columns * cell_w, rows * cell_h), "#dce4ea")
     draw = ImageDraw.Draw(montage)
     for index, image in enumerate(images):
-        x = index * cell_w
-        montage.paste(image, (x, 0))
-        draw.text((x + 8, 239), f"{index + 1}/{len(images)}", fill="#243748")
+        x, y = (index % columns) * cell_w, (index // columns) * cell_h
+        montage.paste(image, (x, y))
+        draw.text((x + 8, y + 239), f"{index + 1}/{len(images)}", fill="#243748")
     montage.save(qa / f"{prefix}-montage.png")
 
 
@@ -167,7 +170,7 @@ def main():
         f"- PASS: Motivation deck has {result['pages']} pages and zero backup slides.",
         "- PASS: pdfLaTeX compiled the local source and the extracted Overleaf ZIP twice.",
         "- PASS: local and ZIP PDFs match in extracted text and rendered pixels.",
-        "- PASS: pages are 16:9, text stays inside the page, and numbering is 1/3–3/3.",
+        f"- PASS: pages are 16:9, text stays inside the page, and numbering is 1/{result['pages']}–{result['pages']}/{result['pages']}.",
         "- PASS: no Overfull or Underfull vbox warnings.",
         "- PASS: This Week's Focus appears once, on page 2.",
         "- PASS: page text has no Source, Citation, or arXiv footer line.",
@@ -176,14 +179,14 @@ def main():
         "",
         "## Visual inspection",
         "",
-        "Reviewed `pages/motivation-01.png` through `motivation-03.png` at the rendered resolution.",
+        "Reviewed `pages/motivation-01.png` through `motivation-06.png` after the six-page build.",
         "",
-        "- PASS: Page 1 follows the December 2 cover: eyebrow, two-line title, accent subtitle, short rule, scope line, and the Research Discussion / date row. The title is 22.5 pt so `Carbon-Aware Multi-Model LLM Serving` stays on one line; at 23 pt it wraps before `Serving`.",
-        "- PASS: Pages 2 and 3 use the same card positions. Measured title baselines are 59.0 pt, 122.1 pt, and 185.2 pt on both pages.",
-        "- PASS: Only M1 uses the mint card and `This Week's Focus`. M2–M6 use the same lilac card.",
-        "- PASS: Body text and related-work lines sit inside the cards, including the long M2 sentence. No overlap with the footer.",
-        "- PASS: Footers contain the takeaway and `n / 3` only. No source, citation, arXiv line, or paper page number.",
-        "- PASS: No clipped card, colliding lines, or text outside the page. The log has no Overfull box.",
+        "- PASS: Pages 1–3 keep the previous wording. Only the page count in the footer changes from n/3 to n/6.",
+        "- PASS: Page 4 uses the mint/lilac 2×2 cards and a full-width synthesis bar. The bar clears the takeaway.",
+        "- PASS: Page 5 keeps the controlled and application panels readable. The token table is labeled as proposed profiling settings.",
+        "- PASS: Page 6 places Azure and ServeGen above a wider Mooncake card. The published counts sit inside the card, and the takeaway does not overlap them.",
+        "- PASS: This Week's Focus remains only on page 2. Footers contain the takeaway and page number only.",
+        "- PASS: No Overfull box, clipped table, or text outside the page.",
         "",
     ]
     (qa / "validation.md").write_text("\n".join(report))

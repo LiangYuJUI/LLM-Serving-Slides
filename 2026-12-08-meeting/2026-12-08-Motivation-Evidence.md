@@ -88,3 +88,51 @@ The slide evaluates whether state feedback, calibration, and what-if simulation 
 - **Carried from the December 2 register:** Kareto trace separation and performance/economic-cost scope; Carbon–SLO phase energy; GreenCache carbon-aware KV reconfiguration; EcoServe as a carbon-accounting reference; LLMServingSim not yet selected.
 - **Hypothesis to validate:** every "whether" or "evaluate" statement on pages 2 and 3.
 - **Needs further verification:** the open checks in the previous section.
+
+## Slides 4–6 — workload benchmark selection
+
+Added December 6, 2026. These pages select workloads for M1. They do not report power, energy, bandwidth, latency, or SLO results from this project. Future runs may measure system power and energy, GPU/CPU/DRAM/SSD use, KV capacity and bandwidth, and latency and per-model SLO attainment. GPU type, model choice, cache capacity, and SLO thresholds remain unselected.
+
+### Slide 4 — characterization
+
+Application labels are not treated as a sufficient description of resource or energy demand. The four cards are the characterization axes for later measurement, not a claim that those energy relationships have already been measured here.
+
+| Reference | What it contributes | Boundary |
+|---|---|---|
+| [CrossPool v2](https://arxiv.org/abs/2606.24506v2) | Concurrent models differ in weight size and active KV demand | Cold MoE colocation; not this rack's measured energy |
+| [MuxServe v2](https://arxiv.org/abs/2404.02015v2) | Concurrent LLMs differ in popularity, arrival rate, and prefill/decode load | Throughput and SLO multiplexing, not an energy trace for this project |
+| [DynamoLLM](https://arxiv.org/abs/2408.00741) | Production conversation and coding traffic vary in time, context length, and generated length; the paper studies cluster performance and energy | HPCA 2025. Its cluster results are not results of this rack |
+
+### Slide 5 — controlled and application workloads
+
+The controlled lengths are **proposed initial profiling settings**:
+
+| Workload | Input tokens | Output tokens |
+|---|---:|---:|
+| Short Request | 256 | 128 |
+| Prefill-heavy | 8,192 | 128 |
+| Decode-heavy | 256 | 2,048 |
+| Long-context Generation | 8,192 | 2,048 |
+
+DynamoLLM is the reference for separating request shape and load when characterizing inference. It is not the source of these four combinations. The [vLLM benchmark CLI](https://docs.vllm.ai/en/latest/benchmarking/cli/) is a candidate way to replay fixed input and output lengths. Arrival rate and prefix reuse are additional controlled variables, not columns in the table.
+
+[ML.ENERGY](https://arxiv.org/abs/2505.06371), with the [benchmark repository](https://github.com/ml-energy/benchmark), is the reference for application-level energy comparison. The datasets named on the slide are:
+
+- [ShareGPT](https://huggingface.co/datasets/anon8231489123/ShareGPT_Vicuna_unfiltered) for conversational prompts
+- [HumanEval+](https://github.com/evalplus/evalplus) for code generation
+- [GPQA](https://huggingface.co/datasets/Idavidrein/gpqa) for reasoning prompts. Access can require authentication and acceptance of the dataset terms. The slide says "potentially long generation" because output length depends on the model and decoding setup
+- [GovReport](https://huggingface.co/datasets/ccdv/govreport-summarization) is an additional long-input summarization set chosen for this project. It is not claimed to be part of the original ML.ENERGY suite
+
+No coding or reasoning workload is described as always long-output.
+
+### Slide 6 — production traces
+
+| Source | Checked location | What the slide uses | What it does not provide |
+|---|---|---|---|
+| Azure LLM Inference Dataset 2024 | [Dataset note](https://github.com/Azure/AzurePublicDataset/blob/master/AzureLLMInferenceDataset2024.md), read December 6, 2026 | Code and conversation traces with `TIMESTAMP`, `ContextTokens`, and `GeneratedTokens`. The note identifies the trace as the data in DynamoLLM, HPCA 2025 | Original prompts or prefix hashes. Azure states that prompts are unavailable and that replay uses the recorded token counts |
+| ServeGen | [NSDI 2026 presentation](https://www.usenix.org/conference/nsdi26/presentation/xiang-servegen); [repository](https://github.com/alibaba/ServeGen) | Production-informed generation of model-dependent, bursty, and reasoning workloads | A claim that its outputs are the original per-request production logs. This pass did not re-audit the paper section by section |
+| Mooncake FAST 2025 | [FAST25-release README](https://github.com/kvcache-ai/Mooncake/tree/main/FAST25-release), read December 6, 2026. The same counts appear in the paper's workload table | Conversation: 12,031 requests, average input 12,035, average output 343. Tool and agent: 23,608 requests, average input 8,596, average output 182. Both use timestamps. Records include remapped prefix block hashes | Raw prompts. Replay on an engine requires reconstructed prompts or equivalent token sequences. The synthetic Mooncake trace is not on the slide |
+
+[LMCache benchmarking](https://docs.lmcache.ai/getting_started/benchmarking.html) is recorded as a possible later tool for cache replay. It was not used, and no LMCache result is shown.
+
+These traces do not measure this system's power, energy, or SLO attainment. The Mooncake numbers are published trace statistics, not measurements from our hardware. No dataset was downloaded for this update.

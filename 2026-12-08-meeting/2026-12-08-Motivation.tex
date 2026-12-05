@@ -1,5 +1,5 @@
 \documentclass[aspectratio=169,10pt]{beamer}
-\usepackage[english]{babel}\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\usepackage{lmodern}\usetheme{Madrid}
+\usepackage[english]{babel}\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\usepackage{lmodern,booktabs}\usetheme{Madrid}
 \definecolor{Ink}{HTML}{243748}\definecolor{Muted}{HTML}{667B8B}\definecolor{Accent}{HTML}{347E74}\definecolor{AccentBlue}{HTML}{507DAD}\definecolor{SoftMint}{HTML}{E6F4EE}\definecolor{SoftLilac}{HTML}{F1EEF8}\definecolor{Paper}{HTML}{FBFCFE}\setbeamercolor{background canvas}{bg=Paper}\setbeamercolor{normal text}{fg=Ink}\setbeamercolor{structure}{fg=Accent}\setbeamercolor{frametitle}{fg=Ink,bg=Paper}\setbeamercolor{footline}{fg=Muted,bg=Paper}\setbeamercolor{mintbox}{fg=Ink,bg=SoftMint}\setbeamercolor{lilacbox}{fg=Ink,bg=SoftLilac}\setbeamerfont{frametitle}{size=\large,series=\bfseries}\setbeamertemplate{headline}{}\setbeamertemplate{navigation symbols}{}\setbeamersize{text margin left=.48cm,text margin right=.48cm}
 \setbeamertemplate{frametitle}{\nointerlineskip\begin{beamercolorbox}[wd=\paperwidth,ht=.74cm,dp=.14cm,leftskip=.55cm]{frametitle}\usebeamerfont{frametitle}\insertframetitle\end{beamercolorbox}}\newcommand{\slidetakeaway}{}
 \setbeamertemplate{footline}{\begin{beamercolorbox}[wd=\paperwidth,ht=.36cm,dp=.18cm,leftskip=.48cm,rightskip=.48cm]{footline}{\fontsize{7}{9}\selectfont\bfseries\color{AccentBlue}\slidetakeaway}\hfill{\scriptsize\insertframenumber\,/\,\inserttotalframenumber}\end{beamercolorbox}}
@@ -16,6 +16,9 @@
 {\footnotesize\color{Muted}Related Work:\hspace{.32em}{\color{Ink}#6}\par}%
 \end{beamercolorbox}\par}
 \newcommand{\motgap}{\vspace{.12cm}}
+\newcommand{\tightitems}[1]{{\footnotesize\begin{itemize}\setlength\itemsep{1.5pt}\setlength\parsep{0pt}\setlength\topsep{2.5pt}\setlength\leftmargin{1.05em}#1\end{itemize}}}
+\newcommand{\slimitems}[1]{{\scriptsize\begin{itemize}\setlength\itemsep{0.6pt}\setlength\parsep{0pt}\setlength\topsep{1.2pt}\setlength\leftmargin{1.05em}#1\end{itemize}}}
+\newcommand{\facet}[3]{\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.11cm]{#1}{\small\bfseries\color{Accent}#2\par}\tightitems{#3}\end{beamercolorbox}}
 
 \begin{document}
 
@@ -67,6 +70,132 @@ Carbon-Aware Multi-Model LLM Serving\par}
 {Evaluate whether system-state feedback, model calibration, and what-if simulation can improve resource allocation decisions.}
 {OpenDT, LLMServingSim 2.0}
 \finish{Evaluate dynamic resource allocation under energy, carbon, and service constraints.}
+\end{frame}
+
+\begin{frame}[t]{Workload Characterization for Multi-LLM Serving}
+\sub{Workload characteristics beyond application categories}
+{\footnotesize Application labels such as chat, coding, and reasoning do not by themselves determine resource or energy demand.\par}
+\vspace{.1cm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.488\textwidth}
+\facet{mintbox}{Request Characteristics}{\item Input / output token length\item Context length distribution\item Prefill / decode intensity}
+\vspace{.1cm}
+\facet{lilacbox}{KV Cache Characteristics}{\item Prefix sharing and reuse\item Reuse interval\item Cache working set size}
+\end{column}
+\begin{column}{.488\textwidth}
+\facet{lilacbox}{Temporal Characteristics}{\item Request arrival rate\item Burstiness and concurrency\item Time-varying model popularity}
+\vspace{.1cm}
+\facet{mintbox}{Model Characteristics}{\item Model weight size\item Attention architecture\item Dense / MoE architecture}
+\end{column}
+\end{columns}
+\vspace{.06cm}
+\centering{\color{Accent}$\downarrow$}\par\vspace{.02cm}
+\begin{beamercolorbox}[wd=\textwidth,sep=.1cm,center]{mintbox}
+{\small\bfseries Heterogeneous Resource and Energy Demands\par}
+\vspace{.03cm}
+{\scriptsize Compute\enspace·\enspace Memory Capacity\enspace·\enspace Bandwidth\enspace·\enspace Power\enspace·\enspace Energy\par}
+\end{beamercolorbox}
+\finish{Characterize model and workload demands before selecting resource configurations.}
+\end{frame}
+
+\begin{frame}[t]{Controlled and Application-Level Workloads}
+\sub{Isolating workload effects and evaluating realistic applications}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.492\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.12cm]{mintbox}
+{\small\bfseries\color{Accent}Controlled Workloads\par}
+{\scriptsize\color{Muted}DynamoLLM and vLLM Benchmark\par}
+\vspace{.07cm}
+{\scriptsize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.08}%
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\textbf{Workload}&\textbf{Input Tokens}&\textbf{Output Tokens}\\
+\midrule
+Short Request&256&128\\
+Prefill-heavy&8{,}192&128\\
+Decode-heavy&256&2{,}048\\
+Long-context Generation&8{,}192&2{,}048\\
+\bottomrule
+\end{tabular}\par}
+\vspace{.06cm}
+{\scriptsize\bfseries\color{Accent}Controlled Variables\par}
+\tightitems{\item Input / output length\item Request arrival rate\item Prefix reuse}
+\vspace{.02cm}
+{\scriptsize\bfseries\color{Accent}Proposed initial profiling settings.\par}
+\end{beamercolorbox}
+\end{column}
+\begin{column}{.492\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.12cm]{lilacbox}
+{\small\bfseries\color{Accent}Application Workloads\par}
+{\scriptsize\color{Muted}ML.ENERGY Benchmark and public datasets\par}
+\vspace{.07cm}
+{\scriptsize\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.08}%
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Application}&\textbf{Dataset}&\textbf{Characteristics}\\
+\midrule
+Chat&ShareGPT&Conversational requests\\
+Coding&HumanEval+&Code generation\\
+Reasoning&GPQA&Potentially long generation\\
+Summarization&GovReport&Long input context\\
+\bottomrule
+\end{tabular}\par}
+\vspace{.06cm}
+{\scriptsize\bfseries\color{Accent}Experimental Purpose\par}
+\tightitems{\item Realistic prompt distributions\item Application-dependent resource demands\item Validation of controlled observations}
+{\scriptsize Output length depends on the model and decoding setup.\par}
+\end{beamercolorbox}
+\end{column}
+\end{columns}
+\finish{Combine controlled experiments with realistic application workloads.}
+\end{frame}
+
+\begin{frame}[t]{Production Traces for Dynamic and Cache-Aware Serving}
+\sub{Realistic arrival patterns and KV cache reuse}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.492\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.11cm]{lilacbox}
+{\scriptsize\bfseries\color{AccentBlue}DynamoLLM\enspace·\enspace HPCA 2025\par}
+\vspace{.03cm}
+{\small\bfseries Azure LLM Trace\par}
+{\scriptsize Production conversation and coding workloads\par}
+\slimitems{\item Request arrival timestamps\item Input / output token lengths\item Temporal load variation}
+{\scriptsize\bfseries\color{Accent}Temporal Workload Variation\par}
+\end{beamercolorbox}
+\end{column}
+\begin{column}{.492\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.11cm]{lilacbox}
+{\scriptsize\bfseries\color{AccentBlue}NSDI 2026\par}
+\vspace{.03cm}
+{\small\bfseries ServeGen\par}
+{\scriptsize Production-informed workload generation\par}
+\slimitems{\item Model-dependent workload distributions\item Bursty arrival patterns\item Reasoning workloads}
+{\scriptsize\bfseries\color{Accent}Dynamic Multi-model Workload Generation\par}
+\end{beamercolorbox}
+\end{column}
+\end{columns}
+\vspace{.07cm}
+\begin{beamercolorbox}[wd=\textwidth,rounded=true,sep=.08cm]{mintbox}
+{\scriptsize\bfseries\color{AccentBlue}FAST 2025}\hspace{.2cm}{\small\bfseries Mooncake Traces}\hspace{.16cm}{\scriptsize Production conversation and tool / agent workloads\par}
+\vspace{.04cm}
+{\centering\scriptsize\renewcommand{\arraystretch}{1.02}%
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Workload}&\textbf{Requests}&\textbf{Avg.\ Input Tokens}&\textbf{Avg.\ Output Tokens}\\
+\midrule
+Conversation&12{,}031&12{,}035&343\\
+Tool \& Agent&23{,}608&8{,}596&182\\
+\bottomrule
+\end{tabular}\par
+\vspace{.02cm}
+{\scriptsize\color{Muted}Published trace statistics.\par}}
+\vspace{.04cm}
+{\scriptsize\bfseries Arrival Timestamps\enspace·\enspace Prefix Block Hashes\enspace·\enspace KV Cache Reuse\par}
+\vspace{.02cm}
+{\scriptsize\bfseries\color{Accent}Tiered KV Cache Capacity and Reuse}\hspace{.2cm}%
+{\scriptsize DRAM / SSD capacity\enspace·\enspace Hits and recomputation\enspace·\enspace Inter-tier movement\par}
+\end{beamercolorbox}
+\finish{Replay dynamic workloads while preserving realistic request and cache reuse patterns.}
 \end{frame}
 
 \end{document}

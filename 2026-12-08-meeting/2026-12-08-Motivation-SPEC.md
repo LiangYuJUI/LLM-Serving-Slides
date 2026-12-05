@@ -1,6 +1,6 @@
 # Research Motivation — December 8, 2026
 
-**Status: design draft implemented as the three-page deck.** The draft below is unchanged in scope. No earlier meeting files are changed. The reference is the December 2 Research Discussion deck at commit `9e2df673d3fb987c2be80a194a0e604205858287`.
+**Status: six-page deck.** Pages 1–3 implement the motivation draft below. Pages 4–6 add the M1 workload-benchmark selection. No earlier meeting files are changed. The reference is the December 2 Research Discussion deck at commit `9e2df673d3fb987c2be80a194a0e604205858287`.
 
 ## Presentation contract
 
@@ -72,4 +72,16 @@ Footer takeaway: *Evaluate dynamic allocation under energy, carbon and service c
 
 ## Implementation
 
-The deck is `2026-12-08-Motivation.tex`, with the PDF, Overleaf ZIP, evidence register, and QA renders under `output/`. Footers use the December 2 takeaway and `n / 3` page number. They do not add source or citation lines. The cover title is 22.5 pt so `Carbon-Aware Multi-Model LLM Serving` remains one line. Paper versions and the limits above are recorded in `2026-12-08-Motivation-Evidence.md`.
+The deck is `2026-12-08-Motivation.tex`, with the PDF, Overleaf ZIP, evidence register, and QA renders under `output/`. Footers use the takeaway and `n / 6` page number. They do not add source or citation lines. The cover title is 22.5 pt so `Carbon-Aware Multi-Model LLM Serving` remains one line. Paper versions and the limits above are recorded in `2026-12-08-Motivation-Evidence.md`.
+
+## Slides 4–6 — M1 workload benchmarks
+
+These pages explain how M1 will be characterized. They do not add algorithms, a digital-twin design, measurements, or new motivations.
+
+| Page | Title | Content |
+|---|---|---|
+| 4 | Workload Characterization for Multi-LLM Serving | Request, temporal, KV-cache, and model characteristics, then the resource and energy dimensions they motivate |
+| 5 | Controlled and Application-Level Workloads | Proposed token-length settings, plus chat, coding, reasoning, and summarization datasets |
+| 6 | Production Traces for Dynamic and Cache-Aware Serving | Azure LLM Trace, ServeGen, and Mooncake |
+
+The four token-length rows on page 5 are proposed profiling settings. They are not DynamoLLM's published experiment values. Mooncake's request counts and average token lengths are the published FAST 2025 trace statistics. ServeGen is described as production-informed generation, not as a raw per-request production log. No GPU, model, cache capacity, or SLO threshold is selected here.
