@@ -1,0 +1,31 @@
+{
+  "2026-12-08-Motivation": {
+    "main_slides": 3,
+    "backup_slides": 0,
+    "pages": 3,
+    "titles": [
+      "Research Motivations for Carbon-Aware Multi-Model LLM Serving",
+      "Research Motivations",
+      "Research Motivations"
+    ],
+    "pdf_sha256": "c15ffc7ad1369f795b153cb703c8d6e7aa34b33313fd26194a66f4bbaab7e759",
+    "zip_sha256": "8327f6062457bad377a30a63f7fbc8fdf651325349914d9d93779022eaf2c954",
+    "local_passes": 2,
+    "zip_passes": 2,
+    "local_zip_text_pixel_match": true,
+    "local_warning_count": 0,
+    "zip_warning_count": 0,
+    "focus_label_pages": [
+      2
+    ],
+    "page_dimensions_pt": [
+      453.5429992675781,
+      255.1179962158203
+    ],
+    "page_text": [
+      "RESEARCH DISCUSSION Research Motivations for Carbon-Aware Multi-Model LLM Serving Digital Twin-Driven Multi-Tier Resource Management Single-rack, multi-node serving with workload-aware memory and storage allocation Research Discussion December 8, 2026 1 / 3",
+      "Research Motivations Resource demand, modeling granularity, and shared memory M1 Diverse and Dynamic Workload Demands This Week's Focus Different models and workloads exhibit distinct and time-varying resource demands, including request rates, context lengths, and KV cache reuse. Related Work: CrossPool, MuxServe, Kareto M2 Fine-Grained Performance and Energy Modeling Prefill and decode attention and FFN operations exhibit different resource demands, motivating an evaluation of fine-grained performance and energy models. Related Work: HeteroPanacea, How Far, Carbon–SLO M3 Competition Between Model Weights and KV Cache Model weights and KV cache compete for limited memory and storage resources, motivating joint resource management across memory tiers. Related Work: JointServe, CrossPool, WarmServe, FlexGen Characterize resource demands before designing allocation policies. 2 / 3",
+      "Research Motivations Resource allocation, sustainability, and decision-making M4 Workload-Aware Dynamic Resource Allocation Investigate whether periodically adjusting per-node weight and KV cache quotas can improve resource efficiency under changing workloads. Related Work: Kareto, GreenCache, MuxServe M5 Data Movement, Energy, Carbon and SLO Trade-offs Evaluate the costs of data movement, caching, and recomputation to identify energy- and carbon-efficient configurations under SLO constraints. Related Work: GreenCache, EcoServe, Carbon–SLO M6 Digital Twin and State-Aware Decision Making Evaluate whether system-state feedback, model calibration, and what-if simulation can improve resource allocation decisions. Related Work: OpenDT, LLMServingSim 2.0 Evaluate dynamic resource allocation under energy, carbon, and service constraints. 3 / 3"
+    ]
+  }
+}

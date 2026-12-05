@@ -1,0 +1,72 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage[english]{babel}\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\usepackage{lmodern}\usetheme{Madrid}
+\definecolor{Ink}{HTML}{243748}\definecolor{Muted}{HTML}{667B8B}\definecolor{Accent}{HTML}{347E74}\definecolor{AccentBlue}{HTML}{507DAD}\definecolor{SoftMint}{HTML}{E6F4EE}\definecolor{SoftLilac}{HTML}{F1EEF8}\definecolor{Paper}{HTML}{FBFCFE}\setbeamercolor{background canvas}{bg=Paper}\setbeamercolor{normal text}{fg=Ink}\setbeamercolor{structure}{fg=Accent}\setbeamercolor{frametitle}{fg=Ink,bg=Paper}\setbeamercolor{footline}{fg=Muted,bg=Paper}\setbeamercolor{mintbox}{fg=Ink,bg=SoftMint}\setbeamercolor{lilacbox}{fg=Ink,bg=SoftLilac}\setbeamerfont{frametitle}{size=\large,series=\bfseries}\setbeamertemplate{headline}{}\setbeamertemplate{navigation symbols}{}\setbeamersize{text margin left=.48cm,text margin right=.48cm}
+\setbeamertemplate{frametitle}{\nointerlineskip\begin{beamercolorbox}[wd=\paperwidth,ht=.74cm,dp=.14cm,leftskip=.55cm]{frametitle}\usebeamerfont{frametitle}\insertframetitle\end{beamercolorbox}}\newcommand{\slidetakeaway}{}
+\setbeamertemplate{footline}{\begin{beamercolorbox}[wd=\paperwidth,ht=.36cm,dp=.18cm,leftskip=.48cm,rightskip=.48cm]{footline}{\fontsize{7}{9}\selectfont\bfseries\color{AccentBlue}\slidetakeaway}\hfill{\scriptsize\insertframenumber\,/\,\inserttotalframenumber}\end{beamercolorbox}}
+\setlength{\emergencystretch}{1em}
+\newcommand{\sub}[1]{{\small\color{Muted}#1\par}\vspace{.1cm}}
+\newcommand{\finish}[1]{\gdef\slidetakeaway{#1}}
+\newcommand{\motcard}[6]{%
+\begin{beamercolorbox}[wd=\textwidth,rounded=true,sep=.13cm]{#1}%
+{\small\bfseries\color{Accent}#2}\hspace{.22cm}{\small\bfseries\color{Ink}#3}%
+\if\relax\detokenize{#4}\relax\else\hfill{\scriptsize\bfseries\color{Accent}\mbox{#4}}\fi\par
+\vspace{.06cm}%
+{\small\setlength{\rightskip}{.13cm plus 1fil}#5\par}%
+\vspace{.07cm}%
+{\footnotesize\color{Muted}Related Work:\hspace{.32em}{\color{Ink}#6}\par}%
+\end{beamercolorbox}\par}
+\newcommand{\motgap}{\vspace{.12cm}}
+
+\begin{document}
+
+\begin{frame}[t]
+\vspace{.85cm}
+{\small\bfseries\color{AccentBlue}RESEARCH DISCUSSION\par}
+\vspace{.35cm}
+{\fontsize{22.5}{28}\selectfont\bfseries\color{Ink}
+Research Motivations for\\
+Carbon-Aware Multi-Model LLM Serving\par}
+\vspace{.22cm}
+{\Large\color{Accent}Digital Twin-Driven Multi-Tier Resource Management\par}
+\vspace{.45cm}
+{\color{Accent}\rule{2.2cm}{1.2pt}\par}
+\vspace{.25cm}
+{\small\color{Muted}Single-rack, multi-node serving with workload-aware memory and storage allocation\par}
+\vfill
+{\small Research Discussion\hfill December 8, 2026\par}
+\vspace{.45cm}
+\end{frame}
+
+\begin{frame}[t]{Research Motivations}
+\sub{Resource demand, modeling granularity, and shared memory}
+\motcard{mintbox}{M1}{Diverse and Dynamic Workload Demands}{This Week's Focus}
+{Different models and workloads exhibit distinct and time-varying resource demands, including request rates, context lengths, and KV cache reuse.}
+{CrossPool, MuxServe, Kareto}
+\motgap
+\motcard{lilacbox}{M2}{Fine-Grained Performance and Energy Modeling}{}
+{Prefill and decode attention and FFN operations exhibit different resource demands, motivating an evaluation of fine-grained performance and energy models.}
+{HeteroPanacea, How Far, Carbon--SLO}
+\motgap
+\motcard{lilacbox}{M3}{Competition Between Model Weights and KV Cache}{}
+{Model weights and KV cache compete for limited memory and storage resources, motivating joint resource management across memory tiers.}
+{JointServe, CrossPool, WarmServe, FlexGen}
+\finish{Characterize resource demands before designing allocation policies.}
+\end{frame}
+
+\begin{frame}[t]{Research Motivations}
+\sub{Resource allocation, sustainability, and decision-making}
+\motcard{lilacbox}{M4}{Workload-Aware Dynamic Resource Allocation}{}
+{Investigate whether periodically adjusting per-node weight and KV cache quotas can improve resource efficiency under changing workloads.}
+{Kareto, GreenCache, MuxServe}
+\motgap
+\motcard{lilacbox}{M5}{Data Movement, Energy, Carbon and SLO Trade-offs}{}
+{Evaluate the costs of data movement, caching, and recomputation to identify energy- and carbon-efficient configurations under SLO constraints.}
+{GreenCache, EcoServe, Carbon--SLO}
+\motgap
+\motcard{lilacbox}{M6}{Digital Twin and State-Aware Decision Making}{}
+{Evaluate whether system-state feedback, model calibration, and what-if simulation can improve resource allocation decisions.}
+{OpenDT, LLMServingSim 2.0}
+\finish{Evaluate dynamic resource allocation under energy, carbon, and service constraints.}
+\end{frame}
+
+\end{document}

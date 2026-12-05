@@ -1,6 +1,6 @@
 # Research Motivation — December 8, 2026
 
-**Status: design draft for review; not a final slide implementation.** This new meeting directory is intentionally initialized with the specification only. No existing meeting files are changed. The reference is the December 2 Research Discussion deck at commit `9e2df673d3fb987c2be80a194a0e604205858287`.
+**Status: design draft implemented as the three-page deck.** The draft below is unchanged in scope. No earlier meeting files are changed. The reference is the December 2 Research Discussion deck at commit `9e2df673d3fb987c2be80a194a0e604205858287`.
 
 ## Presentation contract
 
@@ -69,3 +69,7 @@ Footer takeaway: *Evaluate dynamic allocation under energy, carbon and service c
 - [EcoServe](https://arxiv.org/abs/2502.05043)
 - [OpenDT](https://arxiv.org/abs/2604.11445)
 - [LLMServingSim 2.0](https://arxiv.org/abs/2602.23036)
+
+## Implementation
+
+The deck is `2026-12-08-Motivation.tex`, with the PDF, Overleaf ZIP, evidence register, and QA renders under `output/`. Footers use the December 2 takeaway and `n / 3` page number. They do not add source or citation lines. The cover title is 22.5 pt so `Carbon-Aware Multi-Model LLM Serving` remains one line. Paper versions and the limits above are recorded in `2026-12-08-Motivation-Evidence.md`.

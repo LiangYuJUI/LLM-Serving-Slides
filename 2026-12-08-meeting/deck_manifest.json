@@ -1,0 +1,32 @@
+{
+  "2026-12-08-Motivation": {
+    "main_slides": 3,
+    "backup_slides": 0,
+    "cover_title": "Research Motivations for Carbon-Aware Multi-Model LLM Serving",
+    "source_filename": "2026-12-08-Motivation.tex",
+    "pdf_filename": "2026-12-08-Motivation.pdf",
+    "zip_filename": "Motivation.zip",
+    "qa_prefix": "motivation",
+    "footer_style": "legacy",
+    "titles": [
+      "Research Motivations",
+      "Research Motivations"
+    ],
+    "figures": [],
+    "required_text": [
+      "RESEARCH DISCUSSION",
+      "Digital Twin-Driven Multi-Tier Resource Management",
+      "Single-rack, multi-node serving with workload-aware memory and storage allocation",
+      "December 8, 2026",
+      "This Week's Focus",
+      "Diverse and Dynamic Workload Demands",
+      "Fine-Grained Performance and Energy Modeling",
+      "Competition Between Model Weights and KV Cache",
+      "Workload-Aware Dynamic Resource Allocation",
+      "Data Movement, Energy, Carbon and SLO Trade-offs",
+      "Digital Twin and State-Aware Decision Making",
+      "Characterize resource demands before designing allocation policies.",
+      "Evaluate dynamic resource allocation under energy, carbon, and service constraints."
+    ]
+  }
+}
