@@ -136,3 +136,155 @@ No coding or reasoning workload is described as always long-output.
 [LMCache benchmarking](https://docs.lmcache.ai/getting_started/benchmarking.html) is recorded as a possible later tool for cache replay. It was not used, and no LMCache result is shown.
 
 These traces do not measure this system's power, energy, or SLO attainment. The Mooncake numbers are published trace statistics, not measurements from our hardware. No dataset was downloaded for this update.
+
+## Slides 7–20 — initial experimental design
+
+Added December 6, 2026. These pages specify the first experiments that follow workload selection. Slides 9–10 additionally present published DynamoLLM evidence. They do not report a completed benchmark from our project. No GPU job was run, and no workload was downloaded, for this slide update.
+
+### Hypothetical results
+
+Every numerical power, energy, throughput, KV-cache, and SLO value on slides 11, 14, 16, 17, and 19 is an example drawn for the figure. Slide 11 is labeled “Illustrative Example — Not Measured Data”; the other four use “Illustrative Results — Not Measured Data.” The deck does not say that a result was achieved or that a resource configuration has been validated.
+
+The following are proposed initial settings, not confirmed hardware capabilities:
+
+- The four input/output lengths on slide 12: 256/128, 8,192/128, 256/2,048, and 8,192/2,048.
+- The request-rate sweep 0.5, 1, 2, 4, and 8 req/s. The range is to be calibrated to the actual serving capacity. Slides 16 and 17 place these five tested rates at equal spacing so the labels stay readable; the axis is labeled as tested rates.
+- The 99% joint TTFT and TPOT target.
+- DRAM / SSD quotas C0–C6. C0 is a GPU-only cache baseline and does not disable HBM KV caching. A smaller logical quota does not power a device off.
+- The 72-run matrix: 2 models × 4 controlled workloads × 3 request rates × 3 repeats, on one fixed reference configuration. Application workloads and the E4 cache sweep are outside those 72 runs.
+
+Chart checks recorded with the deck:
+
+- Slide 14 Model A is a standalone hypothetical series: 90, 175, 125, 160 J/request and 4, 20, 12, 28 GB peak KV cache. It has no equality constraint with E1.
+- Slide 16 energy per completed request equals slide 16 average power divided by slide 17 completed throughput, within rounding. Reasoning at 8 req/s is 450 / 3.5 = 128.6 J.
+- Slide 17’s highest tested SLO-feasible rates are the highest plotted points still at or above 99%: Chat 8, Coding 4, Reasoning 2.
+- Slide 19 greens are the minimum numeric cell in each row: Chat C3 = 65, Document QA C4 = 105, Mooncake Conversation C5 = 125, Mooncake Tool & Agent C6 = 175. In the illustration every numeric cell is treated as SLO-feasible. An interior optimum is not guaranteed.
+- \(2 \times 4 \times 3 \times 3 = 72\).
+
+### Energy accounting
+
+System energy is the integral of system power over the measurement window:
+
+\[
+E_{\mathrm{system}}=\int_{t_0}^{t_1}P_{\mathrm{system}}(t)\,dt
+\]
+
+\[
+E_{\mathrm{request}}=\frac{E_{\mathrm{system}}}{N_{\mathrm{completed}}}
+\]
+
+\[
+E_{\mathrm{good\ request}}=\frac{E_{\mathrm{system}}}{N_{\mathrm{SLO\text{-}qualified}}}
+\]
+
+\[
+\mathrm{Goodput}=\frac{N_{\mathrm{SLO\text{-}qualified}}}{\Delta t}
+\]
+
+When average power and completed throughput cover the same window, \(E_{\mathrm{request}}=P_{\mathrm{avg}}/T_{\mathrm{completed}}\). System energy is not the sum of per-request latencies multiplied by average GPU power, because continuous batching shares execution time and energy. The formal protocol should account for warmup, steady state, idle intervals, queue drainage, rejected requests, unfinished requests, and cache-reconfiguration overhead. Comparisons should use the same offered trace and the same measurement window.
+
+GPU-board energy generally includes HBM, so HBM should not be added again. Component measurements from NVML, Zeus, or RAPL are attribution where the hardware supports them. SSD energy may need an external meter or a calibrated model. Logical cache quota, physical device capacity, and device power state are different.
+
+Operational carbon is derived from IT energy, PUE, and carbon intensity. Embodied carbon needs a hardware inventory, a lifetime, and an allocation rule. Reducing a logical cache quota does not by itself reduce physical embodied carbon.
+
+### Methodology references
+
+These references are not printed in the slide footers.
+
+| Reference | Link | Use on these slides |
+|---|---|---|
+| DynamoLLM | https://arxiv.org/html/2408.00741 | Controlled workload characterization, request-rate sensitivity, configuration profiling, and SLO-constrained energy optimization |
+| ML.ENERGY Benchmark | https://arxiv.org/html/2505.06371 and https://github.com/ml-energy/benchmark | Application-level inference energy, saturated request supply, batch-size sweep, and steady-state energy accounting |
+| Zeus | https://github.com/ml-energy/zeus | GPU energy measurement |
+| Kareto | https://arxiv.org/abs/2603.08739v1 | DRAM / SSD tiered storage search. Its objective includes economic cost, which is not the same as measured energy |
+| GreenCache | https://arxiv.org/abs/2505.23970v3 | KV-cache sizing, recomputation, operational carbon, and allocated embodied carbon |
+| Mooncake FAST25-release | https://github.com/kvcache-ai/Mooncake/tree/main/FAST25-release | Production-derived cache-aware traces named on slide 18 |
+| LMCache benchmarking | https://docs.lmcache.ai/getting_started/benchmarking.html | Controlled prefix reuse and tiered KV-cache experiments |
+
+Input length is not treated as a prefill-only effect. It also changes attention and KV-cache access during decode. A difference between Model A and Model B does not isolate one architectural factor when the models differ in several ways. Concurrent multi-model serving and dynamic allocation are marked as later work.
+
+## Slides 9–12 — DynamoLLM evidence and proposed E1 extension
+
+Primary reference: Jovan Stojkovic, Chaojie Zhang, Íñigo Goiri, Josep Torrellas, and Esha Choukse. **DynamoLLM: Designing LLM Inference Clusters for Performance and Energy Efficiency.** IEEE HPCA 2025. [Published PDF](https://iacoma.cs.uiuc.edu/iacoma-papers/hpca25_2.pdf); [arXiv record](https://arxiv.org/abs/2408.00741). The published version governs section/table numbers and settings. Verified December 6, 2026.
+
+| Published location | PDF page | Relevance |
+|---|---:|---|
+| Section III-A / Table I | 3 (index 2) | Request-length-dependent GPU energy and feasible configurations |
+| Section III-A / Table II | 3 | Input-token load sensitivity; methodological link to E3 |
+| Section III-A / Table III | 3 | Model heterogeneity; methodological link to E2 |
+| Table IV | 3 | Request categories and TTFT/TBT thresholds |
+| Section III-C / Figure 3 | 5 (index 4) | Power proportionality and explicit GPU-only energy boundary |
+
+Section III-A starts on PDF page 2 and continues on page 3. Table I uses Llama2-70B, DGX H100, vLLM, medium input-token load of 2,000 tokens/s, TP2/4/8, and frequencies 0.8/1.2/1.6/2.0 GHz. Runs last 30 seconds, repeated five times, with averages reported. These are published GPU Wh, not our hypothetical system joules. Fixed input-token load does not imply equal requests/s or equal completed request counts across length categories. Interpret configuration preferences within a workload, not cross-row absolute energy as equal work.
+
+### Visual table verification and asset
+
+Rendered the published PDF page 3 at 2× and visually checked all requested values against the TP/frequency headers and empty gray cells. Text extraction alone was not used to infer alignment. Stored a vector-only crop of the full Table I grid in `figures/dynamollm-table-i-energy-request-length.pdf`; crop rectangle is (100, 46, 512, 167) PDF points. It retains all nine request categories, all twelve configurations, headers and infeasible cells. The paper caption is replaced by slide setup and interpretation text, not included as footer text.
+
+| Input–Output | TP2 1.2 GHz | TP4 1.2 GHz | TP8 1.2 GHz | TP8 1.6 GHz |
+|---|---:|---:|---:|---:|
+| Short–Short | 0.77 | 0.79 | 1.19 | 1.29 |
+| Short–Long | — | 4.17 | 5.62 | 5.59 |
+| Long–Short | — | 1.51 | 2.53 | 2.83 |
+| Long–Long | — | — | 12.99 | 11.89 |
+
+Units are Wh; dashes mean SLO-infeasible. Long–Long TP8 at 2.0 GHz is 13.21 Wh. Full-table minima are Short–Short TP2/1.2 GHz at 0.77 Wh and Long–Long TP8/1.6 GHz at 11.89 Wh. The authors attribute the non-optimal energy of the lowest-power feasible Long–Long setting to longer execution time.
+
+Table IV thresholds as printed: Short input <256 and output <100; Medium input <1024 and output <350; Long input ≤8192 and output ≥350. Categories are ordered buckets, not overlapping sampling ranges. TTFT SLOs are respectively 250, 400, 2000 ms; TBT is 100 ms throughout. Thresholds derive from Conversation-trace percentiles. Our W1–W4 are proposed fixed token counts, not these buckets; no direct equality of SLO thresholds is implied.
+
+### Two extensions relative to DynamoLLM
+
+1. Energy measurement: GPU-only → whole-server energy, with component attribution where possible. Section III-C explicitly excludes non-GPU server components. GPU-side KV computation and HBM operations are already inside GPU energy, not ignored by DynamoLLM.
+2. Resource configuration: GPU frequency / TP / instance count → GPU placement and logical DRAM/SSD KV-cache quotas. E1 holds resources fixed; E4 later sweeps quotas.
+
+This comparison is specific to DynamoLLM. It does not establish a literature-wide gap. GreenCache and Kareto already address relevant memory/storage configurations and carbon/cost trade-offs, as documented above.
+
+### Slide 11 illustrative provenance
+
+All numbers were manually constructed for explanation, not measured or predicted hardware behavior. Both hypothetical configurations complete the same workload and meet the same SLOs.
+
+| Configuration | GPU/HBM | CPU | Host DRAM | SSD | Other | System total |
+|---|---:|---:|---:|---:|---:|---:|
+| A: GPU recomputation | 800 | 80 | 40 | 10 | 50 | 980 |
+| B: Tiered KV cache reuse | 600 | 100 | 100 | 180 | 50 | 1,030 |
+
+All values in J. GPU change = (600−800)/800 = −25%. System change = (1030−980)/980 = +5.102…%, rounded to +5.1%. This demonstrates a possible ranking reversal, not that tiered reuse necessarily raises system energy. The actual outcome remains to be measured.
+
+### E1 controls and runtime checks
+
+Candidate: Qwen2.5-7B-Instruct, one A100, BF16, TP1. Hardware availability, memory capacity and vLLM/tiered-backend compatibility remain unverified. LMCache is a candidate, not an installed or validated backend. [Official model configuration](https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/blob/main/config.json) checked December 6, 2026 reports `max_position_embeddings=32768`. The longest proposed sequence is 8192+2048=10240 tokens, below that configured limit. Before running, pin model/runtime revisions, set an adequate runtime context limit, account for chat-template/special tokens, and record actual input/output counts and early termination. No runtime or tokenizer benchmark was executed here.
+
+Fix frequency/power limit, cache quotas, maximum batch size, offered request rate and prefix reuse. Calibrate one common sustainable rate across W1–W4, not an assumed 2 req/s. Start with artificial prefix sharing disabled and identical initial cache states. E4 later adds controlled reuse. Fix hardware and serving settings, repeat runs, record actual completed throughput, latency, joint SLO attainment and actual token counts. Report overload, rejected and incomplete requests rather than silently discarding them; do not assume every candidate workload meets SLOs. Input length affects both prefill and decode attention/KV access.
+
+### Energy accounting and attribution
+
+Whole-server energy remains primary:
+
+\[
+E_{system}=\int_{t_0}^{t_1}P_{system}(t)\,dt,\qquad
+E_{request}=E_{system}/N_{completed}.
+\]
+
+For non-overlapping measurement boundaries only:
+
+\[
+E_{system}=E_{GPU}+E_{CPU}+E_{DRAM}+E_{SSD}+E_{other}.
+\]
+
+Synchronize all measurement windows. GPU board energy generally includes HBM; do not add an independent HBM estimate again. Data movement appears in the consuming components and must not be added again to measured whole-server energy. If component meters are unavailable, explicitly label estimates and retain other/unattributed energy instead of fabricating an exact decomposition. Record sensor scope, sampling interval, calibration/error and any residual. Do not sum overlapping CPU-package and DRAM counters without verifying their boundaries. Logical DRAM/SSD cache quotas differ from physical capacity and device power state; reducing a quota does not automatically lower background power.
+
+### Planned figure — schematic only: Energy Breakdown across Workloads
+
+This is an output specification for future E1 measurements, not a result. No numeric placeholder bars are provided.
+
+| Figure element | Design |
+|---|---|
+| X-axis | W1, W2, W3, W4 |
+| Y-axis | System Energy per Request (J) |
+| Marks | Stacked bars, only after measured values are available |
+| Stack / legend order | GPU / HBM, CPU, host DRAM, SSD, other / unattributed |
+| Normalization | Each synchronized component energy divided by the same completed-request count |
+| Unavailable meters | Mark estimates explicitly; use unattributed residual, never invented component values |
+| Context | Fixed configuration and offered rate; repeats, variability, actual counts, completed throughput and SLO attainment |
+
+Use consistent component colors across workloads (the slide 11 legend is the design reference). Whole-server totals are authoritative. E1's fixed configuration establishes profiles before E4 quota optimization. The initial 72-run matrix remains 2 models × 4 workloads × 3 calibrated rates × 3 repeats; E1's first comparison is one fixed-rate slice of this larger E1–E3 matrix.

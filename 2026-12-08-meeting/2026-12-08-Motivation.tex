@@ -1,6 +1,6 @@
 \documentclass[aspectratio=169,10pt]{beamer}
-\usepackage[english]{babel}\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\usepackage{lmodern,booktabs}\usetheme{Madrid}
-\definecolor{Ink}{HTML}{243748}\definecolor{Muted}{HTML}{667B8B}\definecolor{Accent}{HTML}{347E74}\definecolor{AccentBlue}{HTML}{507DAD}\definecolor{SoftMint}{HTML}{E6F4EE}\definecolor{SoftLilac}{HTML}{F1EEF8}\definecolor{Paper}{HTML}{FBFCFE}\setbeamercolor{background canvas}{bg=Paper}\setbeamercolor{normal text}{fg=Ink}\setbeamercolor{structure}{fg=Accent}\setbeamercolor{frametitle}{fg=Ink,bg=Paper}\setbeamercolor{footline}{fg=Muted,bg=Paper}\setbeamercolor{mintbox}{fg=Ink,bg=SoftMint}\setbeamercolor{lilacbox}{fg=Ink,bg=SoftLilac}\setbeamerfont{frametitle}{size=\large,series=\bfseries}\setbeamertemplate{headline}{}\setbeamertemplate{navigation symbols}{}\setbeamersize{text margin left=.48cm,text margin right=.48cm}
+\usepackage[english]{babel}\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\usepackage{lmodern,booktabs,pgfplots,colortbl}\pgfplotsset{compat=1.18}\usetheme{Madrid}
+\definecolor{Ink}{HTML}{243748}\definecolor{Muted}{HTML}{667B8B}\definecolor{Accent}{HTML}{347E74}\definecolor{AccentBlue}{HTML}{507DAD}\definecolor{SoftMint}{HTML}{E6F4EE}\definecolor{SoftLilac}{HTML}{F1EEF8}\definecolor{Paper}{HTML}{FBFCFE}\definecolor{ReasonPurple}{HTML}{74658F}\definecolor{SoftGray}{HTML}{E4EAED}\definecolor{HeatOther}{HTML}{E4EEF6}\setbeamercolor{background canvas}{bg=Paper}\setbeamercolor{normal text}{fg=Ink}\setbeamercolor{structure}{fg=Accent}\setbeamercolor{frametitle}{fg=Ink,bg=Paper}\setbeamercolor{footline}{fg=Muted,bg=Paper}\setbeamercolor{mintbox}{fg=Ink,bg=SoftMint}\setbeamercolor{lilacbox}{fg=Ink,bg=SoftLilac}\setbeamerfont{frametitle}{size=\large,series=\bfseries}\setbeamertemplate{headline}{}\setbeamertemplate{navigation symbols}{}\setbeamersize{text margin left=.48cm,text margin right=.48cm}
 \setbeamertemplate{frametitle}{\nointerlineskip\begin{beamercolorbox}[wd=\paperwidth,ht=.74cm,dp=.14cm,leftskip=.55cm]{frametitle}\usebeamerfont{frametitle}\insertframetitle\end{beamercolorbox}}\newcommand{\slidetakeaway}{}
 \setbeamertemplate{footline}{\begin{beamercolorbox}[wd=\paperwidth,ht=.36cm,dp=.18cm,leftskip=.48cm,rightskip=.48cm]{footline}{\fontsize{7}{9}\selectfont\bfseries\color{AccentBlue}\slidetakeaway}\hfill{\scriptsize\insertframenumber\,/\,\inserttotalframenumber}\end{beamercolorbox}}
 \setlength{\emergencystretch}{1em}
@@ -19,6 +19,20 @@
 \newcommand{\tightitems}[1]{{\footnotesize\begin{itemize}\setlength\itemsep{1.5pt}\setlength\parsep{0pt}\setlength\topsep{2.5pt}\setlength\leftmargin{1.05em}#1\end{itemize}}}
 \newcommand{\slimitems}[1]{{\scriptsize\begin{itemize}\setlength\itemsep{0.6pt}\setlength\parsep{0pt}\setlength\topsep{1.2pt}\setlength\leftmargin{1.05em}#1\end{itemize}}}
 \newcommand{\facet}[3]{\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.11cm]{#1}{\small\bfseries\color{Accent}#2\par}\tightitems{#3}\end{beamercolorbox}}
+\newcommand{\illustrative}{{\footnotesize\bfseries\color{Accent}Illustrative Results --- Not Measured Data\par}\vspace{.05cm}}
+\newcommand{\hmin}[1]{\cellcolor{Accent}\textcolor{Paper}{\textbf{#1}}}
+\newcommand{\hok}[1]{\cellcolor{HeatOther}#1}
+\newcommand{\hbad}{\cellcolor{SoftGray}\textcolor{Muted}{$\times$}}
+\pgfplotsset{
+  basechart/.style={
+    scale only axis, tick label style={font=\scriptsize,color=Ink},
+    label style={font=\scriptsize,color=Ink}, title style={font=\scriptsize\bfseries,color=Ink},
+    axis line style={Muted}, tick style={Muted}, clip=false,
+    every axis plot/.append style={line width=.9pt}
+  },
+  trio/.style={basechart,width=3.35cm,height=2.15cm},
+  pair/.style={basechart,width=5.85cm,height=2.45cm}
+}
 
 \begin{document}
 
@@ -106,7 +120,7 @@ Carbon-Aware Multi-Model LLM Serving\par}
 {\small\bfseries\color{Accent}Controlled Workloads\par}
 {\scriptsize\color{Muted}DynamoLLM and vLLM Benchmark\par}
 \vspace{.07cm}
-{\scriptsize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.08}%
+{\scriptsize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.42}%
 \begin{tabular}{@{}lrr@{}}
 \toprule
 \textbf{Workload}&\textbf{Input Tokens}&\textbf{Output Tokens}\\
@@ -117,10 +131,11 @@ Decode-heavy&256&2{,}048\\
 Long-context Generation&8{,}192&2{,}048\\
 \bottomrule
 \end{tabular}\par}
-\vspace{.06cm}
+\vspace{.16cm}
 {\scriptsize\bfseries\color{Accent}Controlled Variables\par}
-\tightitems{\item Input / output length\item Request arrival rate\item Prefix reuse}
-\vspace{.02cm}
+{\footnotesize\begin{itemize}\setlength\itemsep{5.5pt}\setlength\parsep{0pt}\setlength\topsep{4pt}\setlength\leftmargin{1.05em}
+\item Input / output length\item Request arrival rate\item Prefix reuse\end{itemize}}
+\vspace{.04cm}
 {\scriptsize\bfseries\color{Accent}Proposed initial profiling settings.\par}
 \end{beamercolorbox}
 \end{column}
@@ -129,7 +144,7 @@ Long-context Generation&8{,}192&2{,}048\\
 {\small\bfseries\color{Accent}Application Workloads\par}
 {\scriptsize\color{Muted}ML.ENERGY Benchmark and public datasets\par}
 \vspace{.07cm}
-{\scriptsize\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.08}%
+{\scriptsize\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.42}%
 \begin{tabular}{@{}lll@{}}
 \toprule
 \textbf{Application}&\textbf{Dataset}&\textbf{Characteristics}\\
@@ -140,9 +155,10 @@ Reasoning&GPQA&Potentially long generation\\
 Summarization&GovReport&Long input context\\
 \bottomrule
 \end{tabular}\par}
-\vspace{.06cm}
+\vspace{.16cm}
 {\scriptsize\bfseries\color{Accent}Experimental Purpose\par}
-\tightitems{\item Realistic prompt distributions\item Application-dependent resource demands\item Validation of controlled observations}
+{\footnotesize\begin{itemize}\setlength\itemsep{5.5pt}\setlength\parsep{0pt}\setlength\topsep{4pt}\setlength\leftmargin{1.05em}
+\item Realistic prompt distributions\item Application-dependent resource demands\item Validation of controlled observations\end{itemize}}
 {\scriptsize Output length depends on the model and decoding setup.\par}
 \end{beamercolorbox}
 \end{column}
@@ -197,5 +213,7 @@ Tool \& Agent&23{,}608&8{,}596&182\\
 \end{beamercolorbox}
 \finish{Replay dynamic workloads while preserving realistic request and cache reuse patterns.}
 \end{frame}
+
+\input{experiment-frames.tex}
 
 \end{document}

@@ -15,6 +15,58 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def check_illustrative(tex, frames):
+    """Keep the hypothetical chart tables consistent with one another."""
+    assert frames.count("\\illustrative") == 4
+    assert tex.count("Not Measured Data") == 1
+    assert frames.count("(W1,90) (W2,175) (W3,125) (W4,160)") == 1
+    assert frames.count("(W1,4) (W2,20) (W3,12) (W4,28)") == 1
+    power = {
+        "chat": [160, 180, 220, 280, 380],
+        "coding": [180, 205, 270, 350, 440],
+        "reasoning": [220, 260, 340, 420, 450],
+    }
+    throughput = {
+        "chat": [0.5, 1, 2, 4, 8],
+        "coding": [0.5, 1, 2, 4, 5],
+        "reasoning": [0.5, 1, 2, 3.5, 3.5],
+    }
+    energy = {
+        "chat": [320, 180, 110, 70, 47.5],
+        "coding": [360, 205, 135, 87.5, 88],
+        "reasoning": [440, 260, 170, 120, 128.6],
+    }
+    for name in power:
+        for watts, done, joules in zip(power[name], throughput[name], energy[name]):
+            assert abs(watts / done - joules) < 0.051, (name, watts, done, joules)
+    for token in ("(0.5,320)", "(8,47.5)", "(4,87.5)", "(8,128.6)", "(4,3.5)", "(8,5)"):
+        assert token in frames, token
+    slo = {
+        "chat": [100, 100, 100, 99.9, 99.2],
+        "coding": [100, 100, 99.9, 99.2, 60],
+        "reasoning": [100, 99.9, 99.2, 85, 40],
+    }
+    rates = [0.5, 1, 2, 4, 8]
+    feasible = {}
+    for name, values in slo.items():
+        feasible[name] = max(rate for rate, value in zip(rates, values) if value >= 99)
+    assert feasible == {"chat": 8, "coding": 4, "reasoning": 2}
+    heatmap = {
+        "chat": [100, 85, 78, 65, 68, 72, 75],
+        "document": [145, 130, 105, 125, 110],
+        "conversation": [190, 160, 145, 125, 130],
+        "agent": [230, 210, 195, 175],
+    }
+    assert [min(row) for row in heatmap.values()] == [65, 105, 125, 175]
+    assert sum([800, 80, 40, 10, 50]) == 980
+    assert sum([600, 100, 100, 180, 50]) == 1030
+    assert (800 - 600) / 800 == .25
+    assert round((1030 / 980 - 1) * 100, 1) == 5.1
+    assert 2 * 4 * 3 * 3 == 72
+    for token in ("(W1,90)", "(8,47.5)", "(8,128.6)", "175"):
+        assert token in frames, token
+
+
 def compile_twice(cwd, source, destination):
     destination.mkdir(parents=True, exist_ok=True)
     for _ in range(2):
@@ -71,6 +123,21 @@ def audit_pdf(path, cfg):
     joined = "\n".join(page["flat_text"] for page in pages)
     for phrase in cfg["required_text"]:
         assert phrase in joined, phrase
+    assert joined.count("Not Measured Data") == 5, joined.count("Not Measured Data")
+    assert [p["page"] for p in pages if "Not Measured Data" in p["flat_text"]] == [11, 14, 16, 17, 19]
+    for number in (9, 10):
+        assert "Published Evidence" in pages[number - 1]["flat_text"]
+    assert "Proposed Experiment" in pages[11]["flat_text"]
+    for token in ("0.77", "0.79", "1.19", "1.29", "4.17", "5.62", "5.59", "1.51", "2.53", "2.83", "12.99", "11.89", "13.21"):
+        assert token in pages[9]["flat_text"], token
+    for token in ("980 J", "1,030 J", "25%", "+5.1%", "800 / 80 / 40 / 10 / 50", "600 / 100 / 100 / 180 / 50"):
+        assert token in pages[10]["flat_text"], token
+    for page in doc:
+        for link in page.get_links():
+            if link.get("kind") == fitz.LINK_GOTO:
+                assert 0 <= link["page"] < expected
+        footer = page.get_text(clip=fitz.Rect(0, page.rect.height - 16, page.rect.width, page.rect.height))
+        assert not any(token in footer for token in ("http", "Source", "Table I", "HPCA"))
     for label in ("M1", "M2", "M3", "M4", "M5", "M6"):
         assert label in joined, label
     return doc, pages
@@ -114,8 +181,11 @@ def main():
     name, cfg = next(iter(MANIFEST.items()))
     source = cfg["source_filename"]
     tex = (ROOT / source).read_text()
-    assert r"\includegraphics" not in tex
+    frames = (ROOT / "experiment-frames.tex").read_text()
+    assert frames.count(r"\includegraphics") == 1
     assert "Source:" not in tex and r"\cite" not in tex
+    assert "Source:" not in frames and r"\cite" not in frames
+    check_illustrative(tex, frames)
     output_pdf = OUT / "pdf" / cfg["pdf_filename"]
     archive = OUT / "overleaf" / cfg["zip_filename"]
     with tempfile.TemporaryDirectory(prefix="motivation-build-") as temp_name:
@@ -127,18 +197,22 @@ def main():
         candidate = temp / f"{name}.zip"
         with zipfile.ZipFile(candidate, "w", zipfile.ZIP_DEFLATED) as zipped:
             zipped.write(ROOT / source, "main.tex")
+            zipped.write(ROOT / "experiment-frames.tex", "experiment-frames.tex")
+            for asset in cfg["figures"]:
+                zipped.write(ROOT / asset, asset)
             zipped.writestr(
                 "README.txt",
                 "Entry point: main.tex\nCompiler: pdfLaTeX\n"
                 "Compile twice for stable page numbers and cross-references.\n"
-                "This deck has no figure assets.\n",
+                "experiment-frames.tex holds slides 7-20, published evidence, and illustrative chart data.\n"
+                "figures/ contains the vector crop of DynamoLLM Table I.\n",
             )
         shutil.copy2(candidate, archive)
         extracted = temp / "package"
         extracted.mkdir()
         with zipfile.ZipFile(archive) as zipped:
             assert zipped.testzip() is None
-            assert set(zipped.namelist()) == {"main.tex", "README.txt"}
+            assert set(zipped.namelist()) == {"main.tex", "README.txt", "experiment-frames.tex", *cfg["figures"]}
             zipped.extractall(extracted)
         packaged_pdf, package_warnings = compile_twice(extracted, "main.tex", temp / "package-build")
         assert not package_warnings, ("ZIP LaTeX warnings", package_warnings)
@@ -174,19 +248,13 @@ def main():
         "- PASS: no Overfull or Underfull vbox warnings.",
         "- PASS: This Week's Focus appears once, on page 2.",
         "- PASS: page text has no Source, Citation, or arXiv footer line.",
-        "- PASS: Overleaf ZIP contains main.tex and README.txt only.",
+        "- PASS: Overleaf ZIP contains main.tex, experiment-frames.tex, README.txt, and the Table I crop.",
+        "- PASS: five slides are labeled Not Measured Data, and the illustrative chart checks passed.",
         "- Full-page renders are in pages/; motivation-montage.png is the contact sheet.",
         "",
         "## Visual inspection",
         "",
-        "Reviewed `pages/motivation-01.png` through `motivation-06.png` after the six-page build.",
-        "",
-        "- PASS: Pages 1–3 keep the previous wording. Only the page count in the footer changes from n/3 to n/6.",
-        "- PASS: Page 4 uses the mint/lilac 2×2 cards and a full-width synthesis bar. The bar clears the takeaway.",
-        "- PASS: Page 5 keeps the controlled and application panels readable. The token table is labeled as proposed profiling settings.",
-        "- PASS: Page 6 places Azure and ServeGen above a wider Mooncake card. The published counts sit inside the card, and the takeaway does not overlap them.",
-        "- PASS: This Week's Focus remains only on page 2. Footers contain the takeaway and page number only.",
-        "- PASS: No Overfull box, clipped table, or text outside the page.",
+        "See visual-review.md for the separately recorded inspection of all 20 renders.",
         "",
     ]
     (qa / "validation.md").write_text("\n".join(report))

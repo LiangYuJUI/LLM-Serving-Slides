@@ -1,6 +1,6 @@
 # Research Motivation — December 8, 2026
 
-**Status: six-page deck.** Pages 1–3 implement the motivation draft below. Pages 4–6 add the M1 workload-benchmark selection. No earlier meeting files are changed. The reference is the December 2 Research Discussion deck at commit `9e2df673d3fb987c2be80a194a0e604205858287`.
+**Status: 20-page deck.** Pages 1–3 implement the motivation draft below. Pages 4–6 add the M1 workload-benchmark selection. Pages 7–20 add the initial experimental design and illustrative figures. No earlier meeting files are changed. The reference is the December 2 Research Discussion deck at commit `9e2df673d3fb987c2be80a194a0e604205858287`.
 
 ## Presentation contract
 
@@ -72,7 +72,7 @@ Footer takeaway: *Evaluate dynamic allocation under energy, carbon and service c
 
 ## Implementation
 
-The deck is `2026-12-08-Motivation.tex`, with the PDF, Overleaf ZIP, evidence register, and QA renders under `output/`. Footers use the takeaway and `n / 6` page number. They do not add source or citation lines. The cover title is 22.5 pt so `Carbon-Aware Multi-Model LLM Serving` remains one line. Paper versions and the limits above are recorded in `2026-12-08-Motivation-Evidence.md`.
+The deck is `2026-12-08-Motivation.tex` plus `experiment-frames.tex`, with the PDF, Overleaf ZIP, evidence register, and QA renders under `output/`. Footers use the takeaway and `n / 20` page number. They do not add source or citation lines. The cover title is 22.5 pt so `Carbon-Aware Multi-Model LLM Serving` remains one line. Paper versions and the limits above are recorded in `2026-12-08-Motivation-Evidence.md`.
 
 ## Slides 4–6 — M1 workload benchmarks
 
@@ -85,3 +85,34 @@ These pages explain how M1 will be characterized. They do not add algorithms, a 
 | 6 | Production Traces for Dynamic and Cache-Aware Serving | Azure LLM Trace, ServeGen, and Mooncake |
 
 The four token-length rows on page 5 are proposed profiling settings. They are not DynamoLLM's published experiment values. Mooncake's request counts and average token lengths are the published FAST 2025 trace statistics. ServeGen is described as production-informed generation, not as a raw per-request production log. No GPU, model, cache capacity, or SLO threshold is selected here.
+
+## Slides 7–20 — experimental design
+
+Preserve slides 1–8 and the substantive E2–E4 content. Replace only the former E1 pair with four slides. No benchmarks are implemented or run.
+
+| Page | Title |
+|---|---|
+| 7 | Initial Experimental Roadmap |
+| 8 | Measurement Setup and Idle Power Baseline |
+| 9 | DynamoLLM: Workload-aware Energy Optimization |
+| 10 | DynamoLLM: Heterogeneous Energy–Performance Profiles |
+| 11 | From GPU Energy to System-level Energy |
+| 12 | E1: System-level Workload Characterization |
+| 13 | E2: Model Heterogeneity |
+| 14 | E2: Illustrative Model Comparison |
+| 15 | E3: Request Rate Sensitivity |
+| 16 | E3: Power and Energy under Different Loads |
+| 17 | E3: SLO-feasible Serving Capacity |
+| 18 | E4: KV Cache Configuration Sensitivity |
+| 19 | E4: SLO-constrained Energy Optimization |
+| 20 | Initial Experiment Matrix and Evaluation Metrics |
+
+Slides 9–10 are Published Evidence: DynamoLLM methodology, Tables I–III mapped to E1/E3/E2, and a full vector Table I crop. Keep headers, frequency columns, workload labels and gray infeasible cells. Include setup, within-row interpretation, and power-versus-energy observations.
+
+Slide 11 separates GPU accounting from the proposed whole-server boundary and GPU configuration from tiered KV quota exploration. Its stacked bars are labeled “Illustrative Example — Not Measured Data”; A totals 980 J and B totals 1,030 J, GPU energy falls 25%, system energy rises 5.1%. This is not a claim about actual cache reuse.
+
+Slide 12 is Proposed Experiment: four controlled workloads, Qwen2.5-7B-Instruct and one A100 candidate, BF16/TP1, fixed cache quotas and serving settings, calibrated common sustainable rate, consistent initial cache state, no artificial prefix sharing. Backend compatibility and actual token counts must be verified before execution. E4 performs the later quota sweep.
+
+Pages 14, 16, 17, 19 retain hypothetical results and their existing illustrative labels. E2 Model A is independent of the removed E1 charts. Page 16 energy is consistent with page 17 completed throughput. Page 19 preserves C0–C6 and row minima; page 20 preserves 72 runs. Chat is AccentBlue, Coding Accent, Reasoning muted purple. No source URLs or citation lines in footers.
+
+Build local and Overleaf sources twice; require 20 pages, no layout warnings, correct titles/numbering, package pixel/text parity, and all-page visual inspection. Preserve original page content above the numbering footer. Full provenance and the planned energy-breakdown figure specification belong in the evidence register.

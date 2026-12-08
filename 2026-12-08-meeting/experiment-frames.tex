@@ -1,0 +1,593 @@
+% Slides 9–10: published evidence. Slide 11: hypothetical accounting example.
+% Slides 14, 16, 17, 19: hypothetical results; no benchmark executed.
+% Slide 16 energy = power / slide 17 completed throughput.
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+\newcommand{\estep}[5]{%
+\begin{beamercolorbox}[wd=\textwidth,rounded=true,sep=.04cm]{#1}%
+{\footnotesize\bfseries\color{Accent}#2}\hspace{.12cm}{\footnotesize\bfseries #3}\hfill{\scriptsize\bfseries\color{AccentBlue}#4}\par
+{\scriptsize #5\par}%
+\end{beamercolorbox}\par\vspace{.028cm}}
+
+\newcommand{\wlegend}{{\scriptsize\color{Muted}W1 short request\enspace·\enspace W2 prefill-heavy\enspace·\enspace W3 decode-heavy\enspace·\enspace W4 long-context}}
+\newcommand{\eloadlegend}{{\scriptsize\textcolor{AccentBlue}{\rule{.32cm}{1.5pt}}\ Chat\quad\textcolor{Accent}{\rule{.32cm}{1.5pt}}\ Coding\quad\textcolor{ReasonPurple}{\rule{.32cm}{1.5pt}}\ Reasoning}}
+
+\begin{frame}[t]{Initial Experimental Roadmap}
+\sub{From workload selection to resource and energy characterization}
+\estep{lilacbox}{E0}{Measurement Setup}{Measurement preparation}{Establish system power measurement and idle power baselines.}
+\estep{mintbox}{E1}{Workload Heterogeneity}{M1 characterization}{Same model, same hardware, different workloads.}
+\estep{mintbox}{E2}{Model Heterogeneity}{M1 characterization}{Different models, same hardware, same workload.}
+\estep{mintbox}{E3}{Request Rate Sensitivity}{M1 characterization}{Same model and workload, different request rates.}
+\estep{lilacbox}{E4}{KV Cache Configuration Sensitivity}{Bridge from M1 to M4 / M5}{Different DRAM / SSD cache capacities under fixed workload conditions.}
+\vspace{.02cm}
+\begin{beamercolorbox}[wd=\textwidth,rounded=true,sep=.08cm]{mintbox}
+{\footnotesize\bfseries\color{Accent}Power--Energy--SLO Profiling Dataset}\par
+\vspace{.02cm}
+{\scriptsize Resource usage\enspace·\enspace Power\enspace·\enspace Energy\enspace·\enspace Latency\enspace·\enspace SLO attainment\par}
+\end{beamercolorbox}
+\finish{Establish controlled experimental evidence before designing dynamic resource allocation.}
+\end{frame}
+
+\begin{frame}[t]{Measurement Setup and Idle Power Baseline}
+\sub{Establishing reliable system-level energy measurements}
+\begin{columns}[T]
+\begin{column}{.49\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.08cm]{mintbox}
+{\footnotesize\bfseries\color{Accent}Measurement Targets}\par
+\vspace{.04cm}
+{\scriptsize\begin{tabular}{@{}l l@{}}
+\toprule
+Component & Candidate Method \\
+\midrule
+GPU / HBM & NVML / Zeus \\
+CPU & RAPL \\
+Host DRAM & RAPL, if supported \\
+SSD & External meter / power model \\
+Entire server & PDU / power meter / BMC \\
+\bottomrule
+\end{tabular}}\par
+\vspace{.05cm}
+{\scriptsize Availability depends on the hardware. GPU-board energy generally includes HBM; do not add it again.\par}
+\end{beamercolorbox}
+\end{column}
+\begin{column}{.49\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.07cm]{lilacbox}
+{\footnotesize\bfseries\color{Accent}Idle Power Baselines}\par
+\vspace{.04cm}
+{\scriptsize\bfseries 1.\ Server idle}\enspace{\scriptsize no model loaded}\par
+\vspace{.08cm}
+{\scriptsize\bfseries 2.\ Model loaded}\enspace{\scriptsize weights resident, no requests}\par
+\vspace{.08cm}
+{\scriptsize\bfseries 3.\ Cache allocated}\enspace{\scriptsize logical cache space reserved}\par
+\vspace{.08cm}
+{\scriptsize\bfseries 4.\ Cache populated}\enspace{\scriptsize KV cache stored, no active I/O}\par
+\vspace{.1cm}
+{\scriptsize\bfseries\color{Accent}Does reducing logical cache capacity actually reduce background power?}\par
+\vspace{.03cm}
+{\scriptsize Logical cache quota, physical device capacity, and device power states are different concepts.\par}
+\end{beamercolorbox}
+\end{column}
+\end{columns}
+\vspace{.12cm}
+\begin{beamercolorbox}[wd=\textwidth,rounded=true,sep=.08cm]{mintbox}
+{\footnotesize\bfseries\color{Accent}Energy accounting}\hspace{.25cm}%
+{\normalsize $E_{\mathrm{system}}=\int_{t_0}^{t_1}P_{\mathrm{system}}(t)\,dt$}\par
+\vspace{.02cm}
+{\scriptsize System-level measurement is the primary energy metric. Component-level measurements provide attribution where supported.\par}
+\end{beamercolorbox}
+\finish{Measure system energy and distinguish logical cache allocation from physical power consumption.}
+\end{frame}
+
+\begin{frame}[t]{DynamoLLM: Workload-aware Energy Optimization}
+\sub{HPCA 2025 | Dynamic GPU configuration under latency SLOs}
+\scriptsize
+{\footnotesize\bfseries\color{Accent}Published Evidence}\par\vspace{.08cm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.49\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.08cm]{mintbox}{\footnotesize\bfseries\color{Accent}Workload Characteristics}\par Input / output token lengths\par Model characteristics\par Incoming request load\par Service-level objectives\par\end{beamercolorbox}
+\end{column}
+\begin{column}{.49\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.08cm]{lilacbox}{\footnotesize\bfseries\color{Accent}Configuration Knobs}\par GPU frequency\par Tensor parallelism\par Number of model instances\par\end{beamercolorbox}
+\end{column}
+\end{columns}
+\vspace{.05cm}
+\vspace{.04cm}
+{\centering\begin{tikzpicture}[every node/.style={font=\footnotesize},>=Stealth]
+\node[fill=SoftMint,rounded corners,minimum width=6.2cm,minimum height=.45cm] (p) {\textbf{Energy--Performance Profiling}};
+\draw[->,Accent] (-3.6,.5) -- (-3.6,.35) -- (-2,.35) -- (-2,.28);
+\draw[->,AccentBlue] (3.6,.5) -- (3.6,.35) -- (2,.35) -- (2,.28);
+\node[fill=SoftLilac,rounded corners,below=.15cm of p,minimum width=6.2cm,minimum height=.45cm] (c) {\textbf{Dynamic GPU Configuration}};
+\draw[->,Accent] (p) -- (c);
+\node[below=.06cm of c,font=\scriptsize] {Minimize GPU energy under latency SLOs as workloads change.};
+\end{tikzpicture}\par}
+\vspace{-.10cm}
+{\footnotesize\bfseries\color{Accent}Relevant Experiments}\par\vspace{.04cm}
+{\footnotesize\renewcommand{\arraystretch}{1.05}\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule DynamoLLM Evidence & Characterization Dimension & Our Experiment\\\midrule
+\rowcolor{SoftMint}\textbf{Table I} & \textbf{Request length sensitivity} & \textbf{E1}\\
+Table II & System load sensitivity & E3\\
+Table III & Model heterogeneity & E2\\\bottomrule
+\end{tabular*}}
+\finish{DynamoLLM establishes a methodology for SLO-constrained energy characterization.}
+\end{frame}
+
+\begin{frame}[t]{DynamoLLM: Heterogeneous Energy--Performance Profiles}
+\sub{Published results from Table I, Section III-A}
+\scriptsize
+{\scriptsize\bfseries\color{Accent}Published Evidence}\enspace{\scriptsize Llama2-70B · NVIDIA DGX H100 · vLLM · GPU energy (Wh)}\par
+{\scriptsize Medium load: 2,000 input tokens/s · TP2 / 4 / 8 · 0.8--2.0 GHz · TTFT and TBT SLOs}\par
+\vspace{.07cm}
+\centerline{\includegraphics[width=12.0cm]{figures/dynamollm-table-i-energy-request-length.pdf}}
+{\scriptsize\color{Muted}Original Table I. Gray cells violate SLOs; colors compare energy within each row.}\par
+\vspace{.02cm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.49\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.08cm]{mintbox}
+{\footnotesize\bfseries\color{Accent}Workload-dependent Configuration}\par
+{\scriptsize Short--Short: TP2 · 1.2 GHz $\rightarrow$ \textbf{0.77 Wh}\par
+Long--Long: TP8 · 1.6 GHz $\rightarrow$ \textbf{11.89 Wh}\par
+Different request types favor different settings.}
+\end{beamercolorbox}
+\end{column}
+\begin{column}{.49\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.08cm]{lilacbox}
+{\footnotesize\bfseries\color{Accent}Power vs.\ Energy: Long--Long, TP8}\par
+{\scriptsize 1.2 / 1.6 / 2.0 GHz $\rightarrow$ 12.99 / \textbf{11.89} / 13.21 Wh\par
+Lowest feasible power need not minimize energy:\par
+lower frequency increases execution time.}
+\end{beamercolorbox}
+\end{column}
+\end{columns}
+\vspace{.06cm}
+{\scriptsize Fixed input-token load, not requests/s. Buckets / TTFT SLOs differ from W1--W4. Compare settings \textbf{within} each row.}\par
+\finish{Different request characteristics favor different SLO-feasible GPU configurations.}
+\end{frame}
+
+\begin{frame}[t]{From GPU Energy to System-level Energy}
+\sub{Extending energy characterization to multi-tier KV cache serving}
+\scriptsize
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.49\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.09cm]{lilacbox}
+{\footnotesize\bfseries\color{Accent}DynamoLLM: GPU-level Accounting}\par
+{\scriptsize\textbf{Published Evidence} · Section III-C: GPU energy only.\par
+GPU / HBM: included, including GPU-side KV operations.\par
+Host CPU, host DRAM, SSD: not included.\par
+\textbf{Knobs:} GPU frequency · TP · instance count.}
+\end{beamercolorbox}
+\end{column}
+\begin{column}{.49\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.09cm]{mintbox}
+{\footnotesize\bfseries\color{Accent}Our Research: System-level Accounting}\par
+{\scriptsize\textbf{Proposed Experiment} · Whole-server measurement.\par
+GPU / HBM, CPU, DRAM, SSD, other: within boundary.\par
+Component attribution only where measurement supports it.\par
+\textbf{Knobs:} GPU placement · DRAM / SSD KV quotas.}
+\end{beamercolorbox}
+\end{column}
+\end{columns}
+\vspace{.16cm}
+{\footnotesize\bfseries\color{Accent}Illustrative Example --- Not Measured Data}\par
+{\scriptsize Same completed workload and SLO requirements for both configurations.}\par
+\vspace{.10cm}
+\begin{tikzpicture}[x=.009cm,y=1cm,every node/.style={font=\scriptsize}]
+\node[anchor=west] at (0,1.12) {A · GPU recomputation};
+\node[anchor=west] at (0,.17) {B · Tiered KV cache reuse};
+\fill[AccentBlue] (0,.55) rectangle (800,.95);
+\fill[Accent] (800,.55) rectangle (880,.95);
+\fill[ReasonPurple] (880,.55) rectangle (920,.95);
+\fill[Muted] (920,.55) rectangle (930,.95);
+\fill[SoftGray] (930,.55) rectangle (980,.95);
+\fill[AccentBlue] (0,-.4) rectangle (600,0);
+\fill[Accent] (600,-.4) rectangle (700,0);
+\fill[ReasonPurple] (700,-.4) rectangle (800,0);
+\fill[Muted] (800,-.4) rectangle (980,0);
+\fill[SoftGray] (980,-.4) rectangle (1030,0);
+\node[text=Paper] at (400,.75) {800}; \node[text=Paper] at (300,-.2) {600};
+\node[text=Paper] at (650,-.2) {100}; \node[text=Paper] at (750,-.2) {100}; \node[text=Paper] at (890,-.2) {180};
+\node[anchor=west,font=\footnotesize\bfseries] at (1050,.75) {980 J};
+\node[anchor=west,font=\footnotesize\bfseries] at (1050,-.2) {1,030 J};
+\node[anchor=west,align=left,text=Accent,font=\footnotesize\bfseries] at (1230,.65) {GPU: $-25\%$\\System: $+5.1\%$};
+\end{tikzpicture}\par
+\vspace{.08cm}
+{\scriptsize\textcolor{AccentBlue}{\rule{.23cm}{5pt}} GPU / HBM\quad\textcolor{Accent}{\rule{.23cm}{5pt}} CPU\quad\textcolor{ReasonPurple}{\rule{.23cm}{5pt}} Host DRAM\quad\textcolor{Muted}{\rule{.23cm}{5pt}} SSD\quad\textcolor{SoftGray}{\rule{.23cm}{5pt}} Other}\par
+{\scriptsize A components (J): 800 / 80 / 40 / 10 / 50.\quad B: 600 / 100 / 100 / 180 / 50.}\par
+\vspace{.12cm}
+{\footnotesize\bfseries Does minimizing GPU energy also minimize system energy when KV cache is stored across multiple memory tiers?}\par
+\vspace{.05cm}
+{\scriptsize This example shows a possible ranking reversal. The actual effect of tiered reuse must be measured.}
+\finish{Tiered KV caching requires energy accounting beyond the GPU.}
+\end{frame}
+
+\begin{frame}[t]{E1: System-level Workload Characterization}
+\sub{Extending DynamoLLM-style profiling beyond GPU energy}
+\scriptsize
+\setlength{\aboverulesep}{1pt}\setlength{\belowrulesep}{1pt}
+{\scriptsize\bfseries\color{Accent}Proposed Experiment}\enspace{\scriptsize How do workloads affect GPU and system energy under the same model and resources?}\par
+\vspace{.06cm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.49\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.07cm]{mintbox}
+{\footnotesize\bfseries\color{Accent}Controlled Workloads}\par
+{\scriptsize Proposed initial settings; not DynamoLLM's buckets.}\par
+{\scriptsize\renewcommand{\arraystretch}{1.1}\begin{tabular}{@{}lrr@{}}
+\toprule Workload & Input tokens & Output tokens\\\midrule
+W1 --- Short request & 256 & 128\\
+W2 --- Prefill-heavy & 8,192 & 128\\
+W3 --- Decode-heavy & 256 & 2,048\\
+W4 --- Long-context & 8,192 & 2,048\\\bottomrule
+\end{tabular}}\par\vspace{.06cm}
+{\scriptsize W1 vs.\ W2: input length; W1 vs.\ W3: output length.\par
+W4: combined long input and output.}\par
+\vspace{.05cm}
+{\scriptsize Same initial cache state; no artificial prefix sharing.\par
+Check actual token counts and runtime context limits.}
+\end{beamercolorbox}
+\end{column}
+\begin{column}{.49\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.07cm]{lilacbox}
+{\footnotesize\bfseries\color{Accent}Fixed Experimental Settings}\par
+{\scriptsize\renewcommand{\arraystretch}{1.03}\begin{tabular}{@{}ll@{}}
+\toprule Parameter & Proposed setting\\\midrule
+Model & Qwen2.5-7B-Instruct\\
+GPU & One reference A100\\
+Precision / TP & BF16 / TP1\\
+Frequency / power limit & Fixed configuration\\
+DRAM / SSD quotas; max batch & Fixed\\
+Offered request rate & Common sustainable rate\\
+Prefix reuse policy & Fixed; sharing disabled\\\bottomrule
+\end{tabular}}\par\vspace{.04cm}
+{\scriptsize Candidates depend on availability / compatibility.\par
+Calibrate a common rate; do not assume 2 req/s.}
+\end{beamercolorbox}
+\end{column}
+\end{columns}
+\vspace{.05cm}
+{\centering\scriptsize\bfseries Controlled Workloads $\rightarrow$ vLLM + Tiered KV Backend (LMCache candidate) $\rightarrow$ System-level Profiling\par}
+\vspace{.05cm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.325\textwidth}
+{\footnotesize\bfseries\color{Accent}Energy}\par
+{\scriptsize Average / peak system power\par GPU / system J; J/request; J/output token\par Component attribution where supported}
+\end{column}
+\begin{column}{.325\textwidth}
+{\footnotesize\bfseries\color{Accent}Resources}\par
+{\scriptsize KV capacity; memory / storage traffic\par Inter-tier data movement\par Cache hits and recomputation}
+\end{column}
+\begin{column}{.325\textwidth}
+{\footnotesize\bfseries\color{Accent}Performance}\par
+{\scriptsize TTFT / TPOT; TBT / ITL\par Completed throughput\par Joint SLO attainment}
+\end{column}
+\end{columns}
+\vspace{.05cm}
+{\scriptsize\textbf{DynamoLLM:} GPU configuration sweep + GPU energy.\quad\textbf{Our E1:} fixed resources + system energy.\par
+E1 establishes profiles; E4 later sweeps DRAM / SSD quotas. Repeat runs and report overload / incomplete requests.}
+\finish{Establish system-level workload profiles before exploring tiered KV cache configurations.}
+\end{frame}
+
+\begin{frame}[t]{E2: Model Heterogeneity}
+\sub{Different models serving the same workload}
+{\footnotesize\bfseries\color{Accent}Research question}\hspace{.12cm}{\footnotesize How do model characteristics affect resource utilization and energy consumption?}\par
+\vspace{.07cm}
+\begin{columns}[T]
+\begin{column}{.50\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.07cm]{lilacbox}
+{\footnotesize\bfseries\color{Accent}Experimental Controls}\par
+\vspace{.03cm}
+{\scriptsize\renewcommand{\arraystretch}{1.08}\begin{tabular}{@{}l l@{}}
+\toprule
+Parameter & Setting \\
+\midrule
+GPU configuration & Fixed \\
+Workload & Fixed per comparison \\
+Request arrival rate & Fixed \\
+Maximum batch size & Fixed \\
+DRAM / SSD cache capacity & Fixed \\
+Precision and serving settings & Controlled where applicable \\
+\rowcolor{SoftMint} Model & Variable \\
+\bottomrule
+\end{tabular}}
+\end{beamercolorbox}
+\end{column}
+\begin{column}{.48\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.06cm]{mintbox}
+{\footnotesize\bfseries\color{Accent}Model Size}\par
+{\scriptsize Weight capacity and computation demand}
+\end{beamercolorbox}
+\vspace{.05cm}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.06cm]{lilacbox}
+{\footnotesize\bfseries\color{Accent}Attention Architecture}\par
+{\scriptsize MHA / GQA / MQA and KV cache size}
+\end{beamercolorbox}
+\vspace{.05cm}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.06cm]{mintbox}
+{\footnotesize\bfseries\color{Accent}Model Architecture}\par
+{\scriptsize Dense / MoE and active computation}
+\end{beamercolorbox}
+\end{column}
+\end{columns}
+\vspace{.07cm}
+\begin{beamercolorbox}[wd=\textwidth,rounded=true,sep=.07cm]{mintbox}
+{\scriptsize\bfseries Model A + W1--W4}\hspace{.35cm}{\scriptsize\bfseries Model B + W1--W4}\hfill{\scriptsize same reference hardware}\par
+\vspace{.04cm}
+{\centering\color{Accent}$\downarrow$\quad$\downarrow$\par}
+\vspace{.02cm}
+{\footnotesize\bfseries\color{Accent}Model-dependent Resource and Energy Profiles}\par
+\vspace{.03cm}
+{\scriptsize Placeholders only. A difference across models that also differ in several traits does not isolate one architectural factor.\par}
+\end{beamercolorbox}
+\finish{Separate model-dependent resource demands from workload-dependent effects.}
+\end{frame}
+
+\begin{frame}[t]{E2: Illustrative Model Comparison}
+\sub{Model--workload interactions in system energy and memory demand}
+\illustrative
+{\centering\scriptsize\textcolor{AccentBlue}{\rule{.32cm}{2.2pt}}\ Model A\quad\textcolor{Accent}{\rule{.32cm}{2.2pt}}\ Model B\par}
+\vspace{.02cm}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[pair,ybar,bar width=6pt,symbolic x coords={W1,W2,W3,W4},xtick=data,ymin=0,ymax=360,ylabel={Energy (J/request)},title={System Energy per Request},enlarge x limits=0.16,nodes near coords,every node near coord/.append style={font=\scriptsize,color=Ink,/pgf/number format/fixed}]
+\addplot[fill=AccentBlue,draw=AccentBlue] coordinates {(W1,90) (W2,175) (W3,125) (W4,160)};
+\addplot[fill=Accent,draw=Accent] coordinates {(W1,125) (W2,235) (W3,210) (W4,280)};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[pair,ybar,bar width=6pt,symbolic x coords={W1,W2,W3,W4},xtick=data,ymin=0,ymax=64,ylabel={Peak KV cache (GB)},title={Peak KV Cache Usage},enlarge x limits=0.16,nodes near coords,every node near coord/.append style={font=\scriptsize,color=Ink,/pgf/number format/fixed}]
+\addplot[fill=AccentBlue,draw=AccentBlue] coordinates {(W1,4) (W2,20) (W3,12) (W4,28)};
+\addplot[fill=Accent,draw=Accent] coordinates {(W1,9) (W2,28) (W3,24) (W4,48)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\vspace{-.18cm}
+{\centering\wlegend\par}
+\vspace{.03cm}
+{\scriptsize These examples do not imply that a larger model always uses more energy. Compare models on the same offered workload, and report actual throughput, generated tokens, and SLO attainment.\par}
+\vspace{.04cm}
+\begin{beamercolorbox}[wd=\textwidth,rounded=true,sep=.06cm]{mintbox}
+{\footnotesize\bfseries\color{Accent}Observation to Validate}\hspace{.14cm}{\scriptsize The same workload may produce different resource and energy demands across models.}
+\end{beamercolorbox}
+\finish{A workload profile must account for both model and request characteristics.}
+\end{frame}
+
+\begin{frame}[t]{E3: Request Rate Sensitivity}
+\sub{Characterizing system behavior from low load to overload}
+{\footnotesize\bfseries\color{Accent}Research question}\hspace{.12cm}{\footnotesize How do power, energy efficiency, and SLO feasibility change with workload intensity?}\par
+\vspace{.07cm}
+\begin{columns}[T]
+\begin{column}{.46\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.07cm]{lilacbox}
+{\footnotesize\bfseries\color{Accent}Experimental Controls}\par
+\vspace{.03cm}
+{\scriptsize\renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}l l@{}}
+\toprule
+Parameter & Setting \\
+\midrule
+GPU configuration & Fixed \\
+Model & Fixed per sweep \\
+Workload & Fixed per sweep \\
+Maximum batch size & Fixed \\
+DRAM / SSD cache capacity & Fixed \\
+\rowcolor{SoftMint} Request arrival rate & Variable \\
+\bottomrule
+\end{tabular}}
+\end{beamercolorbox}
+\end{column}
+\begin{column}{.52\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.07cm]{mintbox}
+{\footnotesize\bfseries\color{Accent}Load Sweep}\par
+\vspace{.05cm}
+{\centering\footnotesize\bfseries 0.5 $\rightarrow$ 1 $\rightarrow$ 2 $\rightarrow$ 4 $\rightarrow$ 8 req/s\par}
+\vspace{.03cm}
+{\scriptsize Proposed request rates. Calibrate the range to the actual serving capacity.\par}
+\vspace{.05cm}
+{\scriptsize\bfseries Low load}\enspace idle and background power may dominate.\par
+{\scriptsize\bfseries Medium / high load}\enspace batching may improve energy efficiency.\par
+{\scriptsize\bfseries Overload}\enspace queueing and SLO violations may increase.\par
+\vspace{.03cm}
+{\scriptsize These regions have no fixed universal request-rate boundaries.\par}
+\end{beamercolorbox}
+\end{column}
+\end{columns}
+\vspace{.07cm}
+{\scriptsize\renewcommand{\arraystretch}{1.15}\begin{tabular}{@{}p{.30\textwidth} p{.32\textwidth} p{.32\textwidth}@{}}
+\toprule
+ & ML.ENERGY-style profiling & Request-rate profiling \\
+\midrule
+Supply & Backlogged / saturated & Controlled offered rates \\
+Sweep & Batch-size configuration & Request-rate sweep \\
+Result & Steady-state efficiency & Load-dependent energy and SLO feasibility \\
+\bottomrule
+\end{tabular}}\par
+\vspace{.04cm}
+{\scriptsize The two approaches are complementary. The request-rate sweep matters for dynamic resource allocation.\par}
+\finish{Characterize energy efficiency across workload intensities, not only under saturated serving.}
+\end{frame}
+
+\begin{frame}[t]{E3: Power and Energy under Different Loads}
+\sub{System power and energy efficiency are different objectives}
+\illustrative
+{\centering\eloadlegend\par}
+\vspace{.04cm}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[pair,symbolic x coords={0.5,1,2,4,8},xtick=data,enlarge x limits=0.08,ymin=0,ymax=520,ylabel={Average system power (W)},xlabel={Tested offered rate (req/s)},title={Average System Power}]
+\addplot[color=AccentBlue,mark=*,mark size=1.3pt] coordinates {(0.5,160) (1,180) (2,220) (4,280) (8,380)};
+\addplot[color=Accent,mark=*,mark size=1.3pt] coordinates {(0.5,180) (1,205) (2,270) (4,350) (8,440)};
+\addplot[color=ReasonPurple,mark=*,mark size=1.3pt] coordinates {(0.5,220) (1,260) (2,340) (4,420) (8,450)};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[pair,symbolic x coords={0.5,1,2,4,8},xtick=data,enlarge x limits=0.08,ymin=0,ymax=520,ylabel={Energy (J/completed request)},xlabel={Tested offered rate (req/s)},title={System Energy per Request}]
+\addplot[color=AccentBlue,mark=*,mark size=1.3pt] coordinates {(0.5,320) (1,180) (2,110) (4,70) (8,47.5)};
+\addplot[color=Accent,mark=*,mark size=1.3pt] coordinates {(0.5,360) (1,205) (2,135) (4,87.5) (8,88)};
+\addplot[color=ReasonPurple,mark=*,mark size=1.3pt] coordinates {(0.5,440) (1,260) (2,170) (4,120) (8,128.6)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\vspace{-.08cm}
+{\scriptsize Higher system power does not necessarily imply higher energy per request. Batching may amortize background energy across more requests. Overload may limit throughput and reduce service quality.\par}
+\vspace{.03cm}
+{\scriptsize A lower joule-per-completed-request value is not an acceptable outcome when offered requests are dropped, delayed, or fail the SLO.\par}
+\finish{Evaluate power, energy efficiency, and completed workload together.}
+\end{frame}
+
+\begin{frame}[t]{E3: SLO-feasible Serving Capacity}
+\sub{Identifying sustainable load under service-level constraints}
+\illustrative
+{\centering\eloadlegend\par}
+\vspace{.02cm}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[pair,height=1.52cm,symbolic x coords={0.5,1,2,4,8},xtick=data,enlarge x limits=0.08,ymin=30,ymax=112,ylabel={Joint SLO (\%)},xlabel={Tested offered rate (req/s)},title={Joint SLO Attainment}]
+\addplot[color=AccentBlue,mark=*,mark size=1.3pt] coordinates {(0.5,100) (1,100) (2,100) (4,99.9) (8,99.2)};
+\addplot[color=Accent,mark=*,mark size=1.3pt] coordinates {(0.5,100) (1,100) (2,99.9) (4,99.2) (8,60)};
+\addplot[color=ReasonPurple,mark=*,mark size=1.3pt] coordinates {(0.5,100) (1,99.9) (2,99.2) (4,85) (8,40)};
+\addplot[dashed,color=Accent,forget plot] coordinates {(0.5,99) (8,99)};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[pair,height=1.52cm,symbolic x coords={0.5,1,2,4,8},xtick=data,enlarge x limits=0.08,ymin=0,ymax=9.2,ylabel={Completed req/s},xlabel={Tested offered rate (req/s)},title={Completed Request Throughput}]
+\addplot[color=AccentBlue,mark=*,mark size=1.3pt] coordinates {(0.5,0.5) (1,1) (2,2) (4,4) (8,8)};
+\addplot[color=Accent,mark=*,mark size=1.3pt] coordinates {(0.5,0.5) (1,1) (2,2) (4,4) (8,5)};
+\addplot[color=ReasonPurple,mark=*,mark size=1.3pt] coordinates {(0.5,0.5) (1,1) (2,2) (4,3.5) (8,3.5)};
+\addplot[dashed,color=Muted,forget plot] coordinates {(0.5,0.5) (8,8)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\vspace{-.16cm}
+{\scriptsize Dashed teal line: proposed SLO target = 99\%. Dashed gray line: completed throughput = offered rate. Joint TTFT and TPOT; the denominator is every offered request. Rejected, timed-out, or unfinished requests are not successes.\par}
+\vspace{.03cm}
+{\centering\scriptsize\renewcommand{\arraystretch}{1.05}\begin{tabular}{@{}l r@{}}
+\toprule
+Workload & Highest tested SLO-feasible RPS \\
+\midrule
+Chat & 8 \\
+Coding & 4 \\
+Reasoning & 2 \\
+\bottomrule
+\end{tabular}\par}
+\vspace{.02cm}
+{\centering\scriptsize\color{Muted}Illustrative results, not measured serving capacity.\par}
+\finish{Identify the highest tested workload intensity that satisfies service-level requirements.}
+\end{frame}
+
+\begin{frame}[t]{E4: KV Cache Configuration Sensitivity}
+\sub{Evaluating DRAM and SSD capacity under controlled cache reuse}
+{\footnotesize\bfseries\color{Accent}Research question}\hspace{.12cm}{\footnotesize Do different workloads favor different energy-efficient DRAM / SSD cache configurations under SLO constraints?}\par
+\vspace{.01cm}
+\begin{columns}[T]
+\begin{column}{.42\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.05cm]{mintbox}
+{\footnotesize\bfseries\color{Accent}Cache-aware Workloads}\par
+\vspace{.04cm}
+{\scriptsize\bfseries Controlled workloads}\par
+{\scriptsize vLLM Prefix Repetition\par}
+{\scriptsize LMCache Long Doc QA\par}
+\vspace{.04cm}
+{\scriptsize\bfseries Production-derived workloads}\par
+{\scriptsize Mooncake Conversation\par}
+{\scriptsize Mooncake Tool \& Agent\par}
+\vspace{.05cm}
+{\scriptsize Include a no-reuse or GPU-only baseline.\par}
+\end{beamercolorbox}
+\end{column}
+\begin{column}{.56\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.06cm]{lilacbox}
+{\footnotesize\bfseries\color{Accent}Proposed Configuration Sweep}\par
+\vspace{.03cm}
+{\scriptsize\setlength{\aboverulesep}{0.5pt}\setlength{\belowrulesep}{0.5pt}\renewcommand{\arraystretch}{0.92}\begin{tabular}{@{}l r r@{}}
+\toprule
+Config. & DRAM cache & SSD cache \\
+\midrule
+C0 & 0 GB & 0 TB \\
+C1 & 64 GB & 0 TB \\
+C2 & 64 GB & 1 TB \\
+C3 & 128 GB & 1 TB \\
+C4 & 256 GB & 1 TB \\
+C5 & 128 GB & 2 TB \\
+C6 & 256 GB & 2 TB \\
+\bottomrule
+\end{tabular}}\par
+\vspace{.03cm}
+{\scriptsize C0 keeps HBM KV caching. These are candidate logical quotas; a smaller quota does not power a device off.\par}
+\end{beamercolorbox}
+\end{column}
+\end{columns}
+\vspace{.03cm}
+\begin{beamercolorbox}[wd=\textwidth,rounded=true,sep=.045cm]{mintbox}
+{\scriptsize\bfseries Fixed in each comparison:}\enspace model and GPU, trace and arrivals, cache policy, SLO thresholds, measurement window, and initial cache state. Quotas depend on hardware and backend support.\par
+\vspace{.03cm}
+{\scriptsize\bfseries Paired comparisons:}\enspace C2 vs.\ C3 vs.\ C4 vary DRAM with SSD fixed.\enspace C3 vs.\ C5 and C4 vs.\ C6 vary SSD with DRAM fixed.\par
+\end{beamercolorbox}
+\finish{Evaluate tiered KV cache configurations using identical workload and service requirements.}
+\end{frame}
+
+\begin{frame}[t]{E4: SLO-constrained Energy Optimization}
+\sub{Identifying workload-dependent energy-efficient cache configurations}
+\illustrative
+{\centering\footnotesize\bfseries System energy per completed request (J)\par}
+\vspace{.04cm}
+{\centering\footnotesize\renewcommand{\arraystretch}{1.55}\setlength{\tabcolsep}{6.2pt}\begin{tabular}{@{}l c c c c c c c@{}}
+\toprule
+Workload & C0 & C1 & C2 & C3 & C4 & C5 & C6 \\
+\midrule
+Chat & \hok{100} & \hok{85} & \hok{78} & \hmin{65} & \hok{68} & \hok{72} & \hok{75} \\
+Document QA & \hbad & \hbad & \hok{145} & \hok{130} & \hmin{105} & \hok{125} & \hok{110} \\
+Mooncake Conversation & \hbad & \hbad & \hok{190} & \hok{160} & \hok{145} & \hmin{125} & \hok{130} \\
+Mooncake Tool \& Agent & \hbad & \hbad & \hbad & \hok{230} & \hok{210} & \hok{195} & \hmin{175} \\
+\bottomrule
+\end{tabular}\par}
+\vspace{.05cm}
+{\centering\scriptsize\colorbox{Accent}{\textcolor{Paper}{\textbf{min}}}\enspace minimum feasible energy in the row\quad\colorbox{HeatOther}{n}\enspace other feasible configuration\quad\colorbox{SoftGray}{\textcolor{Muted}{$\times$}}\enspace SLO-infeasible\par}
+\vspace{.05cm}
+{\scriptsize In this illustration every numeric cell meets the proposed SLO and power constraints. Real experiments should retain energy and latency from infeasible configurations as well. An interior optimum is not guaranteed, and the largest cache could be best. If device power states stay unchanged, a larger logical quota may not add background power.\par}
+\vspace{.04cm}
+\begin{beamercolorbox}[wd=\textwidth,rounded=true,sep=.06cm]{mintbox}
+{\footnotesize\bfseries\color{Accent}Do different workloads actually require different energy-optimal cache configurations?}\par
+\vspace{.02cm}
+{\scriptsize If they do, that observation would motivate workload-aware resource allocation. This example does not confirm the hypothesis.\par}
+\end{beamercolorbox}
+\finish{Identify minimum-energy configurations within the SLO-feasible design space.}
+\end{frame}
+
+\begin{frame}[t]{Initial Experiment Matrix and Evaluation Metrics}
+\sub{A manageable starting point for systematic characterization}
+\begin{columns}[T]
+\begin{column}{.46\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.07cm]{mintbox}
+{\footnotesize\bfseries\color{Accent}Initial Experiment Matrix}\par
+\vspace{.03cm}
+{\scriptsize\renewcommand{\arraystretch}{1.08}\begin{tabular}{@{}l l@{}}
+\toprule
+Dimension & Proposed setting \\
+\midrule
+Models & 2 \\
+Controlled workloads & 4 \\
+Request rates & 3 \\
+Repeated runs & 3 \\
+Hardware configuration & 1 fixed reference \\
+\bottomrule
+\end{tabular}}\par
+\vspace{.03cm}
+{\centering\large $2\times 4\times 3\times 3=72$ runs\par}
+\vspace{.01cm}
+{\centering\scriptsize\bfseries Initial E1--E3 profiling campaign\par}
+\vspace{.02cm}
+{\scriptsize Three initial rates, plus points near the SLO boundary. Application workloads and E4 are outside these 72 runs; start E4 on representative pairs.\par}
+\end{beamercolorbox}
+\end{column}
+\begin{column}{.52\textwidth}
+{\setlength{\fboxsep}{3.2pt}\renewcommand{\arraystretch}{1.15}\begin{tabular}{@{}p{.47\linewidth}@{\hspace{.04\linewidth}}p{.47\linewidth}@{}}
+\colorbox{SoftLilac}{\parbox[t][1.42cm][t]{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright\scriptsize\bfseries\color{Accent}Power and Energy\par\vspace{.04cm}{\mdseries\color{Ink}Average and peak power, total energy, J/request, and J/output token}}} &
+\colorbox{SoftMint}{\parbox[t][1.42cm][t]{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright\scriptsize\bfseries\color{Accent}Resource Utilization\par\vspace{.04cm}{\mdseries\color{Ink}Peak KV cache, bandwidth, hits, and tier movement}}} \\[4pt]
+\colorbox{SoftMint}{\parbox[t][1.42cm][t]{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright\scriptsize\bfseries\color{Accent}Service Performance\par\vspace{.04cm}{\mdseries\color{Ink}P90 / P99 TTFT and TPOT, throughput, goodput, and joint SLO}}} &
+\colorbox{SoftLilac}{\parbox[t][1.42cm][t]{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright\scriptsize\bfseries\color{Accent}Future Carbon Analysis\par\vspace{.04cm}{\mdseries\color{Ink}Operational carbon and allocated embodied carbon}}}
+\end{tabular}}
+\end{column}
+\end{columns}
+\vspace{.01cm}
+\begin{beamercolorbox}[wd=\textwidth,rounded=true,sep=.04cm]{lilacbox}
+{\scriptsize\bfseries\color{Accent}Initial Output}\enspace profiles $\rightarrow$ configuration sweeps $\rightarrow$ future concurrent serving $\rightarrow$ future dynamic allocation (subsequent work).\par
+\end{beamercolorbox}
+\finish{Build a reusable profiling dataset before expanding the experimental design space.}
+\end{frame}

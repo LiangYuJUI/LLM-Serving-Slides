@@ -1,6 +1,6 @@
 {
   "2026-12-08-Motivation": {
-    "main_slides": 6,
+    "main_slides": 20,
     "backup_slides": 0,
     "cover_title": "Research Motivations for Carbon-Aware Multi-Model LLM Serving",
     "source_filename": "2026-12-08-Motivation.tex",
@@ -13,9 +13,25 @@
       "Research Motivations",
       "Workload Characterization for Multi-LLM Serving",
       "Controlled and Application-Level Workloads",
-      "Production Traces for Dynamic and Cache-Aware Serving"
+      "Production Traces for Dynamic and Cache-Aware Serving",
+      "Initial Experimental Roadmap",
+      "Measurement Setup and Idle Power Baseline",
+      "DynamoLLM: Workload-aware Energy Optimization",
+      "DynamoLLM: Heterogeneous Energy–Performance Profiles",
+      "From GPU Energy to System-level Energy",
+      "E1: System-level Workload Characterization",
+      "E2: Model Heterogeneity",
+      "E2: Illustrative Model Comparison",
+      "E3: Request Rate Sensitivity",
+      "E3: Power and Energy under Different Loads",
+      "E3: SLO-feasible Serving Capacity",
+      "E4: KV Cache Configuration Sensitivity",
+      "E4: SLO-constrained Energy Optimization",
+      "Initial Experiment Matrix and Evaluation Metrics"
     ],
-    "figures": [],
+    "figures": [
+      "figures/dynamollm-table-i-energy-request-length.pdf"
+    ],
     "required_text": [
       "RESEARCH DISCUSSION",
       "Digital Twin-Driven Multi-Tier Resource Management",
@@ -36,7 +52,17 @@
       "Proposed initial profiling settings.",
       "Combine controlled experiments with realistic application workloads.",
       "Published trace statistics",
-      "Replay dynamic workloads while preserving realistic request and cache reuse patterns."
+      "Replay dynamic workloads while preserving realistic request and cache reuse patterns.",
+      "Not Measured Data",
+      "Profiling Dataset",
+      "72 runs",
+      "proposed SLO target = 99%",
+      "Does reducing logical cache capacity actually reduce background power?",
+      "Published Evidence",
+      "Proposed Experiment",
+      "11.89",
+      "1,030 J",
+      "Qwen2.5-7B-Instruct"
     ]
   }
 }

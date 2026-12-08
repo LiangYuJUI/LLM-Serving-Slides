@@ -9,7 +9,7 @@ report = json.loads((root / "output/qa/validation.json").read_text())
 key = "2026-12-08-Motivation"
 cfg = manifest[key]
 data = report[key]
-assert data["pages"] == cfg["main_slides"] == 6
+assert data["pages"] == cfg["main_slides"] == 20
 assert data["backup_slides"] == cfg["backup_slides"] == 0
 assert data["local_zip_text_pixel_match"]
 assert data["local_warning_count"] == data["zip_warning_count"] == 0
@@ -26,6 +26,7 @@ for index, page in enumerate(data["page_text"]):
         assert "This Week's Focus" not in page, index
 for path in [
     "2026-12-08-Motivation.tex",
+    "experiment-frames.tex",
     "2026-12-08-Motivation-SPEC.md",
     "2026-12-08-Motivation-Evidence.md",
     "README.md",
@@ -40,6 +41,22 @@ for path in [
     "output/qa/pages/motivation-04.png",
     "output/qa/pages/motivation-05.png",
     "output/qa/pages/motivation-06.png",
+    "output/qa/pages/motivation-07.png",
+    "output/qa/pages/motivation-08.png",
+    "output/qa/pages/motivation-09.png",
+    "output/qa/pages/motivation-10.png",
+    "output/qa/pages/motivation-11.png",
+    "output/qa/pages/motivation-12.png",
+    "output/qa/pages/motivation-13.png",
+    "output/qa/pages/motivation-14.png",
+    "output/qa/pages/motivation-15.png",
+    "output/qa/pages/motivation-16.png",
+    "output/qa/pages/motivation-17.png",
+    "output/qa/pages/motivation-18.png",
+    "output/qa/pages/motivation-19.png",
+    "output/qa/pages/motivation-20.png",
+    "figures/dynamollm-table-i-energy-request-length.pdf",
 ]:
     assert (root / path).is_file(), path
-print("PASS: 6-page motivation deck, evidence, ZIP, and renders are present.")
+assert "\n".join(data["page_text"]).count("Not Measured Data") == 5
+print("PASS: 20-page motivation deck, evidence, ZIP, and renders are present.")
