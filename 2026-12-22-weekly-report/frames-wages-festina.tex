@@ -1,7 +1,8 @@
 \begin{frame}[t]{WAGES: SM Allocation and Latency}
+\wllabel{Accent}{Synthetic Workload · SM Allocation Variation}
 \sub{NVIDIA H100 · SM share 20\% to 100\% · Qwen2.5-7B, Mistral-NeMo-12B, Gemma3-27B}
 \vspace{.02cm}
-{\centering\includegraphics[height=5.05cm,keepaspectratio]{figures/wages-fig01.png}\par}
+{\centering\includegraphics[height=4.75cm,keepaspectratio]{figures/wages-fig01.png}\par}
 \vspace{.02cm}
 \published{WAGES Figure 1. Prefill TTFT and decode TBT at 1{,}024, 4{,}096, and 8{,}192 tokens. Red marks are the SLO lines.}
 \observe{At a fixed input length the three models follow different latency curves. Longer inputs lift those curves, most visibly for Gemma3-27B.}
@@ -48,15 +49,17 @@
 \end{frame}
 
 \begin{frame}[t]{WAGES: Frequency and Input Length}
+\wllabel{Accent}{Synthetic Workload · Input Length / Frequency Variation}
 \sub{NVIDIA H100 · Gemma3-27B · input lengths 1{,}024, 4{,}096, and 8{,}192 tokens}
 \vspace{.02cm}
-{\centering\includegraphics[height=4.98cm,keepaspectratio]{figures/wages-fig02.png}\par}
+{\centering\includegraphics[height=4.68cm,keepaspectratio]{figures/wages-fig02.png}\par}
 \vspace{.02cm}
 \published{WAGES Figure 2. Measured prefill and decode energy versus GPU clock. Circles are the paper's sweet spots.}
 \observe{Within each phase, the circled sweet spots for these three lengths lie close together. Prefill and decode circles sit in different parts of the clock range. Gemma3-27B on one H100.}
 \end{frame}
 
 \begin{frame}[t]{Festina: Energy Sweet Spots}
+\wllabel{Accent}{Synthetic Workload · Model / Phase / Frequency Variation}
 \sub{Qwen2.5-7B, Llama2-13B, Mistral3.1-24B · prefill and decode · two workload intensities}
 \pinbottom
 \begin{columns}[b,onlytextwidth]
@@ -109,25 +112,29 @@
 \end{frame}
 
 \begin{frame}[t]{WAGES: Workload Design}
+\wllabel{AccentBlue}{Production Trace-driven Workload · Azure-Chat\hfill{\normalfont\href{https://github.com/Azure/AzurePublicDataset}{\underline{Dataset: Azure Public Dataset}}}}
 \sub{Azure-Chat production trace · request-count scaling keeps the original arrival pattern}
 \begin{columns}[T,onlytextwidth]
-\begin{column}{.46\textwidth}
+\begin{column}{.56\textwidth}
 \infocard{mintbox}{Trace and scale}{The dataset is Azure-Chat. The scale factor multiplies the number of requests and keeps the original temporal pattern. It does not, by itself, rewrite the input or output length distribution.}
-\vspace{.10cm}
+\end{column}
+\begin{column}{.42\textwidth}
 {\scriptsize\bfseries\color{Accent}Traffic scale factors\par}
-\vspace{.06cm}
+\vspace{.10cm}
 {\centering\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize\bfseries]
-  \foreach \i/\lab in {0/1$\times$, 1.55/4$\times$, 3.10/8$\times$, 4.65/16$\times$}{
-    \node[fill=SoftMint, rounded corners=2pt, minimum width=1.35cm, minimum height=.72cm, text=Accent] at (\i,0) {\lab};
+  \foreach \i/\lab in {0/1$\times$, 1.48/4$\times$, 2.96/8$\times$, 4.44/16$\times$}{
+    \node[fill=SoftMint, rounded corners=2pt, minimum width=1.28cm, minimum height=.66cm, text=Accent] at (\i,0) {\lab};
   }
 \end{tikzpicture}\par}
-\vspace{.08cm}
-{\scriptsize\color{Muted}Scale and the W1--W4 mix are separate experimental dimensions.\par}
 \end{column}
-\begin{column}{.52\textwidth}
+\end{columns}
+\vspace{.16cm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.56\textwidth}
 \infocard{lilacbox}{Model-size composition}{Counts of models in each size band. W1 to W4 raises the share of larger models. Row totals are 9, 10, 9, and 11.}
-\vspace{.06cm}
-{\centering\footnotesize\renewcommand{\arraystretch}{1.22}\setlength{\tabcolsep}{5pt}%
+\end{column}
+\begin{column}{.42\textwidth}
+{\centering\footnotesize\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{4.5pt}%
 \begin{tabular}{@{}lccc@{}}
 \toprule
 \textbf{Workload} & \textbf{4--8B} & \textbf{8--21B} & \textbf{21--41B}\\
@@ -140,16 +147,26 @@ W4 & 4 & 4 & 3\\
 \end{tabular}\par}
 \end{column}
 \end{columns}
-\vspace{.10cm}
-\observe{A 16$\times$ trace is a heavier copy of the same arrival shape and the same length distribution. Changing W1 to W4 changes which models are served. Those two knobs answer different questions.}
+\pinbottom
+\begin{beamercolorbox}[wd=\textwidth,rounded=true,sep=.11cm]{mintbox}
+{\scriptsize\bfseries\color{Accent}Two Independent Workload Dimensions\par}
+\vspace{.03cm}
+{\scriptsize\setlength{\baselineskip}{10.2pt}\color{Ink}\textbf{W1--W4 (Model Composition):} Vary the number and sizes of concurrently served LLMs.\par}
+\vspace{.02cm}
+{\scriptsize\setlength{\baselineskip}{10.2pt}\color{Ink}\textbf{Traffic Scale (1$\times$--16$\times$):} Increase the number of requests within the same trace duration while preserving the original traffic pattern.\par}
+\end{beamercolorbox}
 \end{frame}
 
 \begin{frame}[t]{Festina: Workload Design}
+\wllabel{ReasonPurple}{Application-derived Synthetic Workload · ShareGPT + Poisson Arrivals\hfill{\normalfont\color{AccentBlue}\href{https://huggingface.co/datasets/anon8231489123/ShareGPT_Vicuna_unfiltered}{\underline{Dataset: ShareGPT}}}}
 \sub{ShareGPT samples · scaled Poisson arrivals · 3B--14B models}
 \begin{columns}[T,onlytextwidth]
-\begin{column}{.48\textwidth}
-\infocard{lilacbox}{Arrivals and model count}{Requests are sampled from ShareGPT. Arrivals follow a scaled Poisson process, so the request times stay stochastic. LLM count and average RPS are set separately.}
-\vspace{.08cm}
+\begin{column}{.52\textwidth}
+\infocard{lilacbox}{Arrivals and model count}{Requests are sampled from ShareGPT. Arrivals follow a scaled Poisson process, so the request times stay stochastic. LLM count and average RPS (Requests per second) are set separately.}
+\vspace{.06cm}
+{\scriptsize\color{Muted}Model sizes span 3B to 14B parameters.\par}
+\end{column}
+\begin{column}{.46\textwidth}
 {\centering\scriptsize\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{4pt}%
 \begin{tabular}{@{}lc@{}}
 \toprule
@@ -160,14 +177,16 @@ W4 & 4 & 4 & 3\\
 32 & 0.5, 1, 1.5, 2, 2.5\\
 \bottomrule
 \end{tabular}\par}
-\vspace{.05cm}
-{\scriptsize\color{Muted}Model sizes span 3B to 14B parameters.\par}
 \end{column}
-\begin{column}{.50\textwidth}
+\end{columns}
+\vspace{.28cm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.52\textwidth}
 \infocard{mintbox}{Token-length scaling}{The multiplier applies to sampled token lengths. It does not replace the sample with one fixed length. Input scaling and output scaling are separate edits.}
-\vspace{.08cm}
+\end{column}
+\begin{column}{.46\textwidth}
 {\centering\scriptsize\renewcommand{\arraystretch}{1.22}\setlength{\tabcolsep}{3.5pt}%
-\begin{tabular}{@{}lccp{2.15cm}@{}}
+\begin{tabular}{@{}lccp{1.95cm}@{}}
 \toprule
 \textbf{Workload} & \textbf{Input} & \textbf{Output} & \textbf{Role}\\
 \midrule
@@ -178,58 +197,42 @@ ShareGPT-ox2 & 1$\times$ & 2$\times$ & decode-heavy\\
 \end{tabular}\par}
 \end{column}
 \end{columns}
-\vspace{.08cm}
-\observe{RPS changes how often requests arrive. The ix2 and ox2 variants change the requests themselves, by stretching sampled inputs or sampled outputs. Either knob can move without the other.}
 \end{frame}
 
+\newcommand{\wltag}[3]{%
+  \begingroup\setlength{\fboxsep}{1.6pt}%
+  \colorbox{#1}{\scriptsize\bfseries\color{#2}#3}%
+  \endgroup}
+\newcommand{\tagds}{\wltag{SoftMint}{Accent}{Dataset}}
+\newcommand{\tagau}{\wltag{HeatOther}{AccentBlue}{Author-defined}}
+\newcommand{\tagun}{\wltag{SoftGray}{Muted}{Unspecified}}
+
 \begin{frame}[t]{Workload Design Comparison}
-\sub{WAGES trace scaling and model mix · Festina Poisson arrivals and length scaling}
-\vspace{.04cm}
-{\scriptsize\renewcommand{\arraystretch}{1.55}\setlength{\tabcolsep}{4.2pt}%
-\begin{tabular}{@{}>{\raggedright\arraybackslash\bfseries}p{2.45cm}>{\raggedright\arraybackslash}p{5.85cm}>{\raggedright\arraybackslash}p{5.85cm}@{}}
+\sub{Dataset-provided characteristics vs.\ author-defined experimental configurations}
+\vspace{.02cm}
+{\noindent\scriptsize\color{Muted}%
+\tagds\hspace{.3em}Provided by the original dataset\hspace{.65em}%
+\tagau\hspace{.3em}Added or configured by researchers\hspace{.65em}%
+\tagun\hspace{.3em}Not sufficiently documented\par}
+\vspace{.12cm}
+{\scriptsize\renewcommand{\arraystretch}{1.52}\setlength{\tabcolsep}{4.2pt}%
+\begin{tabular}{@{}>{\raggedright\arraybackslash\bfseries}p{2.80cm}>{\raggedright\arraybackslash}p{5.75cm}>{\raggedright\arraybackslash}p{5.75cm}@{}}
 \toprule
-{\normalfont\bfseries Dimension} & {\normalfont\bfseries WAGES} & {\normalfont\bfseries Festina}\\
+{\normalfont\bfseries Dimension} & {\normalfont\bfseries WAGES — Azure-Chat} & {\normalfont\bfseries Festina — ShareGPT}\\
 \midrule
-Request arrivals & Azure-Chat timestamps. Scaling keeps the original arrival pattern. & Scaled Poisson process. Arrival times stay stochastic.\\
-Model diversity & W1--W4 mixes of 4--8B, 8--21B, and 21--41B models. & 16, 24, or 32 LLMs, each between 3B and 14B.\\
-Load intensity & Trace scale factors 1$\times$, 4$\times$, 8$\times$, and 16$\times$. & Average RPS, chosen separately from the LLM count.\\
-Token lengths & Original trace distribution. The scale factor leaves that distribution in place. & Sampled ShareGPT lengths, or input $\times$2, or output $\times$2.\\
-Workload realism & Production trace-driven requests and arrival times. & ShareGPT samples with synthetic arrival times.\\
-Controlled knobs & Model mix and trace scale move independently. & LLM count, RPS, and length scaling move independently.\\
+Request Arrivals & \tagds\enspace Real arrival timestamps & \tagau\enspace Scaled Poisson process\\
+Request Characteristics & \tagds\enspace Input / output token lengths & \tagds\enspace Real conversation samples; token lengths derived from samples\\
+Model Composition & \tagau\enspace W1--W4 model-size mixes & \tagau\enspace 16 / 24 / 32 LLMs, 3B--14B\\
+Load Scaling & \tagau\enspace 1$\times$ / 4$\times$ / 8$\times$ / 16$\times$ request counts & \tagau\enspace Average RPS\\
+Token Length Scaling & Original trace lengths (no extra scaling described) & \tagau\enspace ShareGPT-ix2 / ShareGPT-ox2\\
+Request-to-Model Mapping & \tagun\enspace Exact assignment not documented & \tagun\enspace Exact assignment not documented\\
 \bottomrule
 \end{tabular}\par}
 \pinbottom
-{\scriptsize\setlength{\baselineskip}{10.2pt}\color{Muted}The next two slides are Festina's published plots of the 16/24/32 $\times$ RPS grid and of the ix2 / ox2 length variants. The bars and curves there are system results on those workloads.\par}
-\end{frame}
-
-\begin{frame}[t]{Festina: LLM Count and Request Rate}
-\sub{16, 24, and 32 LLMs at the average RPS values from the workload table}
-\vspace{.04cm}
-{\centering\includegraphics[width=\textwidth,height=4.55cm,keepaspectratio]{figures/festina-fig10.png}\par}
-\vspace{.06cm}
-\published{Festina Figure 10. Grouped bars are published system comparisons on this grid. The lower-right panel is 32 LLMs at 2.5 RPS over 60 minutes, with request volume and GPU frequency.}
-\pinbottom
-\begin{columns}[T,onlytextwidth]
-\begin{column}{.318\textwidth}
-\infocard{mintbox}{16 LLMs}{Average RPS of 2, 2.5, 3, 3.5, and 4.}
-\end{column}
-\begin{column}{.318\textwidth}
-\infocard{lilacbox}{24 LLMs}{Average RPS of 1, 1.5, 2, 2.5, and 3.}
-\end{column}
-\begin{column}{.318\textwidth}
-\infocard{mintbox}{32 LLMs}{Average RPS of 0.5, 1, 1.5, 2, and 2.5. The time series uses 2.5 RPS.}
-\end{column}
-\end{columns}
-\end{frame}
-
-\begin{frame}[t]{Festina: Input and Output Scaling}
-\sub{ShareGPT-ix2 stretches sampled inputs · ShareGPT-ox2 stretches sampled outputs}
-\vspace{.04cm}
-{\centering\includegraphics[width=\textwidth,height=4.72cm,keepaspectratio]{figures/festina-fig13.png}\par}
-\vspace{.05cm}
-\published{Festina Figure 13. Top row ix2, bottom row ox2, at 16, 24, and 32 LLMs. Bars: Aegaeon energy normalized to Festina. Curves: SLO attainment. The figure prints these names as ShartGPT.}
-\vspace{.06cm}
-\observe{Both length variants are evaluated on the same LLM counts and RPS values. Input scaling and output scaling therefore stay visible as separate workload axes, alongside the arrival-rate axis.}
+\begin{beamercolorbox}[wd=\textwidth,rounded=true,sep=.12cm]{mintbox}
+{\scriptsize\bfseries\color{Accent}Key Observation}\hspace{.22cm}%
+{\scriptsize\setlength{\baselineskip}{10.2pt}\setlength{\rightskip}{.15cm plus 1fil}Both studies combine real-world workload characteristics with author-defined experimental configurations. Neither public dataset alone specifies a complete multi-model serving workload.\par}
+\end{beamercolorbox}
 \end{frame}
 
 \begin{frame}[t,label=REQCLASS]{DynamoLLM: Request Classes}
