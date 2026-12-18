@@ -15,6 +15,9 @@
   #5
   \end{minipage}%
   \end{beamercolorbox}}
+\newcommand{\wlexample}[2]{%
+  {\scriptsize\textbf{#1}\par}\vspace{.01cm}%
+  {\scriptsize\setlength{\baselineskip}{9.8pt}\color{Muted}#2\par}}
 
 \begin{frame}[t]{Types of LLM Serving Workloads}
 \sub{Classification by workload origin and generation methodology}
@@ -40,13 +43,13 @@
 \vspace{.02cm}
 \begin{columns}[T,onlytextwidth]
 \begin{column}{.318\textwidth}
-{\scriptsize\textbf{DynamoLLM}\enspace\color{Muted}Synthetic energy profiling + Azure production traces.\par}
+\wlexample{DynamoLLM}{Synthetic energy profiling + Azure production traces.}
 \end{column}
 \begin{column}{.318\textwidth}
-{\scriptsize\textbf{WAGES}\enspace\color{Muted}Scaled Azure-Chat production traces.\par}
+\wlexample{WAGES}{Scaled Azure-Chat production traces.}
 \end{column}
 \begin{column}{.318\textwidth}
-{\scriptsize\textbf{Festina}\enspace\color{Muted}ShareGPT-based request sampling + synthetic Poisson arrivals.\par}
+\wlexample{Festina}{ShareGPT-based request sampling + synthetic Poisson arrivals.}
 \end{column}
 \end{columns}
 \end{frame}

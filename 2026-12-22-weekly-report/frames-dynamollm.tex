@@ -2,7 +2,8 @@
 \begin{tikzpicture}[remember picture,overlay]
   \node[anchor=east,inner sep=0pt] at ([xshift=-.52cm,yshift=-.42cm]current page.north east)
     {\hyperlink{REQCLASS}{\scriptsize\bfseries\color{AccentBlue}\underline{Request classes}~$\rightarrow$}};
-\end{tikzpicture}
+\end{tikzpicture}%
+\wllabel{Accent}{Synthetic Workload · Request Length Variation}
 \sub{Table I · Llama2-70B · 2{,}000 prompt tokens/s · DGX H100 · columns are GPU frequency (GHz)}
 \vspace{.02cm}
 {\centering\energyopen
@@ -17,10 +18,11 @@
 \cls{LL}{long / long} & \hbad & \hbad & \hbad & \hbad & \hbad & \hbad & \hbad & \hbad & \hbad & \hok{12.99} & \hmin{11.89} & \hok{13.21}\\
 \energyclose\par}
 \energylegend
-\observe{The minimum cell changes with the class. LM and LL are feasible only on TP8 at 1.2--2.0\,GHz. On LL at TP8, 1.6\,GHz uses 11.89\,Wh, below 12.99\,Wh at 1.2\,GHz and 13.21\,Wh at 2.0\,GHz.}
+\observe{Request length characteristics affect both the SLO-feasible configuration space and the energy-optimal GPU configuration. A single fixed TP and GPU frequency cannot achieve minimum energy across all workload types.}
 \end{frame}
 
 \begin{frame}[t]{DynamoLLM: Prompt-Token Load}
+\wllabel{Accent}{Synthetic Workload · Request Load Variation}
 \sub{Table II · Llama2-70B · MM requests · DGX H100 · TPS is prompt tokens per second}
 \vspace{.02cm}
 {\centering\energyopen
@@ -29,24 +31,18 @@
 \cls{High}{4{,}000 TPS} & \hbad & \hbad & \hbad & \hbad & \hbad & \hbad & \hok{4.22} & \hmin{4.13} & \hok{5.86} & \hok{5.24} & \hok{5.42} & \hok{6.62}\\
 \energyclose\par}
 \energylegend
-\vspace{.08cm}
-\begin{columns}[T,onlytextwidth]
-\begin{column}{.46\textwidth}
-\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.10cm]{lilacbox}
+\vspace{.22cm}
+\begin{beamercolorbox}[wd=\textwidth,rounded=true,sep=.14cm]{lilacbox}
 \centering
 {\large $L_{\mathrm{prompt}}=\lambda\times E[\mathrm{ISL}]$\par}
-\vspace{.04cm}
+\vspace{.05cm}
 {\scriptsize\color{Muted}prompt tokens/s $=$ requests/s $\times$ mean input tokens per request\par}
 \end{beamercolorbox}
-\end{column}
-\begin{column}{.52\textwidth}
-\infocard{mintbox}{How to read the rows}{For a stable workload, $\lambda$ is the mean request arrival rate and $E[\mathrm{ISL}]$ is the mean input length. RPS counts requests. The watt-hours are for the run, and the rows do not contain the same amount of work.}
-\end{column}
-\end{columns}
-\observe{With the model and the MM class fixed, the TP4 minimum moves from 1.2\,GHz (2.93\,Wh) at 650\,TPS to 1.6\,GHz (3.91\,Wh) at 2{,}000\,TPS and 2.0\,GHz (4.13\,Wh) at 4{,}000\,TPS. Higher load also removes lower-TP cells.}
+\observe{Increasing request load reduces the set of SLO-feasible GPU configurations and shifts the energy-optimal operating point toward higher GPU frequencies. Therefore, GPU resource configurations should account for workload intensity rather than relying on a fixed setting.}
 \end{frame}
 
 \begin{frame}[t]{DynamoLLM: Model Architecture}
+\wllabel{Accent}{Synthetic Workload · Model Variation}
 \sub{Table III · MM requests · 2{,}000 TPS · DGX H100 · dense and MoE models in paper order}
 \vspace{.02cm}
 {\centering\energyopen
@@ -58,13 +54,14 @@
 \cls{Falcon-180B}{dense} & \hbad & \hbad & \hbad & \hbad & \hbad & \hbad & \hbad & \hbad & \hok{9.56} & \hmin{7.94} & \hok{8.57} & \hok{10.34}\\
 \energyclose\par}
 \energylegend
-\observe{Row minima: Llama2-13B 0.99\,Wh and Mixtral-8$\times$7B 0.98\,Wh at TP2, 1.2\,GHz; both 70B models at TP4, 1.6\,GHz (3.91 and 4.28\,Wh); Mixtral-8$\times$22B 3.23\,Wh and Falcon-180B 7.94\,Wh at TP8, 1.2\,GHz. Compare cells within a row. A MoE name is not an active-parameter count.}
+\observe{Different LLM models exhibit distinct SLO-feasible configurations and energy-optimal operating points under the same workload conditions. Consequently, GPU resource configurations should be tailored to model characteristics rather than applying a uniform TP and frequency setting.}
 \end{frame}
 
 \begin{frame}[t]{DynamoLLM: Production Request Traces}
+\wllabel{AccentBlue}{Production Trace-driven Workload}
 \sub{Azure Coding and Azure Conversation · one week · normalized request intensity}
 \vspace{.02cm}
-{\centering\includegraphics[width=\textwidth,height=3.85cm,keepaspectratio]{figures/dynamollm-fig02.png}\par}
+{\centering\includegraphics[width=\textwidth,height=3.55cm,keepaspectratio]{figures/dynamollm-fig02.png}\par}
 \vspace{.02cm}
 \published{DynamoLLM Figure 2. Each series is normalized to its own peak. The axis is not absolute TPS.}
 \pinbottom
@@ -82,6 +79,7 @@
 \end{frame}
 
 \begin{frame}[t]{DynamoLLM: Load Swings and Energy}
+\wllabel{AccentBlue}{Production Trace-driven Workload}
 \sub{One-week trace-driven comparison · Conversation and Coding}
 \vspace{.02cm}
 {\centering\includegraphics[width=\textwidth,height=4.28cm,keepaspectratio]{figures/dynamollm-fig14.png}\par}
