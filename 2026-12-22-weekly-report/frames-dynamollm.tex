@@ -57,33 +57,51 @@
 \observe{Different LLM models exhibit distinct SLO-feasible configurations and energy-optimal operating points under the same workload conditions. Consequently, GPU resource configurations should be tailored to model characteristics rather than applying a uniform TP and frequency setting.}
 \end{frame}
 
+\newcommand{\tracecard}[3]{%
+  \begin{beamercolorbox}[wd=\textwidth,rounded=true,sep=.09cm]{#1}%
+  \begin{minipage}[t]{.18\textwidth}
+  \noindent{\scriptsize\bfseries\textcolor{Accent}{#2}\par}
+  \end{minipage}\hfill%
+  \begin{minipage}[t]{.80\textwidth}
+  \noindent{\scriptsize\setlength{\baselineskip}{10.2pt}#3\par}
+  \end{minipage}%
+  \end{beamercolorbox}}
+
 \begin{frame}[t]{DynamoLLM: Production Request Traces}
 \wllabel{AccentBlue}{Production Trace-driven Workload}
 \sub{Azure Coding and Azure Conversation · one week · normalized request intensity}
 \vspace{.02cm}
-{\centering\includegraphics[width=\textwidth,height=3.55cm,keepaspectratio]{figures/dynamollm-fig02.png}\par}
-\vspace{.02cm}
-\published{DynamoLLM Figure 2. Each series is normalized to its own peak. The axis is not absolute TPS.}
+{\centering\includegraphics[width=\textwidth,height=2.98cm,keepaspectratio]{figures/dynamollm-fig02.png}\par}
 \pinbottom
-\begin{columns}[T,onlytextwidth]
-\begin{column}{.318\textwidth}
-\infocard{mintbox}{Two traces}{Azure Coding and Azure Conversation, one week, 44.1 million requests in total.}
-\end{column}
-\begin{column}{.318\textwidth}
-\infocard{lilacbox}{Recorded fields}{Timestamp, input token length, and output token length. The prompts themselves are not released.}
-\end{column}
-\begin{column}{.318\textwidth}
-\infocard{mintbox}{What the trace adds}{Offered load moves across the week. Coding swings farther than Conversation. A single TPS setting is one slice of that week.}
-\end{column}
-\end{columns}
+\tracecard{mintbox}{Two traces}{Azure Coding and Azure Conversation, one week, 44.1 million requests in total.\\{\color{AccentBlue}\href{https://github.com/Azure/AzurePublicDataset/blob/master/AzureLLMInferenceDataset2024.md}{\underline{https://github.com/Azure/AzurePublicDataset/blob/master/AzureLLMInferenceDataset2024.md}}}}
+\par\vspace{.07cm}
+\tracecard{lilacbox}{Recorded fields}{Timestamp, input token length, and output token length. The prompts themselves are not released.}
+\par\vspace{.07cm}
+\tracecard{mintbox}{What the trace adds}{Offered load moves across the week. Coding swings farther than Conversation. A single TPS (Tokens Per Second) setting is one slice of that week.}
 \end{frame}
 
-\begin{frame}[t]{DynamoLLM: Load Swings and Energy}
+\newcommand{\energybar}[4]{%
+  \node[anchor=west, font=\small\bfseries, text=Ink] at (0, #4+0.43) {#1};
+  \begin{scope}
+    \clip[rounded corners=3pt] (2.65, #4) rectangle (13.25, #4+0.86);
+    \fill[SoftGray] (2.65, #4) rectangle ({2.65 + 10.60*#2/100}, #4+0.86);
+    \fill[Accent!26] ({2.65 + 10.60*#2/100}, #4) rectangle (13.25, #4+0.86);
+  \end{scope}
+  \node[font=\footnotesize\bfseries, text=Ink] at ({2.65 + 10.60*#2/200}, #4+0.43) {#2\%};
+  \node[font=\footnotesize\bfseries, text=Ink] at ({2.65 + 10.60*(#2+100)/200}, #4+0.43) {#3\%};
+  \node[anchor=west, font=\Large\bfseries, text=Accent] at (13.55, #4+0.43) {#3\%};
+}
+
+\begin{frame}[t]{DynamoLLM: Energy Reduction}
 \wllabel{AccentBlue}{Production Trace-driven Workload}
-\sub{One-week trace-driven comparison · Conversation and Coding}
-\vspace{.02cm}
-{\centering\includegraphics[width=\textwidth,height=4.28cm,keepaspectratio]{figures/dynamollm-fig14.png}\par}
-\vspace{.03cm}
-\published{DynamoLLM Figure 14. SinglePool, MultiPool, ScaleInst, ScaleShard, ScaleFreq, and DynamoLLM. HTML reading versus SinglePool: 47\% Conversation, 56\% Coding.}
-\observe{DynamoLLM is the lowest bar on both traces. The gap from SinglePool is larger for Coding, the trace with the wider load swings in Figure 2. These are the paper's bars.}
+\sub{Fig. 14 (Illustrative Summary) · Azure Conversation and Azure Coding}
+\vspace{.55cm}
+{\centering\begin{tikzpicture}[x=1cm,y=1cm]
+  \energybar{Conversation}{53}{47}{1.55}
+  \energybar{Coding}{44}{56}{0.35}
+  \node[anchor=north, font=\scriptsize, text=Muted] at (7.95, -0.05) {%
+    \swatch{SoftGray}\enspace Remaining Energy\qquad
+    \swatch{Accent!26}\enspace Energy Savings};
+\end{tikzpicture}\par}
+\observe{Under production trace-driven workloads, DynamoLLM demonstrates energy savings over baseline configurations, highlighting the benefit of adapting GPU configuration to workload dynamics.}
 \end{frame}
