@@ -1,26 +1,27 @@
 # 2026-12-22 Weekly Research Report
 
-Seventeen-slide English Beamer deck on workload characterization for energy-aware LLM serving. The evidence is DynamoLLM Tables I–III and the seven paper figures in `figures/`. Conceptual diagrams are labeled as such. Historical meeting decks are unchanged.
+Eighteen-slide English Beamer deck on workload characterization for energy-aware LLM serving. The evidence is DynamoLLM Tables I–III and the seven paper figures in `figures/`. Conceptual diagrams are labeled as such. Historical meeting decks are unchanged.
 
 ## Slides
 
 1. Title — Workload Characterization for Energy-Aware LLM Serving
-2. DynamoLLM: Energy across Request Types — Table I, Wh, row minima highlighted. Upper right links to the request-class supplement.
-3. DynamoLLM: Prompt-Token Load — Table II and L_prompt = λ × E[ISL]
-4. DynamoLLM: Model Architecture — Table III, dense and MoE tags in paper order
-5. DynamoLLM: Production Request Traces — published Figure 2
-6. DynamoLLM: Load Swings and Energy — published Figure 14
-7. WAGES: SM Allocation and Latency — published Figure 1
-8. WAGES: Illustrative SM Sharing — 20/40/40 example, not a measurement
-9. WAGES: Frequency and Input Length — published Figure 2
-10. Festina: Energy Sweet Spots — published Figure 3
-11. Festina: One Shared GPU Frequency — conceptual shared-clock diagram
-12. WAGES: Workload Design — Azure-Chat scales and W1–W4
-13. Festina: Workload Design — Poisson RPS grid and ShareGPT length scaling
-14. Workload Design Comparison
-15. Festina: LLM Count and Request Rate — published Figure 10
-16. Festina: Input and Output Scaling — published Figure 13
-17. DynamoLLM: Request Classes — supplement. Nine classes and the category thresholds. Linked from slide 2.
+2. Types of LLM Serving Workloads — synthetic, application-driven, and production trace-driven
+3. DynamoLLM: Energy across Request Types — Table I, Wh, row minima highlighted. Upper right links to the request-class supplement.
+4. DynamoLLM: Prompt-Token Load — Table II and L_prompt = λ × E[ISL]
+5. DynamoLLM: Model Architecture — Table III, dense and MoE tags in paper order
+6. DynamoLLM: Production Request Traces — published Figure 2
+7. DynamoLLM: Load Swings and Energy — published Figure 14
+8. WAGES: SM Allocation and Latency — published Figure 1
+9. WAGES: Illustrative SM Sharing — 20/40/40 example, not a measurement
+10. WAGES: Frequency and Input Length — published Figure 2
+11. Festina: Energy Sweet Spots — published Figure 3
+12. Festina: One Shared GPU Frequency — conceptual shared-clock diagram
+13. WAGES: Workload Design — Azure-Chat scales and W1–W4
+14. Festina: Workload Design — Poisson RPS grid and ShareGPT length scaling
+15. Workload Design Comparison
+16. Festina: LLM Count and Request Rate — published Figure 10
+17. Festina: Input and Output Scaling — published Figure 13
+18. DynamoLLM: Request Classes — supplement. Nine classes and the category thresholds. Linked from slide 3.
 
 ## Build
 
@@ -45,7 +46,7 @@ Image paths are relative to this directory. No shell escape is required.
 
 The Notion HTML and the uncaptioned figure folder are not in this repository. The deck uses the copies in `figures/`.
 
-- The eight HTML pages are reflowed into 17 slides. Dense tables and original figures each get a full 16:9 frame.
+- The eight HTML pages are reflowed into the research slides, and one introductory slide classifies the three workload types. Dense tables and original figures each get a full 16:9 frame.
 - DynamoLLM Tables I–III are LaTeX tables. Values are the supplied watt-hour numbers. A dash is an SLO-infeasible cell, not 0 Wh. The minimum feasible cell in each row is highlighted.
 - Schematic redraws are replaced by the local paper crops: DynamoLLM Figures 2 and 14, WAGES Figures 1 and 2, and Festina Figures 3, 10, and 13.
 - WAGES Figure 1 keeps the three input lengths and the SLO marks. The HTML schematic had collapsed that figure to one pair of curves.

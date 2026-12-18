@@ -1,0 +1,52 @@
+\setbeamercolor{tracebox}{fg=Ink,bg=HeatOther}
+\newcommand{\wlitem}[2]{%
+  \par\vspace{.02cm}%
+  {\footnotesize\setlength{\baselineskip}{10.2pt}\noindent
+   \textcolor{#1}{\textbullet}\hspace{.12cm}#2\par}}
+\newcommand{\wlblock}[5]{%
+  \begin{beamercolorbox}[wd=\textwidth,rounded=true,sep=.09cm]{#1}%
+  \begin{minipage}[t]{.35\textwidth}
+  \raggedright
+  {\small\bfseries\color{#2}#3\par}
+  \vspace{.03cm}
+  {\footnotesize\bfseries\color{Ink}#4\par}
+  \end{minipage}\hfill%
+  \begin{minipage}[t]{.63\textwidth}
+  #5
+  \end{minipage}%
+  \end{beamercolorbox}}
+
+\begin{frame}[t]{Types of LLM Serving Workloads}
+\sub{Classification by workload origin and generation methodology}
+\wlblock{mintbox}{Accent}{Synthetic Workloads}{Controlled Request Generation}{%
+  \vspace{-.02cm}%
+  \wlitem{Accent}{Manually specified or statistically sampled request characteristics.}%
+  \wlitem{Accent}{Examples: ISL, OSL, RPS, arrival distributions.}%
+  \wlitem{Accent}{Useful for controlled experiments and isolating variables.}}
+\par\vspace{.10cm}
+\wlblock{tracebox}{AccentBlue}{Production Trace-driven Workloads}{Observed Real Service Traffic}{%
+  \vspace{-.02cm}%
+  \wlitem{AccentBlue}{Replayed or scaled recorded service traffic.}%
+  \wlitem{AccentBlue}{Examples: request timestamps, token lengths, temporal intensity.}%
+  \wlitem{AccentBlue}{Useful for evaluating realistic load fluctuations.}}
+\par\vspace{.10cm}
+\wlblock{lilacbox}{ReasonPurple}{Application-driven Workloads}{Task / Dataset-based Requests}{%
+  \vspace{-.02cm}%
+  \wlitem{ReasonPurple}{Requests derived from representative application tasks.}%
+  \wlitem{ReasonPurple}{Examples: chatbot conversations, code generation, RAG.}%
+  \wlitem{ReasonPurple}{Useful for realistic request content and application-specific behavior.}}
+\pinbottom
+{\scriptsize\bfseries\color{Accent}Examples from related work\par}
+\vspace{.02cm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.318\textwidth}
+{\scriptsize\textbf{DynamoLLM}\enspace\color{Muted}Synthetic energy profiling + Azure production traces.\par}
+\end{column}
+\begin{column}{.318\textwidth}
+{\scriptsize\textbf{WAGES}\enspace\color{Muted}Scaled Azure-Chat production traces.\par}
+\end{column}
+\begin{column}{.318\textwidth}
+{\scriptsize\textbf{Festina}\enspace\color{Muted}ShareGPT-based request sampling + synthetic Poisson arrivals.\par}
+\end{column}
+\end{columns}
+\end{frame}
