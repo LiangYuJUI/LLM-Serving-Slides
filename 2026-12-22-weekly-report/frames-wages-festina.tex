@@ -1,0 +1,272 @@
+\begin{frame}[t]{WAGES: SM Allocation and Latency}
+\sub{NVIDIA H100 · SM share 20\% to 100\% · Qwen2.5-7B, Mistral-NeMo-12B, Gemma3-27B}
+\vspace{.02cm}
+{\centering\includegraphics[height=5.05cm,keepaspectratio]{figures/wages-fig01.png}\par}
+\vspace{.02cm}
+\published{WAGES Figure 1. Prefill TTFT and decode TBT at 1{,}024, 4{,}096, and 8{,}192 tokens. Red marks are the SLO lines.}
+\observe{At a fixed input length the three models follow different latency curves. Longer inputs lift those curves, most visibly for Gemma3-27B.}
+\end{frame}
+
+\begin{frame}[t]{WAGES: Illustrative SM Sharing}
+\sub{Same three models · 20\% / 40\% / 40\% is an example split, not a measured operating point}
+\concept{The percentages are the illustration from the notes. They are not read off Figure 1, and they are not a latency or energy result.}
+\pinbottom
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.49\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.10cm]{lilacbox}
+{\scriptsize\bfseries\color{Accent}Dedicated GPUs\par}
+\vspace{.08cm}
+{\centering\begin{tikzpicture}[x=1cm,y=1cm]
+  \smbar{Qwen2.5-7B}{20}{AccentBlue}{2.35}
+  \smbar{Mistral-NeMo-12B}{40}{Accent}{1.15}
+  \smbar{Gemma3-27B}{40}{ReasonPurple}{0}
+  \node[anchor=west, font=\scriptsize, text=Muted] at (0,-0.38) {3 GPUs active · unused SMs on each GPU};
+\end{tikzpicture}\par}
+\end{beamercolorbox}
+\end{column}
+\begin{column}{.49\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.10cm]{mintbox}
+{\scriptsize\bfseries\color{Accent}One shared GPU\par}
+\vspace{.12cm}
+{\centering\begin{tikzpicture}[x=1cm,y=1cm]
+  \fill[AccentBlue] (0,1.55) rectangle (1.24,2.45);
+  \fill[Accent] (1.24,1.55) rectangle (3.72,2.45);
+  \fill[ReasonPurple] (3.72,1.55) rectangle (6.20,2.45);
+  \node[text=Paper, font=\footnotesize\bfseries] at (0.62,2.00) {20\%};
+  \node[text=Paper, font=\footnotesize\bfseries] at (2.48,2.00) {40\%};
+  \node[text=Paper, font=\footnotesize\bfseries] at (4.96,2.00) {40\%};
+  \node[anchor=north, font=\scriptsize, text=AccentBlue, align=center] at (0.62,1.42) {Qwen\\2.5-7B};
+  \node[anchor=north, font=\scriptsize, text=Accent, align=center] at (2.48,1.42) {Mistral\\NeMo-12B};
+  \node[anchor=north, font=\scriptsize, text=ReasonPurple, align=center] at (4.96,1.42) {Gemma\\3-27B};
+  \draw[Muted, dashed, rounded corners=2pt] (0,0.05) rectangle (6.20,-0.48);
+  \node[font=\scriptsize, text=Muted] at (3.10,-0.22) {2 GPUs released in this example};
+  \node[anchor=west, font=\scriptsize, text=Ink] at (0,-0.78) {20 + 40 + 40 = 100\% of one GPU};
+\end{tikzpicture}\par}
+\end{beamercolorbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}[t]{WAGES: Frequency and Input Length}
+\sub{NVIDIA H100 · Gemma3-27B · input lengths 1{,}024, 4{,}096, and 8{,}192 tokens}
+\vspace{.02cm}
+{\centering\includegraphics[height=4.98cm,keepaspectratio]{figures/wages-fig02.png}\par}
+\vspace{.02cm}
+\published{WAGES Figure 2. Measured prefill and decode energy versus GPU clock. Circles are the paper's sweet spots.}
+\observe{Within each phase, the circled sweet spots for these three lengths lie close together. Prefill and decode circles sit in different parts of the clock range. Gemma3-27B on one H100.}
+\end{frame}
+
+\begin{frame}[t]{Festina: Energy Sweet Spots}
+\sub{Qwen2.5-7B, Llama2-13B, Mistral3.1-24B · prefill and decode · two workload intensities}
+\pinbottom
+\begin{columns}[b,onlytextwidth]
+\begin{column}{.56\textwidth}
+\vspace{.02cm}
+{\centering\includegraphics[height=5.45cm,keepaspectratio]{figures/festina-fig03.png}\par}
+\vspace{.02cm}
+\published{Festina Figure 3. Normalized energy. Prefill: batch 128, sequence 128 or 512. Decode: input 1{,}024 or 4{,}096, output 128.}
+\end{column}
+\begin{column}{.42\textwidth}
+\infocard{mintbox}{Workload}{Inside one panel, the two intensities can mark different minima. Llama2-13B decode is the clearest case in this figure.}
+\vspace{.08cm}
+\infocard{lilacbox}{Phase}{For each model, the prefill minimum and the decode minimum sit at different frequencies.}
+\vspace{.08cm}
+\infocard{mintbox}{Model}{Prefill minima differ across the three models and, in this figure, sit further right as the model gets larger.}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}[t]{Festina: One Shared GPU Frequency}
+\sub{Co-located models · one device-level clock · frequencies below are schematic}
+\concept{Dot positions illustrate disagreement among models. They are not the sweet spots measured in Figure 3.}
+\vspace{.06cm}
+{\centering\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize]
+  \path (0,-0.82) rectangle (14.85,3.45);
+  \fill[SoftLilac, rounded corners=3pt] (3.55,-0.15) rectangle (14.55,3.15);
+  \node[anchor=north west, font=\scriptsize\bfseries, text=Accent] at (3.72,3.02) {One GPU};
+  \node[anchor=north west, font=\scriptsize, text=Muted] at (5.15,3.02) {colored dots are conceptual energy optima};
+  \node[anchor=east, font=\footnotesize\bfseries] at (3.35,2.15) {Qwen2.5-7B};
+  \node[anchor=east, font=\footnotesize\bfseries] at (3.35,1.25) {Llama2-13B};
+  \node[anchor=east, font=\footnotesize\bfseries] at (3.35,0.35) {Mistral3.1-24B};
+  \draw[Muted] (3.85,2.15) -- (14.15,2.15);
+  \draw[Muted] (3.85,1.25) -- (14.15,1.25);
+  \draw[Muted] (3.85,0.35) -- (14.15,0.35);
+  \fill[AccentBlue] (6.55,2.15) circle[radius=2.5pt];
+  \fill[Accent] (9.35,1.25) circle[radius=2.5pt];
+  \fill[ReasonPurple] (12.35,0.35) circle[radius=2.5pt];
+  \draw[Ink, dashed, line width=0.9pt] (12.35,2.72) -- (12.35,-0.02);
+  \draw[AccentBlue, dashed] (6.55,2.15) -- (12.35,2.15);
+  \draw[Accent, dashed] (9.35,1.25) -- (12.35,1.25);
+  \node[font=\scriptsize, text=AccentBlue, anchor=south] at (9.45,2.22) {mismatch};
+  \node[font=\scriptsize, text=Accent, anchor=south] at (10.85,1.32) {mismatch};
+  \node[font=\scriptsize\bfseries, text=Ink, anchor=south east] at (12.22,2.78) {shared clock};
+  \node[font=\scriptsize, text=ReasonPurple, anchor=west] at (12.55,0.35) {matched};
+  \node[anchor=north west, font=\scriptsize, text=Muted] at (3.85,-0.32) {Lower frequency};
+  \node[anchor=north east, font=\scriptsize, text=Muted] at (14.15,-0.32) {Higher frequency};
+\end{tikzpicture}\par}
+\vspace{.02cm}
+\observe{The GPU exposes one device-level frequency to every co-located model. A clock that lands on one model's energy optimum leaves the others somewhere else on their own curves. The three frequency choices are coupled for as long as the models share the device.}
+\end{frame}
+
+\begin{frame}[t]{WAGES: Workload Design}
+\sub{Azure-Chat production trace · request-count scaling keeps the original arrival pattern}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.46\textwidth}
+\infocard{mintbox}{Trace and scale}{The dataset is Azure-Chat. The scale factor multiplies the number of requests and keeps the original temporal pattern. It does not, by itself, rewrite the input or output length distribution.}
+\vspace{.10cm}
+{\scriptsize\bfseries\color{Accent}Traffic scale factors\par}
+\vspace{.06cm}
+{\centering\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize\bfseries]
+  \foreach \i/\lab in {0/1$\times$, 1.55/4$\times$, 3.10/8$\times$, 4.65/16$\times$}{
+    \node[fill=SoftMint, rounded corners=2pt, minimum width=1.35cm, minimum height=.72cm, text=Accent] at (\i,0) {\lab};
+  }
+\end{tikzpicture}\par}
+\vspace{.08cm}
+{\scriptsize\color{Muted}Scale and the W1--W4 mix are separate experimental dimensions.\par}
+\end{column}
+\begin{column}{.52\textwidth}
+\infocard{lilacbox}{Model-size composition}{Counts of models in each size band. W1 to W4 raises the share of larger models. Row totals are 9, 10, 9, and 11.}
+\vspace{.06cm}
+{\centering\footnotesize\renewcommand{\arraystretch}{1.22}\setlength{\tabcolsep}{5pt}%
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Workload} & \textbf{4--8B} & \textbf{8--21B} & \textbf{21--41B}\\
+\midrule
+W1 & 8 & 1 & 0\\
+W2 & 6 & 4 & 0\\
+W3 & 4 & 4 & 1\\
+W4 & 4 & 4 & 3\\
+\bottomrule
+\end{tabular}\par}
+\end{column}
+\end{columns}
+\vspace{.10cm}
+\observe{A 16$\times$ trace is a heavier copy of the same arrival shape and the same length distribution. Changing W1 to W4 changes which models are served. Those two knobs answer different questions.}
+\end{frame}
+
+\begin{frame}[t]{Festina: Workload Design}
+\sub{ShareGPT samples · scaled Poisson arrivals · 3B--14B models}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}
+\infocard{lilacbox}{Arrivals and model count}{Requests are sampled from ShareGPT. Arrivals follow a scaled Poisson process, so the request times stay stochastic. LLM count and average RPS are set separately.}
+\vspace{.08cm}
+{\centering\scriptsize\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{4pt}%
+\begin{tabular}{@{}lc@{}}
+\toprule
+\textbf{LLM count} & \textbf{Average RPS}\\
+\midrule
+16 & 2, 2.5, 3, 3.5, 4\\
+24 & 1, 1.5, 2, 2.5, 3\\
+32 & 0.5, 1, 1.5, 2, 2.5\\
+\bottomrule
+\end{tabular}\par}
+\vspace{.05cm}
+{\scriptsize\color{Muted}Model sizes span 3B to 14B parameters.\par}
+\end{column}
+\begin{column}{.50\textwidth}
+\infocard{mintbox}{Token-length scaling}{The multiplier applies to sampled token lengths. It does not replace the sample with one fixed length. Input scaling and output scaling are separate edits.}
+\vspace{.08cm}
+{\centering\scriptsize\renewcommand{\arraystretch}{1.22}\setlength{\tabcolsep}{3.5pt}%
+\begin{tabular}{@{}lccp{2.15cm}@{}}
+\toprule
+\textbf{Workload} & \textbf{Input} & \textbf{Output} & \textbf{Role}\\
+\midrule
+ShareGPT & 1$\times$ & 1$\times$ & sampled lengths\\
+ShareGPT-ix2 & 2$\times$ & 1$\times$ & prefill-heavy\\
+ShareGPT-ox2 & 1$\times$ & 2$\times$ & decode-heavy\\
+\bottomrule
+\end{tabular}\par}
+\end{column}
+\end{columns}
+\vspace{.08cm}
+\observe{RPS changes how often requests arrive. The ix2 and ox2 variants change the requests themselves, by stretching sampled inputs or sampled outputs. Either knob can move without the other.}
+\end{frame}
+
+\begin{frame}[t]{Workload Design Comparison}
+\sub{WAGES trace scaling and model mix · Festina Poisson arrivals and length scaling}
+\vspace{.04cm}
+{\scriptsize\renewcommand{\arraystretch}{1.55}\setlength{\tabcolsep}{4.2pt}%
+\begin{tabular}{@{}>{\raggedright\arraybackslash\bfseries}p{2.45cm}>{\raggedright\arraybackslash}p{5.85cm}>{\raggedright\arraybackslash}p{5.85cm}@{}}
+\toprule
+{\normalfont\bfseries Dimension} & {\normalfont\bfseries WAGES} & {\normalfont\bfseries Festina}\\
+\midrule
+Request arrivals & Azure-Chat timestamps. Scaling keeps the original arrival pattern. & Scaled Poisson process. Arrival times stay stochastic.\\
+Model diversity & W1--W4 mixes of 4--8B, 8--21B, and 21--41B models. & 16, 24, or 32 LLMs, each between 3B and 14B.\\
+Load intensity & Trace scale factors 1$\times$, 4$\times$, 8$\times$, and 16$\times$. & Average RPS, chosen separately from the LLM count.\\
+Token lengths & Original trace distribution. The scale factor leaves that distribution in place. & Sampled ShareGPT lengths, or input $\times$2, or output $\times$2.\\
+Workload realism & Production trace-driven requests and arrival times. & ShareGPT samples with synthetic arrival times.\\
+Controlled knobs & Model mix and trace scale move independently. & LLM count, RPS, and length scaling move independently.\\
+\bottomrule
+\end{tabular}\par}
+\pinbottom
+{\scriptsize\setlength{\baselineskip}{10.2pt}\color{Muted}The next two slides are Festina's published plots of the 16/24/32 $\times$ RPS grid and of the ix2 / ox2 length variants. The bars and curves there are system results on those workloads.\par}
+\end{frame}
+
+\begin{frame}[t]{Festina: LLM Count and Request Rate}
+\sub{16, 24, and 32 LLMs at the average RPS values from the workload table}
+\vspace{.04cm}
+{\centering\includegraphics[width=\textwidth,height=4.55cm,keepaspectratio]{figures/festina-fig10.png}\par}
+\vspace{.06cm}
+\published{Festina Figure 10. Grouped bars are published system comparisons on this grid. The lower-right panel is 32 LLMs at 2.5 RPS over 60 minutes, with request volume and GPU frequency.}
+\pinbottom
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.318\textwidth}
+\infocard{mintbox}{16 LLMs}{Average RPS of 2, 2.5, 3, 3.5, and 4.}
+\end{column}
+\begin{column}{.318\textwidth}
+\infocard{lilacbox}{24 LLMs}{Average RPS of 1, 1.5, 2, 2.5, and 3.}
+\end{column}
+\begin{column}{.318\textwidth}
+\infocard{mintbox}{32 LLMs}{Average RPS of 0.5, 1, 1.5, 2, and 2.5. The time series uses 2.5 RPS.}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}[t]{Festina: Input and Output Scaling}
+\sub{ShareGPT-ix2 stretches sampled inputs · ShareGPT-ox2 stretches sampled outputs}
+\vspace{.04cm}
+{\centering\includegraphics[width=\textwidth,height=4.72cm,keepaspectratio]{figures/festina-fig13.png}\par}
+\vspace{.05cm}
+\published{Festina Figure 13. Top row ix2, bottom row ox2, at 16, 24, and 32 LLMs. Bars: Aegaeon energy normalized to Festina. Curves: SLO attainment. The figure prints these names as ShartGPT.}
+\vspace{.06cm}
+\observe{Both length variants are evaluated on the same LLM counts and RPS values. Input scaling and output scaling therefore stay visible as separate workload axes, alongside the arrival-rate axis.}
+\end{frame}
+
+\begin{frame}[t,label=REQCLASS]{DynamoLLM: Request Classes}
+\sub{Supplement · Llama2-70B · vLLM · NVIDIA DGX H100 · 2{,}000 prompt tokens/s}
+\vspace{.18cm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}
+{\small\bfseries\color{Accent}Nine request classes\par}
+\vspace{.14cm}
+{\small\renewcommand{\arraystretch}{1.72}\setlength{\tabcolsep}{4.6pt}%
+\begin{tabular}{@{}lccc@{}}
+\toprule
+& \textbf{Short out} & \textbf{Medium out} & \textbf{Long out}\\
+\midrule
+\textbf{Short in} & SS & SM & SL\\
+\textbf{Medium in} & MS & MM & ML\\
+\textbf{Long in} & LS & LM & LL\\
+\bottomrule
+\end{tabular}\par}
+\end{column}
+\begin{column}{.50\textwidth}
+{\footnotesize\bfseries\color{Accent}Category thresholds and SLOs\par}
+\vspace{.16cm}
+{\footnotesize\renewcommand{\arraystretch}{1.72}\setlength{\tabcolsep}{3.5pt}%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Class} & \textbf{Input tokens} & \textbf{Output tokens} & \textbf{TTFT} & \textbf{TBT}\\
+\midrule
+Short & $<$256 & $<$100 & 250\,ms & 100\,ms\\
+Medium & $<$1{,}024 & $<$350 & 400\,ms & 100\,ms\\
+Long & $\le$8{,}192 & $\ge$350 & 2{,}000\,ms & 100\,ms\\
+\bottomrule
+\end{tabular}\par}
+\vspace{.12cm}
+{\scriptsize\color{Muted}Each energy row crosses one input class with one output class. TBT SLO stays at 100\,ms.\par}
+\end{column}
+\end{columns}
+\pinbottom
+{\scriptsize\hyperlink{TABLEI}{\color{AccentBlue}\underline{Back to Table I}}\par}
+\end{frame}

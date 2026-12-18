@@ -1,0 +1,91 @@
+\begin{frame}[t,label=TABLEI]{DynamoLLM: Energy across Request Types}
+\begin{tikzpicture}[remember picture,overlay]
+  \node[anchor=east,inner sep=0pt] at ([xshift=-.52cm,yshift=-.42cm]current page.north east)
+    {\hyperlink{REQCLASS}{\scriptsize\bfseries\color{AccentBlue}\underline{Request classes}~$\rightarrow$}};
+\end{tikzpicture}
+\sub{Table I · Llama2-70B · 2{,}000 prompt tokens/s · DGX H100 · columns are GPU frequency (GHz)}
+\vspace{.02cm}
+{\centering\energyopen
+\cls{SS}{short / short} & \hbad & \hmin{0.77} & \hok{0.97} & \hok{1.03} & \hok{0.94} & \hok{0.79} & \hok{0.91} & \hok{1.01} & \hok{1.35} & \hok{1.19} & \hok{1.29} & \hok{1.49}\\
+\cls{SM}{short / medium} & \hbad & \hmin{2.78} & \hok{3.45} & \hok{3.68} & \hok{3.39} & \hok{2.82} & \hok{3.37} & \hok{3.81} & \hok{4.55} & \hok{4.15} & \hok{4.43} & \hok{4.74}\\
+\cls{SL}{short / long} & \hbad & \hbad & \hbad & \hbad & \hok{4.84} & \hmin{4.17} & \hok{4.97} & \hok{5.52} & \hok{6.37} & \hok{5.62} & \hok{5.59} & \hok{6.95}\\
+\cls{MS}{medium / short} & \hbad & \hbad & \hmin{1.02} & \hok{1.09} & \hbad & \hok{1.08} & \hok{1.07} & \hok{1.20} & \hok{1.51} & \hok{1.29} & \hok{1.34} & \hok{1.73}\\
+\cls{MM}{medium / medium} & \hbad & \hbad & \hbad & \hbad & \hbad & \hok{4.23} & \hmin{3.91} & \hok{4.08} & \hok{5.34} & \hok{4.39} & \hok{4.56} & \hok{5.44}\\
+\cls{ML}{medium / long} & \hbad & \hbad & \hbad & \hbad & \hbad & \hok{4.99} & \hok{4.66} & \hmin{4.53} & \hok{6.86} & \hok{5.79} & \hok{6.52} & \hok{7.12}\\
+\cls{LS}{long / short} & \hbad & \hbad & \hbad & \hbad & \hbad & \hmin{1.51} & \hok{1.64} & \hok{1.76} & \hok{2.55} & \hok{2.53} & \hok{2.83} & \hok{2.94}\\
+\cls{LM}{long / medium} & \hbad & \hbad & \hbad & \hbad & \hbad & \hbad & \hbad & \hbad & \hbad & \hmin{7.71} & \hok{8.81} & \hok{9.17}\\
+\cls{LL}{long / long} & \hbad & \hbad & \hbad & \hbad & \hbad & \hbad & \hbad & \hbad & \hbad & \hok{12.99} & \hmin{11.89} & \hok{13.21}\\
+\energyclose\par}
+\energylegend
+\observe{The minimum cell changes with the class. LM and LL are feasible only on TP8 at 1.2--2.0\,GHz. On LL at TP8, 1.6\,GHz uses 11.89\,Wh, below 12.99\,Wh at 1.2\,GHz and 13.21\,Wh at 2.0\,GHz.}
+\end{frame}
+
+\begin{frame}[t]{DynamoLLM: Prompt-Token Load}
+\sub{Table II · Llama2-70B · MM requests · DGX H100 · TPS is prompt tokens per second}
+\vspace{.02cm}
+{\centering\energyopen
+\cls{Low}{650 TPS} & \hbad & \hbad & \hok{3.41} & \hok{3.75} & \hok{3.44} & \hmin{2.93} & \hok{3.71} & \hok{3.73} & \hok{4.49} & \hok{3.76} & \hok{4.52} & \hok{4.64}\\
+\cls{Medium}{2{,}000 TPS} & \hbad & \hbad & \hbad & \hbad & \hbad & \hok{4.23} & \hmin{3.91} & \hok{4.08} & \hok{5.34} & \hok{4.39} & \hok{4.56} & \hok{5.44}\\
+\cls{High}{4{,}000 TPS} & \hbad & \hbad & \hbad & \hbad & \hbad & \hbad & \hok{4.22} & \hmin{4.13} & \hok{5.86} & \hok{5.24} & \hok{5.42} & \hok{6.62}\\
+\energyclose\par}
+\energylegend
+\vspace{.08cm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.46\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.10cm]{lilacbox}
+\centering
+{\large $L_{\mathrm{prompt}}=\lambda\times E[\mathrm{ISL}]$\par}
+\vspace{.04cm}
+{\scriptsize\color{Muted}prompt tokens/s $=$ requests/s $\times$ mean input tokens per request\par}
+\end{beamercolorbox}
+\end{column}
+\begin{column}{.52\textwidth}
+\infocard{mintbox}{How to read the rows}{For a stable workload, $\lambda$ is the mean request arrival rate and $E[\mathrm{ISL}]$ is the mean input length. RPS counts requests. The watt-hours are for the run, and the rows do not contain the same amount of work.}
+\end{column}
+\end{columns}
+\observe{With the model and the MM class fixed, the TP4 minimum moves from 1.2\,GHz (2.93\,Wh) at 650\,TPS to 1.6\,GHz (3.91\,Wh) at 2{,}000\,TPS and 2.0\,GHz (4.13\,Wh) at 4{,}000\,TPS. Higher load also removes lower-TP cells.}
+\end{frame}
+
+\begin{frame}[t]{DynamoLLM: Model Architecture}
+\sub{Table III · MM requests · 2{,}000 TPS · DGX H100 · dense and MoE models in paper order}
+\vspace{.02cm}
+{\centering\energyopen
+\cls{Llama2-13B}{dense} & \hok{1.05} & \hmin{0.99} & \hok{1.14} & \hok{1.24} & \hok{1.52} & \hok{1.27} & \hok{1.58} & \hok{1.65} & \hok{2.61} & \hok{2.35} & \hok{2.74} & \hok{3.45}\\
+\cls{Mixtral-8$\times$7B}{MoE} & \hok{1.03} & \hmin{0.98} & \hok{1.21} & \hok{1.32} & \hok{1.39} & \hok{1.51} & \hok{2.09} & \hok{2.31} & \hok{2.57} & \hok{3.06} & \hok{3.71} & \hok{4.66}\\
+\cls{Llama2-70B}{dense} & \hbad & \hbad & \hbad & \hbad & \hbad & \hok{4.23} & \hmin{3.91} & \hok{4.08} & \hok{5.34} & \hok{4.39} & \hok{4.56} & \hok{5.44}\\
+\cls{Llama3-70B}{dense} & \hbad & \hbad & \hbad & \hbad & \hbad & \hok{4.32} & \hmin{4.28} & \hok{4.57} & \hok{6.11} & \hok{5.18} & \hok{5.42} & \hok{6.45}\\
+\cls{Mixtral-8$\times$22B}{MoE} & \hbad & \hbad & \hbad & \hbad & \hbad & \hbad & \hbad & \hbad & \hok{3.83} & \hmin{3.23} & \hok{3.65} & \hok{4.03}\\
+\cls{Falcon-180B}{dense} & \hbad & \hbad & \hbad & \hbad & \hbad & \hbad & \hbad & \hbad & \hok{9.56} & \hmin{7.94} & \hok{8.57} & \hok{10.34}\\
+\energyclose\par}
+\energylegend
+\observe{Row minima: Llama2-13B 0.99\,Wh and Mixtral-8$\times$7B 0.98\,Wh at TP2, 1.2\,GHz; both 70B models at TP4, 1.6\,GHz (3.91 and 4.28\,Wh); Mixtral-8$\times$22B 3.23\,Wh and Falcon-180B 7.94\,Wh at TP8, 1.2\,GHz. Compare cells within a row. A MoE name is not an active-parameter count.}
+\end{frame}
+
+\begin{frame}[t]{DynamoLLM: Production Request Traces}
+\sub{Azure Coding and Azure Conversation · one week · normalized request intensity}
+\vspace{.02cm}
+{\centering\includegraphics[width=\textwidth,height=3.85cm,keepaspectratio]{figures/dynamollm-fig02.png}\par}
+\vspace{.02cm}
+\published{DynamoLLM Figure 2. Each series is normalized to its own peak. The axis is not absolute TPS.}
+\pinbottom
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.318\textwidth}
+\infocard{mintbox}{Two traces}{Azure Coding and Azure Conversation, one week, 44.1 million requests in total.}
+\end{column}
+\begin{column}{.318\textwidth}
+\infocard{lilacbox}{Recorded fields}{Timestamp, input token length, and output token length. The prompts themselves are not released.}
+\end{column}
+\begin{column}{.318\textwidth}
+\infocard{mintbox}{What the trace adds}{Offered load moves across the week. Coding swings farther than Conversation. A single TPS setting is one slice of that week.}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}[t]{DynamoLLM: Load Swings and Energy}
+\sub{One-week trace-driven comparison · Conversation and Coding}
+\vspace{.02cm}
+{\centering\includegraphics[width=\textwidth,height=4.28cm,keepaspectratio]{figures/dynamollm-fig14.png}\par}
+\vspace{.03cm}
+\published{DynamoLLM Figure 14. SinglePool, MultiPool, ScaleInst, ScaleShard, ScaleFreq, and DynamoLLM. HTML reading versus SinglePool: 47\% Conversation, 56\% Coding.}
+\observe{DynamoLLM is the lowest bar on both traces. The gap from SinglePool is larger for Coding, the trace with the wider load swings in Figure 2. These are the paper's bars.}
+\end{frame}

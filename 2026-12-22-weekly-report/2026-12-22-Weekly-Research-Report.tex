@@ -1,0 +1,129 @@
+% 2026-12-22 Weekly Research Report
+% Design system matches 2026-12-08-meeting (16:9, Madrid overrides, Ink/Accent palette).
+% Energy tables: DynamoLLM arXiv:2408.00741v1, Section III-A. Dashes are SLO-infeasible, not 0 Wh.
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage[english]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,booktabs,array,amsmath,pgfplots,colortbl,tikz}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning}
+\usetheme{Madrid}
+\hypersetup{pdftitle={2026-12-22 Weekly Research Report},pdfauthor={Yu-Jui Liang}}
+
+\definecolor{Ink}{HTML}{243748}
+\definecolor{Muted}{HTML}{667B8B}
+\definecolor{Accent}{HTML}{347E74}
+\definecolor{AccentBlue}{HTML}{507DAD}
+\definecolor{SoftMint}{HTML}{E6F4EE}
+\definecolor{SoftLilac}{HTML}{F1EEF8}
+\definecolor{Paper}{HTML}{FBFCFE}
+\definecolor{ReasonPurple}{HTML}{74658F}
+\definecolor{SoftGray}{HTML}{E4EAED}
+\definecolor{HeatOther}{HTML}{E4EEF6}
+
+\setbeamercolor{background canvas}{bg=Paper}
+\setbeamercolor{normal text}{fg=Ink}
+\setbeamercolor{structure}{fg=Accent}
+\setbeamercolor{frametitle}{fg=Ink,bg=Paper}
+\setbeamercolor{footline}{fg=Muted,bg=Paper}
+\setbeamercolor{mintbox}{fg=Ink,bg=SoftMint}
+\setbeamercolor{lilacbox}{fg=Ink,bg=SoftLilac}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamertemplate{headline}{}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=.48cm,text margin right=.48cm}
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip\begin{beamercolorbox}[wd=\paperwidth,ht=.74cm,dp=.14cm,leftskip=.55cm]{frametitle}%
+  \usebeamerfont{frametitle}\insertframetitle\end{beamercolorbox}}
+\setbeamertemplate{footline}{%
+  \begin{beamercolorbox}[wd=\paperwidth,ht=.36cm,dp=.18cm,leftskip=.48cm,rightskip=.48cm]{footline}%
+  \hfill{\scriptsize\insertframenumber\,/\,\inserttotalframenumber}%
+  \end{beamercolorbox}}
+\setlength{\emergencystretch}{2em}
+\AtBeginSection{}
+
+\newcommand{\sub}[1]{{\small\color{Muted}#1\par}\vspace{.08cm}}
+\newcommand{\hmin}[1]{\cellcolor{Accent}\textcolor{Paper}{\textbf{#1}}}
+\newcommand{\hok}[1]{\cellcolor{HeatOther}#1}
+\newcommand{\hbad}{\cellcolor{SoftGray}\textcolor{Muted}{--}}
+\newcommand{\cls}[2]{\textbf{#1}\,{\scriptsize\color{Muted}#2}}
+\newcommand{\swatch}[1]{%
+  \begingroup\setlength{\fboxsep}{0pt}%
+  \colorbox{#1}{\rule{0pt}{6.5pt}\rule{7pt}{0pt}}%
+  \endgroup}
+
+\newcommand{\infocard}[3]{%
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.10cm]{#1}%
+{\scriptsize\bfseries\color{Accent}#2\par}\vspace{.04cm}%
+{\footnotesize\setlength{\rightskip}{.08cm plus 1fil}#3\par}%
+\end{beamercolorbox}}
+
+\newcommand{\pinbottom}{\par\vspace{0pt plus 1filll}}
+\newcommand{\observe}[1]{%
+\pinbottom
+\begin{beamercolorbox}[wd=\textwidth,rounded=true,sep=.12cm]{mintbox}%
+{\scriptsize\bfseries\color{Accent}Observation}\hspace{.22cm}%
+{\scriptsize\setlength{\baselineskip}{10.2pt}\setlength{\rightskip}{.15cm plus 1fil}#1\par}%
+\end{beamercolorbox}}
+
+\newcommand{\published}[1]{{\scriptsize\bfseries\color{AccentBlue}Published figure}\enspace{\scriptsize\color{Muted}#1\par}}
+\newcommand{\concept}[1]{{\scriptsize\bfseries\color{Accent}Conceptual diagram}\enspace{\scriptsize\color{Muted}#1\par}}
+
+\newcommand{\energyopen}{%
+\footnotesize\setlength{\tabcolsep}{3.15pt}\renewcommand{\arraystretch}{1.14}%
+\setlength{\aboverulesep}{1.4pt}\setlength{\belowrulesep}{1.4pt}%
+\begin{tabular}{@{}l*{12}{c}@{}}
+\toprule
+& \multicolumn{4}{c}{\textcolor{Accent}{\textbf{TP2}}}
+& \multicolumn{4}{c}{\textcolor{Accent}{\textbf{TP4}}}
+& \multicolumn{4}{c}{\textcolor{Accent}{\textbf{TP8}}}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}\cmidrule(lr){10-13}
+& \textcolor{AccentBlue}{0.8} & \textcolor{AccentBlue}{1.2} & \textcolor{AccentBlue}{1.6} & \textcolor{AccentBlue}{2.0}
+& \textcolor{AccentBlue}{0.8} & \textcolor{AccentBlue}{1.2} & \textcolor{AccentBlue}{1.6} & \textcolor{AccentBlue}{2.0}
+& \textcolor{AccentBlue}{0.8} & \textcolor{AccentBlue}{1.2} & \textcolor{AccentBlue}{1.6} & \textcolor{AccentBlue}{2.0}\\
+\midrule}
+\newcommand{\energyclose}{\bottomrule\end{tabular}}
+\newcommand{\energylegend}{%
+\vspace{.06cm}{\scriptsize\color{Muted}%
+\swatch{Accent}\enspace row minimum\quad
+\swatch{HeatOther}\enspace SLO-feasible\quad
+\swatch{SoftGray}\enspace SLO-infeasible\quad
+GPU energy in Wh. A dash is an SLO violation and is not 0\,Wh.\par}}
+
+\newcommand{\smbar}[4]{%
+  \node[anchor=south west, font=\footnotesize\bfseries, text=Ink] at (0,#4+0.38) {#1};
+  \fill[SoftGray] (0,#4) rectangle (5.15,#4+0.32);
+  \fill[#3] (0,#4) rectangle ({5.15*#2/100},#4+0.32);
+  \node[font=\scriptsize, text=Muted] at ({5.15*(#2+100)/200},#4+0.16) {unused};
+  \node[anchor=west, font=\footnotesize\bfseries, text=#3] at (5.28,#4+0.16) {#2\%};
+}
+
+\begin{document}
+
+\begin{frame}[t]
+\vspace{.72cm}
+{\small\bfseries\color{AccentBlue}WEEKLY RESEARCH REPORT\par}
+\vspace{.28cm}
+{\fontsize{24}{29}\selectfont\bfseries\color{Ink}
+Workload Characterization\\
+for Energy-Aware LLM Serving\par}
+\vspace{.22cm}
+{\Large\color{Accent}DynamoLLM \enspace·\enspace WAGES \enspace·\enspace Festina\par}
+\vspace{.38cm}
+{\color{Accent}\rule{2.2cm}{1.2pt}\par}
+\vspace{.22cm}
+{\small\color{Muted}Request length, load, model architecture, SM share, and GPU frequency\par}
+\pinbottom
+{\small Yu-Jui Liang\quad Advisor: Hsiang-Yun Cheng\par}
+\vspace{.06cm}
+{\small\color{Muted}National Taiwan University / Academia Sinica\par}
+\vspace{.04cm}
+{\small\color{Muted}December 22, 2026\par}
+\vspace{.04cm}
+\end{frame}
+
+\input{frames-dynamollm.tex}
+\input{frames-wages-festina.tex}
+
+\end{document}
