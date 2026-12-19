@@ -1,6 +1,27 @@
 % Verified against arXiv:2608.00101v2, 20 November 2026, Sections 3--4, 7, 9.
 % arXiv listing title: Agentic Coding in the Wild: Characterizing GitHub Copilot Traces at Production Scale.
 % Native TikZ replaces the requested HTML diagrams to preserve this Beamer project.
+% Paper discussion cover follows the report's opening slide.
+\begin{frame}[t,label=AGENTSCOVER]
+\vspace{.72cm}
+{\small\bfseries\color{AccentBlue}PAPER DISCUSSION\par}
+\vspace{.28cm}
+{\fontsize{24}{29}\selectfont\bfseries\color{Ink}
+Agentic Coding in the Wild:\\
+Characterizing GitHub Copilot\\
+Traces at Production Scale\par}
+\vspace{.22cm}
+{\small\bfseries\color{Accent}Workload\par}
+\vspace{.06cm}
+{\Large\color{Accent}GitHub Copilot Coding Agent Traces 2026\par}
+\vspace{.10cm}
+{\small\color{AccentBlue}\href{https://github.com/Azure/AzurePublicDataset/blob/master/GitHubCopilotCodingAgentDataset2026.md}{\underline{Dataset documentation}}\par}
+\vspace{.38cm}
+{\color{Accent}\rule{2.2cm}{1.2pt}\par}
+\vspace{.22cm}
+{\small\color{Muted}Session dependencies, KV Cache residency, and multi-tier offloading\par}
+\end{frame}
+
 \begingroup
 \setbeamercolor{background canvas}{bg=white}
 \setbeamercolor{frametitle}{fg=Ink,bg=white}
@@ -8,30 +29,36 @@
 \newcommand{\agentfig}[3]{\includegraphics[width=#2,height=#3,keepaspectratio]{figures/05-Simulation-and-Digital-Twin/Without-Caption/AgentsInTheWild_Fig#1.png}}
 
 \begin{frame}[t,label=AGENTS]{Production Agentic Workload}
-\sub{Agents in the Wild · GitHub Copilot production traces · June--July 2026}
 \begin{columns}[T,onlytextwidth]
-\begin{column}{.53\textwidth}
-\concept{User $\rightarrow$ Session $\rightarrow$ Turn $\rightarrow$ LLM / Tool Calls}
-\vspace{.15cm}
-\centering
-\begin{tikzpicture}[font=\footnotesize,box/.style={fill=SoftMint,rounded corners,minimum height=.55cm,text width=6.6cm,align=center},arr/.style={-{Stealth},thick,Accent}]
+\begin{column}{.49\textwidth}
+\concept{Session / Turn hierarchy}
+\vspace{.06cm}
+{\centering
+\begin{tikzpicture}[font=\footnotesize,box/.style={fill=SoftMint,rounded corners,minimum height=.32cm,text width=6.4cm,align=center},arr/.style={-{Stealth[length=1.5pt,width=2.5pt]},thin,Accent}]
 \node[box] (u) {User $\rightarrow$ Session};
-\node[box,below=.25cm of u] (t1) {Turn 1: User Prompt};
-\node[box,fill=SoftLilac,below=.25cm of t1] (c1) {LLM Call $\rightarrow$ Tool Call $\rightarrow$ LLM Call};
-\node[below=.22cm of c1,text=Muted] (idle) {User Idle};
-\node[box,below=.22cm of idle] (t2) {Turn 2: User Prompt};
-\node[box,fill=SoftLilac,below=.25cm of t2] (c2) {LLM Call $\rightarrow$ Tool Call $\rightarrow$ LLM Call};
+\node[box,below=.06cm of u] (t1) {Turn 1: User Prompt};
+\node[box,fill=SoftLilac,below=.06cm of t1] (c1) {LLM Call $\rightarrow$ Tool Call $\rightarrow$ LLM Call};
+\node[below=.04cm of c1,text=Muted] (idle) {User Idle};
+\node[box,below=.04cm of idle] (t2) {Turn 2: User Prompt};
+\node[box,fill=SoftLilac,below=.06cm of t2] (c2) {LLM Call $\rightarrow$ Tool Call $\rightarrow$ LLM Call};
 \draw[arr] (u)--(t1);\draw[arr] (t1)--(c1);\draw[arr] (c1)--(idle);\draw[arr] (idle)--(t2);\draw[arr] (t2)--(c2);
-\end{tikzpicture}
+\end{tikzpicture}\par}
+\vspace{.02cm}
+{\footnotesize Session: persistent execution context.\\
+Turn: user-triggered autonomous chain.\\
+LLM Call: inference; Tool Call: external invocation.\par}
 \end{column}
-\begin{column}{.44\textwidth}
-{\small\renewcommand{\arraystretch}{1.22}\begin{tabular}{@{}lr@{}}
+\begin{column}{.49\textwidth}
+{\footnotesize\bfseries\color{Accent}Production Trace Analysis\par}
+{\scriptsize\color{Muted}June--July 2026 · broader production characterization\par}
+{\footnotesize\renewcommand{\arraystretch}{1.0}\begin{tabular}{@{}lr@{}}
 Sessions & \textbf{103.7M}\\ User Turns & \textbf{819.3M}\\ LLM Calls & \textbf{5.7B}\\ Tool Calls & \textbf{7.2B}\\ Underlying LLMs & \textbf{92+}\\ Agent-initiated LLM Calls & \textbf{86\%}\\
 \end{tabular}\par}
-\vspace{.22cm}
-\infocard{mintbox}{Serving unit versus reusable state}{Each LLM Call is an inference request. A Session groups interdependent requests with reusable context.}
-\vspace{.12cm}
-{\scriptsize\color{Muted}Public traces: 37 anonymous model labels, not architecture or hardware identifiers.\par}
+\vspace{.02cm}
+{\footnotesize\bfseries\color{Accent}Publicly Released Trace Sample\par}
+{\footnotesize June 1--7, 2026 · sampled subset\\
+$\sim$301K Sessions · $\sim$1.19M Turns\\
+$\sim$9.3M LLM Calls · 37 anonymous Model Labels\par}
 \end{column}
 \end{columns}
 \observe{Agentic workloads consist of interdependent LLM requests with session-level state and tool-driven idle periods.}
