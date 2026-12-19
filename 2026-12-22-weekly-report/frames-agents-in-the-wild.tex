@@ -46,18 +46,100 @@ LLM Call: inference; Tool Call: external invocation.\par}
 \end{column}
 \begin{column}{.49\textwidth}
 {\footnotesize\bfseries\color{Accent}Production Trace Analysis\par}
-{\scriptsize\color{Muted}June--July 2026 · broader production characterization\par}
-{\footnotesize\renewcommand{\arraystretch}{1.0}\begin{tabular}{@{}lr@{}}
-Sessions & \textbf{103.7M}\\ User Turns & \textbf{819.3M}\\ LLM Calls & \textbf{5.7B}\\ Tool Calls & \textbf{7.2B}\\ Underlying LLMs & \textbf{92+}\\ Agent-initiated LLM Calls & \textbf{86\%}\\
-\end{tabular}\par}
-\vspace{.02cm}
-{\footnotesize\bfseries\color{Accent}Publicly Released Trace Sample\par}
-{\footnotesize June 1--7, 2026 · sampled subset\\
-$\sim$301K Sessions · $\sim$1.19M Turns\\
-$\sim$9.3M LLM Calls · 37 anonymous Model Labels\par}
+{\footnotesize Sampled Copilot telemetry · June--July 2026\par}
+\vspace{.10cm}
+{\footnotesize\textbf{103.7M} Sessions · \textbf{819.3M} User Turns\\
+\textbf{5.7B} LLM Calls · \textbf{7.2B} Tool Calls\\
+92+ Models · 86\% agent-initiated LLM Calls\par}
+\vspace{.10cm}
+{\footnotesize\bfseries\color{Accent}Public Trace Sample\par}
+{\footnotesize June 1--7, 2026 · anonymized download\\
+\textbf{301,026} Sessions · \textbf{1,189,581} Turns\\
+\textbf{9,310,255} LLM Calls · 37 Model Labels\par}
+{\scriptsize\color{Muted}Metadata only; no prompt text or real model names.\par}
+\vspace{.10cm}
+{\footnotesize\bfseries\color{Accent}Internal Evaluation Traces\par}
+{\footnotesize Held-out production sessions.\\
+\textbf{Week-long simulation:} June 8--14, 2026\\
+$\sim$33K Sessions · 168 h · 200 Sessions/h\par}
+{\scriptsize\color{Muted}Separate window; not the size of every experiment.\par}
 \end{column}
 \end{columns}
-\observe{Agentic workloads consist of interdependent LLM requests with session-level state and tool-driven idle periods.}
+\observe{Production captures real agentic behavior; the public sample supports external analysis and trace-driven experiments.}
+\end{frame}
+
+\begin{frame}[t]{Public Trace: Recorded vs. Missing Data}
+\sub{Metadata-only release: Token Counts are available; original Token ID sequences are not}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.47\textwidth}
+\concept{Public JSON schema}
+\vspace{.06cm}
+{\centering\begin{tikzpicture}[font=\footnotesize,b/.style={rounded corners,fill=SoftMint,align=center,minimum height=.65cm},a/.style={-{Stealth},Accent}]
+\node[b,text width=5.8cm] (s) {\textbf{Session}\\\texttt{session\_id}, \texttt{date}};
+\node[b,text width=5.8cm,below=.15cm of s] (t) {\textbf{Turn} · \texttt{turn\_id}};
+\node[b,fill=SoftLilac,text width=3.1cm,anchor=north] (l) at (-1.7,-1.85) {\textbf{LLM Call}\\timestamp, duration\\model label\\prompt / completion /\\cached token counts\\message metadata};
+\node[b,text width=2.7cm,anchor=north] (u) at (1.65,-1.85) {\textbf{Tool Batch}\\timestamp, duration\\function calls:\\name, status\\duration};
+\draw[a](s)--(t);\draw[a](t.south)--++(0,-.18)-|(l.north);\draw[a](t.south)--++(0,-.18)-|(u.north);
+\end{tikzpicture}\par}
+\vspace{.06cm}
+{\footnotesize\color{AccentBlue}\href{https://github.com/Azure/AzurePublicDataset/blob/master/analysis/GitHubCopilotCodingAgents/schema.json}{\underline{Dataset schema}}\quad\href{https://github.com/Azure/AzurePublicDataset/blob/master/analysis/GitHubCopilotCodingAgents/DATASET_CARD.md}{\underline{Dataset card}}\par}
+\end{column}
+\begin{column}{.51\textwidth}
+{\footnotesize\renewcommand{\arraystretch}{1.08}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{3.4cm}@{}}\toprule
+\textbf{Recorded} & \textbf{Not released}\\\midrule
+Hashed Session / Turn / Message IDs & User identities\\
+Timestamps; tool timing / calls & Tool outputs; code / repositories\\
+Prompt / completion / cached counts & Token IDs; prompts / responses\\
+Anonymous Model Labels & Model names; hardware specs\\
+Segment type / role / position / length & Message segment text\\\bottomrule
+\end{tabular}\par}
+\vspace{.05cm}
+{\footnotesize\textbf{\texttt{cached}:} observed count, not prefix contents. Replay hits depend on capacity and eviction policy.\par}
+\end{column}
+\end{columns}
+\observe{Public traces preserve dependencies, timing, and counts—not the original Token IDs needed for exact prefix replay.}
+\end{frame}
+
+\begin{frame}[t]{Trace Reconstruction for Prefix Cache Replay}
+\sub{Illustrative example — not an actual trace record · reconstruction follows Appendix C.2 / C.3}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}
+{\footnotesize\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{7pt}\begin{tabular}{@{}llll@{}}\toprule
+Request & Session & Model & Input tokens\\\midrule
+R1 & S001 & A & 4,000\\R2 & S001 & A & 4,500\\R3 & S002 & A & 4,000\\\bottomrule
+\end{tabular}\par}
+\vspace{.06cm}
+{\centering\begin{tikzpicture}[x=1cm,y=.78cm,font=\footnotesize]
+\foreach \y/\r in {1.4/R1,.7/R2,0/R3}{\node[anchor=east] at (0,\y+.2){\r};}
+\fill[AccentBlue] (0,1.4) rectangle (5.2,1.8);
+\fill[AccentBlue] (0,.7) rectangle (5.2,1.1);
+\fill[HeatOther] (5.2,.7) rectangle (5.85,1.1);
+\fill[ReasonPurple] (0,0) rectangle (5.2,.4);
+\node[text=white] at (2.6,1.6){S001: 4,000-token prefix};
+\node[text=white] at (2.6,.9){same 4,000-token prefix};
+\node[font=\scriptsize] at (5.525,.9){500};
+\node[text=white] at (2.6,.2){S002: independent prefix};
+\end{tikzpicture}\par}
+\vspace{.02cm}
+{\scriptsize\renewcommand{\arraystretch}{1.1}\begin{tabular}{@{}lp{4.6cm}@{}}\toprule
+\textbf{Recorded} & Structure, timing, token counts, tool activity\\
+\textbf{Reconstructed} & Synthetic Token IDs, prefix relationships, replay requests\\
+\textbf{Configured} & Model, GPU, DRAM / SSD capacity, eviction policy\\\bottomrule
+\end{tabular}\par}
+\end{column}
+\begin{column}{.50\textwidth}
+{\footnotesize
+\textbf{1 · Generate prefixes.} Per Session / Model: seed a sequence by Session ID; use its first $N$ pseudo-random IDs for $N$ prompt tokens. No cross-Session sharing.\par\vspace{.02cm}
+\textbf{2 · Model continuity.} Append-only Calls / Turns; reset prefixes on compaction. Modeled reuse does not guarantee original cache hits.\par\vspace{.02cm}
+\textbf{3 · Replay time and length.} Serial, timestamp-ordered Calls per Session. Keep token lengths and tool / user waits. GPU latency replaces recorded LLM duration; replay tool delays only.\par\vspace{.02cm}
+\textbf{4 · Configure model / GPU.} Not original identities.\par}
+\vspace{.04cm}
+{\scriptsize\textbf{Real GPU:} IDs $\rightarrow$ vLLM $\rightarrow$ measured TTFT.\\Qwen3-32B / 4 A100; Qwen3-235B-A22B / 8+8 A100 (PD).\par}
+\vspace{.08cm}
+{\scriptsize\textbf{Simulation:} 16-token blocks / logical hashes $\rightarrow$ Vidur + Cascade. Qwen3-235B-A22B / 8 H200; simulated TTFT.\par}
+\end{column}
+\end{columns}
+\observe{Real metadata supplies structure and timing; synthetic tokens and modeled prefixes enable replay.}
 \end{frame}
 
 \begin{frame}[t]{Workload Characteristics}

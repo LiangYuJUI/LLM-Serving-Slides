@@ -1,6 +1,6 @@
 # 2026-12-22 Weekly Research Report
 
-Twenty-three-slide English Beamer deck on workload characterization for energy-aware LLM serving. The evidence is DynamoLLM Tables I–III and the seven paper figures in `figures/`. Conceptual diagrams are labeled as such. Historical meeting decks are unchanged.
+Twenty-five-slide English Beamer deck on workload characterization for energy-aware LLM serving. The evidence is DynamoLLM Tables I–III and the seven paper figures in `figures/`. Conceptual diagrams are labeled as such. Historical meeting decks are unchanged.
 
 ## Slides
 
@@ -22,15 +22,17 @@ Twenty-three-slide English Beamer deck on workload characterization for energy-a
 16. DynamoLLM: Request Classes — supplement linked from slide 3.
 17. Paper Discussion cover — Agentic Coding in the Wild: Characterizing GitHub Copilot Traces at Production Scale.
 18. Production Agentic Workload — TikZ Session/Turn hierarchy.
-19. Workload Characteristics — Figures 13 and 14.
-20. KV Cache Lifecycle and Idle Time — Figures 18 and 31; Table 8.
-21. Idle-Aware KV Cache Management — TikZ LRI mechanism.
-22. DRAM Offloading Evaluation — Figure 35, Figure 36(d), Table 12.
-23. SSD Tier Evaluation and Research Implications — Figure 37.
+19. Public Trace: Recorded vs. Missing Data — schema hierarchy and released metadata.
+20. Trace Reconstruction for Prefix Cache Replay — illustrative synthetic prefixes, replay rules, and experiment controls.
+21. Workload Characteristics — Figures 13 and 14.
+22. KV Cache Lifecycle and Idle Time — Figures 18 and 31; Table 8.
+23. Idle-Aware KV Cache Management — TikZ LRI mechanism.
+24. DRAM Offloading Evaluation — Figure 35, Figure 36(d), Table 12.
+25. SSD Tier Evaluation and Research Implications — Figure 37.
 
-The cover and six discussion frames are appended via `frames-agents-in-the-wild.tex`, with a locally scoped white background. Existing frame order and content are preserved.
+The cover and eight discussion frames are appended via `frames-agents-in-the-wild.tex`, with a locally scoped white background. Existing frame order and content are preserved.
 
-Verified against arXiv:2608.00101v2 (20 November 2026), Sections 3–4, 7, 9 and Appendix C. The revised arXiv title is *Agentic Coding in the Wild: Characterizing GitHub Copilot Traces at Production Scale*. Figure 31(b) aggregates user idle time per Session; Table 8 measures individual resource-idle intervals. GPU replay uses synthetic tokens with real token counts and Session prefix relationships, without original prompt text. The task supplies the public-trace count of 37 anonymous labels; the paper confirms 92+ production models.
+Verified against arXiv:2608.00101v2 (20 November 2026), Sections 3–4, 7, 9 and Appendix C. The revised arXiv title is *Agentic Coding in the Wild: Characterizing GitHub Copilot Traces at Production Scale*. Figure 31(b) aggregates user idle time per Session; Table 8 measures individual resource-idle intervals. GPU replay uses synthetic tokens with real token counts and Session prefix relationships, without original prompt text. The official dataset card confirms 301,026 Sessions, 1,189,581 Turns, 9,310,255 LLM Calls and 37 anonymous labels. The public June 1–7 release differs from the June 8–14 week-long evaluation. Slides 19–20 distinguish recorded counts from synthetic Token IDs and configured models/hardware; reconstructed prefix hits are not guaranteed to match production. Sources: [schema](https://github.com/Azure/AzurePublicDataset/blob/master/analysis/GitHubCopilotCodingAgents/schema.json), [dataset card](https://github.com/Azure/AzurePublicDataset/blob/master/analysis/GitHubCopilotCodingAgents/DATASET_CARD.md), and paper Appendix C.2–C.3.
 
 Local preview after building (from repository root):
 
@@ -38,7 +40,7 @@ Local preview after building (from repository root):
 open 2026-12-22-weekly-report/output/pdf/2026-12-22-Weekly-Research-Report.pdf
 ```
 
-Go to page 17. This Beamer project has no browser application or local route. Rendered previews are `output/qa/pages/slide-17.png` through `slide-23.png`.
+Go to page 17. This Beamer project has no browser application or local route. Rendered previews are `output/qa/pages/slide-17.png` through `slide-25.png`.
 
 ## Build
 
