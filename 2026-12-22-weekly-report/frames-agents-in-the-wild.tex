@@ -45,24 +45,20 @@ Turn: user-triggered autonomous chain.\\
 LLM Call: inference; Tool Call: external invocation.\par}
 \end{column}
 \begin{column}{.49\textwidth}
-{\footnotesize\bfseries\color{Accent}Production Trace Analysis\par}
-{\footnotesize Sampled Copilot telemetry · June--July 2026\par}
-\vspace{.10cm}
-{\footnotesize\textbf{103.7M} Sessions · \textbf{819.3M} User Turns\\
-\textbf{5.7B} LLM Calls · \textbf{7.2B} Tool Calls\\
-92+ Models · 86\% agent-initiated LLM Calls\par}
-\vspace{.10cm}
-{\footnotesize\bfseries\color{Accent}Public Trace Sample\par}
-{\footnotesize June 1--7, 2026 · anonymized download\\
-\textbf{301,026} Sessions · \textbf{1,189,581} Turns\\
-\textbf{9,310,255} LLM Calls · 37 Model Labels\par}
-{\scriptsize\color{Muted}Metadata only; no prompt text or real model names.\par}
-\vspace{.10cm}
-{\footnotesize\bfseries\color{Accent}Internal Evaluation Traces\par}
-{\footnotesize Held-out production sessions.\\
-\textbf{Week-long simulation:} June 8--14, 2026\\
-$\sim$33K Sessions · 168 h · 200 Sessions/h\par}
-{\scriptsize\color{Muted}Separate window; not the size of every experiment.\par}
+{\footnotesize\renewcommand{\arraystretch}{1.0}\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.5cm}>{\raggedright\arraybackslash}p{2.65cm}>{\raggedright\arraybackslash}p{2.65cm}@{}}
+\toprule
+& \textbf{Production Trace Analysis} & \textbf{Public Trace Sample}\\
+\midrule
+Source & Sampled Copilot telemetry & Anonymized download\\
+Period & June--July 2026 & June 1--7, 2026\\
+Sessions & \textbf{103.7M} & \textbf{301,026}\\
+User Turns & \textbf{819.3M} & \textbf{1,189,581}\\
+LLM Calls & \textbf{5.7B} & \textbf{9,310,255}\\
+Models & 92+ Models & 37 anonymous labels\\
+Details & 7.2B Tool Calls; 86\% agent-initiated LLM Calls & No prompt text or real model names; metadata only\\
+\bottomrule
+\end{tabular}\par}
 \end{column}
 \end{columns}
 \observe{Production captures real agentic behavior; the public sample supports external analysis and trace-driven experiments.}
@@ -128,18 +124,20 @@ R1 & S001 & A & 4,000\\R2 & S001 & A & 4,500\\R3 & S002 & A & 4,000\\\bottomrule
 \end{tabular}\par}
 \end{column}
 \begin{column}{.50\textwidth}
-{\footnotesize
-\textbf{1 · Generate prefixes.} Per Session / Model: seed a sequence by Session ID; use its first $N$ pseudo-random IDs for $N$ prompt tokens. No cross-Session sharing.\par\vspace{.02cm}
-\textbf{2 · Model continuity.} Append-only Calls / Turns; reset prefixes on compaction. Modeled reuse does not guarantee original cache hits.\par\vspace{.02cm}
-\textbf{3 · Replay time and length.} Serial, timestamp-ordered Calls per Session. Keep token lengths and tool / user waits. GPU latency replaces recorded LLM duration; replay tool delays only.\par\vspace{.02cm}
-\textbf{4 · Configure model / GPU.} Not original identities.\par}
-\vspace{.04cm}
-{\scriptsize\textbf{Real GPU:} IDs $\rightarrow$ vLLM $\rightarrow$ measured TTFT.\\Qwen3-32B / 4 A100; Qwen3-235B-A22B / 8+8 A100 (PD).\par}
+{\small
+\textbf{1 · Prefix Generation}\par
 \vspace{.08cm}
-{\scriptsize\textbf{Simulation:} 16-token blocks / logical hashes $\rightarrow$ Vidur + Cascade. Qwen3-235B-A22B / 8 H200; simulated TTFT.\par}
+Generate synthetic token IDs per Session / Model. Preserve within-session prefix reuse; no cross-session sharing.\par
+\vspace{.30cm}
+\textbf{2 · Context Continuity}\par
+\vspace{.08cm}
+Append-only context; reset prefixes on compaction. Cache hits are determined during replay.\par
+\vspace{.30cm}
+\textbf{3 · Workload Replay}\par
+\vspace{.08cm}
+Preserve call order, token lengths, and tool / user waits. Recompute LLM execution latency.\par}
 \end{column}
 \end{columns}
-\observe{Real metadata supplies structure and timing; synthetic tokens and modeled prefixes enable replay.}
 \end{frame}
 
 \begin{frame}[t]{Workload Characteristics}
@@ -150,7 +148,6 @@ R1 & S001 & A & 4,000\\R2 & S001 & A & 4,500\\R3 & S002 & A & 4,000\\\bottomrule
 \published{Figure 13. Prompt, cached, and completion token CDFs.}
 \vspace{.15cm}
 \agentfig{14}{.65\linewidth}{1.5cm}\par
-\published{Figure 14. History and tool content dominate inputs.}
 \end{column}
 \begin{column}{.33\textwidth}
 \infocard{mintbox}{Median tokens per LLM Call}{Prompt: \textbf{61.1K}\\Cached: \textbf{49.5K}\\Completion: \textbf{179}}
@@ -174,12 +171,21 @@ Reusable prefixes make KV Cache capacity and residency important.\par}
 {\footnotesize\raggedright Later Calls within a Turn: \textbf{93--98\%} reuse (\S4.3).\\Same-model Turn boundary: \textbf{52\%}.\\Model switch: \textbf{6\%}; KV state is model-specific.\par}
 \end{column}
 \begin{column}{.49\textwidth}
-\centering\agentfig{31}{\linewidth}{3cm}\par
-\published{Figure 31. Resource gaps and cumulative user idle time.}
-\vspace{.15cm}
-{\footnotesize\raggedright\textbf{Table 8: median individual KV-idle intervals}\\Intra-Turn: \textbf{1.2 s} \quad Cross-Turn: \textbf{160 s}.\par}
-\vspace{.08cm}
-{\scriptsize\raggedright\color{Muted}Figure 31(b) aggregates user idle time per Session; its medians are not the Table 8 interval medians.\par}
+\vspace{.45cm}
+{\scriptsize\bfseries\color{AccentBlue}Table 8.}\enspace{\scriptsize\color{Muted}Resource idle time distributions.\par}
+\vspace{.12cm}
+{\footnotesize\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.28}%
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{\textcolor{Accent}{\textbf{Intra-Turn}}}
+& \multicolumn{2}{c}{\textcolor{Accent}{\textbf{Cross-Turn}}}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+\textbf{Resource} & \textbf{P50} & \textbf{P95} & \multicolumn{1}{c}{\textbf{P50}} & \multicolumn{1}{c}{\textbf{P95}}\\
+\midrule
+Container & 5.8s & 46s & 241s (4.0 min) & 5,575s ($\sim$93 min)\\
+KV cache  & 1.2s & 38s & 160s (2.7 min) & 4,431s ($\sim$74 min)\\
+\bottomrule
+\end{tabular}\par}
 \end{column}
 \end{columns}
 \vspace{.18cm}
@@ -187,29 +193,34 @@ Reusable prefixes make KV Cache capacity and residency important.\par}
 \observe{Turn boundaries offer longer, more predictable offloading opportunities than typical intra-Turn tool gaps.}
 \end{frame}
 
+\newcommand{\policycard}[3]{%
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.035cm]{#1}%
+{\scriptsize\bfseries\color{Accent}#2\par}\vspace{.015cm}%
+{\scriptsize\setlength{\baselineskip}{8.0pt}\raggedright#3\par}%
+\end{beamercolorbox}\par}
 \begin{frame}[t]{Idle-Aware KV Cache Management}
 \sub{Predict time until reuse to rank idle prefixes for eviction}
 \begin{columns}[T,onlytextwidth]
-\begin{column}{.54\textwidth}
+\begin{column}{.39\textwidth}
 \concept{Storage tiers shown conceptually; SSD is simulation-only}
 \vspace{.12cm}\centering
-\begin{tikzpicture}[font=\footnotesize,box/.style={fill=SoftMint,rounded corners,text width=6.8cm,minimum height=.55cm,align=center},arr/.style={-{Stealth},thick,Accent}]
+\begin{tikzpicture}[font=\footnotesize,box/.style={fill=SoftMint,rounded corners,text width=5.1cm,minimum height=.50cm,align=center},arr/.style={-{Stealth},thick,Accent}]
 \node[box] (m) {Session / Turn Metadata};
-\node[box,below=.22cm of m] (p) {LightGBM Idle-Time Predictor};
-\node[box,below=.22cm of p] (r) {LRI: Longest Remaining Idle};
-\node[box,below=.22cm of r] (e) {KV Cache Eviction Priority};
-\node[box,fill=SoftLilac,below=.22cm of e] (s) {HBM $\leftrightarrow$ DRAM $\leftrightarrow$ SSD};
+\node[box,below=.32cm of m] (p) {LightGBM Idle-Time Predictor};
+\node[box,below=.32cm of p] (r) {LRI: Longest Remaining Idle};
+\node[box,below=.32cm of r] (e) {KV Cache Eviction Priority};
+\node[box,fill=SoftLilac,below=.32cm of e] (s) {HBM $\leftrightarrow$ DRAM $\leftrightarrow$ SSD};
 \draw[arr](m)--(p);\draw[arr](p)--(r);\draw[arr](r)--(e);\draw[arr](e)--(s);
-\end{tikzpicture}
+\end{tikzpicture}\par
+\vspace{.14cm}
+{\raggedright\scriptsize\textbf{Real GPU:} HBM + DRAM.\\\textbf{Simulation:} HBM + DRAM + optional SSD.\par}
 \end{column}
-\begin{column}{.43\textwidth}
-\infocard{lilacbox}{LRU}{Evict the least recently used cache blocks.}
+\begin{column}{.58\textwidth}
+\policycard{lilacbox}{LRU --- Least Recently Used}{Rank cached blocks based on their historical access recency. When cache capacity is insufficient, evict the blocks that have not been accessed for the longest time.\\[1.5pt]\textbf{Decision basis:} Historical access recency}
 \vspace{.12cm}
-\infocard{mintbox}{LRI}{Use predicted remaining idleness; evict prefixes unlikely to be reused soon.}
+\policycard{mintbox}{LRI --- Longest Remaining Idle}{Use LightGBM to predict the idle-time distribution of each session. When eviction is required, prioritize prefixes with the highest probability of remaining idle throughout a future time window (e.g., one hour).\\[1.5pt]\textbf{Decision basis:} Predicted future idleness}
 \vspace{.12cm}
-\infocard{lilacbox}{Oracle}{Use actual future reuse; idealized upper bound on ranking quality.}
-\vspace{.18cm}
-{\footnotesize\textbf{Real GPU:} HBM + DRAM.\\\textbf{Simulation:} HBM + DRAM + optional SSD.\par}
+\policycard{lilacbox}{Oracle --- Perfect Foresight}{Obtain actual future reuse times directly from the workload trace. Evict prefixes whose next reuse is farthest in the future. Serve as an idealized upper bound on eviction ranking quality rather than a deployable policy.\\[1.5pt]\textbf{Decision basis:} Ground-truth future reuse}
 \end{column}
 \end{columns}
 \observe{LRI uses predicted Session idleness instead of only historical access recency to guide KV Cache eviction.}
@@ -231,7 +242,7 @@ Reusable prefixes make KV Cache capacity and residency important.\par}
 \vspace{.08cm}
 {\scriptsize Table 12 · 200 Sessions/h · mean TTFT\par}
 {\footnotesize\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{5pt}\begin{tabular}{@{}lrrr@{}}\toprule
-Blocks/GPU & LRU & LRI & Gain\\\midrule
+DRAM Blocks/GPU & LRU & LRI & Gain\\\midrule
 60K & 6.71 s & 5.09 s & 24.1\%\\
 90K & 5.32 s & 4.16 s & 21.8\%\\
 120K & 4.60 s & 3.77 s & 18.1\%\\\bottomrule\end{tabular}\par}
