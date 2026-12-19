@@ -11,14 +11,10 @@ Agentic Coding in the Wild:\\
 Characterizing GitHub Copilot\\
 Traces at Production Scale\par}
 \vspace{.22cm}
-{\small\bfseries\color{Accent}Workload\par}
-\vspace{.06cm}
 {\Large\color{Accent}GitHub Copilot Coding Agent Traces 2026\par}
 \vspace{.10cm}
 {\small\color{AccentBlue}\href{https://github.com/Azure/AzurePublicDataset/blob/master/GitHubCopilotCodingAgentDataset2026.md}{\underline{Dataset documentation}}\par}
 \vspace{.38cm}
-{\color{Accent}\rule{2.2cm}{1.2pt}\par}
-\vspace{.22cm}
 {\small\color{Muted}Session dependencies, KV Cache residency, and multi-tier offloading\par}
 \end{frame}
 
@@ -34,16 +30,16 @@ Traces at Production Scale\par}
 \concept{Session / Turn hierarchy}
 \vspace{.06cm}
 {\centering
-\begin{tikzpicture}[font=\footnotesize,box/.style={fill=SoftMint,rounded corners,minimum height=.32cm,text width=6.4cm,align=center},arr/.style={-{Stealth[length=1.5pt,width=2.5pt]},thin,Accent}]
+\begin{tikzpicture}[font=\footnotesize,box/.style={fill=SoftMint,rounded corners,minimum height=.48cm,text width=6.4cm,align=center},arr/.style={-{Stealth[length=3pt,width=4pt]},thin,Accent}]
 \node[box] (u) {User $\rightarrow$ Session};
-\node[box,below=.06cm of u] (t1) {Turn 1: User Prompt};
-\node[box,fill=SoftLilac,below=.06cm of t1] (c1) {LLM Call $\rightarrow$ Tool Call $\rightarrow$ LLM Call};
-\node[below=.04cm of c1,text=Muted] (idle) {User Idle};
-\node[box,below=.04cm of idle] (t2) {Turn 2: User Prompt};
-\node[box,fill=SoftLilac,below=.06cm of t2] (c2) {LLM Call $\rightarrow$ Tool Call $\rightarrow$ LLM Call};
+\node[box,below=.32cm of u] (t1) {Turn 1: User Prompt};
+\node[box,fill=SoftLilac,below=.32cm of t1] (c1) {LLM Call $\rightarrow$ Tool Call $\rightarrow$ LLM Call};
+\node[below=.23cm of c1,text=Muted] (idle) {User Idle};
+\node[box,below=.23cm of idle] (t2) {Turn 2: User Prompt};
+\node[box,fill=SoftLilac,below=.32cm of t2] (c2) {LLM Call $\rightarrow$ Tool Call $\rightarrow$ LLM Call};
 \draw[arr] (u)--(t1);\draw[arr] (t1)--(c1);\draw[arr] (c1)--(idle);\draw[arr] (idle)--(t2);\draw[arr] (t2)--(c2);
 \end{tikzpicture}\par}
-\vspace{.02cm}
+\vspace{.15cm}
 {\footnotesize Session: persistent execution context.\\
 Turn: user-triggered autonomous chain.\\
 LLM Call: inference; Tool Call: external invocation.\par}
