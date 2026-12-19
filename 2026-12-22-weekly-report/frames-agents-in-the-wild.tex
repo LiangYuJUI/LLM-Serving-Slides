@@ -1,0 +1,161 @@
+% Verified against arXiv:2608.00101v2, 20 November 2026, Sections 3--4, 7, 9.
+% arXiv listing title: Agentic Coding in the Wild: Characterizing GitHub Copilot Traces at Production Scale.
+% Native TikZ replaces the requested HTML diagrams to preserve this Beamer project.
+\begingroup
+\setbeamercolor{background canvas}{bg=white}
+\setbeamercolor{frametitle}{fg=Ink,bg=white}
+\setbeamercolor{footline}{fg=Muted,bg=white}
+\newcommand{\agentfig}[3]{\includegraphics[width=#2,height=#3,keepaspectratio]{figures/05-Simulation-and-Digital-Twin/Without-Caption/AgentsInTheWild_Fig#1.png}}
+
+\begin{frame}[t,label=AGENTS]{Production Agentic Workload}
+\sub{Agents in the Wild · GitHub Copilot production traces · June--July 2026}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.53\textwidth}
+\concept{User $\rightarrow$ Session $\rightarrow$ Turn $\rightarrow$ LLM / Tool Calls}
+\vspace{.15cm}
+\centering
+\begin{tikzpicture}[font=\footnotesize,box/.style={fill=SoftMint,rounded corners,minimum height=.55cm,text width=6.6cm,align=center},arr/.style={-{Stealth},thick,Accent}]
+\node[box] (u) {User $\rightarrow$ Session};
+\node[box,below=.25cm of u] (t1) {Turn 1: User Prompt};
+\node[box,fill=SoftLilac,below=.25cm of t1] (c1) {LLM Call $\rightarrow$ Tool Call $\rightarrow$ LLM Call};
+\node[below=.22cm of c1,text=Muted] (idle) {User Idle};
+\node[box,below=.22cm of idle] (t2) {Turn 2: User Prompt};
+\node[box,fill=SoftLilac,below=.25cm of t2] (c2) {LLM Call $\rightarrow$ Tool Call $\rightarrow$ LLM Call};
+\draw[arr] (u)--(t1);\draw[arr] (t1)--(c1);\draw[arr] (c1)--(idle);\draw[arr] (idle)--(t2);\draw[arr] (t2)--(c2);
+\end{tikzpicture}
+\end{column}
+\begin{column}{.44\textwidth}
+{\small\renewcommand{\arraystretch}{1.22}\begin{tabular}{@{}lr@{}}
+Sessions & \textbf{103.7M}\\ User Turns & \textbf{819.3M}\\ LLM Calls & \textbf{5.7B}\\ Tool Calls & \textbf{7.2B}\\ Underlying LLMs & \textbf{92+}\\ Agent-initiated LLM Calls & \textbf{86\%}\\
+\end{tabular}\par}
+\vspace{.22cm}
+\infocard{mintbox}{Serving unit versus reusable state}{Each LLM Call is an inference request. A Session groups interdependent requests with reusable context.}
+\vspace{.12cm}
+{\scriptsize\color{Muted}Public traces: 37 anonymous model labels, not architecture or hardware identifiers.\par}
+\end{column}
+\end{columns}
+\observe{Agentic workloads consist of interdependent LLM requests with session-level state and tool-driven idle periods.}
+\end{frame}
+
+\begin{frame}[t]{Workload Characteristics}
+\sub{Per-LLM-call token counts · not cumulative tokens per Turn}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.64\textwidth}
+\centering\agentfig{13}{\linewidth}{3.1cm}\par
+\published{Figure 13. Prompt, cached, and completion token CDFs.}
+\vspace{.15cm}
+\agentfig{14}{.65\linewidth}{1.5cm}\par
+\published{Figure 14. History and tool content dominate inputs.}
+\end{column}
+\begin{column}{.33\textwidth}
+\infocard{mintbox}{Median tokens per LLM Call}{Prompt: \textbf{61.1K}\\Cached: \textbf{49.5K}\\Completion: \textbf{179}}
+\vspace{.2cm}
+{\footnotesize
+\textbf{Input-heavy requests}: large prompts, short completions.\par\medskip
+History and tool results grow context across Calls.\par\medskip
+Reusable prefixes make KV Cache capacity and residency important.\par}
+\end{column}
+\end{columns}
+\observe{Long-context, input-heavy agentic requests create substantial opportunities for prefix caching and KV Cache reuse.}
+\end{frame}
+
+\begin{frame}[t]{KV Cache Lifecycle and Idle Time}
+\sub{Turn boundaries separate short tool gaps from longer waits for User input}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.49\textwidth}
+\centering\agentfig{18}{\linewidth}{3cm}\par
+\published{Figure 18. Average cache hit rate across boundaries.}
+\vspace{.15cm}
+{\footnotesize\raggedright Later Calls within a Turn: \textbf{93--98\%} reuse (\S4.3).\\Same-model Turn boundary: \textbf{52\%}.\\Model switch: \textbf{6\%}; KV state is model-specific.\par}
+\end{column}
+\begin{column}{.49\textwidth}
+\centering\agentfig{31}{\linewidth}{3cm}\par
+\published{Figure 31. Resource gaps and cumulative user idle time.}
+\vspace{.15cm}
+{\footnotesize\raggedright\textbf{Table 8: median individual KV-idle intervals}\\Intra-Turn: \textbf{1.2 s} \quad Cross-Turn: \textbf{160 s}.\par}
+\vspace{.08cm}
+{\scriptsize\raggedright\color{Muted}Figure 31(b) aggregates user idle time per Session; its medians are not the Table 8 interval medians.\par}
+\end{column}
+\end{columns}
+\vspace{.18cm}
+{\footnotesize Retain state for continuing agent execution; consider a lower tier while waiting for the next User Turn.}
+\observe{Turn boundaries offer longer, more predictable offloading opportunities than typical intra-Turn tool gaps.}
+\end{frame}
+
+\begin{frame}[t]{Idle-Aware KV Cache Management}
+\sub{Predict time until reuse to rank idle prefixes for eviction}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.54\textwidth}
+\concept{Storage tiers shown conceptually; SSD is simulation-only}
+\vspace{.12cm}\centering
+\begin{tikzpicture}[font=\footnotesize,box/.style={fill=SoftMint,rounded corners,text width=6.8cm,minimum height=.55cm,align=center},arr/.style={-{Stealth},thick,Accent}]
+\node[box] (m) {Session / Turn Metadata};
+\node[box,below=.22cm of m] (p) {LightGBM Idle-Time Predictor};
+\node[box,below=.22cm of p] (r) {LRI: Longest Remaining Idle};
+\node[box,below=.22cm of r] (e) {KV Cache Eviction Priority};
+\node[box,fill=SoftLilac,below=.22cm of e] (s) {HBM $\leftrightarrow$ DRAM $\leftrightarrow$ SSD};
+\draw[arr](m)--(p);\draw[arr](p)--(r);\draw[arr](r)--(e);\draw[arr](e)--(s);
+\end{tikzpicture}
+\end{column}
+\begin{column}{.43\textwidth}
+\infocard{lilacbox}{LRU}{Evict the least recently used cache blocks.}
+\vspace{.12cm}
+\infocard{mintbox}{LRI}{Use predicted remaining idleness; evict prefixes unlikely to be reused soon.}
+\vspace{.12cm}
+\infocard{lilacbox}{Oracle}{Use actual future reuse; idealized upper bound on ranking quality.}
+\vspace{.18cm}
+{\footnotesize\textbf{Real GPU:} HBM + DRAM.\\\textbf{Simulation:} HBM + DRAM + optional SSD.\par}
+\end{column}
+\end{columns}
+\observe{LRI uses predicted Session idleness instead of only historical access recency to guide KV Cache eviction.}
+\end{frame}
+
+\begin{frame}[t]{DRAM Offloading Evaluation}
+\sub{Real A100 serving and simulated week-long replay are separate evaluations}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.51\textwidth}
+\wllabel{Accent}{A · Real GPU serving: HBM + DRAM}
+\centering\agentfig{35}{\linewidth}{3.6cm}\par
+{\scriptsize\color{Muted}Figure 35: separate single-model experiments.\par}
+{\scriptsize\raggedright A100 80GB; PD = Prefill / Decode.\\Colocation: Qwen3-32B, 4 GPUs; return TTFT \textbf{$\downarrow$20\%}.\\Disaggregation: Qwen3-235B-A22B, 8 prefill + 8 decode GPUs; return TTFT \textbf{$\downarrow$19\%} versus LRU.\par}
+\end{column}
+\begin{column}{.46\textwidth}
+\wllabel{AccentBlue}{B · Simulation: HBM + DRAM, no SSD}
+{\centering\includegraphics[height=2.1cm,keepaspectratio]{figures/05-Simulation-and-Digital-Twin/Supplementary/Fig36d_Week_Long_Improvement.png}\par}
+{\scriptsize\color{Muted}Figure 36(d): daily replay gains.\par}
+\vspace{.08cm}
+{\scriptsize Table 12 · 200 Sessions/h · mean TTFT\par}
+{\footnotesize\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{5pt}\begin{tabular}{@{}lrrr@{}}\toprule
+Blocks/GPU & LRU & LRI & Gain\\\midrule
+60K & 6.71 s & 5.09 s & 24.1\%\\
+90K & 5.32 s & 4.16 s & 21.8\%\\
+120K & 4.60 s & 3.77 s & 18.1\%\\\bottomrule\end{tabular}\par}
+\vspace{.12cm}
+{\footnotesize\textbf{46--48\% fewer DRAM block evictions}.\par}
+% Replay reconstructs synthetic tokens using real counts and Session prefixes; no prompt text.
+\end{column}
+\end{columns}
+\observe{Idle-aware eviction reduces unnecessary KV evictions and improves TTFT across deployments and DRAM capacities.}
+\end{frame}
+
+\begin{frame}[t]{SSD Tier Evaluation and Research Implications}
+\sub{Vidur / Cascade simulation · Qwen3-235B-A22B · 8 $\times$ H200 · HBM + DRAM + SSD}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.55\textwidth}
+\centering\agentfig{37}{\linewidth}{3.1cm}\par
+\published{Figure 37. SSD enabled; 200 Sessions/hour.}
+\vspace{.15cm}
+{\footnotesize\raggedright SSD retains evicted prefixes for reload instead of recomputation; all policies reach \textbf{$\sim$70\% cache hits}.\par\medskip
+LRI mean-TTFT reduction versus LRU (\S9.3):\\\textbf{1.7--4.5\%} at 100--300 Sessions/h;\\\textbf{15--27\%} at 400 Sessions/h.\par}
+\end{column}
+\begin{column}{.42\textwidth}
+\infocard{mintbox}{Why the policy benefit changes}{Without SSD, a DRAM eviction can require recomputation. With SSD, reload lowers miss cost; LRI adds less at moderate load but still matters under heavy load.}
+\vspace{.16cm}
+\infocard{lilacbox}{Extension to our research}{Joint HBM / DRAM / SSD placement and GPU compute allocation across multiple models; transfer latency and energy; DRAM / SSD operational energy and carbon under SLO constraints.}
+\vspace{.16cm}
+{\scriptsize\color{Muted}Performance simulation only: the paper does not demonstrate physical SSD energy or carbon savings.\par}
+\end{column}
+\end{columns}
+\observe{Does latency-optimal KV Cache placement also minimize energy and carbon emissions?}
+\end{frame}
+\endgroup

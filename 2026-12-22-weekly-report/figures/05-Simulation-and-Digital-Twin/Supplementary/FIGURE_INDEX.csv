@@ -1,0 +1,17 @@
+filename,page,crop_rect_pts,used_on,size_px
+Fig13_Token_Length_Distribution.png,7,"(53, 63, 293, 167)",Slide 02,960x416
+Fig14_Token_Composition.png,7,"(304, 63, 544, 166)",Supplemental workload,960x412
+Fig15_Model_Popularity.png,7,"(305, 179, 548, 343)",Supplemental model mix,972x656
+Fig17_IntraTurn_Cache_Hit_Rate.png,8,"(305, 64, 551, 183)",Slide 03,984x476
+Fig18_Cache_Hit_Across_Turns.png,9,"(54, 63, 297, 187)",Slide 03,972x496
+Fig19_Cache_Hit_vs_Idle_Time.png,9,"(54, 197, 299, 298)",Slide 03,980x404
+Fig31_Idle_Time_Distribution.png,13,"(53, 63, 294, 196)",Slide 03,964x532
+Fig35_GPU_Serving_Colocation_vs_Disaggregation.png,17,"(53, 173, 296, 357)",Slide 05,972x736
+Fig36_DRAM_Offloading_Ablation.png,17,"(54, 357, 295, 602)",Slide 05,964x980
+Fig37_SSD_Tier_Mean_TTFT.png,18,"(53, 65, 295, 207)",Slide 06,968x568
+Fig35a_PD_Colocation_Only.png,17,"(55, 172, 292, 247)",Optional slide detail,948x300
+Fig35b_PD_Disaggregation_Only.png,17,"(55, 244, 292, 323)",Optional slide detail,948x316
+Fig36a_Mean_TTFT_vs_DRAM_Capacity.png,17,"(54, 359, 173, 466)",Optional slide detail,476x428
+Fig36b_DRAM_Evictions_vs_Capacity.png,17,"(174, 359, 293, 466)",Optional slide detail,476x428
+Fig36c_TTFT_Improvement_vs_Load.png,17,"(54, 476, 173, 586)",Optional slide detail,476x440
+Fig36d_Week_Long_Improvement.png,17,"(174, 476, 293, 586)",Optional slide detail,476x440

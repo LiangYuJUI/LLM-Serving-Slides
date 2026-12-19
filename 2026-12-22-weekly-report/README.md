@@ -1,6 +1,6 @@
 # 2026-12-22 Weekly Research Report
 
-Eighteen-slide English Beamer deck on workload characterization for energy-aware LLM serving. The evidence is DynamoLLM Tables I–III and the seven paper figures in `figures/`. Conceptual diagrams are labeled as such. Historical meeting decks are unchanged.
+Twenty-two-slide English Beamer deck on workload characterization for energy-aware LLM serving. The evidence is DynamoLLM Tables I–III and the seven paper figures in `figures/`. Conceptual diagrams are labeled as such. Historical meeting decks are unchanged.
 
 ## Slides
 
@@ -19,9 +19,25 @@ Eighteen-slide English Beamer deck on workload characterization for energy-aware
 13. WAGES: Workload Design — Azure-Chat scales and W1–W4
 14. Festina: Workload Design — Poisson RPS grid and ShareGPT length scaling
 15. Workload Design Comparison
-16. Festina: LLM Count and Request Rate — published Figure 10
-17. Festina: Input and Output Scaling — published Figure 13
-18. DynamoLLM: Request Classes — supplement. Nine classes and the category thresholds. Linked from slide 3.
+16. DynamoLLM: Request Classes — supplement linked from slide 3.
+17. Production Agentic Workload — TikZ Session/Turn hierarchy.
+18. Workload Characteristics — Figures 13 and 14.
+19. KV Cache Lifecycle and Idle Time — Figures 18 and 31; Table 8.
+20. Idle-Aware KV Cache Management — TikZ LRI mechanism.
+21. DRAM Offloading Evaluation — Figure 35, Figure 36(d), Table 12.
+22. SSD Tier Evaluation and Research Implications — Figure 37.
+
+The six frames are appended via `frames-agents-in-the-wild.tex`, with a locally scoped white background. Existing frame order and content are preserved.
+
+Verified against arXiv:2608.00101v2 (20 November 2026), Sections 3–4, 7, 9 and Appendix C. The revised arXiv title is *Agentic Coding in the Wild: Characterizing GitHub Copilot Traces at Production Scale*. Figure 31(b) aggregates user idle time per Session; Table 8 measures individual resource-idle intervals. GPU replay uses synthetic tokens with real token counts and Session prefix relationships, without original prompt text. The task supplies the public-trace count of 37 anonymous labels; the paper confirms 92+ production models.
+
+Local preview after building (from repository root):
+
+```sh
+open 2026-12-22-weekly-report/output/pdf/2026-12-22-Weekly-Research-Report.pdf
+```
+
+Go to page 17. This Beamer project has no browser application or local route. Rendered previews are `output/qa/pages/slide-17.png` through `slide-22.png`.
 
 ## Build
 
