@@ -24,7 +24,7 @@ Twenty-five-slide English Beamer deck on workload characterization for energy-aw
 18. Production Agentic Workload — TikZ Session/Turn hierarchy.
 19. Public Trace: Recorded vs. Missing Data — schema hierarchy and released metadata.
 20. Trace Reconstruction for Prefix Cache Replay — illustrative synthetic prefixes, replay rules, and experiment controls.
-21. Workload Characteristics — Figures 13 and 14.
+21. Workload Characteristics — Figure 13.
 22. KV Cache Lifecycle and Idle Time — Figures 18 and 31; Table 8.
 23. Idle-Aware KV Cache Management — TikZ LRI mechanism.
 24. DRAM Offloading Evaluation — Figure 35, Figure 36(d), Table 12.
