@@ -1,6 +1,6 @@
 # 2026-12-22 Weekly Research Report
 
-Twenty-five-slide English Beamer deck on workload characterization for energy-aware LLM serving. The evidence is DynamoLLM Tables I–III and the seven paper figures in `figures/`. Conceptual diagrams are labeled as such. Historical meeting decks are unchanged.
+Thirty-two-slide English Beamer deck on workload characterization for energy-aware LLM serving, followed by paper discussions on GitHub Copilot agentic traces and KVFlow. The evidence is DynamoLLM Tables I–III, the seven workload paper figures in `figures/`, the Copilot trace figures in `figures/05-Simulation-and-Digital-Twin/`, and the KVFlow figures in `figures/KVFlow-Efficient-Prefix-Caching-MultiAgent-Workflows/`. Conceptual diagrams are labeled as such. Historical meeting decks are unchanged.
 
 ## Slides
 
@@ -29,8 +29,15 @@ Twenty-five-slide English Beamer deck on workload characterization for energy-aw
 23. Idle-Aware KV Cache Management — TikZ LRI mechanism.
 24. DRAM Offloading Evaluation — Figure 35, Figure 36(d), Table 12.
 25. SSD Tier Evaluation and Research Implications — Figure 37.
+26. KVFlow: Paper Overview — Zaifeng Pan et al. (arXiv:2507.07400, SGLang v0.4.4).
+27. Why LRU Fails in Agentic Workflows — Figure 1.
+28. Workflow-Aware KV Cache Management — Steps-to-Execution (STE), proactive prefetching, and Figure 4.
+29. Experimental Setup and Storage Hierarchy — A10G/H100 hardware, SGLang/HiCache/KVFlow baselines, HBM–DRAM hierarchy, and Figure 2(b) latency numbers.
+30. Single-Workflow Performance — Figure 5.
+31. Workload Sources and Construction — Synthetic vs. PEER-style workloads and references.
+32. Future-Aware KV Cache Management — KVFlow vs. Copilot Trace / LRI comparison and research opportunity.
 
-The cover and eight discussion frames are appended via `frames-agents-in-the-wild.tex`, with a locally scoped white background. Existing frame order and content are preserved.
+The Copilot discussion (slides 17–25) is appended via `frames-agents-in-the-wild.tex` and the KVFlow discussion (slides 26–32) is appended via `frames-kvflow.tex`, both with a locally scoped white background. Existing frame order and content are preserved. An unchanged backup of the original 25-page PDF is kept at `output/backup/2026-12-22-Weekly-Research-Report-original-25p.pdf`.
 
 Verified against arXiv:2608.00101v2 (20 November 2026), Sections 3–4, 7, 9 and Appendix C. The revised arXiv title is *Agentic Coding in the Wild: Characterizing GitHub Copilot Traces at Production Scale*. Figure 31(b) aggregates user idle time per Session; Table 8 measures individual resource-idle intervals. GPU replay uses synthetic tokens with real token counts and Session prefix relationships, without original prompt text. The official dataset card confirms 301,026 Sessions, 1,189,581 Turns, 9,310,255 LLM Calls and 37 anonymous labels. The public June 1–7 release differs from the June 8–14 week-long evaluation. Slides 19–20 distinguish recorded counts from synthetic Token IDs and configured models/hardware; reconstructed prefix hits are not guaranteed to match production. Sources: [schema](https://github.com/Azure/AzurePublicDataset/blob/master/analysis/GitHubCopilotCodingAgents/schema.json), [dataset card](https://github.com/Azure/AzurePublicDataset/blob/master/analysis/GitHubCopilotCodingAgents/DATASET_CARD.md), and paper Appendix C.2–C.3.
 

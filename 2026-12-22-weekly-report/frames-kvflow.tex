@@ -1,0 +1,259 @@
+% KVFlow — Paper Discussion (Slides 26--32)
+% Verified against Pan et al., "KVFlow: Efficient Prefix Caching for Accelerating
+% LLM-Based Multi-Agent Workflows", arXiv:2507.07400 (2025).
+% Uses prepared original paper figures in figures/KVFlow-Efficient-Prefix-Caching-MultiAgent-Workflows/.
+\begingroup
+\setbeamercolor{background canvas}{bg=white}
+\setbeamercolor{frametitle}{fg=Ink,bg=white}
+\setbeamercolor{footline}{fg=Muted,bg=white}
+\setbeamertemplate{itemize item}{\color{Accent}\raisebox{.15ex}{\tiny$\bullet$}}
+\setbeamertemplate{enumerate item}{\color{Accent}\bfseries\insertenumlabel.}
+\newcommand{\kvfig}[3]{\includegraphics[width=#2,height=#3,keepaspectratio]{figures/KVFlow-Efficient-Prefix-Caching-MultiAgent-Workflows/Without-Caption/KVFlow_Fig#1.png}}
+\newcommand{\kvsrc}[1]{\vspace{.05cm}{\tiny\color{Muted}#1\par}}
+
+% ==============================================================================
+% Slide 01 (Page 26) — KVFlow: Paper Overview
+% ==============================================================================
+\begin{frame}[t,label=KVFLOWCOVER]
+\vspace{.12cm}
+{\scriptsize\bfseries\color{AccentBlue}PAPER DISCUSSION\par}
+\vspace{.08cm}
+{\fontsize{14.5}{18}\selectfont\bfseries\color{Ink}
+KVFlow --- Efficient Prefix Caching for Accelerating LLM-Based Multi-Agent Workflows\par}
+\vspace{.10cm}
+{\footnotesize\color{Muted}Zaifeng Pan et al.\enspace·\enspace UCSD / AWS\enspace·\enspace \href{https://arxiv.org/abs/2507.07400}{\color{AccentBlue}\underline{arXiv:2507.07400}} (2025)\enspace·\enspace Implementation: \textbf{\color{Ink}SGLang v0.4.4}\par}
+\vspace{.10cm}
+{\color{Accent}\rule{\textwidth}{0.9pt}\par}
+\vspace{.16cm}
+
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}
+\infocard{lilacbox}{Research Problem}{LRU evicts KV caches based on historical access recency without considering future agent execution order.}
+\vspace{.20cm}
+\infocard{mintbox}{Key Idea}{Workflow-aware KV cache eviction (Steps-to-Execution) and proactive CPU-to-GPU KV prefetching with status-aware scheduling.}
+\end{column}
+\begin{column}{.49\textwidth}
+\wllabel{AccentBlue}{System Configuration}
+{\footnotesize\renewcommand{\arraystretch}{1.14}\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Serving Engine} & SGLang (v0.4.4)\\
+\textbf{Storage Hierarchy} & GPU HBM + CPU DRAM\\
+\textbf{SSD Tier} & Not evaluated\\
+\bottomrule
+\end{tabular}\par}
+\vspace{.20cm}
+\wllabel{Accent}{Headline Reported Results}
+{\footnotesize
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\leftmargin}{1.1em}
+  \item Up to \textbf{1.83$\times$} speedup over SGLang + HiCache in single-workflow experiments.
+  \item Up to \textbf{2.19$\times$} speedup over HiCache in concurrent-workflow experiments.
+\end{itemize}
+\vspace{.02cm}
+{\scriptsize\color{Muted}Maximum speedups under specific experimental settings, not average improvements.\par}}
+\end{column}
+\end{columns}
+
+\pinbottom
+\kvsrc{Source: Pan et al., \emph{KVFlow} (arXiv:2507.07400, 2025); official repository: \href{https://github.com/PanZaifeng/KVFlow}{\color{AccentBlue}\underline{github.com/PanZaifeng/KVFlow}}.}
+\end{frame}
+
+% ==============================================================================
+% Slide 02 (Page 27) — Motivation: Why LRU Fails
+% ==============================================================================
+\begin{frame}[t]{Why LRU Fails in Agentic Workflows}
+\sub{Cyclic multi-agent execution: Planner $\rightarrow$ Executor $\rightarrow$ Expresser $\rightarrow$ Reviewer}
+\vspace{.10cm}
+{\centering\kvfig{01}{.98\textwidth}{4.75cm}\par}
+\vspace{.10cm}
+\published{Figure 1 (Pan et al., arXiv:2507.07400). At timestamp 13, Executor is active and LRU evicts Expresser's KV cache; at timestamp 14, Expresser runs again and suffers a cache miss with increased prefill latency.}
+\observe{Historical access recency does not necessarily reflect future KV cache reuse in agentic workflows---LRU can evict an agent that will execute next, causing unnecessary recomputation.}
+\end{frame}
+
+% ==============================================================================
+% Slide 03 (Page 28) — Workflow-Aware KV Cache Management
+% ==============================================================================
+\begin{frame}[t]{Workflow-Aware KV Cache Management}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.56\textwidth}
+\wllabel{Accent}{1 · Steps-to-Execution (STE)}
+{\scriptsize\setlength{\baselineskip}{9.2pt}
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\topsep}{1pt}
+  \item Model dependencies with an \textbf{Agent Step Graph}; compute each agent's earliest step relative to current state (\textbf{workflow steps}, not elapsed seconds).
+  \item \textbf{Smaller STE} $\rightarrow$ earlier activation; \textbf{larger STE} $\rightarrow$ higher eviction priority.
+  \item Shared prefix nodes keep minimum STE; dynamic suffixes get highest eviction priority.
+\end{itemize}\par}
+\end{column}
+\begin{column}{.16\textwidth}
+\wllabel{AccentBlue}{STE Example}
+{\scriptsize\renewcommand{\arraystretch}{1.04}\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lr@{}}
+\toprule
+\textbf{Agent} & \textbf{STE}\\
+\midrule
+Executor & 1\\
+Expresser & 2\\
+Reviewer & 3\\
+\bottomrule
+\end{tabular}\par}
+\vspace{.04cm}
+{\tiny\color{Muted}(steps, not sec)\par}
+\end{column}
+\begin{column}{.25\textwidth}
+\wllabel{Accent}{2 · Prefetching}
+{\scriptsize\setlength{\baselineskip}{9.0pt}CPU DRAM backs up prefix KV caches. Prefetch upcoming agents during active execution; \textbf{status-aware scheduling} prioritizes in-GPU requests to avoid reactive stalls.\par}
+\end{column}
+\end{columns}
+
+\vspace{.08cm}
+{\centering\kvfig{04}{.89\textwidth}{3.30cm}\par}
+\vspace{.03cm}
+\published{Figure 4 (Pan et al., arXiv:2507.07400). Reactive loading vs.\ proactive prefetching and status-aware scheduling (*in-GPU agents may come from the same or another concurrent workflow).}
+\end{frame}
+
+% ==============================================================================
+% Slide 04 (Page 29) — Experimental Setup and Storage Hierarchy
+% ==============================================================================
+\begin{frame}[t]{Experimental Setup and Storage Hierarchy}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.55\textwidth}
+\wllabel{AccentBlue}{Hardware}
+{\footnotesize\renewcommand{\arraystretch}{1.14}\setlength{\tabcolsep}{8pt}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Model} & \textbf{GPU}\\
+\midrule
+Llama-3.1-8B & NVIDIA A10G (24 GB)\\
+Qwen2.5-32B & NVIDIA H100 (80 GB)\\
+\bottomrule
+\end{tabular}\par}
+\vspace{.22cm}
+\wllabel{Accent}{Baselines}
+{\footnotesize\setlength{\baselineskip}{10.5pt}
+\textbf{SGLang:} GPU-only KV caching. Evicted prefixes require recomputation when reused.\par\medskip
+\textbf{SGLang + HiCache:} GPU HBM + CPU DRAM backup; CPU-to-GPU loading with layer-wise pipelining.\par\medskip
+\textbf{KVFlow:} GPU HBM + CPU DRAM with workflow-aware eviction, proactive prefetching, and status-aware scheduling.\par}
+\end{column}
+\begin{column}{.42\textwidth}
+\concept{HBM--DRAM hierarchy (no SSD)}
+\vspace{.10cm}
+{\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  tier/.style={rounded corners, minimum width=5.6cm, minimum height=.82cm, align=center, draw=Accent!55, line width=.5pt},
+  arr/.style={{Stealth[length=4pt]}-{Stealth[length=4pt]}, thick, Accent}
+]
+  \node[tier, fill=SoftMint] (hbm) {\textbf{GPU HBM}\\{\scriptsize Active KV Cache \& LLM Compute}};
+  \node[tier, fill=SoftLilac, below=.72cm of hbm] (dram) {\textbf{CPU DRAM}\\{\scriptsize Backup Prefix KV Cache}};
+  \draw[arr] (hbm.south) -- node[right=.12cm, font=\scriptsize, text=Muted] {PCIe KV Transfer} (dram.north);
+\end{tikzpicture}\par}
+\vspace{.08cm}
+{\scriptsize\centering\color{Muted}No SSD tier is implemented or evaluated in KVFlow.\par}
+\vspace{.18cm}
+\infocard{lilacbox}{KV Transfer Motivation (Fig.\ 2(b), batch size 1)}{Llama-3.1-8B, 4,096 prefix tokens:\\Prefill latency: \textbf{64.3 ms}\\PCIe KV transfer: \textbf{9.39 ms}}
+\end{column}
+\end{columns}
+
+\observe{Recovering reusable KV cache from CPU DRAM can be faster than recomputing it, but CPU--GPU transfer still incurs overhead unless overlapped with execution.}
+\end{frame}
+
+% ==============================================================================
+% Slide 05 (Page 30) — Single-Workflow Performance
+% ==============================================================================
+\begin{frame}[t]{Single-Workflow Performance}
+\noindent{\footnotesize\color{Muted}10-agent sequential synthetic workflow · batch size = 1 · Fixed Prefix / Dynamic Suffix / Output Tokens (e.g., 8192/32/32)\par}\vspace{.03cm}
+{\centering\kvfig{05}{.86\textwidth}{3.85cm}\par}
+\vspace{.04cm}
+\published{Figure 5 (Pan et al., arXiv:2507.07400). Speedup over GPU-only SGLang on (a) Llama-3.1-8B (A10G) and (b) Qwen2.5-32B (H100).}
+\vspace{.08cm}
+
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.33\textwidth}
+\infocard{mintbox}{Headline Result (A10G, 8192/32/32)}{\textbf{2.91$\times$} over GPU-only SGLang\\\textbf{1.83$\times$} over SGLang + HiCache}
+\end{column}
+\begin{column}{.64\textwidth}
+{\scriptsize\setlength{\baselineskip}{9.2pt}
+\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\topsep}{0pt}
+  \item Longer fixed prefixes amplify the benefit of avoiding repeated prefill.
+  \item Longer outputs reduce relative speedup as decode dominates total runtime.
+  \item Proactive prefetching reduces CPU--GPU loading stalls compared with reactive loading.
+\end{enumerate}\par}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ==============================================================================
+% Slide 06 (Page 31) — Workload Sources and Construction
+% ==============================================================================
+\begin{frame}[t]{Workload Sources and Construction}
+\sub{Where evaluation workloads originate and which parts are constructed by the authors}
+\vspace{.08cm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}
+\wllabel{AccentBlue}{Synthetic Workflow}
+{\scriptsize\bfseries\color{Muted}Source: Author-Generated\par}
+\vspace{.10cm}
+{\footnotesize\setlength{\baselineskip}{10.8pt}
+\begin{itemize}\setlength{\itemsep}{3.5pt}
+  \item 10-agent sequential workflow.
+  \item Randomly generated token sequences.
+  \item Controlled fixed-prefix, dynamic-suffix, and output lengths.
+  \item Repeated workflow executions to study prefix reuse under controlled cache pressure.
+\end{itemize}\par}
+\end{column}
+\begin{column}{.49\textwidth}
+\wllabel{Accent}{PEER-Style Workflow}
+{\scriptsize\bfseries\color{Muted}Source: Open-Source-Inspired + Author-Generated\par}
+\vspace{.08cm}
+{\footnotesize\setlength{\baselineskip}{10.4pt}
+\textbf{Reference sources:} PEER multi-agent framework (Plan / Execute / Express / Review) with Financial QA inputs.\par\smallskip
+\textbf{Author construction:} Sample agent roles and instructions; generate prompts via an LLM; build partially shared prefix prompts for multi-agent evaluation.\par\smallskip
+{\scriptsize\color{Muted}\textbf{Artifact nuance:} The exact downloadable Financial QA artifact and KVFlow-generated prompts are not independently verified as publicly available.\par}}
+\end{column}
+\end{columns}
+
+\pinbottom
+{\scriptsize\color{Muted}\textbf{References:}\enspace
+PEER: \href{https://arxiv.org/abs/2407.06985}{\color{AccentBlue}\underline{arXiv:2407.06985}}\enspace·\enspace
+KVFlow: \href{https://arxiv.org/abs/2507.07400}{\color{AccentBlue}\underline{arXiv:2507.07400}}\enspace·\enspace
+agentUniverse: \href{https://github.com/agentuniverse-ai/agentUniverse}{\color{AccentBlue}\underline{github.com/agentuniverse-ai/agentUniverse}} (relevant public PEER implementation; not proof of the exact version used by KVFlow).\par}
+\vspace{.10cm}
+\begin{beamercolorbox}[wd=\textwidth,rounded=true,sep=.12cm]{mintbox}%
+{\scriptsize\bfseries\color{Accent}Observation}\hspace{.22cm}%
+{\scriptsize\setlength{\baselineskip}{10.2pt}\setlength{\rightskip}{.15cm plus 1fil}KVFlow uses constructed agentic workloads rather than a complete production-scale request trace.\par}%
+\end{beamercolorbox}
+\end{frame}
+
+% ==============================================================================
+% Slide 07 (Page 32) — Comparison and Research Relevance
+% ==============================================================================
+\begin{frame}[t]{Future-Aware KV Cache Management}
+\sub{Comparison with \emph{Agentic Coding in the Wild} (GitHub Copilot Traces / LRI) and research relevance}
+\vspace{.04cm}
+{\footnotesize\renewcommand{\arraystretch}{1.18}\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}p{2.5cm}p{5.55cm}p{5.75cm}@{}}
+\toprule
+\textbf{Dimension} & \textbf{KVFlow} & \textbf{Copilot Trace / LRI}\\
+\midrule
+\textbf{Workload} & Constructed multi-agent workflows & Production coding-agent traces\\
+\textbf{Reuse Signal} & Agent execution order & Predicted session idle time\\
+\textbf{Eviction} & Steps-to-Execution (STE) & Longest Remaining Idle (LRI)\\
+\textbf{Cache Hierarchy} & HBM + DRAM & HBM + DRAM; optional SSD simulation\\
+\textbf{Main Focus} & Reduce latency and cache-loading overhead & Improve cache residency and TTFT\\
+\bottomrule
+\end{tabular}\par}
+\vspace{.18cm}
+
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}
+\infocard{mintbox}{Shared Systems Insight}{Both papers show future-reuse signals outperform recency-only LRU, though via distinct predictors (workflow step order vs.\ predicted session idleness).}
+\end{column}
+\begin{column}{.49\textwidth}
+\infocard{lilacbox}{Remaining Research Gaps}{Neither addresses joint HBM / DRAM / SSD placement, energy and carbon-aware storage management, multi-model LLM serving, or integrated compute + storage allocation under SLO constraints.}
+\end{column}
+\end{columns}
+
+\observe{\textbf{Research Opportunity:} Carbon- and Power-Aware Multi-Tier KV Cache Management for Multi-Model LLM Serving.}
+\end{frame}
+
+\endgroup
