@@ -2,6 +2,23 @@
 % Verified against Pan et al., "KVFlow: Efficient Prefix Caching for Accelerating
 % LLM-Based Multi-Agent Workflows", arXiv:2507.07400 (2025).
 % Uses prepared original paper figures in figures/KVFlow-Efficient-Prefix-Caching-MultiAgent-Workflows/.
+% Paper discussion cover follows Slide 17 (AGENTSCOVER).
+\begin{frame}[t,label=KVFLOWCOVER]
+\vspace{.72cm}
+{\small\bfseries\color{AccentBlue}PAPER DISCUSSION\par}
+\vspace{.28cm}
+{\fontsize{24}{29}\selectfont\bfseries\color{Ink}
+KVFlow: Efficient Prefix Caching\\
+for Accelerating LLM-Based\\
+Multi-Agent Workflows\par}
+\vspace{.22cm}
+{\Large\color{Accent}Zaifeng Pan et al.\enspace·\enspace UCSD / AWS\enspace·\enspace 2025\par}
+\vspace{.10cm}
+{\small\color{AccentBlue}\href{https://arxiv.org/abs/2507.07400}{\underline{arXiv:2507.07400}}\quad\href{https://github.com/PanZaifeng/KVFlow}{\underline{Official repository}}\par}
+\vspace{.38cm}
+{\small\color{Muted}Workflow-aware KV cache eviction, proactive prefetching, and status-aware scheduling\par}
+\end{frame}
+
 \begingroup
 \setbeamercolor{background canvas}{bg=white}
 \setbeamercolor{frametitle}{fg=Ink,bg=white}
@@ -12,29 +29,23 @@
 \newcommand{\kvsrc}[1]{\vspace{.05cm}{\tiny\color{Muted}#1\par}}
 
 % ==============================================================================
-% Slide 01 (Page 26) — KVFlow: Paper Overview
+% Slide 01 (Page 27) — KVFlow: Paper Overview
 % ==============================================================================
-\begin{frame}[t,label=KVFLOWCOVER]
-\vspace{.12cm}
-{\scriptsize\bfseries\color{AccentBlue}PAPER DISCUSSION\par}
-\vspace{.08cm}
-{\fontsize{14.5}{18}\selectfont\bfseries\color{Ink}
-KVFlow --- Efficient Prefix Caching for Accelerating LLM-Based Multi-Agent Workflows\par}
-\vspace{.10cm}
-{\footnotesize\color{Muted}Zaifeng Pan et al.\enspace·\enspace UCSD / AWS\enspace·\enspace \href{https://arxiv.org/abs/2507.07400}{\color{AccentBlue}\underline{arXiv:2507.07400}} (2025)\enspace·\enspace Implementation: \textbf{\color{Ink}SGLang v0.4.4}\par}
-\vspace{.10cm}
-{\color{Accent}\rule{\textwidth}{0.9pt}\par}
-\vspace{.16cm}
+\begin{frame}[t,label=KVFLOWOVERVIEW]{KVFlow: Paper Overview}
+\sub{Zaifeng Pan et al.\enspace·\enspace UCSD / AWS\enspace·\enspace arXiv:2507.07400 (2025)\enspace·\enspace Implementation: SGLang v0.4.4}
+\vspace{.04cm}
 
 \begin{columns}[T,onlytextwidth]
 \begin{column}{.48\textwidth}
 \infocard{lilacbox}{Research Problem}{LRU evicts KV caches based on historical access recency without considering future agent execution order.}
-\vspace{.20cm}
-\infocard{mintbox}{Key Idea}{Workflow-aware KV cache eviction (Steps-to-Execution) and proactive CPU-to-GPU KV prefetching with status-aware scheduling.}
+\vspace{.10cm}
+\infocard{mintbox}{Optimization Objective}{Reduce \textbf{end-to-end agentic workflow latency} through workflow-aware KV cache eviction and proactive prefetching. {\scriptsize\color{Muted}(Evaluated primarily on workflow latency rather than separately reported TTFT, though fewer prefill recomputations and loading stalls may also lower TTFT.)}}
+\vspace{.10cm}
+\infocard{lilacbox}{Key Idea}{Steps-to-Execution (STE) eviction ranking, proactive CPU-to-GPU KV prefetching, and status-aware scheduling.}
 \end{column}
 \begin{column}{.49\textwidth}
 \wllabel{AccentBlue}{System Configuration}
-{\footnotesize\renewcommand{\arraystretch}{1.14}\setlength{\tabcolsep}{4pt}
+{\footnotesize\renewcommand{\arraystretch}{1.18}\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}ll@{}}
 \toprule
 \textbf{Serving Engine} & SGLang (v0.4.4)\\
@@ -42,14 +53,14 @@ KVFlow --- Efficient Prefix Caching for Accelerating LLM-Based Multi-Agent Workf
 \textbf{SSD Tier} & Not evaluated\\
 \bottomrule
 \end{tabular}\par}
-\vspace{.20cm}
+\vspace{.24cm}
 \wllabel{Accent}{Headline Reported Results}
 {\footnotesize
-\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\leftmargin}{1.1em}
+\begin{itemize}\setlength{\itemsep}{3pt}\setlength{\leftmargin}{1.1em}
   \item Up to \textbf{1.83$\times$} speedup over SGLang + HiCache in single-workflow experiments.
   \item Up to \textbf{2.19$\times$} speedup over HiCache in concurrent-workflow experiments.
 \end{itemize}
-\vspace{.02cm}
+\vspace{.04cm}
 {\scriptsize\color{Muted}Maximum speedups under specific experimental settings, not average improvements.\par}}
 \end{column}
 \end{columns}
@@ -59,7 +70,7 @@ KVFlow --- Efficient Prefix Caching for Accelerating LLM-Based Multi-Agent Workf
 \end{frame}
 
 % ==============================================================================
-% Slide 02 (Page 27) — Motivation: Why LRU Fails
+% Slide 02 (Page 28) — Motivation: Why LRU Fails
 % ==============================================================================
 \begin{frame}[t]{Why LRU Fails in Agentic Workflows}
 \sub{Cyclic multi-agent execution: Planner $\rightarrow$ Executor $\rightarrow$ Expresser $\rightarrow$ Reviewer}
@@ -71,7 +82,7 @@ KVFlow --- Efficient Prefix Caching for Accelerating LLM-Based Multi-Agent Workf
 \end{frame}
 
 % ==============================================================================
-% Slide 03 (Page 28) — Workflow-Aware KV Cache Management
+% Slide 03 (Page 29) — Workflow-Aware KV Cache Management
 % ==============================================================================
 \begin{frame}[t]{Workflow-Aware KV Cache Management}
 \begin{columns}[T,onlytextwidth]
@@ -112,7 +123,7 @@ Reviewer & 3\\
 \end{frame}
 
 % ==============================================================================
-% Slide 04 (Page 29) — Experimental Setup and Storage Hierarchy
+% Slide 04 (Page 30) — Experimental Setup and Storage Hierarchy
 % ==============================================================================
 \begin{frame}[t]{Experimental Setup and Storage Hierarchy}
 \begin{columns}[T,onlytextwidth]
@@ -158,32 +169,7 @@ Qwen2.5-32B & NVIDIA H100 (80 GB)\\
 \end{frame}
 
 % ==============================================================================
-% Slide 05 (Page 30) — Single-Workflow Performance
-% ==============================================================================
-\begin{frame}[t]{Single-Workflow Performance}
-\noindent{\footnotesize\color{Muted}10-agent sequential synthetic workflow · batch size = 1 · Fixed Prefix / Dynamic Suffix / Output Tokens (e.g., 8192/32/32)\par}\vspace{.03cm}
-{\centering\kvfig{05}{.86\textwidth}{3.85cm}\par}
-\vspace{.04cm}
-\published{Figure 5 (Pan et al., arXiv:2507.07400). Speedup over GPU-only SGLang on (a) Llama-3.1-8B (A10G) and (b) Qwen2.5-32B (H100).}
-\vspace{.08cm}
-
-\begin{columns}[T,onlytextwidth]
-\begin{column}{.33\textwidth}
-\infocard{mintbox}{Headline Result (A10G, 8192/32/32)}{\textbf{2.91$\times$} over GPU-only SGLang\\\textbf{1.83$\times$} over SGLang + HiCache}
-\end{column}
-\begin{column}{.64\textwidth}
-{\scriptsize\setlength{\baselineskip}{9.2pt}
-\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\topsep}{0pt}
-  \item Longer fixed prefixes amplify the benefit of avoiding repeated prefill.
-  \item Longer outputs reduce relative speedup as decode dominates total runtime.
-  \item Proactive prefetching reduces CPU--GPU loading stalls compared with reactive loading.
-\end{enumerate}\par}
-\end{column}
-\end{columns}
-\end{frame}
-
-% ==============================================================================
-% Slide 06 (Page 31) — Workload Sources and Construction
+% Slide 05 (Page 31) — Workload Sources and Construction
 % ==============================================================================
 \begin{frame}[t]{Workload Sources and Construction}
 \sub{Where evaluation workloads originate and which parts are constructed by the authors}
@@ -225,7 +211,7 @@ agentUniverse: \href{https://github.com/agentuniverse-ai/agentUniverse}{\color{A
 \end{frame}
 
 % ==============================================================================
-% Slide 07 (Page 32) — Comparison and Research Relevance
+% Slide 06 (Page 32) — Comparison and Research Relevance
 % ==============================================================================
 \begin{frame}[t]{Future-Aware KV Cache Management}
 \sub{Comparison with \emph{Agentic Coding in the Wild} (GitHub Copilot Traces / LRI) and research relevance}

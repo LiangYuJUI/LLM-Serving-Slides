@@ -29,11 +29,11 @@ Thirty-two-slide English Beamer deck on workload characterization for energy-awa
 23. Idle-Aware KV Cache Management — TikZ LRI mechanism.
 24. DRAM Offloading Evaluation — Figure 35, Figure 36(d), Table 12.
 25. SSD Tier Evaluation and Research Implications — Figure 37.
-26. KVFlow: Paper Overview — Zaifeng Pan et al. (arXiv:2507.07400, SGLang v0.4.4).
-27. Why LRU Fails in Agentic Workflows — Figure 1.
-28. Workflow-Aware KV Cache Management — Steps-to-Execution (STE), proactive prefetching, and Figure 4.
-29. Experimental Setup and Storage Hierarchy — A10G/H100 hardware, SGLang/HiCache/KVFlow baselines, HBM–DRAM hierarchy, and Figure 2(b) latency numbers.
-30. Single-Workflow Performance — Figure 5.
+26. Paper Discussion cover — KVFlow: Efficient Prefix Caching for Accelerating LLM-Based Multi-Agent Workflows.
+27. KVFlow: Paper Overview — Zaifeng Pan et al. (arXiv:2507.07400, SGLang v0.4.4); end-to-end agentic workflow latency objective.
+28. Why LRU Fails in Agentic Workflows — Figure 1.
+29. Workflow-Aware KV Cache Management — Steps-to-Execution (STE), proactive prefetching, and Figure 4.
+30. Experimental Setup and Storage Hierarchy — A10G/H100 hardware, SGLang/HiCache/KVFlow baselines, HBM–DRAM hierarchy, and Figure 2(b) latency numbers.
 31. Workload Sources and Construction — Synthetic vs. PEER-style workloads and references.
 32. Future-Aware KV Cache Management — KVFlow vs. Copilot Trace / LRI comparison and research opportunity.
 
