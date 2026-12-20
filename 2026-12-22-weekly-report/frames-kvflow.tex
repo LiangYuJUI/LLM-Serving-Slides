@@ -1,4 +1,4 @@
-% KVFlow — Paper Discussion (Slides 26--32)
+% KVFlow — Paper Discussion (Slides 26--33)
 % Verified against Pan et al., "KVFlow: Efficient Prefix Caching for Accelerating
 % LLM-Based Multi-Agent Workflows", arXiv:2507.07400 (2025).
 % Uses prepared original paper figures in figures/KVFlow-Efficient-Prefix-Caching-MultiAgent-Workflows/.
@@ -82,7 +82,48 @@ Multi-Agent Workflows\par}
 \end{frame}
 
 % ==============================================================================
-% Slide 03 (Page 29) — Workflow-Aware KV Cache Management
+% Slide 03 (Page 29) — Workflow-Aware KV Cache Eviction
+% ==============================================================================
+\begin{frame}[t]{Workflow-Aware KV Cache Eviction}
+\sub{From agent execution order to KV-node eviction priority}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.55\textwidth}
+{\centering
+\begin{tikzpicture}[
+  font=\tiny\bfseries,
+  stepbox/.style={rounded corners=2pt, fill=SoftMint, draw=Accent!55, line width=.4pt, inner sep=2.5pt, minimum height=.52cm, align=center, text=Ink},
+  arr/.style={-{Stealth[length=3pt,width=3pt]}, thick, Accent}
+]
+  \node[stepbox, text width=1.50cm] (g) {Agent Step\\Graph};
+  \node[stepbox, text width=1.48cm, right=.18cm of g] (s) {Compute\\Agent STE};
+  \node[stepbox, text width=1.60cm, right=.18cm of s] (r) {Radix Tree\\KV Priorities};
+  \node[stepbox, fill=SoftLilac, draw=ReasonPurple!55, text width=1.56cm, right=.18cm of r] (e) {Evict under\\HBM Pressure};
+  \draw[arr] (g)--(s);
+  \draw[arr] (s)--(r);
+  \draw[arr] (r)--(e);
+\end{tikzpicture}\par}
+\vspace{.10cm}
+{\scriptsize\setlength{\baselineskip}{8.8pt}
+\textbf{\color{Accent}Step 1 --- Compute STE}\\
+Build an Agent Step Graph from workflow dependencies and compute each agent's \textbf{STE} (workflow-step distance, not wall-clock idle time). Smaller STE $\rightarrow$ executes sooner.\par
+\vspace{.10cm}
+\textbf{\color{Accent}Step 2 --- Assign KV-Node Priorities}\\
+SGLang manages prefixes in a \textbf{Radix Tree}. Assign each agent's STE to the last KV node of its fixed prompt and propagate upward; shared prefix nodes keep the \textbf{minimum} relevant STE.\par
+\vspace{.10cm}
+\textbf{\color{Accent}Step 3 --- Evict Under GPU Memory Pressure}\\
+Evict \textbf{dynamic suffixes} first ($+\infty$, highest priority), then fixed-prefix KV nodes in descending STE order so soon-needed prefixes stay in HBM. Governs GPU cache removal (separate from DRAM backup/prefetching).\par}
+\end{column}
+\begin{column}{.43\textwidth}
+{\centering\kvfig{03b}{\linewidth}{4.55cm}\par}
+\vspace{.06cm}
+\published{Figure 3(b) (Pan et al., arXiv:2507.07400). Eviction priority assignment for each KV node within a cache tree.}
+\end{column}
+\end{columns}
+\observe{KVFlow replaces historical access recency with workflow-aware future reuse information to guide KV cache eviction.}
+\end{frame}
+
+% ==============================================================================
+% Slide 04 (Page 30) — Workflow-Aware KV Cache Management
 % ==============================================================================
 \begin{frame}[t]{Workflow-Aware KV Cache Management}
 \begin{columns}[T,onlytextwidth]
@@ -123,7 +164,7 @@ Reviewer & 3\\
 \end{frame}
 
 % ==============================================================================
-% Slide 04 (Page 30) — Experimental Setup and Storage Hierarchy
+% Slide 05 (Page 31) — Experimental Setup and Storage Hierarchy
 % ==============================================================================
 \begin{frame}[t]{Experimental Setup and Storage Hierarchy}
 \begin{columns}[T,onlytextwidth]
@@ -169,7 +210,7 @@ Qwen2.5-32B & NVIDIA H100 (80 GB)\\
 \end{frame}
 
 % ==============================================================================
-% Slide 05 (Page 31) — Workload Sources and Construction
+% Slide 06 (Page 32) — Workload Sources and Construction
 % ==============================================================================
 \begin{frame}[t]{Workload Sources and Construction}
 \sub{Where evaluation workloads originate and which parts are constructed by the authors}
@@ -211,7 +252,7 @@ agentUniverse: \href{https://github.com/agentuniverse-ai/agentUniverse}{\color{A
 \end{frame}
 
 % ==============================================================================
-% Slide 06 (Page 32) — Comparison and Research Relevance
+% Slide 07 (Page 33) — Comparison and Research Relevance
 % ==============================================================================
 \begin{frame}[t]{Future-Aware KV Cache Management}
 \sub{Comparison with \emph{Agentic Coding in the Wild} (GitHub Copilot Traces / LRI) and research relevance}

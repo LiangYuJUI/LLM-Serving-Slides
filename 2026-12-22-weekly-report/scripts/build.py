@@ -39,8 +39,8 @@ def compile_twice():
 
 def render(pdf):
     doc = fitz.open(pdf)
-    if len(doc) != 32:
-        raise SystemExit(f"expected 32 pages, found {len(doc)}")
+    if len(doc) != 33:
+        raise SystemExit(f"expected 33 pages, found {len(doc)}")
     page_dir = QA / "pages"
     page_dir.mkdir(parents=True, exist_ok=True)
     for stale in page_dir.glob("slide-*.png"):
@@ -73,7 +73,7 @@ def main():
     PDF_OUT.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy2(pdf, PDF_OUT)
     render(PDF_OUT)
-    print(f"PASS: 32 pages, no overfull boxes, PDF {PDF_OUT.relative_to(ROOT)}")
+    print(f"PASS: 33 pages, no overfull boxes, PDF {PDF_OUT.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":
