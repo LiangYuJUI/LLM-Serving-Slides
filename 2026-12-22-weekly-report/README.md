@@ -4,28 +4,28 @@ Thirty-three-slide English Beamer deck on workload characterization for energy-a
 
 ## Slides
 
-1. Title — Workload Characterization for Energy-Aware LLM Serving
-2. Types of LLM Serving Workloads — synthetic, application-driven, and production trace-driven
-3. DynamoLLM: Energy across Request Types — Table I, Wh, row minima highlighted. Upper right links to the request-class supplement.
-4. DynamoLLM: Prompt-Token Load — Table II and L_prompt = λ × E[ISL]
-5. DynamoLLM: Model Architecture — Table III, dense and MoE tags in paper order
-6. DynamoLLM: Production Request Traces — published Figure 2
-7. DynamoLLM: Load Swings and Energy — published Figure 14
-8. WAGES: SM Allocation and Latency — published Figure 1
-9. WAGES: Illustrative SM Sharing — 20/40/40 example, not a measurement
-10. WAGES: Frequency and Input Length — published Figure 2
-11. Festina: Energy Sweet Spots — published Figure 3
-12. Festina: One Shared GPU Frequency — conceptual shared-clock diagram
-13. WAGES: Workload Design — Azure-Chat scales and W1–W4
-14. Festina: Workload Design — Poisson RPS grid and ShareGPT length scaling
-15. Workload Design Comparison
-16. DynamoLLM: Request Classes — supplement linked from slide 3.
-17. Paper Discussion cover — Agentic Coding in the Wild: Characterizing GitHub Copilot Traces at Production Scale.
-18. Production Agentic Workload — TikZ Session/Turn hierarchy.
-19. Public Trace: Recorded vs. Missing Data — schema hierarchy and released metadata.
-20. Trace Reconstruction for Prefix Cache Replay — illustrative synthetic prefixes, replay rules, and experiment controls.
-21. Workload Characteristics — Figure 13.
-22. KV Cache Lifecycle and Idle Time — Figures 18 and 31; Table 8.
+1. Cover — Agentic Workload Characterization for Energy-Aware LLM Serving
+2. Paper Discussion cover — Agentic Coding in the Wild: Characterizing GitHub Copilot Traces at Production Scale.
+3. Production Agentic Workload — TikZ Session/Turn hierarchy.
+4. Public Trace: Recorded vs. Missing Data — schema hierarchy and released metadata.
+5. Trace Reconstruction for Prefix Cache Replay — illustrative synthetic prefixes, replay rules, and experiment controls.
+6. Workload Characteristics — Figure 13.
+7. KV Cache Lifecycle and Idle Time — Figures 18 and 31; Table 8.
+8. Types of LLM Serving Workloads — synthetic, application-driven, and production trace-driven
+9. DynamoLLM: Energy across Request Types — Table I, Wh, row minima highlighted. Upper right links to the request-class supplement (slide 22).
+10. DynamoLLM: Prompt-Token Load — Table II and L_prompt = λ × E[ISL]
+11. DynamoLLM: Model Architecture — Table III, dense and MoE tags in paper order
+12. DynamoLLM: Production Request Traces — published Figure 2
+13. DynamoLLM: Energy Reduction — published Figure 14
+14. WAGES: SM Allocation and Latency — published Figure 1
+15. WAGES: Illustrative SM Sharing — 20/40/40 example, not a measurement
+16. WAGES: Frequency and Input Length — published Figure 2
+17. Festina: Energy Sweet Spots — published Figure 3
+18. Festina: One Shared GPU Frequency — conceptual shared-clock diagram
+19. WAGES: Workload Design — Azure-Chat scales and W1–W4
+20. Festina: Workload Design — Poisson RPS grid and ShareGPT length scaling
+21. Workload Design Comparison
+22. DynamoLLM: Request Classes — supplement linked from slide 9.
 23. Idle-Aware KV Cache Management — TikZ LRI mechanism.
 24. DRAM Offloading Evaluation — Figure 35, Figure 36(d), Table 12.
 25. SSD Tier Evaluation and Research Implications — Figure 37.
@@ -38,7 +38,7 @@ Thirty-three-slide English Beamer deck on workload characterization for energy-a
 32. Workload Sources and Construction — Synthetic vs. PEER-style workloads and references.
 33. Future-Aware KV Cache Management — KVFlow vs. Copilot Trace / LRI comparison and research opportunity.
 
-The Copilot discussion (slides 17–25) is appended via `frames-agents-in-the-wild.tex` and the KVFlow discussion (slides 26–33) is appended via `frames-kvflow.tex`, both with a locally scoped white background. Existing frame order and content are preserved. An unchanged backup of the original 25-page PDF is kept at `output/backup/2026-12-22-Weekly-Research-Report-original-25p.pdf`.
+The Copilot workload characterization (slides 2–7) is in `frames-agents-in-the-wild.tex`, GPU energy characterization (slides 8–22) is in `frames-workload-types.tex` / `frames-dynamollm.tex` / `frames-wages-festina.tex`, LRI evaluation (slides 23–25) is in `frames-lri.tex`, and KVFlow discussion (slides 26–33) is in `frames-kvflow.tex`. An unchanged backup of the original 25-page PDF is kept at `output/backup/2026-12-22-Weekly-Research-Report-original-25p.pdf`.
 
 Verified against arXiv:2608.00101v2 (20 November 2026), Sections 3–4, 7, 9 and Appendix C. The revised arXiv title is *Agentic Coding in the Wild: Characterizing GitHub Copilot Traces at Production Scale*. Figure 31(b) aggregates user idle time per Session; Table 8 measures individual resource-idle intervals. GPU replay uses synthetic tokens with real token counts and Session prefix relationships, without original prompt text. The official dataset card confirms 301,026 Sessions, 1,189,581 Turns, 9,310,255 LLM Calls and 37 anonymous labels. The public June 1–7 release differs from the June 8–14 week-long evaluation. Slides 19–20 distinguish recorded counts from synthetic Token IDs and configured models/hardware; reconstructed prefix hits are not guaranteed to match production. Sources: [schema](https://github.com/Azure/AzurePublicDataset/blob/master/analysis/GitHubCopilotCodingAgents/schema.json), [dataset card](https://github.com/Azure/AzurePublicDataset/blob/master/analysis/GitHubCopilotCodingAgents/DATASET_CARD.md), and paper Appendix C.2–C.3.
 
