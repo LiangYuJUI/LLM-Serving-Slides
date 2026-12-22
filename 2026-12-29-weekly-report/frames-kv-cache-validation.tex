@@ -1,4 +1,4 @@
-% Slides 04--05: node-local KV cache sharing and feasibility scope.
+% Slide 04: node-local KV cache sharing and isolation.
 \begin{frame}[t]{Node-Local KV Cache Sharing and Isolation}
 \sub{Private GPU caches and shared CPU prefix storage}
 \observed{Phase 1D functional validation. Controlled tests; not a routing optimization benchmark.}
@@ -6,42 +6,4 @@
 \centering
 \includegraphics[width=\textwidth,height=5.12cm,keepaspectratio]{figures/cache-sharing-comparison.pdf}\par
 \observe{GPU KV caches remain instance-private, while compatible instances on the same node can reuse prefixes through shared CPU DRAM.}
-\end{frame}
-
-\begin{frame}[t]{Validated Capabilities and Remaining Scope}
-\sub{Current simulator baseline for future multi-tier resource management}
-\begin{columns}[T,onlytextwidth]
-\begin{column}{.49\textwidth}
-\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.12cm]{mintbox}
-{\small\bfseries\color{Accent}Validated\par}
-\vspace{.04cm}
-\valitem{Accent}{Logical single-rack / multi-node configuration.}
-\valitem{Accent}{Three independent RTX4090 instances per node.}
-\valitem{Accent}{Twelve private GPU KV caches.}
-\valitem{Accent}{Node-local shared CPU prefix pools.}
-\valitem{Accent}{Different DRAM capacities across nodes.}
-\valitem{Accent}{Successful request simulation.}
-\valitem{Accent}{Same-node cross-instance prefix reuse.}
-\valitem{Accent}{Cross-node CPU prefix isolation.}
-\end{beamercolorbox}
-\end{column}
-\begin{column}{.49\textwidth}
-\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.12cm]{lilacbox}
-{\small\bfseries\color{ReasonPurple}Not Yet Validated\par}
-\vspace{.04cm}
-\valitem{ReasonPurple}{Physical rack and ToR topology.}
-\valitem{ReasonPurple}{Real GPU execution.}
-\valitem{ReasonPurple}{Different models operating concurrently on the same node.}
-\valitem{ReasonPurple}{SSD-based KV storage.}
-\valitem{ReasonPurple}{Cache-aware request scheduling.}
-\valitem{ReasonPurple}{DRAM bandwidth contention.}
-\valitem{ReasonPurple}{Detailed energy/carbon modeling.}
-\valitem{ReasonPurple}{Digital Twin resource optimization.}
-\end{beamercolorbox}
-\end{column}
-\end{columns}
-\vspace{.16cm}
-{\scriptsize\bfseries\color{Accent}Next experiment.\enspace}
-{\scriptsize Shared node-local DRAM capacity contention among three independent GPU instances.\par}
-\observe{The official LLMServingSim is feasible for the requested logical single-rack, multi-node, multi-GPU serving architecture.}
 \end{frame}

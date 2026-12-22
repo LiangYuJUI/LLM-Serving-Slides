@@ -1,11 +1,12 @@
 {
   "status": "PASS",
-  "pages": 7,
+  "pages": 8,
   "pdf": "output/pdf/2026-12-29-Weekly-Research-Report.pdf",
   "figures": [
     "figures/rack-architecture.pdf",
     "figures/instance-memory-hierarchy.pdf",
-    "figures/cache-sharing-comparison.pdf"
+    "figures/cache-sharing-comparison.pdf",
+    "figures/shared-dram-contention.pdf"
   ],
   "qa_pages": "output/qa/pages",
   "montage": "output/qa/montage.png"

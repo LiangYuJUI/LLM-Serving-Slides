@@ -1,0 +1,50 @@
+% Slides 05--06: Phase 1E capacity contention and updated feasibility conclusion.
+\begin{frame}[t]{Shared DRAM Capacity Contention Across GPU Instances}
+\sub{Multiple instances share one finite node-local CPU prefix pool}
+\observed{Phase 1E Node 0 pilot. 4 GiB shared CPU pool. Controlled synthetic sequence.}
+\vspace{.02cm}
+\centering
+\includegraphics[width=\textwidth,height=5.05cm,keepaspectratio]{figures/shared-dram-contention.pdf}\par
+\vspace{.04cm}
+{\scriptsize\color{Muted}CPU eviction is inferred from capacity saturation and the later recall miss; physical DRAM bandwidth contention was not modeled.\par}
+\observe{Prefix retention depends on aggregate cached KV volume, not merely the number of GPU instances writing to the pool.}
+\end{frame}
+
+\begin{frame}[t]{Validated Capabilities and Remaining Scope}
+\sub{Current simulator baseline for future multi-tier resource management}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.49\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.08cm]{mintbox}
+{\small\bfseries\color{Accent}Validated\par}
+\vspace{.02cm}
+\valitem{Accent}{Four nodes; three independent RTX4090 instances per node.}
+\valitem{Accent}{Twelve private GPU KV caches.}
+\valitem{Accent}{Node-local shared CPU Prefix Pool.}
+\valitem{Accent}{Cross-node CPU prefix isolation.}
+\valitem{Accent}{Successful request simulation.}
+\valitem{Accent}{Shared CPU DRAM capacity contention demonstrated.}
+\valitem{Accent}{Reusable prefixes can be lost when aggregate working set exceeds capacity.}
+\valitem{Accent}{Heterogeneous DRAM capacities influence prefix retention.}
+\end{beamercolorbox}
+\end{column}
+\begin{column}{.49\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.08cm]{lilacbox}
+{\small\bfseries\color{ReasonPurple}Not Yet Modeled\par}
+\vspace{.02cm}
+\valitem{ReasonPurple}{Physical rack / ToR / PCIe topology.}
+\valitem{ReasonPurple}{Real GPU execution.}
+\valitem{ReasonPurple}{True physical DRAM bandwidth saturation.}
+\valitem{ReasonPurple}{Precise write-through transfer overhead.}
+\valitem{ReasonPurple}{Different-model serving validation.}
+\valitem{ReasonPurple}{SSD KV cache tier.}
+\valitem{ReasonPurple}{Energy and carbon model integration.}
+\valitem{ReasonPurple}{Cache-aware request scheduling.}
+\valitem{ReasonPurple}{Digital Twin optimization.}
+\end{beamercolorbox}
+\end{column}
+\end{columns}
+\vspace{.08cm}
+{\scriptsize\bfseries\color{Accent}Next step.\enspace}
+{\scriptsize Evaluate multi-model feasibility and capacity-aware KV cache management.\par}
+\observe{The unmodified official LLMServingSim supports the target logical rack topology and reproduces node-local shared-cache capacity behavior.}
+\end{frame}

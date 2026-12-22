@@ -1,4 +1,4 @@
-% Backup slides B1--B2. These pages follow the five-slide main presentation.
+% Backup slides B1--B2. These pages follow the six-slide main presentation.
 \begin{frame}[t]{Backup --- DRAM Capacity and Prefix Retention}
 \sub{Phase 1B.2 \enspace·\enspace four nodes \enspace·\enspace one RTX4090 instance per node}
 \observed{Earlier one-GPU-per-node sweep. Not a Phase 1D three-GPU-per-node measurement.}
@@ -46,44 +46,26 @@ Long prefix reuse distance.\par}
 \observe{In the earlier one-GPU-per-node workload, 9 GiB per node was the measured prefix-retention threshold.}
 \end{frame}
 
-\begin{frame}[t]{Backup --- Shared DRAM Contention: Next Validation}
-\sub{Three independent GPU instances writing into one node-local CPU prefix pool}
-\planned{Not measured. Phase 1E results were not available for this report.}
+\begin{frame}[t]{Backup --- Heterogeneous DRAM and Prefix Retention}
+\sub{Phase 1E E3 \enspace·\enspace equivalent 8704 MiB working set on every node}
+\observed{Three-GPU-per-node architecture. Distinct from the earlier Phase 1B.2 one-GPU-per-node sweep.}
 \vspace{.10cm}
 \centering
-\begin{tikzpicture}[
-  font=\sffamily\footnotesize,
-  gpu/.style={draw=AccentBlue, fill=HeatOther, rounded corners=2pt,
-    minimum width=2.45cm, minimum height=0.92cm, align=center, text=Ink},
-  cpu/.style={draw=Accent, fill=SoftMint, rounded corners=2pt,
-    minimum width=8.2cm, minimum height=0.68cm, align=center, text=Ink},
-  arr/.style={-{Stealth[length=2.0mm]}, AccentBlue, line width=0.75pt}
-]
-\node[gpu] (a) at (-3.15,1.28) {Instance A\\[-1pt]{\scriptsize distinct prefix}};
-\node[gpu] (b) at (0.0,1.28) {Instance B\\[-1pt]{\scriptsize distinct prefix}};
-\node[gpu] (c) at (3.15,1.28) {Instance C\\[-1pt]{\scriptsize distinct prefix}};
-\node[cpu] (p) at (0,-0.12) {One shared CPU prefix pool};
-\draw[arr] (a.south) -- (a.south |- p.north);
-\draw[arr] (b.south) -- (b.south |- p.north);
-\draw[arr] (c.south) -- (c.south |- p.north);
-\node[draw=Muted, dashed, rounded corners=2pt, minimum width=8.2cm, minimum height=0.66cm,
-  align=center, font=\sffamily\scriptsize, text=Muted] at (0,-1.22)
-  {Later recall may hit or miss after a possible eviction of an older prefix.};
-\end{tikzpicture}\par
-\vspace{.12cm}
-\begin{columns}[T,onlytextwidth]
-\begin{column}{.48\textwidth}
-{\scriptsize\bfseries\color{ReasonPurple}What this experiment would test\par}
-\valitem{ReasonPurple}{Three independent GPU instances.}
-\valitem{ReasonPurple}{One shared CPU prefix pool.}
-\valitem{ReasonPurple}{Different instances writing distinct prefixes.}
-\end{column}
-\begin{column}{.48\textwidth}
-{\scriptsize\bfseries\color{ReasonPurple}What is not claimed\par}
-\valitem{ReasonPurple}{No eviction count is reported.}
-\valitem{ReasonPurple}{No hit or miss rate is reported.}
-\valitem{ReasonPurple}{No Phase 1E result is available.}
-\end{column}
-\end{columns}
-\observe{Shared node-local DRAM contention among three independent GPU instances remains a planned validation.}
+{\footnotesize\setlength{\tabcolsep}{7pt}\renewcommand{\arraystretch}{1.28}%
+\begin{tabular}{@{}crrrrl@{}}
+\toprule
+\textbf{Node} & \textbf{CPU DRAM} & \textbf{Working set} & \textbf{CPU hits} & \textbf{Recall TTFT} & \textbf{Outcome}\\
+\midrule
+0 & 4 GiB & 8704 MiB & 0 & 401.40 ms & \textcolor{MissTone}{\textbf{MISS}}\\
+1 & 8 GiB & 8704 MiB & 0 & 402.02 ms & \textcolor{MissTone}{\textbf{MISS}}\\
+\rowcolor{SoftMint}
+2 & 9 GiB & 8704 MiB & 4095 & 19.58 ms & \textcolor{Accent}{\textbf{HIT}}\\
+\rowcolor{SoftMint}
+3 & 16 GiB & 8704 MiB & 4095 & 19.78 ms & \textcolor{Accent}{\textbf{HIT}}\\
+\bottomrule
+\end{tabular}\par}
+\vspace{.16cm}
+{\scriptsize\color{Muted}\raggedright Deterministic synthetic experiment. A 9 GiB hit on this workload is not a universal hardware requirement.
+This table is not the Phase 1B.2 one-GPU-per-node capacity sweep.\par}
+\observe{Heterogeneous node-local DRAM capacities lead to different prefix-retention outcomes under an equivalent working set.}
 \end{frame}

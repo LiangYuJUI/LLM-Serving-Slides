@@ -1,0 +1,76 @@
+% Figure 4 — Phase 1E shared node-local CPU DRAM capacity contention.
+% Observed simulator results. Target eviction is inferred from saturation and a later miss.
+\documentclass[tikz,border=7pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+\definecolor{Ink}{HTML}{243748}
+\definecolor{Muted}{HTML}{667B8B}
+\definecolor{Accent}{HTML}{347E74}
+\definecolor{AccentBlue}{HTML}{507DAD}
+\definecolor{SoftMint}{HTML}{E6F4EE}
+\definecolor{SoftLilac}{HTML}{F1EEF8}
+\definecolor{Paper}{HTML}{FBFCFE}
+\definecolor{SoftGray}{HTML}{E4EAED}
+\definecolor{HeatOther}{HTML}{E4EEF6}
+\definecolor{MissTone}{HTML}{B07A4E}
+\definecolor{SoftMiss}{HTML}{F6EBE3}
+
+
+\begin{document}
+\begin{tikzpicture}[
+  font=\sffamily\footnotesize,
+  hitbox/.style={draw=Accent, fill=SoftMint, rounded corners=2.5pt,
+    minimum width=5.85cm, minimum height=0.62cm, align=center, text=Ink},
+  missbox/.style={draw=MissTone, fill=SoftMiss, rounded corners=2.5pt,
+    minimum width=5.85cm, minimum height=0.62cm, align=center, text=Ink},
+  pool/.style={draw=AccentBlue, fill=HeatOther, rounded corners=2.5pt,
+    minimum width=5.85cm, minimum height=0.58cm, align=center, text=Ink}
+]
+
+% Left panel: within capacity
+\draw[Accent, line width=0.95pt, rounded corners=3.5pt] (-7.20,-2.22) rectangle (-0.20,2.62);
+\node[font=\sffamily\bfseries\small, text=Accent] at (-3.70,2.28)
+  {Working Set Within Capacity};
+
+\node[pool] at (-3.70,1.52) {Shared CPU Pool: 4096 MiB};
+\fill[Accent] (-6.55,0.78) rectangle (-0.85,1.12);
+\draw[AccentBlue, line width=0.8pt] (-6.55,0.72) rectangle (-0.85,1.18);
+\node[font=\sffamily\scriptsize, text=Paper] at (-3.70,0.95) {Working set 4096 MiB};
+
+\node[hitbox] at (-3.70,0.18) {Target prefix retained};
+\node[align=left, font=\sffamily\scriptsize, text=Ink, anchor=north west] at (-6.55,-0.28)
+  {CPU Hit: \textbf{\textcolor{Accent}{4095 tokens}}\\
+   Recall TTFT: \textbf{20.06 ms}\\
+   Outcome: \textbf{\textcolor{Accent}{HIT}}};
+
+% Right panel: exceeds capacity
+\draw[MissTone, line width=0.95pt, rounded corners=3.5pt] (0.20,-2.22) rectangle (7.20,2.62);
+\node[font=\sffamily\bfseries\small, text=MissTone] at (3.70,2.28)
+  {Working Set Exceeds Capacity};
+
+\node[pool] at (3.70,1.52) {CPU Pool capacity remains 4096 MiB};
+\fill[MissTone] (0.85,0.78) rectangle (6.55,1.12);
+\draw[MissTone, line width=0.8pt] (0.85,0.72) rectangle (6.55,1.18);
+\draw[AccentBlue, dashed, line width=0.8pt] (5.55,0.68) -- (5.55,1.22);
+\node[font=\sffamily\scriptsize, text=Paper] at (3.20,0.95) {Unique working set 4608 MiB};
+\node[font=\sffamily\tiny, text=MissTone, anchor=south] at (5.55,1.24) {4 GiB};
+
+\node[missbox] at (3.70,0.18) {Target prefix no longer reusable};
+\node[align=left, font=\sffamily\scriptsize, text=Ink, anchor=north west] at (0.85,-0.28)
+  {CPU Hit: \textbf{0 tokens}\\
+   Recall TTFT: \textbf{401.85 ms}\\
+   Outcome: \textbf{\textcolor{MissTone}{MISS}}};
+
+\node[draw=SoftGray, fill=Paper, rounded corners=2pt, minimum width=14.4cm,
+  minimum height=0.48cm, font=\sffamily\scriptsize, text=Ink] at (0,-2.68)
+  {1 / 2 / 3 writers at fixed 3584 MiB $\rightarrow$ all retain the target prefix.};
+
+\node[font=\sffamily\scriptsize, text=Muted, align=center, text width=14.4cm] at (0,-3.18)
+  {Observed simulator results --- Phase 1E. Capacity contention, not physical DRAM bandwidth.
+   Eviction is inferred from saturation and the later recall miss.};
+
+\end{tikzpicture}
+\end{document}

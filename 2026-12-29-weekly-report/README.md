@@ -1,8 +1,8 @@
 # 2026-12-29 Weekly Research Report
 
-Seven-slide English Beamer deck on LLMServingSim feasibility for one logical rack, four nodes, three independent RTX4090 instances per node, and heterogeneous node-local CPU DRAM. Five slides form the main presentation. Two backup slides follow. Historical meeting decks are unchanged.
+Eight-slide English Beamer deck on LLMServingSim feasibility for one logical rack, four nodes, three independent RTX4090 instances per node, and heterogeneous node-local CPU DRAM. Six slides form the main presentation. Two backup slides follow. Historical meeting decks are unchanged.
 
-The scientific conclusion is that the official simulator can represent and execute the requested logical single-rack, multi-node, multi-GPU serving architecture. Same-node instances can reuse prefixes through a shared CPU prefix pool. CPU prefix pools remain isolated across nodes. These are controlled functional results, not a routing-optimization or energy study.
+The scientific conclusion is that the unmodified official simulator supports the target logical rack topology and reproduces node-local shared-cache capacity behavior. Phase 1D establishes architecture feasibility. Phase 1E adds controlled evidence that prefix retention depends on aggregate cached KV volume in the shared node-local CPU pool.
 
 ## Research objective
 
@@ -13,7 +13,7 @@ Demonstrate that unmodified LLMServingSim can simulate:
 - multiple independent GPUs per node
 - heterogeneous node-local CPU DRAM capacities
 
-The configuration was not only accepted by a parser. Phase 1D simulations completed, and the expected node-local KV cache behavior was observed.
+Phase 1D showed that the configuration executed and that same-node instances can reuse prefixes through a shared CPU prefix pool. Phase 1E then applied controlled capacity pressure to that shared pool.
 
 ## Slides
 
@@ -21,9 +21,10 @@ The configuration was not only accepted by a parser. Phase 1D simulations comple
 2. Single-Rack Multi-Node GPU Architecture
 3. LLMServingSim Configuration and Execution
 4. Node-Local KV Cache Sharing and Isolation
-5. Validated Capabilities and Remaining Scope
-6. Backup — DRAM Capacity and Prefix Retention
-7. Backup — Shared DRAM Contention: Next Validation
+5. Shared DRAM Capacity Contention Across GPU Instances
+6. Validated Capabilities and Remaining Scope
+7. Backup — DRAM Capacity and Prefix Retention
+8. Backup — Heterogeneous DRAM and Prefix Retention
 
 ## Figures
 
@@ -32,6 +33,7 @@ The configuration was not only accepted by a parser. Phase 1D simulations comple
 | `figures/rack-architecture.pdf` | Conceptual diagram of the validated 4-node, 12-instance logical rack |
 | `figures/instance-memory-hierarchy.pdf` | Conceptual diagram of private GPU KV caches and one shared node-local CPU prefix pool |
 | `figures/cache-sharing-comparison.pdf` | Observed Phase 1D M1/M2/M3 comparison |
+| `figures/shared-dram-contention.pdf` | Observed Phase 1E capacity-threshold and writer-count control |
 
 Each figure has an editable TikZ source and compiles as a standalone vector PDF.
 
@@ -40,9 +42,12 @@ Each figure has an editable TikZ source and compiles as a standalone vector PDF.
 - Research repository: https://github.com/LiangYuJUI/llmservingsim-research
 - Branch: `feature/rack-hetero-memory`
 - Validated Phase 1D commit: `652196a7f5631c84773fa13a8733968ad8c20cbf`
+- Reported Phase 1E commit: `273193ba7eac1da2c38f6d29def724e21a2b3a64`
 - Official simulator baseline: `e0a738e91b40b81637f2af7058fc5181f45e9a15`
 - Result register: `evidence/simulation-results.md`
 - Source register: `evidence/source-references.md`
+
+Phase 1D artifacts were re-read from the research repository. At the time of this update, the Phase 1E commit was not present on GitHub and the local research repository was not accessible on this machine. Phase 1E numbers therefore come from the supplied validated Phase 1E report and are labeled with that provenance.
 
 ## Modeling limitations
 
@@ -55,7 +60,9 @@ Each figure has an editable TikZ source and compiles as a standalone vector PDF.
 - CPU recall timing is a simulator model, not a full physical DRAM I/O measurement.
 - M1/M2 TTFT values are functional observations, not a scheduler speedup.
 - The Phase 1B.2 9 GiB threshold applies only to the earlier one-GPU-per-node workload.
-- Phase 1E shared-DRAM contention is planned and was not measured for this deck.
+- Phase 1E target eviction is inferred from capacity saturation and a later recall miss. Direct CPU eviction events were not logged.
+- Phase 1E measures shared CPU cache capacity contention, not physical DRAM bandwidth contention.
+- The Phase 1E 9 GiB E3 hit is specific to that synthetic workload and is not a universal hardware requirement.
 
 ## Build
 
@@ -66,7 +73,7 @@ From the repository root, with the existing virtualenv (PyMuPDF and Pillow):
 .venv/bin/python 2026-12-29-weekly-report/scripts/validate.py
 ```
 
-The build script compiles the three vector figures, runs `pdflatex` twice, rejects overfull boxes, writes the PDF to `output/pdf/`, and refreshes `output/qa/pages/` and `output/qa/montage.png`.
+The build script compiles the four vector figures, runs `pdflatex` twice, rejects overfull boxes, writes the PDF to `output/pdf/`, and refreshes `output/qa/pages/` and `output/qa/montage.png`.
 
 Manual compile, from this directory:
 
@@ -74,6 +81,7 @@ Manual compile, from this directory:
 pdflatex -interaction=nonstopmode -halt-on-error figures/rack-architecture.tex
 pdflatex -interaction=nonstopmode -halt-on-error figures/instance-memory-hierarchy.tex
 pdflatex -interaction=nonstopmode -halt-on-error figures/cache-sharing-comparison.tex
+pdflatex -interaction=nonstopmode -halt-on-error figures/shared-dram-contention.tex
 pdflatex -interaction=nonstopmode -halt-on-error -output-directory=output/build 2026-12-29-Weekly-Research-Report.tex
 pdflatex -interaction=nonstopmode -halt-on-error -output-directory=output/build 2026-12-29-Weekly-Research-Report.tex
 ```
@@ -83,7 +91,7 @@ Move the figure PDFs into `figures/` if they were compiled in place. Image paths
 ## Outputs
 
 - PDF: `output/pdf/2026-12-29-Weekly-Research-Report.pdf`
-- QA pages: `output/qa/pages/slide-01.png` … `slide-07.png`
+- QA pages: `output/qa/pages/slide-01.png` … `slide-08.png`
 - Montage: `output/qa/montage.png`
 - Validation: `output/qa/validation.md`
 

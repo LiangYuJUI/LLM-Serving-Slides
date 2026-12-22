@@ -17,11 +17,13 @@ FIGURES = [
     "rack-architecture",
     "instance-memory-hierarchy",
     "cache-sharing-comparison",
+    "shared-dram-contention",
 ]
 REQUIRED_FILES = [
     "2026-12-29-Weekly-Research-Report.tex",
     "frames-rack-feasibility.tex",
     "frames-kv-cache-validation.tex",
+    "frames-dram-contention.tex",
     "frames-backup.tex",
     "README.md",
     "deck_manifest.json",
@@ -46,6 +48,11 @@ REQUIRED_VALUES = [
     "48.548",
     "49.053",
     "652196a7f5631c84773fa13a8733968ad8c20cbf",
+    "273193ba7eac1da2c38f6d29def724e21a2b3a64",
+    "4095",
+    "20.06",
+    "401.85",
+    "3584",
 ]
 failures = []
 notes = []
@@ -164,10 +171,18 @@ def check_pdf():
             fail("slide 3 missing initialization or completion metrics")
         if "41,408" not in pages[2]:
             fail("slide 3 missing 41,408 KV tokens")
-        if "Phase 1E" in joined and "not" not in joined.lower() and "planned" not in joined.lower():
-            fail("Phase 1E mentioned without a planned/not-measured qualification")
-        if "Planned experiment" not in pages[6] and "planned" not in pages[6].lower():
-            fail("backup B2 is not labeled as planned")
+        if "4095" not in pages[4] or "20.06" not in pages[4] or "401.85" not in pages[4]:
+            fail("slide 5 missing Phase 1E capacity-threshold values")
+        if "3584" not in pages[4]:
+            fail("slide 5 missing fixed working-set writer control")
+        if "inferred" not in pages[4].lower():
+            fail("slide 5 missing inferred-eviction qualification")
+        if "bandwidth" not in pages[4].lower():
+            fail("slide 5 missing bandwidth-contention qualification")
+        if "401.40" not in pages[7] or "19.58" not in pages[7]:
+            fail("backup E3 slide missing heterogeneous DRAM TTFT values")
+        if "universal" not in pages[7].lower():
+            fail("backup E3 slide missing universal-threshold qualification")
     doc.close()
     return pages
 
@@ -194,11 +209,13 @@ def check_sources():
         "2026-12-29-Weekly-Research-Report.tex",
         "frames-rack-feasibility.tex",
         "frames-kv-cache-validation.tex",
+        "frames-dram-contention.tex",
         "frames-backup.tex",
         "evidence/simulation-results.md",
         "evidence/source-references.md",
         "figures/rack-architecture.tex",
         "figures/cache-sharing-comparison.tex",
+        "figures/shared-dram-contention.tex",
         "README.md",
     ]:
         blobs.append((ROOT / path).read_text())
@@ -214,6 +231,11 @@ def check_sources():
         "cross-node 0": ["CPU prefix hits: \\textbf{0 tokens}", "0 tokens", "CPU prefix hits"],
         "TTFT": ["17.787", "48.548", "49.053"],
         "commit": ["652196a7f5631c84773fa13a8733968ad8c20cbf"],
+        "phase1e commit": ["273193ba7eac1da2c38f6d29def724e21a2b3a64"],
+        "phase1e hits": ["4095"],
+        "phase1e ttft": ["20.06", "401.85"],
+        "fixed working set": ["3584"],
+        "e3": ["8704", "401.40", "19.58"],
     }
     for label, options in checks.items():
         if not any(option in joined for option in options):
@@ -221,11 +243,16 @@ def check_sources():
     evidence = (ROOT / "evidence/source-references.md").read_text()
     if "652196a7f5631c84773fa13a8733968ad8c20cbf" not in evidence:
         fail("evidence files do not identify the Phase 1D research commit")
+    if "273193ba7eac1da2c38f6d29def724e21a2b3a64" not in evidence:
+        fail("evidence files do not identify the Phase 1E research commit")
     backup = (ROOT / "frames-backup.tex").read_text()
-    if "Phase 1E" in backup and "not" not in backup.lower() and "planned" not in backup.lower():
-        fail("Phase 1E claim is not labeled as planned")
     if "must not be generalized" not in backup:
         fail("backup B1 is missing the 9 GiB generalization warning")
+    if "not a universal hardware requirement" not in backup:
+        fail("backup E3 is missing the universal-threshold qualification")
+    contention = (ROOT / "frames-dram-contention.tex").read_text()
+    if "inferred" not in contention.lower():
+        fail("Phase 1E slide does not mark eviction as inferred")
 
 
 def write_report():
@@ -236,8 +263,9 @@ def write_report():
         "",
         f"**Result: {status}**",
         "",
-        f"- Pages expected: {EXPECTED} (5 main + 2 backup)",
+        f"- Pages expected: {EXPECTED} ({CFG['main_slides']} main + {CFG['backup_slides']} backup)",
         f"- Research commit: `{CFG['research_commit']}`",
+        f"- Phase 1E commit: `{CFG.get('phase1e_commit', '')}`",
         f"- PDF: `output/pdf/2026-12-29-Weekly-Research-Report.pdf`",
         "",
         "## Checks",
@@ -255,7 +283,8 @@ def write_report():
     if status == "PASS":
         lines.extend([
             "- Directory structure, vector figures, 16:9 pages, required values, and provenance checks passed.",
-            "- Phase 1E remains labeled as a planned experiment.",
+            "- Phase 1D architecture results and Phase 1E capacity results are both present.",
+            "- Eviction remains labeled as inferred; bandwidth contention is not claimed.",
             "",
         ])
     (QA / "validation.md").write_text("\n".join(lines))

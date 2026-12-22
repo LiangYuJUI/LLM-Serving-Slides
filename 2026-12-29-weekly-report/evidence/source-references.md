@@ -23,9 +23,10 @@ The research repository was inspected read-only from a temporary clone of `featu
 | Phase 1B.1 | `89fb900366d66096104ba03b4219f240b3c99be8` | RTX4090 CPU prefix recall |
 | Phase 1B.2 | `ad30e8001271f6ccb05f869fef2eabfc296107ad` | DRAM capacity sensitivity; Backup B1 |
 | Phase 1C | `079dfaff920bb982889af1a9b06283f97c19aa12` | Heterogeneous DRAM rack, one GPU per node |
-| Phase 1D | `652196a7f5631c84773fa13a8733968ad8c20cbf` | Primary evidence: 4 nodes × 3 RTX4090 instances |
+| Phase 1D | `652196a7f5631c84773fa13a8733968ad8c20cbf` | Architecture feasibility: 4 nodes × 3 RTX4090 instances |
+| Phase 1E | `273193ba7eac1da2c38f6d29def724e21a2b3a64` | Shared node-local DRAM capacity contention |
 
-At inspection time, `feature/rack-hetero-memory` pointed at the Phase 1D commit `652196a7f5631c84773fa13a8733968ad8c20cbf`. No Phase 1E report or result directory was present.
+At the Phase 1D inspection, `feature/rack-hetero-memory` pointed at `652196a7f5631c84773fa13a8733968ad8c20cbf`. At the Phase 1E update, GitHub still pointed at that Phase 1D commit. The reported Phase 1E commit was not present on the remote, and the local research repository was not accessible on this machine. No research commit was created or pushed from this slides update.
 
 ## Phase 1D files
 
@@ -72,6 +73,23 @@ All paths below are relative to the research repository. The capacity numbers we
 - https://github.com/LiangYuJUI/llmservingsim-research/blob/ad30e8001271f6ccb05f869fef2eabfc296107ad/docs/experiments/rack-hetero-memory/phase1b2-dram-capacity-sensitivity.md
 - https://github.com/LiangYuJUI/llmservingsim-research/blob/652196a7f5631c84773fa13a8733968ad8c20cbf/experiments/rack_hetero_memory/phase1b2/results_summary.csv
 
+## Phase 1E files
+
+These paths are the reported Phase 1E artifacts at commit `273193ba7eac1da2c38f6d29def724e21a2b3a64`. They could not be opened from GitHub or a local research clone during this update.
+
+| Path | Use |
+| --- | --- |
+| `docs/experiments/rack-hetero-memory/phase1e-shared-dram-contention.md` | Main Phase 1E report |
+| `docs/experiments/rack-hetero-memory/phase1e-shared-dram-contention-audit.md` | Source-code and experiment audit |
+| `experiments/rack_hetero_memory/phase1e/results_summary.csv` | Condition-level hit tokens and TTFT |
+| `experiments/rack_hetero_memory/phase1e/node_contention_summary.csv` | Per-node E3 outcomes |
+| `experiments/rack_hetero_memory/phase1e/workload_manifest.json` | Workload definitions |
+| `experiments/rack_hetero_memory/phase1e/figures/fig1_working_set_vs_target_cpu_hit.png` | Working-set versus target CPU hit |
+| `experiments/rack_hetero_memory/phase1e/figures/fig2_fixed_writers_vs_recall_ttft.png` | Fixed-writer control |
+| `experiments/rack_hetero_memory/phase1e/figures/fig3_dram_capacity_vs_recall_ttft.png` | Heterogeneous DRAM versus recall TTFT |
+
+The slides redraw the Phase 1E comparison as a new TikZ figure. The research PNG figures were not copied into this repository.
+
 ## Host and hardware notes
 
 | Item | Source |
@@ -84,4 +102,5 @@ All paths below are relative to the research repository. The capacity numbers we
 
 - Per-request GPU/CPU hit tokens are not written to the request CSV. Sharing results use aggregate and per-node log counters, as documented in the Phase 1D validation report.
 - Raw logs under `experiments/rack_hetero_memory/phase1d/results/` are gitignored in the research repository and were not copied here.
-- Phase 1E shared-DRAM contention results were not available. Backup B2 is labeled as a planned experiment.
+- Phase 1E primary artifacts were not accessible on GitHub or locally during this update. Slide values use the supplied validated Phase 1E report and are identified as such.
+- Direct CPU eviction events, physical bandwidth counters, and per-request hit counters remain unobserved.

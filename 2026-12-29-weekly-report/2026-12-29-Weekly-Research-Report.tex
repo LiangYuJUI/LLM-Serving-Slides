@@ -1,6 +1,7 @@
 % 2026-12-29 Weekly Research Report
 % Design system matches 2026-12-22-weekly-report (16:9, Madrid overrides, Ink/Accent palette).
-% Evidence: LLMServingSim Phase 1D commit 652196a7f5631c84773fa13a8733968ad8c20cbf.
+% Evidence: Phase 1D commit 652196a7f5631c84773fa13a8733968ad8c20cbf.
+% Phase 1E values are the supplied validated results for commit 273193ba7eac1da2c38f6d29def724e21a2b3a64.
 \documentclass[aspectratio=169,10pt]{beamer}
 \usepackage[english]{babel}
 \usepackage[utf8]{inputenc}
@@ -20,6 +21,8 @@
 \definecolor{ReasonPurple}{HTML}{74658F}
 \definecolor{SoftGray}{HTML}{E4EAED}
 \definecolor{HeatOther}{HTML}{E4EEF6}
+\definecolor{MissTone}{HTML}{B07A4E}
+\definecolor{SoftMiss}{HTML}{F6EBE3}
 
 \setbeamercolor{background canvas}{bg=Paper}
 \setbeamercolor{normal text}{fg=Ink}
@@ -63,8 +66,8 @@
 \end{beamercolorbox}}
 
 \newcommand{\valitem}[2]{%
-  \par\vspace{.03cm}%
-  {\footnotesize\setlength{\baselineskip}{10.4pt}\noindent
+  \par\vspace{.015cm}%
+  {\scriptsize\setlength{\baselineskip}{9.6pt}\noindent
    \textcolor{#1}{\textbullet}\hspace{.12cm}#2\par}}
 
 \begin{document}
@@ -93,6 +96,7 @@ Multi-GPU Serving Feasibility\par}
 
 \input{frames-rack-feasibility.tex}
 \input{frames-kv-cache-validation.tex}
+\input{frames-dram-contention.tex}
 
 \appendix
 \input{frames-backup.tex}

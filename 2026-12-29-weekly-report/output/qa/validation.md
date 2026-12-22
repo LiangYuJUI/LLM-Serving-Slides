@@ -2,8 +2,9 @@
 
 **Result: PASS**
 
-- Pages expected: 7 (5 main + 2 backup)
+- Pages expected: 8 (6 main + 2 backup)
 - Research commit: `652196a7f5631c84773fa13a8733968ad8c20cbf`
+- Phase 1E commit: `273193ba7eac1da2c38f6d29def724e21a2b3a64`
 - PDF: `output/pdf/2026-12-29-Weekly-Research-Report.pdf`
 
 ## Checks
@@ -13,6 +14,7 @@
 - figure rack-architecture.pdf: 1 page, vector, extractable text
 - figure instance-memory-hierarchy.pdf: 1 page, vector, extractable text
 - figure cache-sharing-comparison.pdf: 1 page, vector, extractable text
+- figure shared-dram-contention.pdf: 1 page, vector, extractable text
 - slide 1: 16:9, non-blank, footer present
 - slide 2: 16:9, non-blank, footer present
 - slide 3: 16:9, non-blank, footer present
@@ -20,6 +22,8 @@
 - slide 5: 16:9, non-blank, footer present
 - slide 6: 16:9, non-blank, footer present
 - slide 7: 16:9, non-blank, footer present
+- slide 8: 16:9, non-blank, footer present
 
 - Directory structure, vector figures, 16:9 pages, required values, and provenance checks passed.
-- Phase 1E remains labeled as a planned experiment.
+- Phase 1D architecture results and Phase 1E capacity results are both present.
+- Eviction remains labeled as inferred; bandwidth contention is not claimed.

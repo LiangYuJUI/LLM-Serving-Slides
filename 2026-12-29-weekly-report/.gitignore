@@ -5,3 +5,4 @@ figures/*.pdf
 !figures/rack-architecture.pdf
 !figures/instance-memory-hierarchy.pdf
 !figures/cache-sharing-comparison.pdf
+!figures/shared-dram-contention.pdf

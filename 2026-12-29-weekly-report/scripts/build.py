@@ -18,11 +18,13 @@ FIGURES = [
     "rack-architecture",
     "instance-memory-hierarchy",
     "cache-sharing-comparison",
+    "shared-dram-contention",
 ]
 REQUIRED = [
     SOURCE,
     "frames-rack-feasibility.tex",
     "frames-kv-cache-validation.tex",
+    "frames-dram-contention.tex",
     "frames-backup.tex",
     "README.md",
     "deck_manifest.json",
@@ -31,7 +33,7 @@ REQUIRED = [
     "scripts/validate.py",
     *[f"figures/{name}.tex" for name in FIGURES],
 ]
-EXPECTED_PAGES = 7
+EXPECTED_PAGES = 8
 
 
 def require_sources():

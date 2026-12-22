@@ -88,9 +88,71 @@ All Phase 1D numbers below were read from the research repository at commit `652
 
 The 9 GiB threshold must not be generalized to the Phase 1D three-GPU-per-node architecture.
 
-## Phase 1E
+## Phase 1E — shared DRAM capacity contention
 
-No Phase 1E results were present on `feature/rack-hetero-memory` at inspection. Backup B2 is a planned experiment and contains no numerical results.
+Provenance: the Phase 1E commit `273193ba7eac1da2c38f6d29def724e21a2b3a64` was not available on GitHub, and the local research repository was not accessible on this machine. The values below are the supplied validated Phase 1E results. They were not re-read from primary CSVs during this update. They remain simulator observations, not real RTX4090 measurements.
+
+### Architecture
+
+Same Phase 1D topology: 4 nodes, 3 independent RTX4090 TP1 instances per node, 12 GPU serving instances, Llama-3.1-8B, private GPU KV caches, one shared CPU Prefix Pool per node, DRAM 4 / 8 / 9 / 16 GiB, unmodified official LLMServingSim.
+
+### Node 0 capacity threshold
+
+Node 0 has 4 GiB CPU DRAM. Target prefix: 4096 input tokens, 128 output tokens, 512 MiB. CPU chunk: 256 tokens. Recall is routed to another GPU instance on the same node.
+
+| Condition | Unique working set | CPU hit tokens | Recall TTFT | Outcome | Status |
+| --- | ---: | ---: | ---: | --- | --- |
+| P0 | 512 MiB | 4095 | 19.93 ms | HIT | SUPPLIED VALIDATED |
+| P1 | 3584 MiB | 4095 | 19.33 ms | HIT | SUPPLIED VALIDATED |
+| W8 | 4096 MiB | 4095 | 20.06 ms | HIT | SUPPLIED VALIDATED |
+| P2 | 4608 MiB | 0 | 401.85 ms | MISS | SUPPLIED VALIDATED |
+
+At or below 4 GiB in this controlled sequence, the target prefix remained reusable. At 4608 MiB of unique CPU-written KV data, the later recall missed. Target eviction is **INFERRED** from capacity saturation and the subsequent miss. Direct CPU eviction events are **NOT OBSERVABLE**.
+
+### Fixed aggregate working set
+
+Same seven unique prefixes, same ordering, total 3584 MiB.
+
+| Condition | Writers | CPU hit tokens | Recall TTFT | Status |
+| --- | ---: | ---: | ---: | --- |
+| E0 | 1 | 4095 | 19.33 ms | SUPPLIED VALIDATED |
+| E1 | 2 | 4095 | 19.37 ms | SUPPLIED VALIDATED |
+| E2 | 3 | 4095 | 19.89 ms | SUPPLIED VALIDATED |
+
+Writer count alone did not alter retention when aggregate working set and write order were held constant.
+
+### Growing aggregate working set
+
+Each writer contributes three unique prefixes.
+
+| Condition | Writers | Working set | CPU hit tokens | Recall TTFT | Status |
+| --- | ---: | ---: | ---: | ---: | --- |
+| E0G | 1 | 1536 MiB | 4095 | 19.40 ms | SUPPLIED VALIDATED |
+| E1G | 2 | 3072 MiB | 4095 | 20.12 ms | SUPPLIED VALIDATED |
+| E2G | 3 | 4608 MiB | 0 | 401.95 ms | SUPPLIED VALIDATED |
+
+The miss occurred after the aggregate working set exceeded the shared pool capacity. This is shared CPU cache capacity contention, not physical DRAM bandwidth contention.
+
+### E3 heterogeneous DRAM capacity
+
+Each node receives an equivalent 8704 MiB unique working set.
+
+| Node | DRAM | CPU hit tokens | Recall TTFT | Outcome | Status |
+| --- | ---: | ---: | ---: | --- | --- |
+| 0 | 4 GiB | 0 | 401.40 ms | MISS | SUPPLIED VALIDATED |
+| 1 | 8 GiB | 0 | 402.02 ms | MISS | SUPPLIED VALIDATED |
+| 2 | 9 GiB | 4095 | 19.58 ms | HIT | SUPPLIED VALIDATED |
+| 3 | 16 GiB | 4095 | 19.78 ms | HIT | SUPPLIED VALIDATED |
+
+This is a deterministic synthetic workload, not a universal recommended DRAM threshold. It is distinct from the Phase 1B.2 one-GPU-per-node sweep.
+
+### Verification classes
+
+| Class | Items |
+| --- | --- |
+| VERIFIED in the supplied Phase 1E report | CPU hit counters, recall TTFT, CPU pool occupancy, workload mapping, capacity configurations |
+| INFERRED | Target prefix eviction from capacity saturation and subsequent miss |
+| NOT OBSERVABLE | Direct CPU eviction events, physical bandwidth contention, true PCIe congestion, per-request hit counters |
 
 ## Modeling limitations carried into the slides
 
@@ -103,3 +165,6 @@ No Phase 1E results were present on `feature/rack-hetero-memory` at inspection. 
 - CPU write-through latency is recorded for accounting and treated as overlapped; this is not a full CPU I/O stack.
 - No SSD, CXL, energy, or carbon model in the Phase 1D runs.
 - M1/M2/M3 are controlled functional comparisons, not routing-optimization benchmarks.
+- Phase 1E eviction is inferred; the simulator does not expose direct CPU eviction event logs.
+- Phase 1E does not model physical DRAM bandwidth contention.
+- Phase 1E primary artifacts could not be re-opened on this machine; see the provenance note above.
