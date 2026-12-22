@@ -1,0 +1,46 @@
+{
+  "2026-12-29-Weekly-Research-Report": {
+    "main_slides": 5,
+    "backup_slides": 2,
+    "cover_title": "LLMServingSim: Single-Rack Multi-GPU Serving Feasibility",
+    "source_filename": "2026-12-29-Weekly-Research-Report.tex",
+    "pdf_filename": "2026-12-29-Weekly-Research-Report.pdf",
+    "research_commit": "652196a7f5631c84773fa13a8733968ad8c20cbf",
+    "titles": [
+      "Single-Rack Multi-Node GPU Architecture",
+      "LLMServingSim Configuration and Execution",
+      "Node-Local KV Cache Sharing and Isolation",
+      "Validated Capabilities and Remaining Scope",
+      "Backup --- DRAM Capacity and Prefix Retention",
+      "Backup --- Shared DRAM Contention: Next Validation"
+    ],
+    "figures": [
+      "figures/rack-architecture.pdf",
+      "figures/instance-memory-hierarchy.pdf",
+      "figures/cache-sharing-comparison.pdf"
+    ],
+    "required_text": [
+      "WEEKLY RESEARCH REPORT",
+      "Multi-Node Simulation with Heterogeneous DRAM Capacities",
+      "4 Nodes",
+      "12 GPU Instances",
+      "December 29, 2026",
+      "Yu-Jui Liang",
+      "Hsiang-Yun Cheng",
+      "Single Logical Rack",
+      "4 GiB",
+      "8 GiB",
+      "9 GiB",
+      "16 GiB",
+      "12 / 12",
+      "24 / 24",
+      "41,408",
+      "511",
+      "17.787",
+      "48.548",
+      "49.053",
+      "Tensor Parallelism = 1",
+      "Planned experiment"
+    ]
+  }
+}

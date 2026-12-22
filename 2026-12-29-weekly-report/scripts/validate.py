@@ -1,0 +1,279 @@
+#!/usr/bin/env python3
+"""Validate the December 29 rack-feasibility presentation and evidence."""
+from pathlib import Path
+import json
+import re
+import sys
+
+import pymupdf as fitz
+
+ROOT = Path(__file__).resolve().parents[1]
+QA = ROOT / "output" / "qa"
+PDF = ROOT / "output" / "pdf" / "2026-12-29-Weekly-Research-Report.pdf"
+MANIFEST = json.loads((ROOT / "deck_manifest.json").read_text())
+CFG = next(iter(MANIFEST.values()))
+EXPECTED = CFG["main_slides"] + CFG["backup_slides"]
+FIGURES = [
+    "rack-architecture",
+    "instance-memory-hierarchy",
+    "cache-sharing-comparison",
+]
+REQUIRED_FILES = [
+    "2026-12-29-Weekly-Research-Report.tex",
+    "frames-rack-feasibility.tex",
+    "frames-kv-cache-validation.tex",
+    "frames-backup.tex",
+    "README.md",
+    "deck_manifest.json",
+    "evidence/simulation-results.md",
+    "evidence/source-references.md",
+    "scripts/build.py",
+    "scripts/validate.py",
+    "output/pdf/2026-12-29-Weekly-Research-Report.pdf",
+    "output/qa/montage.png",
+    *[f"figures/{name}.tex" for name in FIGURES],
+    *[f"figures/{name}.pdf" for name in FIGURES],
+    *[f"output/qa/pages/slide-{index:02}.png" for index in range(1, EXPECTED + 1)],
+]
+REQUIRED_VALUES = [
+    "4 nodes",
+    "12",
+    "24",
+    "41,408",
+    "4 / 8 / 9 / 16",
+    "511",
+    "17.787",
+    "48.548",
+    "49.053",
+    "652196a7f5631c84773fa13a8733968ad8c20cbf",
+]
+failures = []
+notes = []
+
+
+def fail(message):
+    failures.append(message)
+
+
+def check_files():
+    for path in REQUIRED_FILES:
+        if not (ROOT / path).is_file():
+            fail(f"missing file: {path}")
+        elif (ROOT / path).stat().st_size == 0:
+            fail(f"empty file: {path}")
+
+
+def is_vector_pdf(path, page):
+    data = path.read_bytes()
+    if not data.startswith(b"%PDF"):
+        return False
+    # Compressed PDFs may hide literal BT/ET markers, so judge from parsed objects.
+    return bool(page.get_drawings()) and bool(page.get_text().strip()) and not page.get_images() and bool(page.get_fonts())
+
+
+def check_figures():
+    for name in FIGURES:
+        path = ROOT / "figures" / f"{name}.pdf"
+        if not path.is_file():
+            fail(f"missing figure PDF: {path.name}")
+            continue
+        if path.stat().st_size < 1000:
+            fail(f"figure PDF too small: {path.name}")
+        try:
+            doc = fitz.open(path)
+        except Exception as exc:
+            fail(f"cannot open figure {path.name}: {exc}")
+            continue
+        if len(doc) != 1:
+            fail(f"{path.name} has {len(doc)} pages, expected 1")
+        page = doc[0]
+        text = page.get_text().strip()
+        if len(text) < 20:
+            fail(f"{path.name} has too little extractable text")
+        drawings = page.get_drawings()
+        if not drawings:
+            fail(f"{path.name} has no vector drawings")
+        if page.get_images():
+            fail(f"{path.name} contains raster images")
+        if not is_vector_pdf(path, page):
+            fail(f"{path.name} does not look like a vector PDF")
+        # Bounding-box clip check: text should remain inside the page.
+        for block in page.get_text("dict")["blocks"]:
+            for line in block.get("lines", []):
+                for span in line["spans"]:
+                    rect = fitz.Rect(span["bbox"])
+                    if rect.x0 < -1 or rect.y0 < -1 or rect.x1 > page.rect.width + 1 or rect.y1 > page.rect.height + 1:
+                        fail(f"{path.name} clipped text: {span['text']!r}")
+        doc.close()
+        notes.append(f"figure {name}.pdf: 1 page, vector, extractable text")
+
+
+def check_pdf():
+    if not PDF.is_file():
+        fail("main PDF is missing")
+        return []
+    doc = fitz.open(PDF)
+    if len(doc) != EXPECTED:
+        fail(f"expected {EXPECTED} pages, found {len(doc)}")
+    pages = []
+    for index, page in enumerate(doc, 1):
+        ratio = page.rect.width / page.rect.height
+        if abs(ratio - 16 / 9) > 0.002:
+            fail(f"page {index} is not 16:9 ({ratio:.4f})")
+        text = page.get_text()
+        flat = re.sub(r"\s+", " ", text).strip()
+        if len(flat) < 40:
+            fail(f"page {index} looks blank")
+        if "\u25b6" in text or "navigation" in flat.lower() and "symbols" in flat.lower():
+            fail(f"page {index} may contain Beamer navigation symbols")
+        if not re.search(rf"\b{index}\s*/\s*{EXPECTED}\b", flat):
+            fail(f"page {index} is missing footer {index}/{EXPECTED}")
+        for block in page.get_text("dict")["blocks"]:
+            for line in block.get("lines", []):
+                for span in line["spans"]:
+                    rect = fitz.Rect(span["bbox"])
+                    if rect.x0 < -1 or rect.y0 < -3 or rect.x1 > page.rect.width + 1 or rect.y1 > page.rect.height + 3:
+                        fail(f"page {index} clipped text: {span['text']!r}")
+        pages.append(flat)
+        notes.append(f"slide {index}: 16:9, non-blank, footer present")
+    if pages:
+        cover = CFG["cover_title"].replace("\n", " ")
+        if "LLMServingSim: Single-Rack" not in pages[0] or "Multi-GPU Serving Feasibility" not in pages[0]:
+            fail("cover title missing from slide 1")
+        for slide_number, title in enumerate(CFG["titles"], start=2):
+            needle = title.replace("---", "—").replace("\\", "")
+            # PDF text may normalize dashes.
+            compact = pages[slide_number - 1].replace("—", "-").replace("---", "-")
+            title_compact = title.replace("---", "-").replace("—", "-")
+            if title_compact not in compact and title not in pages[slide_number - 1]:
+                fail(f"slide {slide_number} missing title: {title}")
+        joined = "\n".join(pages)
+        for phrase in CFG["required_text"]:
+            if phrase not in joined and phrase.replace("---", "—") not in joined:
+                fail(f"required text missing from PDF: {phrase}")
+        # Slide-specific evidence checks.
+        if "511" not in pages[3]:
+            fail("slide 4 missing 511 CPU hit tokens")
+        if "17.787" not in pages[3]:
+            fail("slide 4 missing M1 TTFT")
+        if "48.548" not in pages[3]:
+            fail("slide 4 missing M2 TTFT")
+        if "49.053" not in pages[3]:
+            fail("slide 4 missing M3 TTFT")
+        if "12 / 12" not in pages[2] or "24 / 24" not in pages[2]:
+            fail("slide 3 missing initialization or completion metrics")
+        if "41,408" not in pages[2]:
+            fail("slide 3 missing 41,408 KV tokens")
+        if "Phase 1E" in joined and "not" not in joined.lower() and "planned" not in joined.lower():
+            fail("Phase 1E mentioned without a planned/not-measured qualification")
+        if "Planned experiment" not in pages[6] and "planned" not in pages[6].lower():
+            fail("backup B2 is not labeled as planned")
+    doc.close()
+    return pages
+
+
+def check_logs():
+    log = ROOT / "output" / "build" / "2026-12-29-Weekly-Research-Report.log"
+    if not log.is_file():
+        fail("LaTeX log is missing")
+        return
+    text = log.read_text(errors="replace")
+    problems = re.findall(
+        r"^.*(?:Overfull \\hbox|Overfull \\vbox|Underfull \\vbox|Undefined control).*$",
+        text, re.M,
+    )
+    if problems:
+        fail("LaTeX layout warnings:\n" + "\n".join(problems))
+    if "Missing" in text and "figures/" in text:
+        fail("possible missing figure reference in LaTeX log")
+
+
+def check_sources():
+    blobs = []
+    for path in [
+        "2026-12-29-Weekly-Research-Report.tex",
+        "frames-rack-feasibility.tex",
+        "frames-kv-cache-validation.tex",
+        "frames-backup.tex",
+        "evidence/simulation-results.md",
+        "evidence/source-references.md",
+        "figures/rack-architecture.tex",
+        "figures/cache-sharing-comparison.tex",
+        "README.md",
+    ]:
+        blobs.append((ROOT / path).read_text())
+    joined = "\n".join(blobs)
+    checks = {
+        "4 nodes": ["4 nodes", "Nodes & 4", "Four nodes", "4 Nodes"],
+        "3 instances": ["3", "three independent", "GPU instances / node"],
+        "12 instances": ["12"],
+        "24 requests": ["24 / 24", "24"],
+        "41408": ["41,408", "41408"],
+        "DRAM": ["4 / 8 / 9 / 16", "4 GiB", "16 GiB"],
+        "511 hits": ["511"],
+        "cross-node 0": ["CPU prefix hits: \\textbf{0 tokens}", "0 tokens", "CPU prefix hits"],
+        "TTFT": ["17.787", "48.548", "49.053"],
+        "commit": ["652196a7f5631c84773fa13a8733968ad8c20cbf"],
+    }
+    for label, options in checks.items():
+        if not any(option in joined for option in options):
+            fail(f"source/evidence missing value group: {label}")
+    evidence = (ROOT / "evidence/source-references.md").read_text()
+    if "652196a7f5631c84773fa13a8733968ad8c20cbf" not in evidence:
+        fail("evidence files do not identify the Phase 1D research commit")
+    backup = (ROOT / "frames-backup.tex").read_text()
+    if "Phase 1E" in backup and "not" not in backup.lower() and "planned" not in backup.lower():
+        fail("Phase 1E claim is not labeled as planned")
+    if "must not be generalized" not in backup:
+        fail("backup B1 is missing the 9 GiB generalization warning")
+
+
+def write_report():
+    QA.mkdir(parents=True, exist_ok=True)
+    status = "PASS" if not failures else "FAIL"
+    lines = [
+        "# Validation report — 2026-12-29 weekly research report",
+        "",
+        f"**Result: {status}**",
+        "",
+        f"- Pages expected: {EXPECTED} (5 main + 2 backup)",
+        f"- Research commit: `{CFG['research_commit']}`",
+        f"- PDF: `output/pdf/2026-12-29-Weekly-Research-Report.pdf`",
+        "",
+        "## Checks",
+        "",
+    ]
+    if failures:
+        lines.append("### Failures")
+        lines.append("")
+        lines.extend(f"- {item}" for item in failures)
+        lines.append("")
+    lines.append("### Notes")
+    lines.append("")
+    lines.extend(f"- {item}" for item in notes)
+    lines.append("")
+    if status == "PASS":
+        lines.extend([
+            "- Directory structure, vector figures, 16:9 pages, required values, and provenance checks passed.",
+            "- Phase 1E remains labeled as a planned experiment.",
+            "",
+        ])
+    (QA / "validation.md").write_text("\n".join(lines))
+    print(f"{status}: validation written to output/qa/validation.md")
+    if failures:
+        for item in failures:
+            print("FAIL:", item)
+        sys.exit(1)
+
+
+def main():
+    check_files()
+    check_figures()
+    check_pdf()
+    check_logs()
+    check_sources()
+    write_report()
+
+
+if __name__ == "__main__":
+    main()

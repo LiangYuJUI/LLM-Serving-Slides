@@ -1,0 +1,88 @@
+% Figure 1 — Single logical rack with four nodes and twelve independent RTX4090 instances.
+% Conceptual architecture of the validated Phase 1D cluster. Not a measured timing result.
+\documentclass[tikz,border=7pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+\definecolor{Ink}{HTML}{243748}
+\definecolor{Muted}{HTML}{667B8B}
+\definecolor{Accent}{HTML}{347E74}
+\definecolor{AccentBlue}{HTML}{507DAD}
+\definecolor{SoftMint}{HTML}{E6F4EE}
+\definecolor{SoftLilac}{HTML}{F1EEF8}
+\definecolor{Paper}{HTML}{FBFCFE}
+\definecolor{SoftGray}{HTML}{E4EAED}
+\definecolor{HeatOther}{HTML}{E4EEF6}
+
+\newcommand{\gpuinst}[3]{%
+  \node[gpu] at (#1,#2) {{\scriptsize\bfseries Instance #3}\\[-1.5pt]{\tiny RTX4090}\\[-1.5pt]{\tiny Private GPU KV}};}
+
+\newcommand{\racknode}[6]{%
+  % #1 x-center, #2 y-top of node box, #3 node id, #4/#5/#6 instance ids, DRAM passed separately
+}
+
+\begin{document}
+\begin{tikzpicture}[
+  font=\sffamily\footnotesize,
+  every node/.style={inner sep=1.4pt},
+  router/.style={draw=AccentBlue, fill=SoftLilac, rounded corners=2.5pt,
+    minimum width=9.4cm, minimum height=0.56cm, align=center,
+    font=\sffamily\bfseries\small, text=Ink},
+  gpu/.style={draw=AccentBlue, fill=HeatOther, rounded corners=2pt,
+    minimum width=1.78cm, minimum height=1.12cm, align=center, text=Ink},
+  cpu/.style={draw=Accent, fill=SoftMint, rounded corners=2pt,
+    minimum width=5.70cm, minimum height=0.46cm, align=center,
+    font=\sffamily\scriptsize\bfseries, text=Ink},
+  arr/.style={-{Stealth[length=2.0mm]}, AccentBlue, line width=0.75pt}
+]
+
+\node[router] (router) at (0,0.15) {Global Request Router --- Round Robin};
+
+% Rack boundary
+\draw[Accent, line width=1.15pt, rounded corners=4pt] (-6.55,-7.18) rectangle (6.55,-0.72);
+\node[anchor=north west, font=\sffamily\bfseries\small, text=Accent] at (-6.38,-0.82)
+  {Single Logical Rack};
+
+\draw[arr] (router.south) -- (0,-0.72);
+
+% Node 0
+\draw[Ink, line width=0.7pt, rounded corners=3pt] (-6.28,-3.52) rectangle (-0.22,-1.18);
+\node[anchor=north west, font=\sffamily\bfseries\scriptsize, text=Ink] at (-6.16,-1.24) {Node 0};
+\gpuinst{-5.18}{-2.18}{0}
+\gpuinst{-3.25}{-2.18}{1}
+\gpuinst{-1.32}{-2.18}{2}
+\node[cpu] at (-3.25,-3.18) {Shared CPU DRAM: 4 GiB};
+
+% Node 1
+\draw[Ink, line width=0.7pt, rounded corners=3pt] (0.22,-3.52) rectangle (6.28,-1.18);
+\node[anchor=north west, font=\sffamily\bfseries\scriptsize, text=Ink] at (0.34,-1.24) {Node 1};
+\gpuinst{1.32}{-2.18}{3}
+\gpuinst{3.25}{-2.18}{4}
+\gpuinst{5.18}{-2.18}{5}
+\node[cpu] at (3.25,-3.18) {Shared CPU DRAM: 8 GiB};
+
+% Node 2
+\draw[Ink, line width=0.7pt, rounded corners=3pt] (-6.28,-6.92) rectangle (-0.22,-4.58);
+\node[anchor=north west, font=\sffamily\bfseries\scriptsize, text=Ink] at (-6.16,-4.64) {Node 2};
+\gpuinst{-5.18}{-5.58}{6}
+\gpuinst{-3.25}{-5.58}{7}
+\gpuinst{-1.32}{-5.58}{8}
+\node[cpu] at (-3.25,-6.58) {Shared CPU DRAM: 9 GiB};
+
+% Node 3
+\draw[Ink, line width=0.7pt, rounded corners=3pt] (0.22,-6.92) rectangle (6.28,-4.58);
+\node[anchor=north west, font=\sffamily\bfseries\scriptsize, text=Ink] at (0.34,-4.64) {Node 3};
+\gpuinst{1.32}{-5.58}{9}
+\gpuinst{3.25}{-5.58}{10}
+\gpuinst{5.18}{-5.58}{11}
+\node[cpu] at (3.25,-6.58) {Shared CPU DRAM: 16 GiB};
+
+\node[font=\sffamily\scriptsize, text=Muted, align=center] at (0,-7.52)
+  {12 Independent RTX4090 Instances \textperiodcentered\ Llama-3.1-8B \textperiodcentered\ TP1};
+\node[font=\sffamily\scriptsize, text=Muted, align=center] at (0,-7.86)
+  {Logical rack-level simulation; not a physical ToR / PCIe topology.};
+
+\end{tikzpicture}
+\end{document}

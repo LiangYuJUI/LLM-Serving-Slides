@@ -1,0 +1,62 @@
+% Figure 2 — Private GPU KV caches and one shared node-local CPU prefix pool.
+% Conceptual implementation diagram. Not a measured timing result.
+\documentclass[tikz,border=7pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+\definecolor{Ink}{HTML}{243748}
+\definecolor{Muted}{HTML}{667B8B}
+\definecolor{Accent}{HTML}{347E74}
+\definecolor{AccentBlue}{HTML}{507DAD}
+\definecolor{SoftMint}{HTML}{E6F4EE}
+\definecolor{SoftLilac}{HTML}{F1EEF8}
+\definecolor{Paper}{HTML}{FBFCFE}
+\definecolor{SoftGray}{HTML}{E4EAED}
+\definecolor{HeatOther}{HTML}{E4EEF6}
+
+\begin{document}
+\begin{tikzpicture}[
+  font=\sffamily\footnotesize,
+  gpu/.style={draw=AccentBlue, fill=HeatOther, rounded corners=2.5pt,
+    minimum width=3.05cm, minimum height=1.42cm, align=center, text=Ink},
+  cpu/.style={draw=Accent, fill=SoftMint, rounded corners=2.5pt,
+    minimum width=10.15cm, minimum height=0.70cm, align=center,
+    font=\sffamily\bfseries\small, text=Ink},
+  arr/.style={-{Stealth[length=2.1mm]}, line width=0.85pt}
+]
+
+\node[font=\sffamily\bfseries\small, text=Accent] at (-0.55,2.72)
+  {CPU Prefix Sharing Within One Node};
+
+\draw[Ink, line width=0.8pt, rounded corners=3.5pt] (-5.55,-1.78) rectangle (5.55,2.18);
+\node[anchor=north west, font=\sffamily\bfseries\scriptsize, text=Ink] at (-5.40,2.08)
+  {Representative Node};
+
+\node[gpu] (a) at (-3.40,0.95)
+  {{\bfseries Instance A}\\[-1pt]{\scriptsize RTX4090}\\[2pt]{\scriptsize Private GPU KV Cache}};
+\node[gpu] (b) at (0.00,0.95)
+  {{\bfseries Instance B}\\[-1pt]{\scriptsize RTX4090}\\[2pt]{\scriptsize Private GPU KV Cache}};
+\node[gpu] (c) at (3.40,0.95)
+  {{\bfseries Instance C}\\[-1pt]{\scriptsize RTX4090}\\[2pt]{\scriptsize Private GPU KV Cache}};
+
+\node[cpu] (pool) at (0,-1.18) {Shared Node-Local CPU Prefix Pool};
+
+\draw[arr, Accent] (a.south) -- (-3.40,-0.72) -- (-3.40,-0.83);
+\node[anchor=east, font=\sffamily\scriptsize, text=Accent, align=right] at (-3.52,-0.42)
+  {Write-through};
+\draw[arr, AccentBlue] (0.55,-0.83) -- (0.55,-0.18) -- (0.55,0.24);
+\node[anchor=west, font=\sffamily\scriptsize, text=AccentBlue, align=left] at (0.68,-0.28)
+  {CPU recall to B};
+
+\draw[Muted, dashed, rounded corners=3pt] (6.05,-0.55) rectangle (9.55,1.35);
+\node[font=\sffamily\scriptsize, text=Muted, align=center] at (7.80,0.40)
+  {Other nodes have\\separate CPU\\prefix pools.};
+
+\node[font=\sffamily\scriptsize, text=Muted, align=center, text width=14.6cm] at (1.90,-2.28)
+  {Conceptual implementation diagram. Inclusive write-through copies completed chunks into the node pool.
+   GPU caches remain private. This is not a measured timing result.};
+
+\end{tikzpicture}
+\end{document}

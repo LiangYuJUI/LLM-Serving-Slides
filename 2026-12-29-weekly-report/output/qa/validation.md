@@ -1,0 +1,25 @@
+# Validation report — 2026-12-29 weekly research report
+
+**Result: PASS**
+
+- Pages expected: 7 (5 main + 2 backup)
+- Research commit: `652196a7f5631c84773fa13a8733968ad8c20cbf`
+- PDF: `output/pdf/2026-12-29-Weekly-Research-Report.pdf`
+
+## Checks
+
+### Notes
+
+- figure rack-architecture.pdf: 1 page, vector, extractable text
+- figure instance-memory-hierarchy.pdf: 1 page, vector, extractable text
+- figure cache-sharing-comparison.pdf: 1 page, vector, extractable text
+- slide 1: 16:9, non-blank, footer present
+- slide 2: 16:9, non-blank, footer present
+- slide 3: 16:9, non-blank, footer present
+- slide 4: 16:9, non-blank, footer present
+- slide 5: 16:9, non-blank, footer present
+- slide 6: 16:9, non-blank, footer present
+- slide 7: 16:9, non-blank, footer present
+
+- Directory structure, vector figures, 16:9 pages, required values, and provenance checks passed.
+- Phase 1E remains labeled as a planned experiment.

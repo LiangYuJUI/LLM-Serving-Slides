@@ -1,0 +1,7 @@
+output/build/
+figures/*.aux
+figures/*.log
+figures/*.pdf
+!figures/rack-architecture.pdf
+!figures/instance-memory-hierarchy.pdf
+!figures/cache-sharing-comparison.pdf

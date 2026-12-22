@@ -1,0 +1,51 @@
+% Slides 02--03: target rack architecture and simulator execution.
+\begin{frame}[t]{Single-Rack Multi-Node GPU Architecture}
+\sub{Four nodes, three independent GPUs per node, heterogeneous CPU DRAM}
+\concept{Validated Phase 1D topology. Homogeneous RTX4090 instances; node-local DRAM capacities differ.}
+\vspace{.02cm}
+\centering
+\includegraphics[width=\textwidth,height=5.42cm,keepaspectratio]{figures/rack-architecture.pdf}\par
+\observe{The target topology combines homogeneous GPU instances with heterogeneous node-local DRAM capacities.}
+\end{frame}
+
+\begin{frame}[t]{LLMServingSim Configuration and Execution}
+\sub{Official RTX4090 profiles \enspace·\enspace Llama-3.1-8B \enspace·\enspace Tensor Parallelism = 1}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.50\textwidth}
+{\scriptsize\bfseries\color{Accent}Cluster configuration\par}
+\vspace{.04cm}
+{\scriptsize\setlength{\tabcolsep}{4.6pt}\renewcommand{\arraystretch}{1.16}%
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Component} & \textbf{Configuration}\\
+\midrule
+Nodes & 4\\
+GPU instances / node & 3\\
+Total GPU instances & 12\\
+GPU & RTX4090\\
+Model & Llama-3.1-8B\\
+TP & 1\\
+CPU DRAM / node & 4 / 8 / 9 / 16 GiB\\
+Routing & Global RR\\
+\bottomrule
+\end{tabular}\par}
+\vspace{.08cm}
+{\scriptsize\color{Muted}Each GPU is one independent serving instance.\\
+GPU VRAM: 24 GiB GDDR6X. Not a TP12 group.\par}
+\vspace{.06cm}
+{\scriptsize 2,588 KV blocks · 5.05 GiB effective KV cache per GPU.\\
+Same official simulator source. CPU-only simulation on Oak.\\
+Physical Tesla P40 GPUs unused.\par}
+\end{column}
+\begin{column}{.47\textwidth}
+\metriccard{mintbox}{12 / 12}{Successfully initialized GPU instances.}
+\vspace{.08cm}
+\metriccard{mintbox}{24 / 24}{Completed synthetic requests.}
+\vspace{.08cm}
+\metriccard{lilacbox}{41,408}{GPU KV Cache tokens per instance.}
+\vspace{.08cm}
+\attrib{M0 routing smoke test. Topology and execution check, not a throughput benchmark.}
+\end{column}
+\end{columns}
+\observe{The official simulator successfully initialized and executed the requested 4-node, 12-instance topology without source modifications.}
+\end{frame}

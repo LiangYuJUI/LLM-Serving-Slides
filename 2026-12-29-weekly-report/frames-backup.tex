@@ -1,0 +1,89 @@
+% Backup slides B1--B2. These pages follow the five-slide main presentation.
+\begin{frame}[t]{Backup --- DRAM Capacity and Prefix Retention}
+\sub{Phase 1B.2 \enspace·\enspace four nodes \enspace·\enspace one RTX4090 instance per node}
+\observed{Earlier one-GPU-per-node sweep. Not a Phase 1D three-GPU-per-node measurement.}
+\vspace{.08cm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}
+\centering
+\begin{tikzpicture}[font=\sffamily\scriptsize]
+  \draw[Muted] (0,0) -- (5.7,0);
+  \draw[Muted] (0,0) -- (0,3.35);
+  \node[anchor=east, text=Muted] at (-0.08,0.08) {0};
+  \node[anchor=east, text=Muted] at (-0.08,3.15) {16,380};
+  \fill[SoftGray] (0.55,0) rectangle (1.90,0.12);
+  \fill[Accent] (3.20,0) rectangle (4.55,3.15);
+  \node[anchor=south, text=Ink] at (1.22,0.16) {0};
+  \node[anchor=south, text=Paper] at (3.87,2.55) {16,380};
+  \node[anchor=north, text=Ink] at (1.22,-0.08) {1--8 GiB};
+  \node[anchor=north, text=Ink] at (3.87,-0.08) {9--64 GiB};
+  \node[anchor=north, text=Muted] at (2.85,-0.52) {DRAM per node};
+  \node[rotate=90, anchor=south, text=Muted] at (-0.88,1.55) {CPU prefix hit tokens};
+\end{tikzpicture}\par
+\vspace{.18cm}
+{\scriptsize\color{Muted}Two-state threshold from the Phase 1B.2 sweep.\par}
+\end{column}
+\begin{column}{.49\textwidth}
+{\footnotesize\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.28}%
+\begin{tabular}{@{}lr@{}}
+\toprule
+\textbf{DRAM per node} & \textbf{CPU prefix hits}\\
+\midrule
+1--8 GiB & 0\\
+9--64 GiB & 16,380\\
+\bottomrule
+\end{tabular}\par}
+\vspace{.14cm}
+{\scriptsize 72-request workload.\\
+4 cluster RPS.\\
+4,096 input tokens.\\
+128 output tokens.\\
+Long prefix reuse distance.\par}
+\vspace{.12cm}
+{\scriptsize\color{Muted}\raggedright This 9 GiB threshold was measured in the earlier one-GPU-per-node workload and must not be generalized to the new three-GPU-per-node architecture.\par}
+\end{column}
+\end{columns}
+\observe{In the earlier one-GPU-per-node workload, 9 GiB per node was the measured prefix-retention threshold.}
+\end{frame}
+
+\begin{frame}[t]{Backup --- Shared DRAM Contention: Next Validation}
+\sub{Three independent GPU instances writing into one node-local CPU prefix pool}
+\planned{Not measured. Phase 1E results were not available for this report.}
+\vspace{.10cm}
+\centering
+\begin{tikzpicture}[
+  font=\sffamily\footnotesize,
+  gpu/.style={draw=AccentBlue, fill=HeatOther, rounded corners=2pt,
+    minimum width=2.45cm, minimum height=0.92cm, align=center, text=Ink},
+  cpu/.style={draw=Accent, fill=SoftMint, rounded corners=2pt,
+    minimum width=8.2cm, minimum height=0.68cm, align=center, text=Ink},
+  arr/.style={-{Stealth[length=2.0mm]}, AccentBlue, line width=0.75pt}
+]
+\node[gpu] (a) at (-3.15,1.28) {Instance A\\[-1pt]{\scriptsize distinct prefix}};
+\node[gpu] (b) at (0.0,1.28) {Instance B\\[-1pt]{\scriptsize distinct prefix}};
+\node[gpu] (c) at (3.15,1.28) {Instance C\\[-1pt]{\scriptsize distinct prefix}};
+\node[cpu] (p) at (0,-0.12) {One shared CPU prefix pool};
+\draw[arr] (a.south) -- (a.south |- p.north);
+\draw[arr] (b.south) -- (b.south |- p.north);
+\draw[arr] (c.south) -- (c.south |- p.north);
+\node[draw=Muted, dashed, rounded corners=2pt, minimum width=8.2cm, minimum height=0.66cm,
+  align=center, font=\sffamily\scriptsize, text=Muted] at (0,-1.22)
+  {Later recall may hit or miss after a possible eviction of an older prefix.};
+\end{tikzpicture}\par
+\vspace{.12cm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}
+{\scriptsize\bfseries\color{ReasonPurple}What this experiment would test\par}
+\valitem{ReasonPurple}{Three independent GPU instances.}
+\valitem{ReasonPurple}{One shared CPU prefix pool.}
+\valitem{ReasonPurple}{Different instances writing distinct prefixes.}
+\end{column}
+\begin{column}{.48\textwidth}
+{\scriptsize\bfseries\color{ReasonPurple}What is not claimed\par}
+\valitem{ReasonPurple}{No eviction count is reported.}
+\valitem{ReasonPurple}{No hit or miss rate is reported.}
+\valitem{ReasonPurple}{No Phase 1E result is available.}
+\end{column}
+\end{columns}
+\observe{Shared node-local DRAM contention among three independent GPU instances remains a planned validation.}
+\end{frame}
