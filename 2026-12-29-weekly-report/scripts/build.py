@@ -33,7 +33,7 @@ REQUIRED = [
     "scripts/validate.py",
     *[f"figures/{name}.tex" for name in FIGURES],
 ]
-EXPECTED_PAGES = 9
+EXPECTED_PAGES = 8
 
 
 def require_sources():

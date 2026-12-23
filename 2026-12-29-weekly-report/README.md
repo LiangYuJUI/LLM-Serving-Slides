@@ -1,6 +1,6 @@
 # 2026-12-29 Weekly Research Report
 
-Nine-slide English Beamer deck on LLMServingSim feasibility for one logical rack, four nodes, three independent RTX4090 instances per node, and heterogeneous node-local CPU DRAM. Seven slides form the main presentation. Two backup slides follow. Historical meeting decks are unchanged.
+Eight-slide English Beamer deck on LLMServingSim feasibility for one logical rack, four nodes, three independent RTX4090 instances per node, and heterogeneous node-local CPU DRAM. Seven slides form the main presentation. One backup slide follows. Historical meeting decks are unchanged.
 
 The scientific conclusion is that the unmodified official simulator supports the target logical rack topology and reproduces node-local shared-cache capacity behavior. Phase 1D establishes architecture feasibility. Phase 1E adds controlled evidence that prefix retention depends on aggregate cached KV volume in the shared node-local CPU pool.
 
@@ -24,8 +24,7 @@ Phase 1D showed that the configuration executed and that same-node instances can
 5. Node-Local KV Cache Sharing and Isolation
 6. Shared DRAM Capacity Contention Across GPU Instances
 7. Validated Capabilities and Remaining Scope
-8. Backup — DRAM Capacity and Prefix Retention
-9. Backup — Heterogeneous DRAM and Prefix Retention
+8. Backup — Heterogeneous DRAM and Prefix Retention
 
 ## Figures
 
@@ -92,7 +91,7 @@ Move the figure PDFs into `figures/` if they were compiled in place. Image paths
 ## Outputs
 
 - PDF: `output/pdf/2026-12-29-Weekly-Research-Report.pdf`
-- QA pages: `output/qa/pages/slide-01.png` … `slide-09.png`
+- QA pages: `output/qa/pages/slide-01.png` … `slide-08.png`
 - Montage: `output/qa/montage.png`
 - Validation: `output/qa/validation.md`
 

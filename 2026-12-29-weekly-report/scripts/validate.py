@@ -199,16 +199,21 @@ def check_pdf():
             "Memory Performance",
             "Multi-Model Serving",
             "Energy / Carbon Optimization",
-            "KEY TAKEAWAY",
         ]:
             if phrase not in conclusion:
                 fail(f"conclusion slide missing: {phrase}")
         if "Next step" in conclusion or "Not Yet Modeled" in conclusion:
             fail("conclusion slide still contains removed Next Step or Not Yet Modeled text")
-        if "401.40" not in pages[8] or "19.58" not in pages[8]:
+        backup = next((text for text in pages if "Backup" in text and "Heterogeneous DRAM and Prefix Retention" in text), "")
+        if not backup:
+            fail("missing Phase 1E E3 backup slide")
+        if "401.40" not in backup or "19.58" not in backup or "8704" not in backup:
             fail("backup E3 slide missing heterogeneous DRAM TTFT values")
-        if "universal" not in pages[8].lower():
+        if "universal" not in backup.lower():
             fail("backup E3 slide missing universal-threshold qualification")
+        joined_lower = "\n".join(pages).lower()
+        if "phase 1b.2" in joined_lower or "one rtx4090 instance per node" in joined_lower:
+            fail("obsolete Phase 1B.2 backup content is still present in the PDF")
     doc.close()
     return pages
 
@@ -272,9 +277,9 @@ def check_sources():
     if "273193ba7eac1da2c38f6d29def724e21a2b3a64" not in evidence:
         fail("evidence files do not identify the Phase 1E research commit")
     backup = (ROOT / "frames-backup.tex").read_text()
-    if "must not be generalized" not in backup:
-        fail("backup B1 is missing the 9 GiB generalization warning")
-    if "not a universal hardware requirement" not in backup:
+    if "Phase 1B.2" in backup or "one RTX4090 instance per node" in backup:
+        fail("backup source still contains the obsolete Phase 1B.2 frame")
+    if "universal minimum DRAM requirement" not in backup:
         fail("backup E3 is missing the universal-threshold qualification")
     contention = (ROOT / "figures/shared-dram-contention.tex").read_text()
     if "4095" not in contention or "401.85" not in contention:

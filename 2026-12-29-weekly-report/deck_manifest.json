@@ -1,7 +1,7 @@
 {
   "2026-12-29-Weekly-Research-Report": {
     "main_slides": 7,
-    "backup_slides": 2,
+    "backup_slides": 1,
     "cover_title": "LLMServingSim: Single-Rack Multi-GPU Serving Feasibility",
     "source_filename": "2026-12-29-Weekly-Research-Report.tex",
     "pdf_filename": "2026-12-29-Weekly-Research-Report.pdf",
@@ -14,7 +14,6 @@
       "Node-Local KV Cache Sharing and Isolation",
       "Shared DRAM Capacity Contention Across GPU Instances",
       "Validated Capabilities and Remaining Scope",
-      "Backup --- DRAM Capacity and Prefix Retention",
       "Backup --- Heterogeneous DRAM and Prefix Retention"
     ],
     "figures": [
