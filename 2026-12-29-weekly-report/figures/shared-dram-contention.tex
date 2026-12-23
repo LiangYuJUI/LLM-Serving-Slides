@@ -36,7 +36,7 @@
 \node[font=\sffamily\bfseries\scriptsize, text=Ink] at (0,4.14)
   {KV Cache Size per Prefix: 4,096 tokens = 512 MiB (BF16 KV Cache)};
 \node[font=\sffamily\scriptsize, text=Muted] at (0,3.74)
-  {Llama-3.1-8B · TP1 · 128 KiB/token · unique cached KV prefixes, not 8 or 9 GPUs · Node 0 pool shared by 3 instances};
+  {Llama-3.1-8B · TP1 · 128 KiB/token};
 
 % Left panel: within capacity
 \draw[Accent, line width=0.95pt, rounded corners=3.5pt] (-7.55,0.12) rectangle (-0.18,3.34);
@@ -60,11 +60,9 @@
   {Working Set Exceeds Capacity};
 
 \node[pool] at (3.865,2.48) {CPU Pool: 4096 MiB};
-\fill[MissTone] (0.78,1.82) rectangle (6.55,2.14);
-\draw[MissTone, line width=0.8pt] (0.78,1.76) rectangle (6.55,2.20);
-\draw[AccentBlue, dashed, line width=0.9pt] (5.90,1.70) -- (5.90,2.26);
-\node[font=\sffamily\tiny, text=AccentBlue, anchor=west] at (6.62,1.98) {4 GiB};
-\node[font=\sffamily\scriptsize, text=Paper] at (3.20,1.98) {9 prefixes · 4608 MiB};
+\fill[MissTone] (0.78,1.82) rectangle (6.95,2.14);
+\draw[MissTone, line width=0.8pt] (0.78,1.76) rectangle (6.95,2.20);
+\node[font=\sffamily\scriptsize, text=Paper] at (3.865,1.98) {9 prefixes · 4608 MiB};
 \node[font=\sffamily\scriptsize, text=Ink] at (3.865,1.46)
   {9 Prefixes $\times$ 512 MiB = 4608 MiB};
 
@@ -73,7 +71,7 @@
   {MISS · \textbf{0} CPU hit tokens · TTFT \textbf{401.85 ms}};
 
 % Control experiment
-\draw[AccentBlue, line width=0.9pt, rounded corners=3.5pt] (-7.55,-3.18) rectangle (7.55,-0.04);
+\draw[AccentBlue, line width=0.9pt, rounded corners=3.5pt] (-7.55,-2.42) rectangle (7.55,-0.04);
 \node[font=\sffamily\bfseries\small, text=AccentBlue] at (0,-0.32)
   {Control Experiment — Fixed Working Set};
 \node[font=\sffamily\scriptsize, text=Ink] at (0,-0.66)
@@ -90,10 +88,6 @@
 \node[ebox] at (4.85,-1.68) {{\scriptsize\bfseries E2 · 3 writers}\\[1.4pt]
   {\scriptsize 4095 CPU hit tokens}\\[1.4pt]
   {\scriptsize 19.89 ms · \textbf{\textcolor{Accent}{HIT}}}};
-
-\node[font=\sffamily\scriptsize, text=Ink, align=center, text width=14.6cm] at (0,-2.78)
-  {At a fixed 3584 MiB working set, all three writer configurations retain the target prefix.\\
-   Writer count alone does not cause a cache miss; aggregate unique KV volume determines capacity pressure.};
 
 \end{tikzpicture}
 \end{document}

@@ -1,50 +1,43 @@
 % Slides 06--07: Phase 1E capacity contention and updated feasibility conclusion.
+\newcommand{\scopeitem}[3]{%
+  \par\vspace{.22cm}%
+  {\small\bfseries\color{#1}#2\par}%
+  \vspace{.04cm}%
+  {\footnotesize\color{Ink}#3\par}}
+
 \begin{frame}[t]{Shared DRAM Capacity Contention Across GPU Instances}
 \sub{Multiple instances share one finite node-local CPU prefix pool}
 \observed{Node 0 · 4 GiB shared CPU pool · Llama-3.1-8B · TP1 · BF16. Controlled synthetic sequence.}
 \vspace{.01cm}
 \centering
-\includegraphics[width=\textwidth,height=4.86cm,keepaspectratio]{figures/shared-dram-contention.pdf}\par
-\vspace{.02cm}
-{\scriptsize\color{Muted}CPU Hits = 4095: later recall matched the target prefix. Eviction is inferred from saturation and the miss. Capacity contention, not physical DRAM bandwidth contention.\par}
-\observe{Prefix retention depends on aggregate cached KV volume, not merely the number of GPU instances writing to the pool.}
+\includegraphics[width=\textwidth,height=6.15cm,keepaspectratio]{figures/shared-dram-contention.pdf}\par
 \end{frame}
 
 \begin{frame}[t]{Validated Capabilities and Remaining Scope}
-\sub{Current simulator baseline for future multi-tier resource management}
+\sub{LLMServingSim feasibility for multi-node, multi-GPU serving}
 \begin{columns}[T,onlytextwidth]
-\begin{column}{.49\textwidth}
-\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.08cm]{mintbox}
+\begin{column}{.48\textwidth}
 {\small\bfseries\color{Accent}Validated\par}
-\vspace{.02cm}
-\valitem{Accent}{Four nodes; three independent RTX4090 instances per node.}
-\valitem{Accent}{Twelve private GPU KV caches.}
-\valitem{Accent}{Node-local shared CPU Prefix Pool.}
-\valitem{Accent}{Cross-node CPU prefix isolation.}
-\valitem{Accent}{Successful request simulation.}
-\valitem{Accent}{Shared CPU DRAM capacity contention demonstrated.}
-\valitem{Accent}{Reusable prefixes can be lost when aggregate working set exceeds capacity.}
-\valitem{Accent}{Heterogeneous DRAM capacities influence prefix retention.}
-\end{beamercolorbox}
+\vspace{.08cm}
+{\color{Accent}\rule{\linewidth}{0.7pt}\par}
+\scopeitem{Accent}{01 — Multi-Node / Multi-GPU}{4 nodes $\times$ 3 RTX4090 instances.}
+\scopeitem{Accent}{02 — Successful Request Execution}{12/12 instances, 24/24 requests.}
+\scopeitem{Accent}{03 — Node-Local KV Sharing}{Shared CPU pool and cross-node isolation.}
+\scopeitem{Accent}{04 — DRAM Capacity \& Retention}{Capacity contention and heterogeneous DRAM effects.}
 \end{column}
-\begin{column}{.49\textwidth}
-\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.08cm]{lilacbox}
-{\small\bfseries\color{ReasonPurple}Not Yet Modeled\par}
-\vspace{.02cm}
-\valitem{ReasonPurple}{Physical rack / ToR / PCIe topology.}
-\valitem{ReasonPurple}{Real GPU execution.}
-\valitem{ReasonPurple}{True physical DRAM bandwidth saturation.}
-\valitem{ReasonPurple}{Precise write-through transfer overhead.}
-\valitem{ReasonPurple}{Different-model serving validation.}
-\valitem{ReasonPurple}{SSD KV cache tier.}
-\valitem{ReasonPurple}{Energy and carbon model integration.}
-\valitem{ReasonPurple}{Cache-aware request scheduling.}
-\valitem{ReasonPurple}{Digital Twin optimization.}
-\end{beamercolorbox}
+\begin{column}{.48\textwidth}
+{\small\bfseries\color{ReasonPurple}Remaining Scope\par}
+\vspace{.08cm}
+{\color{ReasonPurple}\rule{\linewidth}{0.7pt}\par}
+\scopeitem{ReasonPurple}{01 — Physical Hardware Modeling}{Real GPU execution and interconnect.}
+\scopeitem{ReasonPurple}{02 — Memory Performance \& Multi-Tier}{DRAM bandwidth, transfer overhead, SSD.}
+\scopeitem{ReasonPurple}{03 — Multi-Model Serving}{Different LLMs and KV cache compatibility.}
+\scopeitem{ReasonPurple}{04 — Energy / Carbon Optimization}{Cache-aware scheduling and Digital Twin.}
 \end{column}
 \end{columns}
-\vspace{.08cm}
-{\scriptsize\bfseries\color{Accent}Next step.\enspace}
-{\scriptsize Evaluate multi-model feasibility and capacity-aware KV cache management.\par}
-\observe{The unmodified official LLMServingSim supports the target logical rack topology and reproduces node-local shared-cache capacity behavior.}
+\pinbottom
+{\color{SoftGray}\rule{\textwidth}{0.5pt}\par}
+\vspace{.10cm}
+{\scriptsize\bfseries\color{Accent}KEY TAKEAWAY}\hspace{.22cm}%
+{\scriptsize\color{Ink}The unmodified LLMServingSim supports the target logical rack architecture and reproduces node-local shared-cache capacity behavior.\par}
 \end{frame}

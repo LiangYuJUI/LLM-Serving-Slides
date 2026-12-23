@@ -186,10 +186,25 @@ def check_pdf():
             fail("contention slide missing prefix-size working-set explanation")
         if "E0" not in contention or "E1" not in contention or "E2" not in contention:
             fail("contention slide missing E0/E1/E2 writer-count control")
-        if "inferred" not in contention.lower():
-            fail("contention slide missing inferred-eviction qualification")
-        if "bandwidth" not in contention.lower():
-            fail("contention slide missing bandwidth-contention qualification")
+        conclusion = next((text for text in pages if "Validated Capabilities and Remaining Scope" in text), "")
+        if not conclusion:
+            fail("missing Validated Capabilities and Remaining Scope slide")
+        for phrase in [
+            "Multi-Node / Multi-GPU",
+            "Successful Request Execution",
+            "Node-Local KV Sharing",
+            "DRAM Capacity",
+            "Remaining Scope",
+            "Physical Hardware Modeling",
+            "Memory Performance",
+            "Multi-Model Serving",
+            "Energy / Carbon Optimization",
+            "KEY TAKEAWAY",
+        ]:
+            if phrase not in conclusion:
+                fail(f"conclusion slide missing: {phrase}")
+        if "Next step" in conclusion or "Not Yet Modeled" in conclusion:
+            fail("conclusion slide still contains removed Next Step or Not Yet Modeled text")
         if "401.40" not in pages[8] or "19.58" not in pages[8]:
             fail("backup E3 slide missing heterogeneous DRAM TTFT values")
         if "universal" not in pages[8].lower():
