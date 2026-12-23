@@ -25,7 +25,6 @@ REQUIRED = [
     "frames-rack-feasibility.tex",
     "frames-kv-cache-validation.tex",
     "frames-dram-contention.tex",
-    "frames-backup.tex",
     "README.md",
     "deck_manifest.json",
     "evidence/simulation-results.md",
@@ -33,7 +32,7 @@ REQUIRED = [
     "scripts/validate.py",
     *[f"figures/{name}.tex" for name in FIGURES],
 ]
-EXPECTED_PAGES = 8
+EXPECTED_PAGES = 7
 
 
 def require_sources():
