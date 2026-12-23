@@ -20,65 +20,60 @@
 \begin{tikzpicture}[
   font=\sffamily\footnotesize,
   gpu/.style={draw=AccentBlue, fill=HeatOther, rounded corners=2pt,
-    minimum width=2.42cm, minimum height=0.86cm, align=center, text=Ink},
+    minimum width=2.92cm, minimum height=1.12cm, align=center, text=Ink},
   cpuok/.style={draw=Accent, fill=SoftMint, rounded corners=2pt,
-    minimum width=2.70cm, minimum height=0.70cm, align=center, text=Ink},
+    minimum width=3.22cm, minimum height=0.94cm, align=center, text=Ink},
   cpumiss/.style={draw=Muted, fill=SoftGray, rounded corners=2pt,
-    minimum width=2.42cm, minimum height=0.70cm, align=center, text=Ink},
+    minimum width=2.92cm, minimum height=0.94cm, align=center, text=Ink},
   arrhit/.style={-{Stealth[length=2.0mm]}, Accent, line width=0.9pt},
   arrmiss/.style={-{Stealth[length=2.0mm]}, Muted, line width=0.8pt, dashed}
 ]
 
 % Left panel
-\draw[Accent, line width=0.95pt, rounded corners=3.5pt] (-7.15,-2.72) rectangle (-0.25,2.55);
-\node[font=\sffamily\bfseries\small, text=Accent] at (-3.70,2.22)
+\draw[Accent, line width=0.95pt, rounded corners=3.5pt] (-7.55,-4.18) rectangle (-0.28,3.18);
+\node[font=\sffamily\bfseries\normalsize, text=Accent] at (-3.915,2.78)
   {Same Node --- CPU Prefix Hit};
 
-\node[gpu] (m1s) at (-5.45,1.28) {{\scriptsize\bfseries Instance 0}\\[-1pt]{\tiny Node 0 · source}};
-\node[gpu] (m1t) at (-1.95,1.28) {{\scriptsize\bfseries Instance 1}\\[-1pt]{\tiny Node 0 · target}};
-\node[cpuok] (m1p) at (-3.70,0.18) {{\scriptsize\bfseries Node 0}\\[-1pt]{\tiny Shared CPU Pool}};
-\draw[arrhit] (m1s.south) -- ++(0,-0.22) -| (m1p.north);
-\draw[arrhit] (m1p.north) -| ++(1.75,0.22) -- (m1t.south);
+\node[gpu] (m1s) at (-5.72,1.62) {{\footnotesize\bfseries Instance 0}\\[-0.4pt]{\scriptsize Node 0 · source}};
+\node[gpu] (m1t) at (-2.11,1.62) {{\footnotesize\bfseries Instance 1}\\[-0.4pt]{\scriptsize Node 0 · target}};
+\node[cpuok] (m1p) at (-3.915,0.12) {{\footnotesize\bfseries Node 0}\\[-0.4pt]{\scriptsize Shared CPU Pool}};
+\draw[arrhit] (m1s.south) |- (m1p.west);
+\draw[arrhit] (m1p.east) -| (m1t.south);
 
-\node[align=left, font=\sffamily\scriptsize, text=Ink, anchor=north west] at (-6.85,-0.42)
-  {Source: Instance 0\\
-   Target: Instance 1\\
-   Same node\\
-   GPU prefix hits: 0 tokens\\
-   CPU prefix hits: \textbf{\textcolor{Accent}{511 tokens}}\\
+\node[align=left, font=\sffamily\small, text=Ink, anchor=north west] at (-7.18,-1.12)
+  {Source: Instance 0\\[2.2pt]
+   Target: Instance 1\\[2.2pt]
+   Same node\\[2.2pt]
+   GPU prefix hits: 0 tokens\\[2.2pt]
+   CPU prefix hits: \textbf{\textcolor{Accent}{511 tokens}}\\[2.2pt]
    Recall TTFT: \textbf{17.787 ms}};
 
 % Right panel
-\draw[Muted, line width=0.95pt, rounded corners=3.5pt] (0.25,-2.72) rectangle (7.15,2.55);
-\node[font=\sffamily\bfseries\small, text=Muted] at (3.70,2.22)
+\draw[Muted, line width=0.95pt, rounded corners=3.5pt] (0.28,-4.18) rectangle (7.55,3.18);
+\node[font=\sffamily\bfseries\normalsize, text=Muted] at (3.915,2.78)
   {Different Nodes --- CPU Prefix Miss};
 
-\node[gpu] (m2s) at (1.95,1.28) {{\scriptsize\bfseries Instance 0}\\[-1pt]{\tiny Node 0 · stored}};
-\node[gpu] (m2t) at (5.45,1.28) {{\scriptsize\bfseries Instance 3}\\[-1pt]{\tiny Node 1 · request}};
-\node[cpumiss] (m2p0) at (1.95,0.18) {{\scriptsize\bfseries Node 0}\\[-1pt]{\tiny CPU Pool}};
-\node[cpumiss] (m2p1) at (5.45,0.18) {{\scriptsize\bfseries Node 1}\\[-1pt]{\tiny CPU Pool}};
+\node[gpu] (m2s) at (2.11,1.62) {{\footnotesize\bfseries Instance 0}\\[-0.4pt]{\scriptsize Node 0 · stored}};
+\node[gpu] (m2t) at (5.72,1.62) {{\footnotesize\bfseries Instance 3}\\[-0.4pt]{\scriptsize Node 1 · request}};
+\node[cpumiss] (m2p0) at (2.11,0.18) {{\footnotesize\bfseries Node 0}\\[-0.4pt]{\scriptsize CPU Pool}};
+\node[cpumiss] (m2p1) at (5.72,0.18) {{\footnotesize\bfseries Node 1}\\[-0.4pt]{\scriptsize CPU Pool}};
 \draw[arrhit] (m2s.south) -- (m2p0.north);
 \draw[arrmiss] (m2p0.east) -- (m2p1.west);
-\node[font=\sffamily\tiny, text=Muted] at (3.70,0.42) {no sharing};
+\node[font=\sffamily\scriptsize, text=Muted] at (3.915,-0.52) {no sharing};
 \draw[AccentBlue, line width=0.8pt, -{Stealth[length=2.0mm]}] (m2t.south) -- (m2p1.north);
 
-\node[align=left, font=\sffamily\scriptsize, text=Ink, anchor=north west] at (0.55,-0.42)
-  {Source: Instance 0, Node 0\\
-   Target: Instance 3, Node 1\\
-   Different nodes\\
-   GPU prefix hits: 0 tokens\\
-   CPU prefix hits: \textbf{0 tokens}\\
+\node[align=left, font=\sffamily\small, text=Ink, anchor=north west] at (0.62,-1.12)
+  {Source: Instance 0, Node 0\\[2.2pt]
+   Target: Instance 3, Node 1\\[2.2pt]
+   Different nodes\\[2.2pt]
+   GPU prefix hits: 0 tokens\\[2.2pt]
+   CPU prefix hits: \textbf{0 tokens}\\[2.2pt]
    Recall TTFT: \textbf{48.548 ms}};
 
-\node[draw=SoftGray, fill=Paper, rounded corners=2pt, minimum width=14.3cm,
-  minimum height=0.46cm, font=\sffamily\scriptsize, text=Ink] at (0,-3.15)
-  {GPU-only control (M3): no CPU storage, TTFT = 49.053 ms.};
-
-\node[font=\sffamily\scriptsize\bfseries, text=Accent, align=center, text width=14.2cm] at (0,-3.68)
-  {Cross-instance reuse is supported within a node through its shared CPU prefix pool, but not across nodes.};
-
-\node[font=\sffamily\scriptsize, text=Muted] at (0,-4.08)
-  {Observed --- Phase 1D functional validation. Controlled tests; not a routing-optimization benchmark.};
+\node[draw=AccentBlue, line width=1.25pt, fill=SoftLilac, rounded corners=3.5pt,
+  minimum width=15.10cm, minimum height=0.82cm,
+  font=\sffamily\small\bfseries, text=Ink] at (0,-4.98)
+  {GPU-only control: no CPU storage, TTFT = 49.053 ms.};
 
 \end{tikzpicture}
 \end{document}

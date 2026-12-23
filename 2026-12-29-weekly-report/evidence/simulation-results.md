@@ -100,6 +100,8 @@ Same Phase 1D topology: 4 nodes, 3 independent RTX4090 TP1 instances per node, 1
 
 Node 0 has 4 GiB CPU DRAM. Target prefix: 4096 input tokens, 128 output tokens, 512 MiB. CPU chunk: 256 tokens. Recall is routed to another GPU instance on the same node.
 
+In this controlled Llama-3.1-8B TP1 BF16 setup, KV memory is 128 KiB per token, so one unique 4,096-token prefix occupies 512 MiB. Then 8 unique prefixes × 512 MiB = 4,096 MiB and 9 unique prefixes × 512 MiB = 4,608 MiB. These counts are unique cached KV prefixes in the Node 0 pool shared by three GPU instances, not eight or nine physical GPUs. A 4 GiB pool can retain eight such copies in this experiment if no other data is stored. The 512 MiB prefix size must not be generalized to all workloads. A later miss does not mean the CPU pool is physically empty. CPU Hits = 4095 means the subsequent recall matched the target prefix, not that the whole pool stores only 4095 tokens.
+
 | Condition | Unique working set | CPU hit tokens | Recall TTFT | Outcome | Status |
 | --- | ---: | ---: | ---: | --- | --- |
 | P0 | 512 MiB | 4095 | 19.93 ms | HIT | SUPPLIED VALIDATED |
@@ -111,7 +113,7 @@ At or below 4 GiB in this controlled sequence, the target prefix remained reusab
 
 ### Fixed aggregate working set
 
-Same seven unique prefixes, same ordering, total 3584 MiB.
+Same seven unique prefixes, same ordering, total 3584 MiB. Writer count is the number of GPU instances contributing unique prefixes to the same CPU pool. The working set is not the sum of the GPUs' maximum KV cache capacities.
 
 | Condition | Writers | CPU hit tokens | Recall TTFT | Status |
 | --- | ---: | ---: | ---: | --- |

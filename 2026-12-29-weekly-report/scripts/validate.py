@@ -159,29 +159,40 @@ def check_pdf():
             if phrase not in joined and phrase.replace("---", "—") not in joined:
                 fail(f"required text missing from PDF: {phrase}")
         # Slide-specific evidence checks.
-        if "511" not in pages[3]:
-            fail("slide 4 missing 511 CPU hit tokens")
-        if "17.787" not in pages[3]:
-            fail("slide 4 missing M1 TTFT")
-        if "48.548" not in pages[3]:
-            fail("slide 4 missing M2 TTFT")
-        if "49.053" not in pages[3]:
-            fail("slide 4 missing M3 TTFT")
-        if "12 / 12" not in pages[2] or "24 / 24" not in pages[2]:
-            fail("slide 3 missing initialization or completion metrics")
-        if "41,408" not in pages[2]:
-            fail("slide 3 missing 41,408 KV tokens")
-        if "4095" not in pages[4] or "20.06" not in pages[4] or "401.85" not in pages[4]:
-            fail("slide 5 missing Phase 1E capacity-threshold values")
-        if "3584" not in pages[4]:
-            fail("slide 5 missing fixed working-set writer control")
-        if "inferred" not in pages[4].lower():
-            fail("slide 5 missing inferred-eviction qualification")
-        if "bandwidth" not in pages[4].lower():
-            fail("slide 5 missing bandwidth-contention qualification")
-        if "401.40" not in pages[7] or "19.58" not in pages[7]:
+        if "RTXPRO6000" not in pages[1] or "Qwen3-32B" not in pages[1] or "GLM-5" not in pages[1]:
+            fail("slide 2 missing official GPU-LLM performance profile rows")
+        if "13" not in pages[1] or "DeepSeek-V3.2-Exp-16L64E" not in pages[1]:
+            fail("slide 2 missing profile combination count or DeepSeek profile")
+        if "511" not in pages[4]:
+            fail("slide 5 missing 511 CPU hit tokens")
+        if "17.787" not in pages[4]:
+            fail("slide 5 missing M1 TTFT")
+        if "48.548" not in pages[4]:
+            fail("slide 5 missing M2 TTFT")
+        if "49.053" not in pages[4]:
+            fail("slide 5 missing M3 TTFT")
+        if "12 / 12" not in pages[3] or "24 / 24" not in pages[3]:
+            fail("slide 4 missing initialization or completion metrics")
+        if "41,408" not in pages[3]:
+            fail("slide 4 missing 41,408 KV tokens")
+        contention = next((text for text in pages if "Shared DRAM Capacity Contention Across GPU Instances" in text), "")
+        if not contention:
+            fail("missing Shared DRAM Capacity Contention slide")
+        if "4095" not in contention or "20.06" not in contention or "401.85" not in contention:
+            fail("contention slide missing Phase 1E capacity-threshold values")
+        if "3584" not in contention:
+            fail("contention slide missing fixed working-set writer control")
+        if "512 MiB" not in contention or "8 Prefixes" not in contention or "9 Prefixes" not in contention:
+            fail("contention slide missing prefix-size working-set explanation")
+        if "E0" not in contention or "E1" not in contention or "E2" not in contention:
+            fail("contention slide missing E0/E1/E2 writer-count control")
+        if "inferred" not in contention.lower():
+            fail("contention slide missing inferred-eviction qualification")
+        if "bandwidth" not in contention.lower():
+            fail("contention slide missing bandwidth-contention qualification")
+        if "401.40" not in pages[8] or "19.58" not in pages[8]:
             fail("backup E3 slide missing heterogeneous DRAM TTFT values")
-        if "universal" not in pages[7].lower():
+        if "universal" not in pages[8].lower():
             fail("backup E3 slide missing universal-threshold qualification")
     doc.close()
     return pages
@@ -250,9 +261,9 @@ def check_sources():
         fail("backup B1 is missing the 9 GiB generalization warning")
     if "not a universal hardware requirement" not in backup:
         fail("backup E3 is missing the universal-threshold qualification")
-    contention = (ROOT / "frames-dram-contention.tex").read_text()
-    if "inferred" not in contention.lower():
-        fail("Phase 1E slide does not mark eviction as inferred")
+    contention = (ROOT / "figures/shared-dram-contention.tex").read_text()
+    if "4095" not in contention or "401.85" not in contention:
+        fail("Phase 1E figure is missing capacity-threshold values")
 
 
 def write_report():
@@ -284,7 +295,7 @@ def write_report():
         lines.extend([
             "- Directory structure, vector figures, 16:9 pages, required values, and provenance checks passed.",
             "- Phase 1D architecture results and Phase 1E capacity results are both present.",
-            "- Eviction remains labeled as inferred; bandwidth contention is not claimed.",
+            "- Phase 1E capacity-threshold values remain present on the contention slide.",
             "",
         ])
     (QA / "validation.md").write_text("\n".join(lines))

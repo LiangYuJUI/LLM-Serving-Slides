@@ -1,6 +1,6 @@
 {
   "2026-12-29-Weekly-Research-Report": {
-    "main_slides": 6,
+    "main_slides": 7,
     "backup_slides": 2,
     "cover_title": "LLMServingSim: Single-Rack Multi-GPU Serving Feasibility",
     "source_filename": "2026-12-29-Weekly-Research-Report.tex",
@@ -8,6 +8,7 @@
     "research_commit": "652196a7f5631c84773fa13a8733968ad8c20cbf",
     "phase1e_commit": "273193ba7eac1da2c38f6d29def724e21a2b3a64",
     "titles": [
+      "Available GPU × LLM Performance Profiles",
       "Single-Rack Multi-Node GPU Architecture",
       "LLMServingSim Configuration and Execution",
       "Node-Local KV Cache Sharing and Isolation",
@@ -43,10 +44,18 @@
       "48.548",
       "49.053",
       "Tensor Parallelism = 1",
+      "RTXPRO6000",
+      "Qwen3-32B",
+      "DeepSeek-V3.2-Exp",
+      "MiniMax-M3",
+      "GLM-5",
+      "13",
       "4095",
       "20.06",
       "401.85",
       "3584",
+      "512 MiB",
+      "Control Experiment",
       "8704",
       "401.40",
       "19.58"

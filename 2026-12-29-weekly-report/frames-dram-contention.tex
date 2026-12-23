@@ -1,12 +1,12 @@
-% Slides 05--06: Phase 1E capacity contention and updated feasibility conclusion.
+% Slides 06--07: Phase 1E capacity contention and updated feasibility conclusion.
 \begin{frame}[t]{Shared DRAM Capacity Contention Across GPU Instances}
 \sub{Multiple instances share one finite node-local CPU prefix pool}
-\observed{Phase 1E Node 0 pilot. 4 GiB shared CPU pool. Controlled synthetic sequence.}
-\vspace{.02cm}
+\observed{Node 0 · 4 GiB shared CPU pool · Llama-3.1-8B · TP1 · BF16. Controlled synthetic sequence.}
+\vspace{.01cm}
 \centering
-\includegraphics[width=\textwidth,height=5.05cm,keepaspectratio]{figures/shared-dram-contention.pdf}\par
-\vspace{.04cm}
-{\scriptsize\color{Muted}CPU eviction is inferred from capacity saturation and the later recall miss; physical DRAM bandwidth contention was not modeled.\par}
+\includegraphics[width=\textwidth,height=4.86cm,keepaspectratio]{figures/shared-dram-contention.pdf}\par
+\vspace{.02cm}
+{\scriptsize\color{Muted}CPU Hits = 4095: later recall matched the target prefix. Eviction is inferred from saturation and the miss. Capacity contention, not physical DRAM bandwidth contention.\par}
 \observe{Prefix retention depends on aggregate cached KV volume, not merely the number of GPU instances writing to the pool.}
 \end{frame}
 

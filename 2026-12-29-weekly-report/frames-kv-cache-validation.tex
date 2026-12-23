@@ -1,9 +1,8 @@
-% Slide 04: node-local KV cache sharing and isolation.
+% Slide 05: node-local KV cache sharing and isolation.
 \begin{frame}[t]{Node-Local KV Cache Sharing and Isolation}
 \sub{Private GPU caches and shared CPU prefix storage}
-\observed{Phase 1D functional validation. Controlled tests; not a routing optimization benchmark.}
-\vspace{.02cm}
+{\scriptsize\color{Muted}Experimental setup: Request 1 and Request 2 are both 512 tokens, with a 511-token prefix that can be shared.\par}
+\vspace{.06cm}
 \centering
-\includegraphics[width=\textwidth,height=5.12cm,keepaspectratio]{figures/cache-sharing-comparison.pdf}\par
-\observe{GPU KV caches remain instance-private, while compatible instances on the same node can reuse prefixes through shared CPU DRAM.}
+\includegraphics[width=\textwidth,height=5.88cm,keepaspectratio]{figures/cache-sharing-comparison.pdf}\par
 \end{frame}

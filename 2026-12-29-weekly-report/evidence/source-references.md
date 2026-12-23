@@ -90,6 +90,24 @@ These paths are the reported Phase 1E artifacts at commit `273193ba7eac1da2c38f6
 
 The slides redraw the Phase 1E comparison as a new TikZ figure. The research PNG figures were not copied into this repository.
 
+## Official performance-profile inventory
+
+Slide 2 lists the bundled LLMServingSim profiles under `profiler/perf/` on the official `main` branch, inspected on 2026-12-23. The inventory contains 2 GPU models, 8 models, and 13 GPU–LLM–Precision–TP combinations.
+
+| Hardware | Model | Precision | TP |
+| --- | --- | --- | --- |
+| RTX4090 | Llama-3.1-8B | BF16 | 1 |
+| RTXPRO6000 | Llama-3.1-8B | BF16 | 1, 2 |
+| RTXPRO6000 | Qwen3-32B | BF16 | 1, 2 |
+| RTXPRO6000 | Qwen3-30B-A3B-Instruct-2507 | BF16 | 1, 2 |
+| RTXPRO6000 | Qwen3.8-27B | BF16 | 1, 2 |
+| RTXPRO6000 | DeepSeek-V3.2-Exp | FP8 | 1 |
+| RTXPRO6000 | DeepSeek-V3.2-Exp-16L64E | FP8 | 1 |
+| RTXPRO6000 | MiniMax-M3 | BF16 | 1 |
+| RTXPRO6000 | GLM-5 | BF16 | 1 |
+
+Source: https://github.com/casys-kaist/LLMServingSim/tree/main/profiler/perf
+
 ## Host and hardware notes
 
 | Item | Source |
