@@ -2,6 +2,7 @@
 % Design system matches 2026-12-22-weekly-report (16:9, Madrid overrides, Ink/Accent palette).
 % Evidence: Phase 1D commit 652196a7f5631c84773fa13a8733968ad8c20cbf.
 % Phase 1E values are the supplied validated results for commit 273193ba7eac1da2c38f6d29def724e21a2b3a64.
+% Phase B.5 model-switching slides use commit 2bc1a6a61e128844f730f59b2f3643d9a47ed032.
 \documentclass[aspectratio=169,10pt]{beamer}
 \usepackage[english]{babel}
 \usepackage[utf8]{inputenc}
@@ -56,6 +57,7 @@
 \end{beamercolorbox}}
 \newcommand{\concept}[1]{{\scriptsize\bfseries\color{Accent}Conceptual diagram}\enspace{\scriptsize\color{Muted}#1\par}}
 \newcommand{\observed}[1]{{\scriptsize\bfseries\color{AccentBlue}Observed simulator result}\enspace{\scriptsize\color{Muted}#1\par}}
+\newcommand{\observedtrace}[1]{{\scriptsize\bfseries\color{AccentBlue}Observed trace result}\enspace{\scriptsize\color{Muted}#1\par}}
 \newcommand{\planned}[1]{{\scriptsize\bfseries\color{ReasonPurple}Planned experiment}\enspace{\scriptsize\color{Muted}#1\par}}
 \newcommand{\attrib}[1]{{\scriptsize\color{Muted}#1\par}}
 
@@ -97,5 +99,6 @@ Multi-GPU Serving Feasibility\par}
 \input{frames-rack-feasibility.tex}
 \input{frames-kv-cache-validation.tex}
 \input{frames-dram-contention.tex}
+\input{frames-model-switching.tex}
 
 \end{document}

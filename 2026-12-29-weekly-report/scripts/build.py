@@ -20,19 +20,28 @@ FIGURES = [
     "cache-sharing-comparison",
     "shared-dram-contention",
 ]
+TRACE_FIGURES = [
+    "session_turn_model_diversity.pdf",
+    "model_switching_by_boundary.pdf",
+    "turn_boundary_switch_position.pdf",
+    "tool_model_filtering_effect.pdf",
+]
 REQUIRED = [
     SOURCE,
     "frames-rack-feasibility.tex",
     "frames-kv-cache-validation.tex",
     "frames-dram-contention.tex",
+    "frames-model-switching.tex",
     "README.md",
     "deck_manifest.json",
     "evidence/simulation-results.md",
     "evidence/source-references.md",
+    "evidence/phase-b5-source-mapping.md",
     "scripts/validate.py",
     *[f"figures/{name}.tex" for name in FIGURES],
+    *[f"figures/{name}" for name in TRACE_FIGURES],
 ]
-EXPECTED_PAGES = 7
+EXPECTED_PAGES = 10
 
 
 def require_sources():
@@ -118,7 +127,7 @@ def write_summary(pdf):
         "status": "PASS",
         "pages": EXPECTED_PAGES,
         "pdf": str(PDF_OUT.relative_to(ROOT)),
-        "figures": [f"figures/{name}.pdf" for name in FIGURES],
+        "figures": [f"figures/{name}.pdf" for name in FIGURES] + [f"figures/{name}" for name in TRACE_FIGURES],
         "qa_pages": f"output/qa/pages",
         "montage": "output/qa/montage.png",
     }

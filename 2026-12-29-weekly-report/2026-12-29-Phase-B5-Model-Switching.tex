@@ -1,0 +1,75 @@
+% 2026-12-29 Weekly Research Report — Phase B.5 Model Switching
+% Design system matches 2026-12-29-Weekly-Research-Report.tex
+% (16:9, Madrid overrides, Ink/Accent palette).
+% Evidence: Phase B.5 commit 2bc1a6a61e128844f730f59b2f3643d9a47ed032.
+% The existing seven-slide rack-feasibility deck is unchanged.
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage[english]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,booktabs,array,amsmath,colortbl,tikz,graphicx}
+\usetikzlibrary{arrows.meta,positioning}
+\usetheme{Madrid}
+\hypersetup{pdftitle={2026-12-29 Weekly Research Report: Phase B.5 Model Switching},pdfauthor={Yu-Jui Liang}}
+
+\definecolor{Ink}{HTML}{243748}
+\definecolor{Muted}{HTML}{667B8B}
+\definecolor{Accent}{HTML}{347E74}
+\definecolor{AccentBlue}{HTML}{507DAD}
+\definecolor{SoftMint}{HTML}{E6F4EE}
+\definecolor{SoftLilac}{HTML}{F1EEF8}
+\definecolor{Paper}{HTML}{FBFCFE}
+\definecolor{ReasonPurple}{HTML}{74658F}
+\definecolor{SoftGray}{HTML}{E4EAED}
+\definecolor{HeatOther}{HTML}{E4EEF6}
+\definecolor{MissTone}{HTML}{B07A4E}
+\definecolor{SoftMiss}{HTML}{F6EBE3}
+
+\setbeamercolor{background canvas}{bg=Paper}
+\setbeamercolor{normal text}{fg=Ink}
+\setbeamercolor{structure}{fg=Accent}
+\setbeamercolor{frametitle}{fg=Ink,bg=Paper}
+\setbeamercolor{footline}{fg=Muted,bg=Paper}
+\setbeamercolor{mintbox}{fg=Ink,bg=SoftMint}
+\setbeamercolor{lilacbox}{fg=Ink,bg=SoftLilac}
+\setbeamercolor{graybox}{fg=Ink,bg=SoftGray}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamertemplate{headline}{}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=.48cm,text margin right=.48cm}
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip\begin{beamercolorbox}[wd=\paperwidth,ht=.74cm,dp=.14cm,leftskip=.55cm]{frametitle}%
+  \usebeamerfont{frametitle}\insertframetitle\end{beamercolorbox}}
+\setbeamertemplate{footline}{%
+  \begin{beamercolorbox}[wd=\paperwidth,ht=.36cm,dp=.18cm,leftskip=.48cm,rightskip=.48cm]{footline}%
+  \hfill{\scriptsize\insertframenumber\,/\,\inserttotalframenumber}%
+  \end{beamercolorbox}}
+\setlength{\emergencystretch}{2em}
+\AtBeginSection{}
+
+\newcommand{\sub}[1]{{\small\color{Muted}#1\par}\vspace{.08cm}}
+\newcommand{\pinbottom}{\par\vspace{0pt plus 1filll}}
+\newcommand{\observe}[1]{%
+\pinbottom
+\begin{beamercolorbox}[wd=\textwidth,rounded=true,sep=.12cm]{mintbox}%
+{\scriptsize\bfseries\color{Accent}Observation}\hspace{.22cm}%
+{\scriptsize\setlength{\baselineskip}{10.2pt}\setlength{\rightskip}{.15cm plus 1fil}#1\par}%
+\end{beamercolorbox}}
+\newcommand{\observed}[1]{{\scriptsize\bfseries\color{AccentBlue}Observed simulator result}\enspace{\scriptsize\color{Muted}#1\par}}
+\newcommand{\observedtrace}[1]{{\scriptsize\bfseries\color{AccentBlue}Observed trace result}\enspace{\scriptsize\color{Muted}#1\par}}
+\newcommand{\attrib}[1]{{\scriptsize\color{Muted}#1\par}}
+\newcommand{\srcnote}{%
+\vspace{.06cm}%
+\attrib{Source: GitHub Copilot Coding Agent Traces 2026 (Azure/AzurePublicDataset); analysis: Phase B.5, June 1--7, 2026.}}
+
+\newcommand{\metriccard}[3]{%
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.11cm]{#1}%
+{\fontsize{15}{17}\selectfont\bfseries\color{Accent}#2\par}\vspace{.03cm}%
+{\scriptsize\setlength{\rightskip}{.08cm plus 1fil}#3\par}%
+\end{beamercolorbox}}
+
+\begin{document}
+
+\input{frames-model-switching.tex}
+
+\end{document}

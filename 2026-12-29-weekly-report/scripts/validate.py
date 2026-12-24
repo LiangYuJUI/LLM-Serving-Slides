@@ -19,21 +19,30 @@ FIGURES = [
     "cache-sharing-comparison",
     "shared-dram-contention",
 ]
+TRACE_FIGURES = [
+    "session_turn_model_diversity.pdf",
+    "model_switching_by_boundary.pdf",
+    "turn_boundary_switch_position.pdf",
+    "tool_model_filtering_effect.pdf",
+]
 REQUIRED_FILES = [
     "2026-12-29-Weekly-Research-Report.tex",
     "frames-rack-feasibility.tex",
     "frames-kv-cache-validation.tex",
     "frames-dram-contention.tex",
+    "frames-model-switching.tex",
     "README.md",
     "deck_manifest.json",
     "evidence/simulation-results.md",
     "evidence/source-references.md",
+    "evidence/phase-b5-source-mapping.md",
     "scripts/build.py",
     "scripts/validate.py",
     "output/pdf/2026-12-29-Weekly-Research-Report.pdf",
     "output/qa/montage.png",
     *[f"figures/{name}.tex" for name in FIGURES],
     *[f"figures/{name}.pdf" for name in FIGURES],
+    *[f"figures/{name}" for name in TRACE_FIGURES],
     *[f"output/qa/pages/slide-{index:02}.png" for index in range(1, EXPECTED + 1)],
 ]
 REQUIRED_VALUES = [
@@ -208,6 +217,20 @@ def check_pdf():
             fail("removed backup slide is still present in the PDF")
         if "phase 1b.2" in joined_lower or "one rtx4090 instance per node" in joined_lower:
             fail("obsolete Phase 1B.2 backup content is still present in the PDF")
+        diversity = next((text for text in pages if "Model Selection Stability Across Sessions and Turns" in text), "")
+        switching = next((text for text in pages if "Model Switching Concentrates at Turn Boundaries" in text), "")
+        labels = next((text for text in pages if "Special Model Labels Affect Observed Switching" in text), "")
+        if not diversity or not switching or not labels:
+            fail("merged Phase B.5 slides are missing")
+        for phrase in ["7.61%", "1.05%", "92.39%", "98.95%", "Phase B.5"]:
+            if phrase not in diversity:
+                fail(f"diversity slide missing: {phrase}")
+        for phrase in ["0.2858%", "4.6018%", "16.10", "63.90%", "7.23%", "Phase B.5"]:
+            if phrase not in switching:
+                fail(f"switching slide missing: {phrase}")
+        for phrase in ["1.20%", "88.87%", "2.5224%", "0.2858%", "Phase B.5"]:
+            if phrase not in labels:
+                fail(f"tool-model slide missing: {phrase}")
     doc.close()
     return pages
 
@@ -235,6 +258,7 @@ def check_sources():
         "frames-rack-feasibility.tex",
         "frames-kv-cache-validation.tex",
         "frames-dram-contention.tex",
+        "frames-model-switching.tex",
         "evidence/simulation-results.md",
         "evidence/source-references.md",
         "figures/rack-architecture.tex",
@@ -306,6 +330,7 @@ def write_report():
             "- Directory structure, vector figures, 16:9 pages, required values, and provenance checks passed.",
             "- Phase 1D architecture results and Phase 1E capacity results are both present.",
             "- Phase 1E capacity-threshold values remain present on the contention slide.",
+            "- Phase B.5 model-switching slides are merged as slides 8–10.",
             "",
         ])
     (QA / "validation.md").write_text("\n".join(lines))

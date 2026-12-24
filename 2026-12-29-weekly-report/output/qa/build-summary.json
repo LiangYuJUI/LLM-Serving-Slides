@@ -1,12 +1,16 @@
 {
   "status": "PASS",
-  "pages": 7,
+  "pages": 10,
   "pdf": "output/pdf/2026-12-29-Weekly-Research-Report.pdf",
   "figures": [
     "figures/rack-architecture.pdf",
     "figures/instance-memory-hierarchy.pdf",
     "figures/cache-sharing-comparison.pdf",
-    "figures/shared-dram-contention.pdf"
+    "figures/shared-dram-contention.pdf",
+    "figures/session_turn_model_diversity.pdf",
+    "figures/model_switching_by_boundary.pdf",
+    "figures/turn_boundary_switch_position.pdf",
+    "figures/tool_model_filtering_effect.pdf"
   ],
   "qa_pages": "output/qa/pages",
   "montage": "output/qa/montage.png"

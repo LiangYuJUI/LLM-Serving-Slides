@@ -2,7 +2,7 @@
 
 **Result: PASS**
 
-- Pages expected: 7 (7 main + 0 backup)
+- Pages expected: 10 (10 main + 0 backup)
 - Research commit: `652196a7f5631c84773fa13a8733968ad8c20cbf`
 - Phase 1E commit: `273193ba7eac1da2c38f6d29def724e21a2b3a64`
 - PDF: `output/pdf/2026-12-29-Weekly-Research-Report.pdf`
@@ -22,7 +22,11 @@
 - slide 5: 16:9, non-blank, footer present
 - slide 6: 16:9, non-blank, footer present
 - slide 7: 16:9, non-blank, footer present
+- slide 8: 16:9, non-blank, footer present
+- slide 9: 16:9, non-blank, footer present
+- slide 10: 16:9, non-blank, footer present
 
 - Directory structure, vector figures, 16:9 pages, required values, and provenance checks passed.
 - Phase 1D architecture results and Phase 1E capacity results are both present.
 - Phase 1E capacity-threshold values remain present on the contention slide.
+- Phase B.5 model-switching slides are merged as slides 8–10.

@@ -6,3 +6,7 @@ figures/*.pdf
 !figures/instance-memory-hierarchy.pdf
 !figures/cache-sharing-comparison.pdf
 !figures/shared-dram-contention.pdf
+!figures/session_turn_model_diversity.pdf
+!figures/model_switching_by_boundary.pdf
+!figures/turn_boundary_switch_position.pdf
+!figures/tool_model_filtering_effect.pdf

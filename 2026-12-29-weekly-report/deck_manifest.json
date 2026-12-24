@@ -1,25 +1,33 @@
 {
   "2026-12-29-Weekly-Research-Report": {
-    "main_slides": 7,
+    "main_slides": 10,
     "backup_slides": 0,
     "cover_title": "LLMServingSim: Single-Rack Multi-GPU Serving Feasibility",
     "source_filename": "2026-12-29-Weekly-Research-Report.tex",
     "pdf_filename": "2026-12-29-Weekly-Research-Report.pdf",
     "research_commit": "652196a7f5631c84773fa13a8733968ad8c20cbf",
     "phase1e_commit": "273193ba7eac1da2c38f6d29def724e21a2b3a64",
+    "phase_b5_commit": "2bc1a6a61e128844f730f59b2f3643d9a47ed032",
     "titles": [
       "Available GPU × LLM Performance Profiles",
       "Single-Rack Multi-Node GPU Architecture",
       "LLMServingSim Configuration and Execution",
       "Node-Local KV Cache Sharing and Isolation",
       "Shared DRAM Capacity Contention Across GPU Instances",
-      "Validated Capabilities and Remaining Scope"
+      "Validated Capabilities and Remaining Scope",
+      "Model Selection Stability Across Sessions and Turns",
+      "Model Switching Concentrates at Turn Boundaries",
+      "Special Model Labels Affect Observed Switching"
     ],
     "figures": [
       "figures/rack-architecture.pdf",
       "figures/instance-memory-hierarchy.pdf",
       "figures/cache-sharing-comparison.pdf",
-      "figures/shared-dram-contention.pdf"
+      "figures/shared-dram-contention.pdf",
+      "figures/session_turn_model_diversity.pdf",
+      "figures/model_switching_by_boundary.pdf",
+      "figures/turn_boundary_switch_position.pdf",
+      "figures/tool_model_filtering_effect.pdf"
     ],
     "required_text": [
       "WEEKLY RESEARCH REPORT",
@@ -53,7 +61,14 @@
       "401.85",
       "3584",
       "512 MiB",
-      "Control Experiment"
+      "Control Experiment",
+      "7.61%",
+      "1.05%",
+      "0.2858%",
+      "4.6018%",
+      "16.10",
+      "88.87%",
+      "Phase B.5"
     ]
   }
 }
