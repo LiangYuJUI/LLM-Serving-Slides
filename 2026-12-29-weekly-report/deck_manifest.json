@@ -17,17 +17,13 @@
       "Validated Capabilities and Remaining Scope",
       "Model Selection Stability Across Sessions and Turns",
       "Model Switching Concentrates at Turn Boundaries",
-      "Special Model Labels Affect Observed Switching"
+      "Impact of Special Model Labels"
     ],
     "figures": [
       "figures/rack-architecture.pdf",
       "figures/instance-memory-hierarchy.pdf",
       "figures/cache-sharing-comparison.pdf",
-      "figures/shared-dram-contention.pdf",
-      "figures/session_turn_model_diversity.pdf",
-      "figures/model_switching_by_boundary.pdf",
-      "figures/turn_boundary_switch_position.pdf",
-      "figures/tool_model_filtering_effect.pdf"
+      "figures/shared-dram-contention.pdf"
     ],
     "required_text": [
       "WEEKLY RESEARCH REPORT",
@@ -62,11 +58,15 @@
       "3584",
       "512 MiB",
       "Control Experiment",
-      "7.61%",
-      "1.05%",
+      "92.39%",
+      "98.95%",
+      "0.286%",
+      "4.602%",
+      "16.1",
+      "2.5224%",
       "0.2858%",
-      "4.6018%",
-      "16.10",
+      "2.2524%",
+      "0.0066%",
       "88.87%",
       "Phase B.5"
     ]

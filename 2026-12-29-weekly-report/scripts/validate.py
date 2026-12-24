@@ -19,12 +19,6 @@ FIGURES = [
     "cache-sharing-comparison",
     "shared-dram-contention",
 ]
-TRACE_FIGURES = [
-    "session_turn_model_diversity.pdf",
-    "model_switching_by_boundary.pdf",
-    "turn_boundary_switch_position.pdf",
-    "tool_model_filtering_effect.pdf",
-]
 REQUIRED_FILES = [
     "2026-12-29-Weekly-Research-Report.tex",
     "frames-rack-feasibility.tex",
@@ -42,7 +36,6 @@ REQUIRED_FILES = [
     "output/qa/montage.png",
     *[f"figures/{name}.tex" for name in FIGURES],
     *[f"figures/{name}.pdf" for name in FIGURES],
-    *[f"figures/{name}" for name in TRACE_FIGURES],
     *[f"output/qa/pages/slide-{index:02}.png" for index in range(1, EXPECTED + 1)],
 ]
 REQUIRED_VALUES = [
@@ -219,18 +212,21 @@ def check_pdf():
             fail("obsolete Phase 1B.2 backup content is still present in the PDF")
         diversity = next((text for text in pages if "Model Selection Stability Across Sessions and Turns" in text), "")
         switching = next((text for text in pages if "Model Switching Concentrates at Turn Boundaries" in text), "")
-        labels = next((text for text in pages if "Special Model Labels Affect Observed Switching" in text), "")
+        labels = next((text for text in pages if "Impact of Special Model Labels" in text), "")
         if not diversity or not switching or not labels:
             fail("merged Phase B.5 slides are missing")
-        for phrase in ["7.61%", "1.05%", "92.39%", "98.95%", "Phase B.5"]:
+        for phrase in ["92.39%", "98.95%", "277,991", "300,888", "1,169,735", "1,182,162", "tool-model", "Phase B.5"]:
             if phrase not in diversity:
                 fail(f"diversity slide missing: {phrase}")
-        for phrase in ["0.2858%", "4.6018%", "16.10", "63.90%", "7.23%", "Phase B.5"]:
+        for phrase in ["0.286%", "4.602%", "16.1", "22,908", "8,016,776", "40,549", "881,147", "7.23%", "4.92%", "3.65%", "tool-model", "Phase B.5"]:
             if phrase not in switching:
                 fail(f"switching slide missing: {phrase}")
-        for phrase in ["1.20%", "88.87%", "2.5224%", "0.2858%", "Phase B.5"]:
+        for phrase in ["2.5224%", "0.2858%", "2.2524%", "0.0066%", "1.20%", "88.87%", "Phase B.5"]:
             if phrase not in labels:
                 fail(f"tool-model slide missing: {phrase}")
+        joined_pdf = "\n".join(pages)
+        if "session_turn_model_diversity" in joined_pdf or "model_switching_by_boundary" in joined_pdf:
+            fail("removed Phase B.5 chart filenames still appear in the PDF")
     doc.close()
     return pages
 

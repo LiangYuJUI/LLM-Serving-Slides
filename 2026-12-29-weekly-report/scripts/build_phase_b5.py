@@ -14,18 +14,10 @@ SOURCE = "2026-12-29-Phase-B5-Model-Switching.tex"
 BUILD = ROOT / "output" / "build" / "phase-b5"
 PDF_OUT = ROOT / "output" / "pdf" / "2026-12-29-Phase-B5-Model-Switching.pdf"
 QA = ROOT / "output" / "qa" / "phase-b5"
-FIGURES = [
-    "session_turn_model_diversity.pdf",
-    "model_switching_by_boundary.pdf",
-    "turn_boundary_switch_position.pdf",
-    "tool_model_filtering_effect.pdf",
-]
-INSPECTED_FIGURES = FIGURES
 REQUIRED = [
     SOURCE,
     "frames-model-switching.tex",
     "evidence/phase-b5-source-mapping.md",
-    *[f"figures/{name}" for name in INSPECTED_FIGURES],
 ]
 EXPECTED_PAGES = 3
 
@@ -94,7 +86,7 @@ def write_summary():
         "status": "PASS",
         "pages": EXPECTED_PAGES,
         "pdf": str(PDF_OUT.relative_to(ROOT)),
-        "figures": [f"figures/{name}" for name in FIGURES],
+        "figures": [],
         "qa_pages": "output/qa/phase-b5/pages",
         "montage": "output/qa/phase-b5/montage.png",
         "research_commit": "2bc1a6a61e128844f730f59b2f3643d9a47ed032",

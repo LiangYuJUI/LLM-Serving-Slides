@@ -26,7 +26,7 @@ Phase 1D showed that the configuration executed and that same-node instances can
 7. Validated Capabilities and Remaining Scope
 8. Model Selection Stability Across Sessions and Turns
 9. Model Switching Concentrates at Turn Boundaries
-10. Special Model Labels Affect Observed Switching
+10. Impact of Special Model Labels
 
 ## Figures
 
@@ -36,12 +36,8 @@ Phase 1D showed that the configuration executed and that same-node instances can
 | `figures/instance-memory-hierarchy.pdf` | Conceptual diagram of private GPU KV caches and one shared node-local CPU prefix pool |
 | `figures/cache-sharing-comparison.pdf` | Observed Phase 1D M1/M2/M3 comparison |
 | `figures/shared-dram-contention.pdf` | Observed Phase 1E capacity-threshold and writer-count control |
-| `figures/session_turn_model_diversity.pdf` | Phase B.5 Session/Turn model diversity |
-| `figures/model_switching_by_boundary.pdf` | Phase B.5 within-Turn versus across-Turn switch rates |
-| `figures/turn_boundary_switch_position.pdf` | Phase B.5 switch rate by Turn boundary |
-| `figures/tool_model_filtering_effect.pdf` | Phase B.5 effect of special-label filtering |
 
-The rack figures have editable TikZ sources and compile as standalone vector PDFs. The Phase B.5 figures are the committed analysis PDFs from `LiangYuJUI/llmservingsim-research` at `2bc1a6a61e128844f730f59b2f3643d9a47ed032`.
+Each rack figure has an editable TikZ source and compiles as a standalone vector PDF. Slides 8–10 use metric blocks rather than copied Phase B.5 bar charts.
 
 ## Evidence
 

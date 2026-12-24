@@ -11,12 +11,6 @@ ROOT = Path(__file__).resolve().parents[1]
 QA = ROOT / "output" / "qa" / "phase-b5"
 PDF = ROOT / "output" / "pdf" / "2026-12-29-Phase-B5-Model-Switching.pdf"
 EXPECTED = 3
-FIGURES = [
-    "session_turn_model_diversity.pdf",
-    "model_switching_by_boundary.pdf",
-    "turn_boundary_switch_position.pdf",
-    "tool_model_filtering_effect.pdf",
-]
 REQUIRED_FILES = [
     "2026-12-29-Phase-B5-Model-Switching.tex",
     "frames-model-switching.tex",
@@ -25,7 +19,6 @@ REQUIRED_FILES = [
     "scripts/validate_phase_b5.py",
     "output/pdf/2026-12-29-Phase-B5-Model-Switching.pdf",
     "output/qa/phase-b5/montage.png",
-    *[f"figures/{name}" for name in FIGURES],
     *[f"output/qa/phase-b5/pages/slide-{index:02}.png" for index in range(1, EXPECTED + 1)],
 ]
 SOURCE_LINE = (
@@ -59,12 +52,12 @@ def check_pdf():
     titles = [
         "Model Selection Stability Across Sessions and Turns",
         "Model Switching Concentrates at Turn Boundaries",
-        "Special Model Labels Affect Observed Switching",
+        "Impact of Special Model Labels",
     ]
     required_by_slide = [
-        ["92.39%", "98.95%", "7.61%", "1.05%", "13.23%", "5.06%", "301,026", "1,189,581", "9,310,255"],
-        ["0.2858%", "4.6018%", "16.10", "63.90%", "7.23%", "4.92%", "3.65%", "22,908", "8,016,776", "40,549", "881,147"],
-        ["1.20%", "88.87%", "2.5224%", "0.2858%", "111,315", "182,197", "205,014"],
+        ["92.39%", "98.95%", "277,991", "300,888", "1,169,735", "1,182,162"],
+        ["0.286%", "4.602%", "16.1", "7.23%", "4.92%", "3.65%", "22,908", "8,016,776", "40,549", "881,147"],
+        ["1.20%", "88.87%", "2.5224%", "0.2858%", "2.2524%", "0.0066%"],
     ]
     for index, page in enumerate(doc, 1):
         ratio = page.rect.width / page.rect.height
@@ -100,7 +93,7 @@ def check_pdf():
             fail("slide 1 missing tool-model filtering caveat")
         if "descriptive" not in pages[1]:
             fail("slide 2 missing descriptive-rate caveat")
-        if "serving role" not in pages[2] or "sensitivity analysis" not in pages[2]:
+        if "sensitivity analysis" not in pages[2] or "serving cost" not in pages[2]:
             fail("slide 3 missing methodological caveat")
         joined = "\n".join(pages).lower()
         for banned in ["tool router", "auxiliary llm", "tool execution model", "dedicated physical model"]:

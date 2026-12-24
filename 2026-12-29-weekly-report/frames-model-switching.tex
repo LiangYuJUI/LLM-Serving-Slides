@@ -1,49 +1,96 @@
 % Phase B.5 slides: model-selection stability, Turn-boundary switching, and tool-model filtering.
 % Preferred filtering variant: exclude tool-model. Filtering is a sensitivity analysis.
-% Slide 02 places both the boundary comparison and the Turn-position figure.
+% Metric-block layout; no bar charts.
+
+\newlength{\metricwd}
+\newcommand{\metricblock}[4]{%
+\setlength{\metricwd}{\linewidth}%
+\begin{beamercolorbox}[wd=\metricwd,rounded=true,sep=.16cm]{#1}%
+\begin{minipage}[t][1.82cm][t]{\dimexpr\metricwd-0.32cm\relax}%
+\raggedright
+{\fontsize{26}{30}\selectfont\bfseries\color{Accent}#2\par}\vspace{.07cm}%
+{\small\bfseries\color{Ink}#3\par}\vspace{.03cm}%
+{\scriptsize\color{Muted}#4\par}%
+\end{minipage}%
+\end{beamercolorbox}}
+\newcommand{\metriccompact}[4]{%
+\setlength{\metricwd}{\linewidth}%
+\begin{beamercolorbox}[wd=\metricwd,rounded=true,sep=.12cm]{#1}%
+\begin{minipage}[t][1.48cm][t]{\dimexpr\metricwd-0.24cm\relax}%
+\raggedright
+{\fontsize{24}{28}\selectfont\bfseries\color{Accent}#2\par}\vspace{.05cm}%
+{\small\bfseries\color{Ink}#3\par}\vspace{.02cm}%
+{\scriptsize\color{Muted}#4\par}%
+\end{minipage}%
+\end{beamercolorbox}}
 
 \begin{frame}[t]{Model Selection Stability Across Sessions and Turns}
-\sub{How frequently do Agentic Coding Sessions and Turns use multiple LLM models?}
-\observedtrace{2026-06-01 to 2026-06-07 · 301,026 Sessions · 1,189,581 Turns · 9,310,255 LLM Calls. Preferred view excludes \texttt{tool-model}.}
-\centering
-\includegraphics[width=\textwidth,height=3.72cm,keepaspectratio]{figures/session_turn_model_diversity.pdf}\par
-\vspace{.02cm}
-{\scriptsize\color{Muted}Exclude \texttt{tool-model}: multi-model Sessions \textbf{7.61\%} (22,897 / 300,888); multi-model Turns \textbf{1.05\%} (12,427 / 1,182,162). Single-model rates: Sessions \textbf{92.39\%}, Turns \textbf{98.95\%}. All-label multi-model rates: 13.23\% Sessions, 5.06\% Turns. Filtering is a sensitivity analysis; excluded Calls may still incur serving cost.\par}
-\vspace{.02cm}
+\sub{How frequently do Sessions and Turns use a single LLM model?}
+\observedtrace{2026-06-01 through 2026-06-07. Preferred view excludes \texttt{tool-model}.}
+\vspace{.18cm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}
+\metricblock{graybox}{92.39\%}{Single-Model Sessions}{277,991 / 300,888 non-empty Sessions}
+\end{column}
+\begin{column}{.48\textwidth}
+\metricblock{graybox}{98.95\%}{Single-Model Turns}{1,169,735 / 1,182,162 non-empty Turns}
+\end{column}
+\end{columns}
+\vspace{.16cm}
+{\scriptsize\color{Muted}Denominators are non-empty Sessions and Turns after excluding \texttt{tool-model}. Filtering is a sensitivity analysis; excluded Calls may still incur serving cost.\par}
+\observe{Most Sessions and nearly all Turns use a single model. Model selection is especially stable within a Turn.}
+\vspace{.06cm}
 \attrib{Source: GitHub Copilot Coding Agent Traces 2026 (Azure/AzurePublicDataset); analysis: Phase B.5, June 1--7, 2026.}
-\observe{Most Sessions and nearly all Turns use a single model. Model selection is more stable at the Turn level than at the Session level.}
 \end{frame}
 
 \begin{frame}[t]{Model Switching Concentrates at Turn Boundaries}
 \sub{Does a Model Switch occur more frequently within a Turn or between consecutive Turns?}
-\observedtrace{Exclude \texttt{tool-model}. Switch rate = switched consecutive eligible pairs / valid consecutive pairs.}
+\observedtrace{Preferred view excludes \texttt{tool-model}. Rates use eligible consecutive LLM transitions.}
+\vspace{.12cm}
 \begin{columns}[T,onlytextwidth]
-\begin{column}{.52\textwidth}
-\centering
-\includegraphics[width=\linewidth,height=3.48cm,keepaspectratio]{figures/model_switching_by_boundary.pdf}\par
+\begin{column}{.32\textwidth}
+\metricblock{graybox}{0.286\%}{Within-Turn Switch Rate}{22,908 / 8,016,776 transitions}
 \end{column}
-\begin{column}{.46\textwidth}
-\centering
-\includegraphics[width=\linewidth,height=3.48cm,keepaspectratio]{figures/turn_boundary_switch_position.pdf}\par
+\begin{column}{.32\textwidth}
+\metricblock{graybox}{4.602\%}{Across-Turn Switch Rate}{40,549 / 881,147 transitions}
+\end{column}
+\begin{column}{.32\textwidth}
+\metricblock{graybox}{16.1$\times$}{Higher Switch Rate\\at Turn Boundaries}{Across-Turn rate relative to Within-Turn}
 \end{column}
 \end{columns}
-\vspace{.02cm}
-{\scriptsize Within-Turn \textbf{0.2858\%} (22,908 / 8,016,776); Across-Turn \textbf{4.6018\%} (40,549 / 881,147); ratio \textbf{16.10$\times$}; across-Turn share of confirmed switches \textbf{63.90\%}. Turn 1$\rightarrow$2 \textbf{7.23\%}; Turn 2$\rightarrow$3 \textbf{4.92\%}; later boundaries \textbf{3.65\%}.\par}
-\vspace{.02cm}
-{\scriptsize\color{Muted}Rates use different populations of eligible consecutive transitions and are descriptive switch probabilities. Turn-level Model Placement and Routing are worth investigating.\par}
-\vspace{.02cm}
+\vspace{.14cm}
+{\small Turn 1 $\rightarrow$ 2: \textbf{7.23\%}.\enspace Turn 2 $\rightarrow$ 3: \textbf{4.92\%}.\enspace Later boundaries: \textbf{3.65\%}.\par}
+\vspace{.06cm}
+{\scriptsize\color{Muted}The two rates use different populations of eligible consecutive transitions. They are descriptive switch probabilities. Filtering is a sensitivity analysis; excluded Calls may still incur serving cost.\par}
+\observe{Model switching is substantially more frequent between Turns than within a Turn.}
+\vspace{.06cm}
 \attrib{Source: GitHub Copilot Coding Agent Traces 2026 (Azure/AzurePublicDataset); analysis: Phase B.5, June 1--7, 2026.}
-\observe{Model switching is 16.1$\times$ more frequent at Turn boundaries than within Turns. Switching is highest at the first Turn boundary and declines afterward.}
 \end{frame}
 
-\begin{frame}[t]{Special Model Labels Affect Observed Switching}
-\sub{How much does the special \texttt{tool-model} label affect observed Within-Turn Model Switching?}
-\observedtrace{\texttt{tool-model}: 111,315 / 9,310,255 Calls (\textbf{1.20\%}). Involved in 182,197 / 205,014 Within-Turn switches (\textbf{88.87\%}).}
-\centering
-\includegraphics[width=\textwidth,height=4.12cm,keepaspectratio]{figures/tool_model_filtering_effect.pdf}\par
-\vspace{.02cm}
-{\scriptsize\color{Muted}The public dataset does not define the serving role of \texttt{tool-model}. Treat it as a special observed Model Label. Filtering is a sensitivity analysis; exclusion does not imply zero computational or serving cost.\par}
-\vspace{.02cm}
+\begin{frame}[t]{Impact of Special Model Labels}
+\sub{How much do special Model Labels affect measured Within-Turn switching?}
+\observedtrace{Within-Turn switch rates under four filtering variants. 2026-06-01 through 2026-06-07.}
+\vspace{.08cm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}
+\metriccompact{graybox}{2.5224\%}{All Labels}{205,014 / 8,127,581 transitions}
+\end{column}
+\begin{column}{.48\textwidth}
+\metriccompact{graybox}{0.2858\%}{Exclude \texttt{tool-model}}{22,908 / 8,016,776 transitions}
+\end{column}
+\end{columns}
+\vspace{.10cm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}
+\metriccompact{graybox}{2.2524\%}{Exclude Model Other}{182,525 / 8,103,502 transitions}
+\end{column}
+\begin{column}{.48\textwidth}
+\metriccompact{graybox}{0.0066\%}{Exclude Both}{526 / 7,992,749 transitions}
+\end{column}
+\end{columns}
+\vspace{.10cm}
+{\small \texttt{tool-model} accounts for 1.20\% of LLM Calls but is involved in 88.87\% of within-Turn switches.\par}
+\observe{Special model labels substantially affect measured switching rates. Excluding them is a sensitivity analysis, not evidence that those calls have no serving cost.}
+\vspace{.06cm}
 \attrib{Source: GitHub Copilot Coding Agent Traces 2026 (Azure/AzurePublicDataset); analysis: Phase B.5, June 1--7, 2026.}
-\observe{Although \texttt{tool-model} represents only 1.20\% of LLM Calls, it is involved in 88.87\% of observed Within-Turn switches. Excluding \texttt{tool-model} reduces the measured Within-Turn Switch Rate from 2.5224\% to 0.2858\%.}
 \end{frame}
