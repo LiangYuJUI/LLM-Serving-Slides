@@ -34,6 +34,8 @@
 \setbeamercolor{mintbox}{fg=Ink,bg=SoftMint}
 \setbeamercolor{lilacbox}{fg=Ink,bg=SoftLilac}
 \setbeamercolor{graybox}{fg=Ink,bg=SoftGray}
+\setbeamercolor{bluebox}{fg=Ink,bg=HeatOther}
+\setbeamercolor{missbox}{fg=Ink,bg=SoftMiss}
 \setbeamerfont{frametitle}{size=\large,series=\bfseries}
 \setbeamertemplate{headline}{}
 \setbeamertemplate{navigation symbols}{}
@@ -81,6 +83,25 @@
   {\scriptsize\setlength{\baselineskip}{9.6pt}\noindent
    \textcolor{#1}{\textbullet}\hspace{.12cm}#2\par}}
 
+\newcommand{\keymsg}[2]{%
+\pinbottom
+\begin{beamercolorbox}[wd=\textwidth,rounded=true,sep=.11cm]{mintbox}%
+{\scriptsize\bfseries\color{Accent}#1}\hspace{.22cm}%
+{\scriptsize\setlength{\baselineskip}{10.2pt}\setlength{\rightskip}{.12cm plus 1fil}#2\par}%
+\end{beamercolorbox}}
+\newcommand{\pill}[3]{%
+  \tikz[baseline=(n.base)]\node[fill=#1,text=#2,rounded corners=2pt,inner xsep=4pt,inner ysep=1.5pt,font=\sffamily\tiny\bfseries] (n) {#3};}
+\newcommand{\hlval}[3]{%
+  \tikz[baseline=(n.base)]\node[fill=#1,text=#2,rounded corners=2pt,inner xsep=4.5pt,inner ysep=1.6pt,font=\sffamily\footnotesize\bfseries] (n) {#3};}
+\newcommand{\citem}[2]{%
+  \par\vspace{.03cm}%
+  {\footnotesize\setlength{\baselineskip}{10.8pt}\noindent
+   \textcolor{#1}{\textbullet}\hspace{.14cm}#2\par}}
+\newcommand{\sitem}[2]{%
+  \par\vspace{.02cm}%
+  {\scriptsize\setlength{\baselineskip}{10.0pt}\noindent
+   \textcolor{#1}{\textbullet}\hspace{.12cm}#2\par}}
+
 \begin{document}
 
 \begin{frame}[t]
@@ -125,5 +146,7 @@ in Agentic Workloads\par}
 \input{frames-model-switching.tex}
 \input{frames-kv-offload-energy.tex}
 \input{frames-kv-offload-energy-backup.tex}
+\input{frames-embodied-carbon.tex}
+\input{frames-embodied-carbon-backup.tex}
 
 \end{document}

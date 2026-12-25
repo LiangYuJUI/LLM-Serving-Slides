@@ -18,6 +18,15 @@ FIGURES = [
     "instance-memory-hierarchy",
     "cache-sharing-comparison",
     "shared-dram-contention",
+    "time-varying-quota",
+    "calculation-comparison",
+    "simulator-architecture",
+    "capacity-vs-quota",
+]
+CROP_FIGURES = [
+    "greencache-table1-crop",
+    "ecoserve-table1-crop",
+    "ecoserve-fig2-crop",
 ]
 REQUIRED_FILES = [
     "2026-12-29-Weekly-Research-Report.tex",
@@ -27,18 +36,24 @@ REQUIRED_FILES = [
     "frames-model-switching.tex",
     "frames-kv-offload-energy.tex",
     "frames-kv-offload-energy-backup.tex",
+    "frames-embodied-carbon.tex",
+    "frames-embodied-carbon-backup.tex",
     "notes/kv-offload-energy-speaker-notes.md",
     "README.md",
     "deck_manifest.json",
     "evidence/simulation-results.md",
     "evidence/source-references.md",
     "evidence/phase-b5-source-mapping.md",
+    "evidence/embodied-carbon-source-references.md",
+    "evidence/embodied-carbon-coefficients.md",
+    "evidence/embodied-carbon-implementation.md",
     "scripts/build.py",
     "scripts/validate.py",
     "output/pdf/2026-12-29-Weekly-Research-Report.pdf",
     "output/qa/montage.png",
     *[f"figures/{name}.tex" for name in FIGURES],
     *[f"figures/{name}.pdf" for name in FIGURES],
+    *[f"figures/{name}.pdf" for name in CROP_FIGURES],
     *[f"output/qa/pages/slide-{index:02}.png" for index in range(1, EXPECTED + 1)],
     "figures/EnergyCharacterization-KVCache-Offloading-AgenticWorkloads-HotCarbon2026/Without-Caption/KVOffloadEnergy_Fig01.png",
     "figures/EnergyCharacterization-KVCache-Offloading-AgenticWorkloads-HotCarbon2026/With-Caption/KVOffloadEnergy_Fig01.png",
@@ -88,7 +103,7 @@ def is_vector_pdf(path, page):
 
 
 def check_figures():
-    for name in FIGURES:
+    for name in FIGURES + CROP_FIGURES:
         path = ROOT / "figures" / f"{name}.pdf"
         if not path.is_file():
             fail(f"missing figure PDF: {path.name}")
@@ -271,10 +286,9 @@ def check_pdf():
             setup = pages[14]
             pressure = pages[15]
             tax = pages[16]
-            buffer = pages[17]
-            implications = pages[18]
-            collapse = pages[19]
-            comparison = pages[20]
+            capacity = pages[17]
+            transfer = pages[18]
+            implications = pages[19]
             for phrase in ["Research Problem", "Research Objective", "Methodology", "Figure 1"]:
                 if phrase not in overview:
                     fail(f"paper overview slide missing: {phrase}")
@@ -344,34 +358,77 @@ def check_pdf():
             ]:
                 if phrase in setup:
                     fail(f"setup slide still contains removed field: {phrase}")
-            for phrase in ["31.9", "14.4", "90%", "Figure 2"]:
+            for phrase in [
+                "31.9",
+                "14.4",
+                "90%",
+                "Figure 2",
+                "78.8%",
+                "90.7%",
+                "93.8%",
+                "2.1%",
+                "15.3%",
+                "2.0",
+                "3.9%",
+                "Table 1",
+                "gpu-memory-utilization",
+            ]:
                 if phrase not in pressure:
                     fail(f"pressure slide missing: {phrase}")
             if "Reconstructed from Table 1" in pressure:
                 fail("pressure slide still contains the reconstructed Table 1 chart caption")
             for phrase in [
-                "DRAM offloading becomes beneficial when KV cache pressure causes frequent preemption and redundant GPU computation",
+                "Higher KV cache pressure and more frequent preemption create greater opportunities for energy savings through offloading",
                 "Source: Figure 2, Table 1, and Section 4.1",
             ]:
                 if phrase in pressure:
                     fail(f"pressure slide still contains removed field: {phrase}")
-            for phrase in ["21.3%", "3.2%", "565", "446", "16.5"]:
+            for phrase in ["21.3%", "3.2%", "565", "446", "16.5", "26.5"]:
                 if phrase not in tax:
                     fail(f"recomputation-tax slide missing: {phrase}")
-            for phrase in ["0.2 nJ/byte", "100 nJ/byte", "0.015", "32"]:
-                if phrase not in buffer:
-                    fail(f"buffer slide missing: {phrase}")
-            for phrase in ["This Paper", "Our Research Direction", "Research Opportunity"]:
+            for phrase in ["21%", "31.9", "34.8", "8.9", "35.6", "16%", "0.9"]:
+                if phrase not in capacity:
+                    fail(f"capacity slide missing: {phrase}")
+            if "0.2 nJ/byte" in capacity or "Host Energy" in capacity:
+                fail("capacity slide still contains host-energy material")
+            for phrase in ["0.2 nJ/byte", "100 nJ/byte", "0.015", "0.009", "400"]:
+                if phrase not in transfer:
+                    fail(f"transfer-energy slide missing: {phrase}")
+            for phrase in [
+                "Paper Observation",
+                "Implications for Our Research",
+                "Research Takeaway",
+                "throughput collapse",
+            ]:
                 if phrase not in implications:
                     fail(f"implications slide missing: {phrase}")
-            for phrase in ["6 of 9", "177", "Section 4.6"]:
-                if phrase not in collapse:
-                    fail(f"collapse backup slide missing: {phrase}")
-            for phrase in ["KVFlow", "Copilot Trace / LRI", "Energy Characterization"]:
-                if phrase not in comparison:
-                    fail(f"comparison backup slide missing: {phrase}")
+            joined_pdf = "\n".join(pages)
+            if "Throughput Collapse under Extreme Pressure" in joined_pdf:
+                fail("removed throughput-collapse backup slide is still present")
+            if "Comparison with Previous KV Cache Papers" in joined_pdf:
+                fail("removed paper-comparison backup slide is still present")
             if "official repository" in workloads.lower():
                 fail("workload slide labels the mirror as the official repository")
+        if len(pages) >= 28:
+            ec_cover = pages[20]
+            for phrase in ["RESEARCH MODELING", "Embodied Carbon Modeling for", "Multi-Tier KV Cache Management", "Capacity-Based Carbon Accounting"]:
+                if phrase not in ec_cover:
+                    fail(f"embodied carbon cover missing: {phrase}")
+            for coeff in ["0.060", "0.030", "0.290", "0.110"]:
+                if coeff not in pages[22]:
+                    fail(f"embodied carbon data sources slide missing coefficient: {coeff}")
+            for val in ["43,800", "0.351", "0.685", "1.036", "1.695", "2.511", "4.206"]:
+                if val not in pages[24]:
+                    fail(f"embodied carbon example slide missing value: {val}")
+            for needle in ["d537a37", "f5bfe73", "652196a", "EmbodiedCarbonModel"]:
+                if needle not in pages[25]:
+                    fail(f"embodied carbon integration slide missing: {needle}")
+            for needle in ["Backup B1", "30.8", "512", "480", "0.29", "0.110"]:
+                if needle not in pages[26]:
+                    fail(f"embodied carbon backup B1 missing: {needle}")
+            for needle in ["Backup B2", "Physical Capacity", "Logical Quota", "Avoided Manufacturing"]:
+                if needle not in pages[27]:
+                    fail(f"embodied carbon backup B2 missing: {needle}")
     doc.close()
     return pages
 
@@ -473,7 +530,8 @@ def write_report():
             "- Phase 1E capacity-threshold values remain present on the contention slide.",
             "- A workload-characterization section cover is inserted as slide 8.",
             "- Phase B.5 model-switching slides are merged as slides 9–11.",
-            "- Paper discussion slides occupy pages 12–19, with backup slides on pages 20–21.",
+            "- Paper discussion slides occupy pages 12–20.",
+            "- Embodied carbon modeling slides occupy pages 21–26, with backup slides B1–B2 on pages 27–28.",
             "",
         ])
     (QA / "validation.md").write_text("\n".join(lines))

@@ -1,6 +1,6 @@
 {
   "2026-12-29-Weekly-Research-Report": {
-    "main_slides": 19,
+    "main_slides": 26,
     "backup_slides": 2,
     "cover_title": "LLMServingSim: Single-Rack Multi-GPU Serving Feasibility",
     "source_filename": "2026-12-29-Weekly-Research-Report.tex",
@@ -25,16 +25,30 @@
       "Experimental Setup & Energy Measurement",
       "KV Cache Pressure and Energy Savings",
       "Understanding the Recomputation Tax",
-      "DRAM Buffer Sizing and Host Energy",
-      "Research Implications",
-      "Throughput Collapse under Extreme Pressure",
-      "Comparison with Previous KV Cache Papers"
+      "DRAM Capacity and Cache Residency",
+      "Energy Cost of KV Cache Transfer vs. Recomputation",
+      "Key Observations and Research Implications",
+      "Embodied Carbon Modeling for",
+      "Operational Carbon vs. Embodied Carbon",
+      "Embodied Carbon Data Sources",
+      "Capacity-Based Embodied Carbon Accounting",
+      "Embodied Carbon Calculation Example",
+      "Integration into LLMServingSim",
+      "Original Carbon Modeling Data Sources",
+      "Accounting Assumptions and Limitations"
     ],
     "figures": [
       "figures/rack-architecture.pdf",
       "figures/instance-memory-hierarchy.pdf",
       "figures/cache-sharing-comparison.pdf",
-      "figures/shared-dram-contention.pdf"
+      "figures/shared-dram-contention.pdf",
+      "figures/time-varying-quota.pdf",
+      "figures/calculation-comparison.pdf",
+      "figures/simulator-architecture.pdf",
+      "figures/capacity-vs-quota.pdf",
+      "figures/greencache-table1-crop.pdf",
+      "figures/ecoserve-table1-crop.pdf",
+      "figures/ecoserve-fig2-crop.pdf"
     ],
     "required_text": [
       "WEEKLY RESEARCH REPORT",
@@ -92,7 +106,22 @@
       "31.9%",
       "21.3%",
       "0.2 nJ/byte",
-      "100 nJ/byte"
+      "100 nJ/byte",
+      "RESEARCH MODELING",
+      "Capacity-Based Carbon Accounting",
+      "0.060",
+      "0.030",
+      "0.290",
+      "0.110",
+      "43,800",
+      "0.351",
+      "0.685",
+      "1.036",
+      "1.695",
+      "2.511",
+      "4.206",
+      "d537a37",
+      "f5bfe73"
     ]
   }
 }

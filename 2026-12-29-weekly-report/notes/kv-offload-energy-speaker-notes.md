@@ -4,7 +4,7 @@ Paper: *Energy Characterization of KV Cache Offloading Under Agentic Workloads*,
 
 Original paper: https://hotcarbon.org/assets/2026/paper-20.pdf
 
-主投影片口頭報告合計 12 分鐘，另預留 3 分鐘提問。投影片本文維持英文；以下為繁體中文講稿。
+主投影片口頭報告合計約 12 分鐘，另預留 3 分鐘提問。投影片本文維持英文；以下為繁體中文講稿。
 
 ## Slide 12 — Paper Discussion Cover（0:30）
 
@@ -30,19 +30,45 @@ Original paper: https://hotcarbon.org/assets/2026/paper-20.pdf
 
 ## Slide 16 — KV Cache Pressure and Energy Savings（2:00）
 
-這是主結果。畫面上使用論文 Figure 2，顯示 energy savings 與 p95 KV cache utilization 的關係。數值仍以 Table 1 為準。低壓時大約只省 2–4%，落在量測雜訊內，preemption 也少於一次。高壓時，marginal GPU energy 可省 14.4–31.9%，throughput 提升 10.6–32.3%，而且每個 measurement window 至少 13 次 preemption。大約 90% 的門檻只適用於這組設定，不是通用的 vLLM preemption threshold。Offloading 真正有用的時候，是 KV pressure 已經造成頻繁 preemption 和重複 GPU computation。
+這是主結果。OFF 代表 DRAM KV cache offloading 關閉。畫面上使用論文 Figure 2：X 軸是 OFF 條件下，已分配 GPU KV pool 的 p95 utilization；Y 軸是打開 DRAM offloading 後的 marginal GPU energy savings。每個點都是配對的 ON/OFF 實驗。圖例裡的 `gm` 是 vLLM `gpu-memory-utilization`，也就是設定的 GPU memory budget，不是 runtime KV utilization。
+
+數值以 Table 1 為準。Coding c=4 的 OFF KV p95 是 78.8%，preemption 0.3 次，energy savings 2.1%；Coding c=5 是 90.7%、13 次、15.3%；Coding c=6 是 93.8%、55 次、31.9%。低壓時 savings 是 2.0–3.9%，每個 measurement window 少於一次 preemption，作者把它們視為量測雜訊內。高壓時 marginal GPU energy 可省 14.4–31.9%，throughput 提升 10.6–32.3%，而且至少 13 次 preemption。
+
+若時間允許，可補充同一 concurrency 4、gm=0.22 的 workload 差異：Office Work 的 OFF KV p95 是 92.5%，energy savings 26.5%；Agentic Coding 則是 78.8% 與 2.1%。大約 90% 的門檻只適用於這組設定，轉換區間落在 87.4% 與 90.7% 之間。Offloading 不是只有 KV utilization 超過 90% 才啟動；它會持續把新算出的 KV block 寫到 host DRAM。Concurrency 指的是 concurrent session replay workers，不是固定 GPU batch size。Preemption 會暫停未完成 request 並釋放 GPU cache，這和一般 prefix-cache eviction 不同；它也不是被直接控制的獨立實驗變數。Preemption count 與 energy savings 是相關，不是訓練出來的預測模型。
+
+請保留一個圖表差異：Figure 2 裡 Office Work 高壓點看起來和 Table 1 的 26.5% 不一致。投影片保留原始 Figure 2，數值摘要仍用 Table 1，不要改圖，也不要自行解釋這個差異。
 
 ## Slide 17 — Understanding the Recomputation Tax（1:30）
 
-Table 2 把 prompt tokens 拆成 GPU compute、HBM cache hit、DRAM reload。Office c=4 在 OFF 時 compute fraction 是 21.3%，ON 之後降到 3.2%，其中 16.5% 改由 DRAM reload。Peak prefill power 從 565 W 降到 446 W，marginal GPU energy per output token 下降 26.5%。注意：21.3% 不全是 recomputation，因為 `local_compute` 也包含第一次計算。作者是用低壓與高壓的 compute fraction 差距來估計 recomputation tax。Reload 取代了重複 GPU computation，所以 energy 和 throughput 會一起改善。
+Table 2 把 prompt tokens 拆成三條路徑。`local_compute` 是 GPU 新計算，包含第一次計算與 recomputation；`local_cache_hit` 是 GPU prefix-cache hit；`external_kv_transfer` 是從 CPU DRAM reload。畫面上只保留這三個必要說明。
 
-## Slide 18 — DRAM Buffer Sizing and Host Energy（2:00）
+Office Work 三個代表條件：低壓 c=2 OFF 是 3.9% / 96.1% / 0%；高壓 c=4 OFF 是 21.3% / 78.7% / 0%；高壓且 offloading 開啟的 c=4 ON 是 3.2% / 80.3% / 16.5%。Office c=4 ON 使用 32 GiB DRAM buffer。Office c=4 從 OFF 到 ON，GPU compute fraction 從 21.3% 降到 3.2%，peak prefill GPU power 從 565 W 降到 446 W，marginal GPU energy per output token 下降 26.5%。
 
-Buffer 不是越大越好到沒有上限，但這篇能量到的是兩組結果：8 GiB 只能拿到大約 21% 的最大效益；32–128 GiB 接近完整效益，Coding c=6 的 energy savings 是 31.9–34.8%。作者的解釋是 residency：buffer 要大到能把可重用的 KV 留到下一次 LLM call。右邊是數量級估計：DRAM+PCIe 搬移大約 0.2 nJ/byte，GPU 重算大約 100 nJ/byte，不是通用校準係數。實測 host energy 差距是 −0.015 ± 0.009 J/token，統計上與零無法區分，但這不代表 DRAM 耗能是零。在這組條件下，host overhead 沒有吃掉 GPU 省下的能源。
+注意：21.3% 不全是 recomputation。作者用低壓與高壓 compute fraction 的差距來估計 recomputation tax。`external_kv_transfer` 不能區分 preemption recovery 和一般 prefix-cache reload。Peak prefill power 不是 average GPU power。26.5% 是 marginal GPU energy per output token 的下降，不是 total system energy reduction。
 
-## Slide 19 — Research Implications（1:00）
+## Slide 18 — DRAM Capacity and Cache Residency（2:00）
 
-這篇論文證明的是 single-model、HBM+DRAM、真實硬體上的 empirical characterization。我們的方向則延伸到 multi-model、HBM+DRAM+SSD、hardware calibration 加 simulation、predictive energy modeling，以及 joint compute and cache allocation。下面的 digital twin 流程是 proposed path，目前還沒有實作或驗證，不能算成這篇論文的結果。最後的研究問題是：能不能在 SLO 限制下，跨多個 LLM 聯合分配 GPU compute 與 multi-tier KV cache，以降低 energy 和 carbon。
+這頁只講 DRAM capacity 和 cache residency。條件是 Agentic Coding、concurrency 6、GPU memory budget 22%。8 GiB 大約只能拿到最大 energy-saving benefit 的 21%；32–128 GiB 接近完整效益，Coding c=6 的 marginal GPU energy savings 是 31.9–34.8%。不要把兩組長條圖說成連續量測曲線，也不要替 32、64、96、128 GiB 各自編造 savings。8 GiB 時，external KV transfer volume 低於較大 buffer 條件的 16%。
+
+DRAM 在這裡是第二層 KV cache，不是暫時搬運用的 transfer buffer。近似關係是 residency ≈ DRAM capacity / offload write rate。作者量到的 write rate 是 0.1–0.9 GiB/s，p99 tool-call latency 大約 20 s。用 0.9 GiB/s 做說明：8 GiB 約 8.9 s，短於 tool-call 等待；32 GiB 約 35.6 s，長於該等待。更大容量的估計是 64 GiB 71.1 s、96 GiB 106.7 s、128 GiB 142.2 s。
+
+小 buffer 可能在下一次 LLM call 前就失去可重用 KV；足夠的 buffer 比較能跨 tool-call 保留狀態。但保留更多歷史 KV，不代表一定有更多 cache hit 或 energy savings。這個公式是解釋用的近似，不是已驗證的 per-block predictor，也不是 vLLM 的精確 eviction algorithm。Buffer 滿時，實作可能直接無法存入新 block。32 GiB 是測到的最小足夠容量，不是已證明的全域最佳值；8 到 32 GiB 之間沒有測。論文也沒有 block-level popularity distribution，不能說固定一組 hot blocks 解釋了全部效益。
+
+## Slide 19 — Energy Cost of KV Cache Transfer vs. Recomputation（1:30）
+
+這頁問的是：host-side data movement 會不會吃掉 GPU 省下的能源。左邊是數量級估計：DRAM + PCIe 搬移大約 0.2 nJ/byte，GPU 重算大約 100 nJ/byte，大約 500 倍；論文寫的是至少 400 倍。這些不是獨立校準的硬體係數，之後若要用在 LLMServingSim，必須先做獨立的 hardware calibration。
+
+右邊是實測：15 個 high-pressure samples 的 marginal host energy difference 是 −0.015 ± 0.009 J/token；95% confidence upper bound 低於 GPU energy savings 的 1%。在這組條件下，額外 host energy 低於量測雜訊。這不代表 DRAM 或 PCIe transfer 的耗能是零。GPU、PCIe、CPU、DRAM 的 energy domain 要分開看。論文沒有把所有 transfer-energy component 獨立拆開，也沒有評估 SSD transfer energy。這個 host overhead 是相對於 GPU energy savings，不是相對於 total system energy。
+
+## Slide 20 — Key Observations and Research Implications（1:00）
+
+這頁把論文觀察對到我們的研究方向：pressure-dependent savings 對應預測候選資源配置下的 cache pressure 與 preemption；recomputation 對應區分 fresh computation、recomputation 與 cache reload；DRAM capacity 的 diminishing returns 對應優化容量而不是最大化配置記憶體；residency 對應用 workload profile 估計 multi-tier cache demand；transfer energy 較低則對應獨立校準 GPU、DRAM、SSD energy costs。
+
+論文限制要講清楚：single-model serving、一種 GPU、只有 HBM 與 DRAM；沒有 SSD、predictive energy model、carbon optimization，也沒有新的 cache management policy。
+
+若被問到 throughput collapse：Office Work、concurrency 4、DRAM buffer ≥ 64 GiB 時，9 次裡有 6 次 collapse。正常 run 產出 117K–158K tokens，collapse 時大約 27K，GPU power 掉到 177–182 W，而且 collapse 期間 preemption 是 0。作者提出 engine-level synchronization hypothesis，但沒有獨立驗證 root cause。不要把它說成「DRAM 越大越不好」。
+
+最後的 research takeaway 是：這些 empirical observations 支持 workload-aware、energy-efficient 的 compute 與 multi-tier KV cache 聯合配置。這是我們的研究延伸，不是這篇論文已經完成的系統。
 
 ## Timing
 
@@ -54,9 +80,10 @@ Buffer 不是越大越好到沒有上限，但這篇能量到的是兩組結果�
 | 15 Setup | 2:00 |
 | 16 Pressure and savings | 2:00 |
 | 17 Recomputation tax | 1:30 |
-| 18 Buffer and host energy | 2:00 |
-| 19 Implications | 1:00 |
-| Total speaking time | 12:00 |
+| 18 Capacity and residency | 2:00 |
+| 19 Transfer vs. recomputation energy | 1:30 |
+| 20 Research implications | 1:00 |
+| Total speaking time | 13:30 |
 | Questions | 3:00 |
 
-Backup slides 20–21 不列入 12 分鐘主講時間。若被問到 throughput collapse，強調那是 Section 4.6 的 failure mode，作者提出 engine-level hypothesis，但沒有獨立驗證 thread-level root cause；也不能把它說成「DRAM 越大越不好」。
+Slides 16–20 合計約 8 分鐘。完整 paper discussion 含封面與前三頁說明，口頭上仍應壓在大約 12 分鐘內，必要時縮短 Slide 14 或 18 的補充例子。

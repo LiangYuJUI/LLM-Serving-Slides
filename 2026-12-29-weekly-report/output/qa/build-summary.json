@@ -1,12 +1,16 @@
 {
   "status": "PASS",
-  "pages": 21,
+  "pages": 28,
   "pdf": "output/pdf/2026-12-29-Weekly-Research-Report.pdf",
   "figures": [
     "figures/rack-architecture.pdf",
     "figures/instance-memory-hierarchy.pdf",
     "figures/cache-sharing-comparison.pdf",
-    "figures/shared-dram-contention.pdf"
+    "figures/shared-dram-contention.pdf",
+    "figures/time-varying-quota.pdf",
+    "figures/calculation-comparison.pdf",
+    "figures/simulator-architecture.pdf",
+    "figures/capacity-vs-quota.pdf"
   ],
   "qa_pages": "output/qa/pages",
   "montage": "output/qa/montage.png"

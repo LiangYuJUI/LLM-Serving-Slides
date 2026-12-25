@@ -32,12 +32,11 @@ Phase 1D showed that the configuration executed and that same-node instances can
 13. Paper Overview & Research Questions — Figure 1
 14. Production Agentic Workloads — Applied Compute traces and conceptual context accumulation
 15. Experimental Setup & Energy Measurement — H200 hardware, Equation 1
-16. KV Cache Pressure and Energy Savings — published Figure 2
+16. KV Cache Pressure and Energy Savings — published Figure 2 and Table 1 results
 17. Understanding the Recomputation Tax — stacked bars reconstructed from Table 2
-18. DRAM Buffer Sizing and Host Energy — Sections 4.2 and 4.5
-19. Research Implications — paper findings versus the proposed research extension
-20. Backup — Throughput Collapse under Extreme Pressure
-21. Backup — Comparison with Previous KV Cache Papers
+18. DRAM Capacity and Cache Residency — Section 4.2
+19. Energy Cost of KV Cache Transfer vs. Recomputation — Section 4.5
+20. Key Observations and Research Implications — paper findings versus proposed research extensions
 
 ## Figures
 
@@ -56,7 +55,7 @@ Original paper: https://hotcarbon.org/assets/2026/paper-20.pdf
 
 Authors: Gilbert L. Mao and Ruiyang Zhou, Georgia Institute of Technology, HotCarbon 2026.
 
-The discussion occupies slides 12–19. Backup slides are 20–21. Speaking time is 12 minutes, with 3 minutes reserved for questions. Speaker notes: `notes/kv-offload-energy-speaker-notes.md`.
+The discussion occupies slides 12–20. Speaking time is approximately 12 minutes, with 3 minutes reserved for questions. Speaker notes: `notes/kv-offload-energy-speaker-notes.md`.
 
 | Asset | Usage |
 | --- | --- |
@@ -83,8 +82,9 @@ The original Applied Compute repository previously returned HTTP 404. The GitHub
 | 16 | 2:00 |
 | 17 | 1:30 |
 | 18 | 2:00 |
-| 19 | 1:00 |
-| Total speaking time | 12:00 |
+| 19 | 1:30 |
+| 20 | 1:00 |
+| Total speaking time | 13:30 |
 | Questions | 3:00 |
 
 ### Scientific qualifications
@@ -155,7 +155,7 @@ Move the figure PDFs into `figures/` if they were compiled in place. Image paths
 ## Outputs
 
 - PDF: `output/pdf/2026-12-29-Weekly-Research-Report.pdf`
-- QA pages: `output/qa/pages/slide-01.png` … `slide-21.png`
+- QA pages: `output/qa/pages/slide-01.png` … `slide-28.png`
 - Backup of the previous 7-page deck: `output/backup/2026-12-29-Weekly-Research-Report-7p.pdf`
 - Montage: `output/qa/montage.png`
 - Validation: `output/qa/validation.md`

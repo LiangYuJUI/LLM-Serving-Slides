@@ -1,0 +1,261 @@
+% Slides 22--27: Embodied Carbon Modeling for Multi-Tier KV Cache Management
+% Primary sources: GreenCache (arXiv:2505.23970v3, SIGMETRICS 2026 / PACM MACS),
+%   EcoServe (arXiv:2502.05043v1 & v2, 2025), ACT (ISCA 2022).
+% Implementation evidence: llmservingsim-research commit d537a37 (merged in research-main f5bfe73;
+%   not yet merged into feature/rack-hetero-memory 652196a).
+
+% ==============================================================================
+% SLIDE 22 — SECTION COVER
+% ==============================================================================
+\begin{frame}[t]
+\vspace{.72cm}
+{\small\bfseries\color{AccentBlue}RESEARCH MODELING\par}
+\vspace{.28cm}
+{\fontsize{22}{27}\selectfont\bfseries\color{Ink}
+Embodied Carbon Modeling for\\
+Multi-Tier KV Cache Management\par}
+\vspace{.22cm}
+{\large\color{Accent}Capacity-Based Carbon Accounting\par}
+\vspace{.38cm}
+{\color{Accent}\rule{2.2cm}{1.2pt}\par}
+\vspace{.22cm}
+{\small\color{Muted}GreenCache \enspace·\enspace EcoServe \enspace·\enspace LLMServingSim 2.0\par}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 23 — OPERATIONAL CARBON VS. EMBODIED CARBON
+% ==============================================================================
+\begin{frame}[t]{Operational Carbon vs.\ Embodied Carbon}
+\sub{Separating runtime electricity emissions from amortized hardware manufacturing footprint}
+\vspace{.02cm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.14cm]{graybox}
+  {\normalsize\bfseries\color{Ink}Operational Carbon}\hfill\pill{Muted}{Paper}{OUT OF SCOPE}\par
+  \vspace{.03cm}
+  {\scriptsize\color{Muted}Electricity Consumption During Execution\par}
+  \vspace{.12cm}
+  \begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.10cm]{normal text}
+    \centering
+    $\displaystyle C_{\mathrm{op}} = E_{\mathrm{IT}} \times \mathrm{PUE} \times \mathrm{CI}$
+  \end{beamercolorbox}
+  \vspace{.11cm}
+  {\scriptsize\bfseries\color{Ink}Primary Drivers\par}
+  \citem{Muted}{GPU computation (prefill \& decode)}
+  \citem{Muted}{DRAM / SSD active access energy}
+  \citem{Muted}{Idle and standby system power}
+  \citem{Muted}{PCIe / interconnect data movement}
+  \vspace{.11cm}
+  {\scriptsize\color{Muted}\textbf{Boundary:} $E_{\mathrm{IT}}$ must be IT-only energy to avoid PUE double counting. Operational energy modeling is not expanded in this section.\par}
+\end{beamercolorbox}
+\end{column}
+\begin{column}{.49\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.14cm]{mintbox}
+  {\normalsize\bfseries\color{Accent}Embodied Carbon}\hfill\pill{Accent}{Paper}{FOCUS OF THIS SECTION}\par
+  \vspace{.03cm}
+  {\scriptsize\color{Ink}Hardware Manufacturing / Lifecycle Footprint\par}
+  \vspace{.12cm}
+  \begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.10cm]{normal text}
+    \centering
+    $\displaystyle C_{\mathrm{emb}} = \gamma\, S_{\mathrm{alloc}}\, \frac{T}{LT}$
+  \end{beamercolorbox}
+  \vspace{.11cm}
+  {\scriptsize\bfseries\color{Accent}Accounting Inputs\par}
+  \citem{Accent}{Hardware capacity allocated ($S_{\mathrm{alloc}}$ in GB)}
+  \citem{Accent}{Embodied carbon coefficient ($\gamma$ in kgCO$_2$e/GB)}
+  \citem{Accent}{Allocation duration ($T$ in hours)}
+  \citem{Accent}{Hardware lifetime ($LT$ in hours)}
+  \vspace{.11cm}
+  {\scriptsize\color{Ink}\textbf{Boundary:} Attributes manufacturing footprint across service duration---not runtime electricity draw (W/GB or J/GB).\par}
+\end{beamercolorbox}
+\end{column}
+\end{columns}
+\observe{\textbf{Embodied carbon accounting and operational energy modeling require different data sources and assumptions.}}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 24 — EMBODIED CARBON DATA SOURCES
+% ==============================================================================
+\begin{frame}[t]{Embodied Carbon Data Sources}
+\hypertarget{ec:sources}{}
+\sub{Capacity-based DRAM \& SSD estimation \enspace·\enspace Unit: kgCO$_2$e/GB \enspace·\enspace DRAM baseline: DDR4}
+\vspace{.02cm}
+{\footnotesize\setlength{\tabcolsep}{7pt}\renewcommand{\arraystretch}{1.28}%
+\begin{tabular}{@{}l p{4.25cm} p{7.75cm}@{}}
+\toprule
+\textbf{Component} & \textbf{GreenCache (2026)} & \textbf{EcoServe (2025)} \enspace\pill{Accent}{Paper}{SELECTED COEFFICIENTS}\\
+\midrule
+\textbf{DRAM} {\scriptsize\color{Muted}(DDR4)} &
+  \hlval{SoftGray}{Ink}{0.060}\enspace {\scriptsize ACT (ISCA 2022) \newline\color{Muted}30.8\,kgCO$_2$e / 512\,GB DDR4} &
+  \hlval{Accent}{Paper}{0.290}\enspace {\scriptsize TechInsights (2023--2024), wafer-level carbon model \newline\color{Muted}Technology-specific bit density: SK hynix, Micron, Samsung} \\
+\addlinespace[4pt]
+\textbf{SSD} &
+  \hlval{SoftGray}{Ink}{0.030}\enspace {\scriptsize ACT (ISCA 2022) \newline\color{Muted}480\,kgCO$_2$e / 16\,TB SSD} &
+  \hlval{Accent}{Paper}{0.110}\enspace {\scriptsize Dell Technologies / thinkstep, PowerEdge R740 LCA (2019) \newline\color{Muted}Cross-referenced with SCARIF (2024)} \\
+\bottomrule
+\end{tabular}\par}
+\vspace{.22cm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.13cm]{bluebox}
+  {\footnotesize\bfseries\color{AccentBlue}Why EcoServe?\par}
+  \sitem{AccentBlue}{More recent DRAM manufacturing and technology data (2023--2024 wafer fab model).}
+  \sitem{AccentBlue}{Technology-specific estimates informed by major memory vendors (SK hynix, Micron, Samsung).}
+  \sitem{AccentBlue}{Traceable server-level life cycle assessment for SSDs (Dell PowerEdge R740 LCA + SCARIF).}
+\end{beamercolorbox}
+\end{column}
+\begin{column}{.49\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.13cm]{mintbox}
+  {\footnotesize\bfseries\color{Accent}Our Modeling Decision\par}
+  \vspace{.04cm}
+  {\scriptsize\bfseries\color{Ink}Carbon Coefficients --- EcoServe\par}
+  {\scriptsize DRAM: \textbf{0.29\,kgCO$_2$e/GB} \quad|\quad SSD: \textbf{0.11\,kgCO$_2$e/GB}\par}
+  \vspace{.07cm}
+  {\scriptsize\bfseries\color{Ink}Accounting Methodology --- GreenCache\par}
+  {\scriptsize Lifetime-amortized carbon based on allocated capacity over time (detailed next).\par}
+\end{beamercolorbox}
+\end{column}
+\end{columns}
+\pinbottom
+{\scriptsize\color{Muted}Source: GreenCache, Table~1, Eq.~4 \& Sec.~7; EcoServe, Table~I, Fig.~2 \& Sec.~III-A.2. \hfill \hyperlink{ec:backup:sources}{\textcolor{AccentBlue}{Original tables \& provenance $\rightarrow$ Backup B1}}\par}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 25 — CAPACITY-BASED EMBODIED CARBON ACCOUNTING
+% ==============================================================================
+\begin{frame}[t]{Capacity-Based Embodied Carbon Accounting}
+\hypertarget{ec:accounting}{}
+\sub{Lifetime-amortized attribution based on allocated capacity over time (GreenCache Eq.~4)}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.46\textwidth}
+  \begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.07cm]{bluebox}
+    {\scriptsize\bfseries\color{AccentBlue}Single-Interval Attribution (Device $d$)\par}
+    \vspace{.02cm}
+    \centering
+    $\displaystyle C_{\mathrm{emb},d} = \gamma_d\, S_{\mathrm{alloc},d}\, \frac{T}{LT_d}$
+  \end{beamercolorbox}
+  \vspace{.06cm}
+  {\scriptsize\setlength{\tabcolsep}{5.5pt}\renewcommand{\arraystretch}{1.05}%
+  \begin{tabular}{@{}lll@{}}
+  \toprule
+  \textbf{Param.} & \textbf{Definition} & \textbf{Unit}\\
+  \midrule
+  $\gamma$ & Embodied carbon coefficient & kgCO$_2$e/GB\\
+  $S_{\mathrm{alloc}}$ & Allocated capacity (quota) & GB\\
+  $T$ & Allocation duration & hour\\
+  $LT$ & Hardware lifetime & hour\\
+  \bottomrule
+  \end{tabular}\par}
+  \vspace{.06cm}
+  {\scriptsize\bfseries\color{Ink}Accounting Rules\par}
+  \sitem{Accent}{Uses \textbf{allocated quota} ($S_{\mathrm{alloc}}$), not instantaneous KV occupancy.}
+  \sitem{Accent}{Lifetime amortization ($T / LT_d$) is applied \textbf{exactly once}.}
+  \sitem{Muted}{Unallocated capacity assumed reusable (\hyperlink{ec:backup:assumptions}{\textcolor{AccentBlue}{Backup B2}}).}
+\end{column}
+\begin{column}{.51\textwidth}
+  {\scriptsize\bfseries\color{Accent}Conceptual illustration only}\enspace{\scriptsize\color{Muted}Time-varying DRAM quota\par}
+  \vspace{.03cm}
+  \centering
+  \includegraphics[width=\linewidth,height=2.85cm,keepaspectratio]{figures/time-varying-quota.pdf}\par
+  \vspace{.04cm}
+  \begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.07cm]{lilacbox}
+    {\scriptsize\bfseries\color{ReasonPurple}Mathematical Extension (Piecewise Allocation)\par}
+    \vspace{.02cm}
+    \centering
+    $\displaystyle C_{\mathrm{emb}} = \sum_{d} \sum_{k} \frac{\gamma_d}{LT_d}\, S_{\mathrm{alloc},d}(k)\, \Delta t_k$
+    \par\vspace{.02cm}
+    {\tiny\color{Muted}Proposed multi-window extension; not yet implemented in simulator v1.0.\par}
+  \end{beamercolorbox}
+\end{column}
+\end{columns}
+\keymsg{Key Message}{\textbf{Allocated capacity over time determines the attributed embodied carbon.}}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 26 — EMBODIED CARBON CALCULATION EXAMPLE
+% ==============================================================================
+\begin{frame}[t]{Embodied Carbon Calculation Example}
+\sub{Illustrative calculation --- not an experimental result}
+\begin{beamercolorbox}[wd=\textwidth,rounded=true,sep=.06cm]{graybox}
+  {\scriptsize\bfseries\color{Ink}Assumptions:}\enspace
+  {\scriptsize DRAM $= \mathbf{256\text{ GB}}$ \enspace·\enspace SSD $= \mathbf{1{,}000\text{ GB}}$ \enspace·\enspace
+  Lifetime $= \mathbf{5\text{ yr}}$ ($365\text{ d/yr}$) \enspace·\enspace Duration $= \mathbf{1\text{ h}}$ \enspace·\enspace Decimal GB\par}
+\end{beamercolorbox}
+\vspace{.06cm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}
+  \begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.06cm]{bluebox}
+    {\scriptsize\bfseries\color{AccentBlue}EcoServe ($LT = 5 \times 365 \times 24 = 43{,}800$\,hours)\par}
+    \vspace{.02cm}
+    {\scriptsize$\begin{aligned}
+      C_{\mathrm{emb,DRAM}} &= 0.29 \times 256 \times \tfrac{1}{43{,}800} = 1.695\text{ gCO}_2\text{e} \\
+      C_{\mathrm{emb,SSD}} &= 0.11 \times 1{,}000 \times \tfrac{1}{43{,}800} = 2.511\text{ gCO}_2\text{e}
+    \end{aligned}$\par}
+  \end{beamercolorbox}
+  \vspace{.04cm}
+  {\footnotesize\setlength{\tabcolsep}{6.5pt}\renewcommand{\arraystretch}{1.04}%
+  \begin{tabular}{@{}lrr@{}}
+  \toprule
+  \textbf{Component} & \textbf{GreenCache} & \textbf{EcoServe}\\
+  \midrule
+  DRAM (256 GB) & 0.351\,g & 1.695\,g\\
+  SSD (1,000 GB) & 0.685\,g & 2.511\,g\\
+  \midrule
+  \rowcolor{SoftMint}
+  \textbf{Total (1 h)} & \textbf{1.036\,g} & \textbf{4.206\,g}\\
+  \bottomrule
+  \end{tabular}\par}
+  \vspace{.02cm}
+  {\tiny\color{Muted}Full-precision Python sum before 3-d.p.\ rounding ($1.694977 + 2.511416 = 4.206393$\,g).\par}
+\end{column}
+\begin{column}{.49\textwidth}
+  {\scriptsize\bfseries\color{AccentBlue}Coefficient Sensitivity Under Identical Quotas\par}
+  \vspace{.02cm}
+  \centering
+  \includegraphics[width=\linewidth,height=2.55cm,keepaspectratio]{figures/calculation-comparison.pdf}\par
+  \vspace{.04cm}
+  \begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.07cm]{lilacbox}
+    {\scriptsize\color{Ink}\textbf{Interpretation:} The $4.06\times$ spread ($4.83\times$ DRAM, $3.67\times$ SSD) reflects coefficient provenance---it is \textbf{not} a physical carbon reduction.\par}
+  \end{beamercolorbox}
+\end{column}
+\end{columns}
+\observe{\textbf{Carbon coefficient selection significantly affects allocated embodied carbon estimates under identical resource configurations.}}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 27 — INTEGRATION INTO LLMSERVINGSIM
+% ==============================================================================
+\begin{frame}[t]{Integration into LLMServingSim}
+\sub{Verified in \texttt{llmservingsim-research} (\texttt{d537a37}, merged in \texttt{research-main} \texttt{f5bfe73})}
+\vspace{-.08cm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.52\textwidth}
+  \centering
+  \includegraphics[width=\linewidth,height=4.05cm,keepaspectratio]{figures/simulator-architecture.pdf}\par
+\end{column}
+\begin{column}{.45\textwidth}
+  {\scriptsize\bfseries\color{Accent}Modeling Decision Summary\par}
+  \vspace{.01cm}
+  {\scriptsize\setlength{\tabcolsep}{5.5pt}\renewcommand{\arraystretch}{1.0}%
+  \setlength{\aboverulesep}{1pt}\setlength{\belowrulesep}{1pt}%
+  \begin{tabular}{@{}ll@{}}
+  \toprule
+  \textbf{Item} & \textbf{Selected Approach}\\
+  \midrule
+  Carbon coefficients & EcoServe (0.29 / 0.11)\\
+  Accounting method & GreenCache (quota-time)\\
+  Simulation framework & LLMServingSim 2.0\\
+  \bottomrule
+  \end{tabular}\par}
+  \vspace{.03cm}
+  \begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.045cm]{bluebox}
+    {\scriptsize\bfseries\color{AccentBlue}Verified Repository Status\par}
+    \sitem{Accent}{\textbf{Implemented \& Validated:} \texttt{EmbodiedCarbonModel} (\textbf{8/8} unit tests pass; GiB$\to$GB; JSON ledger).}
+    \sitem{AccentBlue}{\textbf{Co-Execution:} Verified on \texttt{feature/gpu-energy-model} (\texttt{7a9f2b0}); GPU energy uncalibrated.}
+    \sitem{MissTone}{\textbf{Not Yet Merged:} Absent from \texttt{feature/rack-hetero-memory} (\texttt{652196a}).}
+    \sitem{Muted}{\textbf{Proposed:} Quota enforcement, SSD KV tier, dynamic $\Delta t_k$, rack co-opt.}
+  \end{beamercolorbox}
+\end{column}
+\end{columns}
+\keymsg{Key Message}{\textbf{A separate embodied carbon accounting component enables resource configuration evaluation independently of operational energy calibration.}}
+\end{frame}

@@ -19,6 +19,15 @@ FIGURES = [
     "instance-memory-hierarchy",
     "cache-sharing-comparison",
     "shared-dram-contention",
+    "time-varying-quota",
+    "calculation-comparison",
+    "simulator-architecture",
+    "capacity-vs-quota",
+]
+CROP_FIGURES = [
+    "greencache-table1-crop",
+    "ecoserve-table1-crop",
+    "ecoserve-fig2-crop",
 ]
 REQUIRED = [
     SOURCE,
@@ -28,16 +37,22 @@ REQUIRED = [
     "frames-model-switching.tex",
     "frames-kv-offload-energy.tex",
     "frames-kv-offload-energy-backup.tex",
+    "frames-embodied-carbon.tex",
+    "frames-embodied-carbon-backup.tex",
     "notes/kv-offload-energy-speaker-notes.md",
     "README.md",
     "deck_manifest.json",
     "evidence/simulation-results.md",
     "evidence/source-references.md",
     "evidence/phase-b5-source-mapping.md",
+    "evidence/embodied-carbon-source-references.md",
+    "evidence/embodied-carbon-coefficients.md",
+    "evidence/embodied-carbon-implementation.md",
     "scripts/validate.py",
     *[f"figures/{name}.tex" for name in FIGURES],
+    *[f"figures/{name}.pdf" for name in CROP_FIGURES],
 ]
-EXPECTED_PAGES = 21
+EXPECTED_PAGES = 28
 
 
 def require_sources():
@@ -54,7 +69,7 @@ def compile_figures():
         run = subprocess.run(
             ["pdflatex", "-interaction=nonstopmode", "-halt-on-error",
              f"-output-directory={build_fig}", f"{name}.tex"],
-            cwd=fig_dir, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+            cwd=fig_dir, text=True, errors="replace", stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
         )
         if run.returncode:
             raise SystemExit(run.stdout[-6000:])
@@ -71,7 +86,7 @@ def compile_twice():
         run = subprocess.run(
             ["pdflatex", "-interaction=nonstopmode", "-halt-on-error",
              f"-output-directory={BUILD}", SOURCE],
-            cwd=ROOT, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+            cwd=ROOT, text=True, errors="replace", stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
         )
         log = run.stdout
         if run.returncode:
