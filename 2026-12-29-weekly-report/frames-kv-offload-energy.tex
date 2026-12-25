@@ -49,7 +49,6 @@ Offloading Under Agentic Workloads\par}
 \published{Figure 1. Fixed GPU KV pool; runtime pressure; recomputation if offloading is off; DRAM reload if offloading is on.}
 \end{column}
 \end{columns}
-\observe{KV cache management can improve energy efficiency by avoiding redundant GPU computation. {\color{Muted}Source: Figure 1 and Section 1.}}
 \end{frame}
 
 % ------------------------------------------------------------------------------
@@ -58,8 +57,10 @@ Offloading Under Agentic Workloads\par}
 % Context-accumulation diagram is conceptual. Mirror is not the official repository.
 % ------------------------------------------------------------------------------
 \begin{frame}[t]{Production Agentic Workloads}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.50\textwidth}
 \sub{Applied Compute production multi-turn agent traces}
-{\scriptsize\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{5.5pt}
+{\scriptsize\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{3.6pt}
 \begin{tabular}{@{}lrr@{}}
 \toprule
 \textbf{Characteristic} & \textbf{Office Work} & \textbf{Agentic Coding}\\
@@ -71,16 +72,32 @@ Peak context & 51,016 tokens & 20,324 tokens\\
 Total tool-call latency & 35.5 s & 26.7 s\\
 \bottomrule
 \end{tabular}\par}
-\vspace{.14cm}
+\end{column}
+\begin{column}{.48\textwidth}
+\wllabel{Accent}{Replay configuration}
+\valitem{Accent}{Synthetic token content}
+\valitem{Accent}{Shared 1,024-token system prompt}
+\valitem{Accent}{Context accumulation}
+\valitem{Accent}{Fixed output lengths}
+\valitem{Accent}{Closed-loop replay with 2--6 workers}
+\valitem{Accent}{Peak-context filter: $\leq$98,000 tokens}
+\end{column}
+\end{columns}
+\vspace{.48cm}
 \begin{columns}[T,onlytextwidth]
 \begin{column}{.48\textwidth}
 \wllabel{AccentBlue}{Recorded trace metadata}
-{\scriptsize\setlength{\baselineskip}{9.4pt}
-Initial prompt length; per-turn assistant and tool output lengths; per-turn tool-call latency; multi-turn context structure.\par}
-\vspace{.08cm}
-\wllabel{Accent}{Replay configuration}
-{\scriptsize\setlength{\baselineskip}{9.4pt}
-Synthetic token content; shared 1,024-token system prompt; context accumulation; fixed output lengths; closed-loop replay with 2--6 workers; peak-context filter at 98,000 tokens.\par}
+\valitem{AccentBlue}{Initial prompt length}
+\valitem{AccentBlue}{Per-turn assistant output length}
+\valitem{AccentBlue}{Per-turn tool output length}
+\valitem{AccentBlue}{Per-turn tool-call latency}
+\vspace{.10cm}
+\wllabel{AccentBlue}{Note --- Missing Trace Information}
+\valitem{AccentBlue}{Original prompt text and token IDs}
+\valitem{AccentBlue}{Per-call cumulative input token lengths}
+\valitem{AccentBlue}{LLM model IDs and tool types}
+\valitem{AccentBlue}{Global request arrival timestamps}
+\valitem{AccentBlue}{Actual cross-session prefix relationships}
 \end{column}
 \begin{column}{.50\textwidth}
 \concept{Context accumulation across turns}
@@ -90,34 +107,29 @@ Synthetic token content; shared 1,024-token system prompt; context accumulation;
   font=\tiny\bfseries,
   tok/.style={rounded corners=1.5pt, inner sep=1.6pt, minimum height=.34cm, align=center},
   sys/.style={tok, fill=SoftLilac, draw=ReasonPurple!55, text=Ink},
-  ini/.style={tok, fill=HeatOther, draw=AccentBlue!55, text=Ink},
+  ini/.style={tok, fill=HeatOther, draw=AccentBlue!55, text=Ink, minimum width=1.52cm},
   asst/.style={tok, fill=SoftMint, draw=Accent!55, text=Ink},
-  tool/.style={tok, fill=SoftGray, draw=Muted!55, text=Ink}
+  tool/.style={tok, fill=SoftGray, draw=Muted!55, text=Ink},
+  node distance=0.08cm
 ]
   \node[anchor=west, font=\tiny\bfseries, text=Muted] at (0,1.18) {Turn 1};
-  \node[sys, anchor=west] at (0.85,1.18) {System};
-  \node[ini, anchor=west] at (2.05,1.18) {Initial Prompt};
+  \node[sys, anchor=west] (s1) at (0.85,1.18) {System};
+  \node[ini, anchor=west, right=of s1] {Initial Prompt};
   \node[anchor=west, font=\tiny\bfseries, text=Muted] at (0,0.62) {Turn 2};
-  \node[sys, anchor=west] at (0.85,0.62) {System};
-  \node[ini, anchor=west] at (2.05,0.62) {Initial};
-  \node[asst, anchor=west] at (3.05,0.62) {Asst.\ 1};
-  \node[tool, anchor=west] at (4.05,0.62) {Tool 1};
+  \node[sys, anchor=west] (s2) at (0.85,0.62) {System};
+  \node[ini, anchor=west, right=of s2] (i2) {Initial Prompt};
+  \node[asst, anchor=west, right=of i2] (a2) {Asst.\ 1};
+  \node[tool, anchor=west, right=of a2] {Tool 1};
   \node[anchor=west, font=\tiny\bfseries, text=Muted] at (0,0.06) {Turn 3};
-  \node[sys, anchor=west] at (0.85,0.06) {System};
-  \node[ini, anchor=west] at (2.05,0.06) {Initial};
-  \node[asst, anchor=west] at (3.05,0.06) {Asst.\ 1};
-  \node[tool, anchor=west] at (4.05,0.06) {Tool 1};
-  \node[asst, anchor=west] at (5.05,0.06) {Asst.\ 2};
-  \node[tool, anchor=west] at (6.05,0.06) {Tool 2};
+  \node[sys, anchor=west] (s3) at (0.85,0.06) {System};
+  \node[ini, anchor=west, right=of s3] (i3) {Initial Prompt};
+  \node[asst, anchor=west, right=of i3] (a3) {Asst.\ 1};
+  \node[tool, anchor=west, right=of a3] (t3) {Tool 1};
+  \node[asst, anchor=west, right=of t3] (a32) {Asst.\ 2};
+  \node[tool, anchor=west, right=of a32] {Tool 2};
 \end{tikzpicture}\par}
-\vspace{.06cm}
-{\scriptsize\color{AccentBlue}\href{https://github.com/crmsndu/trie/tree/main/workloads}{\underline{Available workload mirror}}\par}
-{\tiny\color{Muted}Not the official Applied Compute repository. Byte-for-byte equivalence with the experimental artifact is not established. Original token IDs, prompt text, model IDs, and true cross-session prefix relationships are unavailable.\par}
 \end{column}
 \end{columns}
-\observe{Context growth and tool-call timing jointly influence KV cache pressure and future reuse opportunities.}
-\vspace{.04cm}
-\attrib{Source: Section 3.2.}
 \end{frame}
 
 % ------------------------------------------------------------------------------
@@ -126,106 +138,77 @@ Synthetic token content; shared 1,024-token system prompt; context accumulation;
 % ------------------------------------------------------------------------------
 \begin{frame}[t]{Experimental Setup \& Energy Measurement}
 \begin{columns}[T,onlytextwidth]
-\begin{column}{.50\textwidth}
-\wllabel{AccentBlue}{Experimental configuration}
-{\scriptsize\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{@{}lp{4.55cm}@{}}
+\begin{column}{.54\textwidth}
+\wllabel{AccentBlue}{Hardware \& Software Configuration}
+{\scriptsize\renewcommand{\arraystretch}{1.04}\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.85cm}>{\raggedright\arraybackslash}p{4.20cm}@{}}
 \toprule
 \textbf{Component} & \textbf{Configuration}\\
 \midrule
-GPU & NVIDIA H200\\
-HBM & 141 GiB HBM3e, as reported\\
-CPU & Dual-socket Intel Xeon Platinum 8562Y+\\
-Host RAM & 256 GiB allocated\\
+GPU & NVIDIA H200 (141 GiB HBM3e)\\
+CPU & Intel Xeon Platinum 8562Y+ $\times$ 2\\
+Host DRAM & 256 GiB allocated\\
 Model & Llama-3.1-8B-Instruct\\
-Serving engine & vLLM 0.17.0\\
-KV precision & BF16\\
-GPU memory budget & 22\%; 30\% control\\
-DRAM buffer & 8, 32, 64, 96, 128 GiB\\
-Concurrency / repeats & 2--6; 3 per condition\\
+Serving Engine & vLLM 0.17.0\\
+KV Precision & BF16\\
 \bottomrule
 \end{tabular}\par}
-\vspace{.08cm}
-{\scriptsize\setlength{\baselineskip}{9.3pt}
-Single-model serving; HBM + DRAM only; real hardware; no SSD; no simulator. Four physical H200 nodes; ON/OFF pairs are within the same node. Four GPUs do not jointly serve one model. \texttt{gpu-memory-utilization} is an overall vLLM GPU memory budget, not actual KV cache utilization.\par}
+\vspace{.10cm}
+\wllabel{Accent}{Experimental Variables}
+{\scriptsize\renewcommand{\arraystretch}{1.06}\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.85cm}>{\raggedright\arraybackslash}p{4.20cm}@{}}
+\toprule
+\textbf{Parameter} & \textbf{Configuration}\\
+\midrule
+GPU Memory Budget & 22\%; 30\% (control)\\
+DRAM Buffer & 8, 32, 64, 96, 128 GiB\\
+Concurrency & 2--6\\
+KV Cache Offloading & ON / OFF\\
+\bottomrule
+\end{tabular}\par}
 \end{column}
-\begin{column}{.47\textwidth}
+\begin{column}{.44\textwidth}
 \wllabel{Accent}{Energy measurement}
-{\scriptsize\setlength{\baselineskip}{9.4pt}
-GPU: \texttt{nvmlDeviceGetTotalEnergyConsumption()}.\\
-CPU and DRAM: Intel RAPL package and DRAM counters.\par}
-\vspace{.08cm}
+{\scriptsize\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.55cm}>{\raggedright\arraybackslash}p{3.55cm}@{}}
+\toprule
+\textbf{Component} & \textbf{Measurement Tool}\\
+\midrule
+GPU & NVIDIA NVML\\
+CPU & Intel RAPL Package\\
+DRAM & Intel RAPL DRAM\\
+\bottomrule
+\end{tabular}\par}
+\vspace{.10cm}
+{\scriptsize\color{Muted}Accumulated GPU Energy\par}
+\[
+E_{\mathrm{GPU}}=E_{\mathrm{end}}-E_{\mathrm{start}}
+\]
+\vspace{-.10cm}
 {\scriptsize\color{Muted}Marginal GPU Energy per Output Token (J/token)\par}
 \[
 e_{\mathrm{GPU}}=\frac{E_{\mathrm{GPU}}-P_{\mathrm{idle}}\Delta t}{N_{\mathrm{output}}}
 \]
-\vspace{-.12cm}
-{\scriptsize\setlength{\baselineskip}{9.4pt}
-Server Restart $\rightarrow$ Idle Baseline (30 s) $\rightarrow$ Warm-up $\rightarrow$ Active Measurement (300--600 s) $\rightarrow$ Thermal Cooldown (45 s).\par}
-\vspace{.08cm}
+\vspace{-.08cm}
 {\scriptsize\color{Muted}The experiment measures accumulated hardware energy. It does not predict energy with an analytical model.\par}
 \end{column}
 \end{columns}
-\observe{Paired ON/OFF hardware measurements isolate the energy effect of KV cache offloading.}
-\vspace{.04cm}
+\pinbottom
 \attrib{Source: Sections 3.1--3.3 and Equation 1.}
 \end{frame}
 
 % ------------------------------------------------------------------------------
 % Slide 16 — KV Cache Pressure and Energy Savings
-% Source: Table 1 is authoritative. Figure 2 is a visual reference only.
-% Scatter plot reconstructed from Table 1; no fitted curve.
-% Table 1, buf=64 GiB unless noted; Office c=4 uses buf=32; n=3.
-% Condition, KV p95, Preempt, dE%, SE, dTPS%, SE
-% Office c=2, 81.9, 0, 2.0, 0.6, -1.3, 1.4
-% Coding c=4, 78.8, 0.3, 2.1, 4.8, 1.2, 1.1
-% Control c=4, 81.1, 0, 2.5, 0.8, 0.4, 0.2
-% Office c=3, 87.4, 0.3, 3.9, 5.5, 0.5, 1.4
-% Coding c=5, 90.7, 13, 15.3, 0.3, 10.6, 0.4
-% Control c=5, 91.8, 17, 14.4, 1.3, 18.9, 2.0
-% Office c=4, 92.5, 40, 26.5, 6.2, 16.9, 10.7
-% Control c=6, 95.2, 53, 22.4, 0.8, 11.1, 0.6
-% Coding c=6, 93.8, 55, 31.9, 0.9, 32.3, 1.4
+% Source: Figure 2, Table 1, and Section 4.1. Published Figure 2, not a redraw.
+% Table 1 remains the numerical source for the reported ranges.
 % ------------------------------------------------------------------------------
 \begin{frame}[t]{KV Cache Pressure and Energy Savings}
 \sub{Energy savings emerge under high runtime KV cache pressure}
 \begin{columns}[T,onlytextwidth]
 \begin{column}{.62\textwidth}
-{\centering
-\begin{tikzpicture}
-\begin{axis}[
-  width=7.95cm,height=4.42cm,
-  xlabel={p95 KV Cache Utilization (\%)},
-  ylabel={Marginal GPU Energy Savings (\%)},
-  xmin=76.5,xmax=97.2,ymin=-5.2,ymax=40.5,
-  xtick={78,82,86,90,94},
-  ytick={0,10,20,30,40},
-  tick label style={font=\tiny,color=Ink},
-  label style={font=\scriptsize,color=Ink},
-  legend style={font=\tiny,draw=SoftGray,fill=white,at={(0.02,0.98)},anchor=north west},
-  grid=both,grid style={SoftGray},
-  axis line style={Muted},
-  clip=false
-]
-\addplot[AccentBlue,only marks,mark=*,mark size=1.7pt,
-  error bars/.cd,y dir=both,y explicit]
-  coordinates {(81.9,2.0)+-(0,0.6) (87.4,3.9)+-(0,5.5) (92.5,26.5)+-(0,6.2)};
-\addlegendentry{Office}
-\addplot[Accent,only marks,mark=square*,mark size=1.7pt,
-  error bars/.cd,y dir=both,y explicit]
-  coordinates {(78.8,2.1)+-(0,4.8) (90.7,15.3)+-(0,0.3) (93.8,31.9)+-(0,0.9)};
-\addlegendentry{Coding}
-\addplot[ReasonPurple,only marks,mark=triangle*,mark size=2.0pt,
-  error bars/.cd,y dir=both,y explicit]
-  coordinates {(81.1,2.5)+-(0,0.8) (91.8,14.4)+-(0,1.3) (95.2,22.4)+-(0,0.8)};
-\addlegendentry{Control}
-\draw[dashed,Muted] (axis cs:90,-5.2) -- (axis cs:90,40.5);
-\node[font=\tiny,text=Muted,anchor=north] at (axis cs:83.2,38.8) {Low pressure};
-\node[font=\tiny,text=Muted,anchor=north] at (axis cs:93.6,38.8) {High pressure};
-\end{axis}
-\end{tikzpicture}\par}
-\vspace{-.04cm}
-{\tiny\color{Muted}Reconstructed from Table 1. Vertical bars are standard errors. KV p95 and preemptions are measured with offloading disabled. Most conditions use a 64 GiB buffer; Office c=4 uses a stable 32 GiB buffer. $n=3$.\par}
+{\centering\kvefig{02}{\linewidth}{5.55cm}\par}
+\vspace{.04cm}
+\published{Figure 2. Energy savings versus p95 KV cache utilization.}
 \end{column}
 \begin{column}{.36\textwidth}
 \infocard{graybox}{Low KV Pressure}{Approximately 2--4\% energy savings, within measurement noise. Fewer than one preemption per measurement window.}
@@ -235,9 +218,6 @@ Server Restart $\rightarrow$ Idle Baseline (30 s) $\rightarrow$ Warm-up $\righta
 {\tiny\color{Muted}Threshold bracketed by 87.4\% and 90.7\%. The $\sim$90\% value is configuration-specific, not a universal vLLM threshold.\par}
 \end{column}
 \end{columns}
-\observe{DRAM offloading becomes beneficial when KV cache pressure causes frequent preemption and redundant GPU computation.}
-\vspace{.04cm}
-\attrib{Source: Figure 2, Table 1, and Section 4.1.}
 \end{frame}
 
 % ------------------------------------------------------------------------------

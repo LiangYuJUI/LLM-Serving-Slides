@@ -278,15 +278,83 @@ def check_pdf():
             for phrase in ["Research Problem", "Research Objective", "Methodology", "Figure 1"]:
                 if phrase not in overview:
                     fail(f"paper overview slide missing: {phrase}")
-            for phrase in ["office_work_8k", "agentic_coding_8k", "51,016", "20,324", "Available workload mirror"]:
+            for phrase in [
+                "office_work_8k",
+                "agentic_coding_8k",
+                "51,016",
+                "20,324",
+                "Applied Compute production multi-turn agent traces",
+                "Replay configuration",
+                "Synthetic token content",
+                "Shared 1,024-token system prompt",
+                "Closed-loop replay with 2",
+                "98,000",
+                "Recorded trace metadata",
+                "Initial prompt length",
+                "Per-turn assistant output length",
+                "Per-turn tool output length",
+                "Per-turn tool-call latency",
+                "Missing Trace Information",
+                "Original prompt text and token IDs",
+                "Per-call cumulative input token lengths",
+                "LLM model IDs and tool types",
+                "Global request arrival timestamps",
+                "Actual cross-session prefix relationships",
+                "Context accumulation across turns",
+            ]:
                 if phrase not in workloads:
                     fail(f"workload slide missing: {phrase}")
-            for phrase in ["NVIDIA H200", "Llama-3.1-8B-Instruct", "vLLM 0.17.0", "nvmlDeviceGetTotalEnergyConsumption"]:
+            if "Available workload mirror" in workloads:
+                fail("workload slide still contains the removed workload-mirror link")
+            if "Not the official Applied Compute repository" in workloads:
+                fail("workload slide still contains the removed workload-mirror caveat")
+            for phrase in [
+                "Hardware & Software Configuration",
+                "Experimental Variables",
+                "NVIDIA H200",
+                "141 GiB HBM3e",
+                "Llama-3.1-8B-Instruct",
+                "vLLM 0.17.0",
+                "GPU Memory Budget",
+                "DRAM Buffer",
+                "KV Cache Offloading",
+                "ON / OFF",
+                "Measurement Tool",
+                "NVIDIA NVML",
+                "Intel RAPL Package",
+                "Intel RAPL DRAM",
+                "Accumulated GPU Energy",
+                "Sections 3.1",
+            ]:
                 if phrase not in setup:
                     fail(f"setup slide missing: {phrase}")
-            for phrase in ["31.9", "14.4", "90%", "Table 1"]:
+            for phrase in [
+                "gpu-memory-utilization",
+                "Four GPUs do not jointly serve one model",
+                "Serving scope",
+                "GPU mapping",
+                "three repetitions per condition",
+                "Single-model serving with HBM and DRAM only",
+                "Server Restart",
+                "Idle Baseline",
+                "Thermal Cooldown",
+                "nvmlDeviceGetTotalEnergyConsumption",
+                "Intel RAPL package and DRAM counters",
+                "Paired ON/OFF hardware measurements isolate the energy effect of KV cache offloading",
+            ]:
+                if phrase in setup:
+                    fail(f"setup slide still contains removed field: {phrase}")
+            for phrase in ["31.9", "14.4", "90%", "Figure 2"]:
                 if phrase not in pressure:
                     fail(f"pressure slide missing: {phrase}")
+            if "Reconstructed from Table 1" in pressure:
+                fail("pressure slide still contains the reconstructed Table 1 chart caption")
+            for phrase in [
+                "DRAM offloading becomes beneficial when KV cache pressure causes frequent preemption and redundant GPU computation",
+                "Source: Figure 2, Table 1, and Section 4.1",
+            ]:
+                if phrase in pressure:
+                    fail(f"pressure slide still contains removed field: {phrase}")
             for phrase in ["21.3%", "3.2%", "565", "446", "16.5"]:
                 if phrase not in tax:
                     fail(f"recomputation-tax slide missing: {phrase}")

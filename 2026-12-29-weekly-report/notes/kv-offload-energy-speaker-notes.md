@@ -20,11 +20,17 @@ Original paper: https://hotcarbon.org/assets/2026/paper-20.pdf
 
 ## Slide 15 — Experimental Setup & Energy Measurement（2:00）
 
-實驗在 H200、Llama-3.1-8B-Instruct、vLLM 0.17.0 上進行，是 single-model、HBM+DRAM、真實硬體量測，沒有 SSD，也沒有 simulator。四台實體 H200 node 都有跑，但 ON/OFF 是同一 node 內配對，不是四張 GPU 一起服務同一個 model。`gpu-memory-utilization` 是 vLLM 整體 GPU memory budget，不是實際 KV utilization。能源方面，GPU 用 NVML total energy counter，CPU/DRAM 用 RAPL。主指標是扣掉 idle baseline 之後的 marginal GPU energy per output token。這是硬體累積能量，不是 analytical model 預測值。
+這頁先講實驗環境，再講作者實際調整的變數。硬體與軟體是 NVIDIA H200、雙路 Xeon Platinum 8562Y+、Llama-3.1-8B-Instruct、vLLM 0.17.0、BF16 KV。這是 single-model、HBM + DRAM 的真實硬體實驗，沒有 SSD，也沒有 simulator。
+
+本頁重點是四個 Experimental Variables：GPU Memory Budget 22% 與 30% control、DRAM Buffer 8/32/64/96/128 GiB、Concurrency 2–6，以及 KV Cache Offloading ON/OFF。這些變數用來對應後續的 energy characterization，但不要說成所有組合都做了完整的 Cartesian product sweep。每個條件重複三次。
+
+量測方面，GPU 用 NVML accumulated energy counter，CPU 與 DRAM 用 RAPL。主指標是扣掉 idle baseline 之後的 marginal GPU energy per output token，代表每產出一個 token 的邊際 GPU 能耗。這是硬體累積能量，不是 analytical model 預測值。ON/OFF 是同一 node 內的 paired measurements，用來隔離 offloading 本身的能源效果。
+
+口頭補充：GPU Memory Budget 是 vLLM 整體 GPU memory 設定，不等於 runtime KV cache utilization。原文使用四個實體 H200 nodes，但不是四張 GPU 共同執行一個 model。
 
 ## Slide 16 — KV Cache Pressure and Energy Savings（2:00）
 
-這是主結果。數值以 Table 1 為準，圖是依 Table 1 重建，不是直接讀 Figure 2 的像素。低壓時大約只省 2–4%，落在量測雜訊內，preemption 也少於一次。高壓時，marginal GPU energy 可省 14.4–31.9%，throughput 提升 10.6–32.3%，而且每個 measurement window 至少 13 次 preemption。大約 90% 的門檻只適用於這組設定，不是通用的 vLLM preemption threshold。Offloading 真正有用的時候，是 KV pressure 已經造成頻繁 preemption 和重複 GPU computation。
+這是主結果。畫面上使用論文 Figure 2，顯示 energy savings 與 p95 KV cache utilization 的關係。數值仍以 Table 1 為準。低壓時大約只省 2–4%，落在量測雜訊內，preemption 也少於一次。高壓時，marginal GPU energy 可省 14.4–31.9%，throughput 提升 10.6–32.3%，而且每個 measurement window 至少 13 次 preemption。大約 90% 的門檻只適用於這組設定，不是通用的 vLLM preemption threshold。Offloading 真正有用的時候，是 KV pressure 已經造成頻繁 preemption 和重複 GPU computation。
 
 ## Slide 17 — Understanding the Recomputation Tax（1:30）
 

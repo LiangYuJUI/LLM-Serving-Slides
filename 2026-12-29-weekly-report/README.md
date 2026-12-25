@@ -32,7 +32,7 @@ Phase 1D showed that the configuration executed and that same-node instances can
 13. Paper Overview & Research Questions — Figure 1
 14. Production Agentic Workloads — Applied Compute traces and conceptual context accumulation
 15. Experimental Setup & Energy Measurement — H200 hardware, Equation 1
-16. KV Cache Pressure and Energy Savings — scatter plot reconstructed from Table 1
+16. KV Cache Pressure and Energy Savings — published Figure 2
 17. Understanding the Recomputation Tax — stacked bars reconstructed from Table 2
 18. DRAM Buffer Sizing and Host Energy — Sections 4.2 and 4.5
 19. Research Implications — paper findings versus the proposed research extension
@@ -62,7 +62,8 @@ The discussion occupies slides 12–19. Backup slides are 20–21. Speaking time
 | --- | --- |
 | `Without-Caption/KVOffloadEnergy_Fig01.png` | Slide 13, published Figure 1 |
 | `With-Caption/KVOffloadEnergy_Fig01.png` | Caption verification only |
-| `With-Caption/KVOffloadEnergy_Fig02.png` | Visual reference for KV-pressure characterization; Table 1 is the numerical source |
+| `Without-Caption/KVOffloadEnergy_Fig02.png` | Slide 16, published Figure 2 |
+| `With-Caption/KVOffloadEnergy_Fig02.png` | Caption verification only |
 | `With-Caption/KVOffloadEnergy_Fig03.png` | Optional supplementary reference; not placed on a main slide |
 | `With-Caption/KVOffloadEnergy_Table01.png` | Authoritative stable-condition energy and throughput values |
 | `With-Caption/KVOffloadEnergy_Table02.png` | Authoritative token-source decomposition |
