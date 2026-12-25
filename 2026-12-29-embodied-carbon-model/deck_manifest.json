@@ -1,0 +1,73 @@
+{
+  "2026-12-29-Embodied-Carbon-Model": {
+    "main_slides": 6,
+    "backup_slides": 2,
+    "total_pages": 8,
+    "cover_title": "Embodied Carbon Modeling for Multi-Tier KV Cache Management",
+    "cover_subtitle": "Capacity-Based Carbon Accounting",
+    "source_filename": "2026-12-29-Embodied-Carbon-Model.tex",
+    "pdf_filename": "2026-12-29-Embodied-Carbon-Model.pdf",
+    "implementation_commit": "d537a37cb899421b67c4ad52ff80f7d287b31054",
+    "research_main_commit": "f5bfe7304cd9d678465a858c644c33de378884ec",
+    "rack_branch_commit": "652196a7f5631c84773fa13a8733968ad8c20cbf",
+    "titles": [
+      "Operational Carbon vs. Embodied Carbon",
+      "Embodied Carbon Data Sources",
+      "Capacity-Based Embodied Carbon Accounting",
+      "Embodied Carbon Calculation Example",
+      "Integration into LLMServingSim",
+      "Original Carbon Modeling Data Sources",
+      "Accounting Assumptions and Limitations"
+    ],
+    "tikz_figures": [
+      "figures/time-varying-quota.pdf",
+      "figures/calculation-comparison.pdf",
+      "figures/simulator-architecture.pdf",
+      "figures/capacity-vs-quota.pdf"
+    ],
+    "crop_figures": [
+      "figures/greencache-table1-crop.pdf",
+      "figures/ecoserve-table1-crop.pdf",
+      "figures/ecoserve-fig2-crop.pdf"
+    ],
+    "required_coefficients": [
+      "0.060",
+      "0.030",
+      "0.290",
+      "0.110",
+      "0.29",
+      "0.11"
+    ],
+    "required_example_values": [
+      "43,800",
+      "0.351",
+      "0.685",
+      "1.036",
+      "1.695",
+      "2.511",
+      "4.206"
+    ],
+    "required_text": [
+      "RESEARCH MODELING",
+      "Embodied Carbon Modeling for",
+      "Multi-Tier KV Cache Management",
+      "Capacity-Based Carbon Accounting",
+      "Yu-Jui Liang",
+      "Hsiang-Yun Cheng",
+      "December 29, 2026",
+      "TechInsights",
+      "SK hynix",
+      "Micron",
+      "Samsung",
+      "PowerEdge R740",
+      "SCARIF",
+      "ACT (ISCA 2022)",
+      "Illustrative calculation",
+      "d537a37",
+      "f5bfe73",
+      "652196a",
+      "Backup B1",
+      "Backup B2"
+    ]
+  }
+}

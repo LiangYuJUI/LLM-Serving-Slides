@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "pages": 8,
+  "main_slides": 6,
+  "backup_slides": 2,
+  "pdf": "output/pdf/2026-12-29-Embodied-Carbon-Model.pdf",
+  "tikz_figures": [
+    "figures/time-varying-quota.pdf",
+    "figures/calculation-comparison.pdf",
+    "figures/simulator-architecture.pdf",
+    "figures/capacity-vs-quota.pdf"
+  ],
+  "crop_figures": [
+    "figures/greencache-table1-crop.pdf",
+    "figures/ecoserve-table1-crop.pdf",
+    "figures/ecoserve-fig2-crop.pdf"
+  ],
+  "qa_pages": "output/qa/pages",
+  "montage": "output/qa/montage.png"
+}
