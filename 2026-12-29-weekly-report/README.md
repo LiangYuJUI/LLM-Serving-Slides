@@ -1,6 +1,6 @@
 # 2026-12-29 Weekly Research Report
 
-Twenty-one-slide English Beamer deck on LLMServingSim feasibility for one logical rack, four nodes, three independent RTX4090 instances per node, and heterogeneous node-local CPU DRAM, followed by a workload-characterization section on Phase B.5 model-switching in GitHub Copilot Coding Agent Traces 2026 and a paper discussion of HotCarbon 2026 KV-cache offloading energy measurements. Historical meeting decks are unchanged.
+English Beamer deck on LLMServingSim feasibility for one logical rack, four nodes, three independent RTX4090 instances per node, and heterogeneous node-local CPU DRAM, followed by a workload-characterization section on Phase B.5 model-switching and Phase B.6 token-length model usage in GitHub Copilot Coding Agent Traces 2026, a paper discussion of HotCarbon 2026 KV-cache offloading energy measurements, and an embodied-carbon modeling section. Historical meeting decks are unchanged.
 
 The scientific conclusion is that the unmodified official simulator supports the target logical rack topology and reproduces node-local shared-cache capacity behavior. Phase 1D establishes architecture feasibility. Phase 1E adds controlled evidence that prefix retention depends on aggregate cached KV volume in the shared node-local CPU pool.
 
@@ -28,15 +28,26 @@ Phase 1D showed that the configuration executed and that same-node instances can
 9. Model Selection Stability Across Sessions and Turns
 10. Model Switching Concentrates at Turn Boundaries
 11. Impact of Special Model Labels
-12. Paper Discussion cover — Energy Characterization of KV Cache Offloading Under Agentic Workloads
-13. Paper Overview & Research Questions — Figure 1
-14. Production Agentic Workloads — Applied Compute traces and conceptual context accumulation
-15. Experimental Setup & Energy Measurement — H200 hardware, Equation 1
-16. KV Cache Pressure and Energy Savings — published Figure 2 and Table 1 results
-17. Understanding the Recomputation Tax — stacked bars reconstructed from Table 2
-18. DRAM Capacity and Cache Residency — Section 4.2
-19. Energy Cost of KV Cache Transfer vs. Recomputation — Section 4.5
-20. Key Observations and Research Implications — paper findings versus proposed research extensions
+12. Token Length Characteristics of Agentic Workloads
+13. Input Length Is Associated with Initial Model Usage
+14. Output Token Length Differs Across Models
+15. Paper Discussion cover — Energy Characterization of KV Cache Offloading Under Agentic Workloads
+16. Paper Overview & Research Questions — Figure 1
+17. Production Agentic Workloads — Applied Compute traces and conceptual context accumulation
+18. Experimental Setup & Energy Measurement — H200 hardware, Equation 1
+19. KV Cache Pressure and Energy Savings — published Figure 2 and Table 1 results
+20. Understanding the Recomputation Tax — stacked bars reconstructed from Table 2
+21. DRAM Capacity and Cache Residency — Section 4.2
+22. Energy Cost of KV Cache Transfer vs. Recomputation — Section 4.5
+23. Key Observations and Research Implications — paper findings versus proposed research extensions
+24. Embodied Carbon Modeling cover
+25. Operational Carbon vs. Embodied Carbon
+26. Embodied Carbon Data Sources
+27. Capacity-Based Embodied Carbon Accounting
+28. Embodied Carbon Calculation Example
+29. Integration into LLMServingSim
+30. Backup B1 — Original Carbon Modeling Data Sources
+31. Backup B2 — Accounting Assumptions and Limitations
 
 ## Figures
 
@@ -47,7 +58,7 @@ Phase 1D showed that the configuration executed and that same-node instances can
 | `figures/cache-sharing-comparison.pdf` | Observed Phase 1D M1/M2/M3 comparison |
 | `figures/shared-dram-contention.pdf` | Observed Phase 1E capacity-threshold and writer-count control |
 
-Each rack figure has an editable TikZ source and compiles as a standalone vector PDF. Slides 9–11 use metric blocks rather than copied Phase B.5 bar charts.
+Each rack figure has an editable TikZ source and compiles as a standalone vector PDF. Slides 9–11 use metric blocks rather than copied Phase B.5 bar charts. Slides 12–14 use metric blocks and one compact comparison table rather than copied Phase B.6 heatmaps.
 
 ## Paper discussion
 
@@ -55,13 +66,13 @@ Original paper: https://hotcarbon.org/assets/2026/paper-20.pdf
 
 Authors: Gilbert L. Mao and Ruiyang Zhou, Georgia Institute of Technology, HotCarbon 2026.
 
-The discussion occupies slides 12–20. Speaking time is approximately 12 minutes, with 3 minutes reserved for questions. Speaker notes: `notes/kv-offload-energy-speaker-notes.md`.
+The discussion occupies slides 15–23. Speaking time is approximately 12 minutes, with 3 minutes reserved for questions. Speaker notes: `notes/kv-offload-energy-speaker-notes.md`.
 
 | Asset | Usage |
 | --- | --- |
-| `Without-Caption/KVOffloadEnergy_Fig01.png` | Slide 13, published Figure 1 |
+| `Without-Caption/KVOffloadEnergy_Fig01.png` | Slide 16, published Figure 1 |
 | `With-Caption/KVOffloadEnergy_Fig01.png` | Caption verification only |
-| `Without-Caption/KVOffloadEnergy_Fig02.png` | Slide 16, published Figure 2 |
+| `Without-Caption/KVOffloadEnergy_Fig02.png` | Slide 19, published Figure 2 |
 | `With-Caption/KVOffloadEnergy_Fig02.png` | Caption verification only |
 | `With-Caption/KVOffloadEnergy_Fig03.png` | Optional supplementary reference; not placed on a main slide |
 | `With-Caption/KVOffloadEnergy_Table01.png` | Authoritative stable-condition energy and throughput values |
@@ -75,15 +86,15 @@ The original Applied Compute repository previously returned HTTP 404. The GitHub
 
 | Slide | Duration |
 | --- | --- |
-| 12 | 0:30 |
-| 13 | 1:00 |
-| 14 | 2:00 |
-| 15 | 2:00 |
-| 16 | 2:00 |
-| 17 | 1:30 |
+| 15 | 0:30 |
+| 16 | 1:00 |
+| 17 | 2:00 |
 | 18 | 2:00 |
-| 19 | 1:30 |
-| 20 | 1:00 |
+| 19 | 2:00 |
+| 20 | 1:30 |
+| 21 | 2:00 |
+| 22 | 1:30 |
+| 23 | 1:00 |
 | Total speaking time | 13:30 |
 | Questions | 3:00 |
 
@@ -155,7 +166,7 @@ Move the figure PDFs into `figures/` if they were compiled in place. Image paths
 ## Outputs
 
 - PDF: `output/pdf/2026-12-29-Weekly-Research-Report.pdf`
-- QA pages: `output/qa/pages/slide-01.png` … `slide-28.png`
+- QA pages: `output/qa/pages/slide-01.png` … `slide-31.png`
 - Backup of the previous 7-page deck: `output/backup/2026-12-29-Weekly-Research-Report-7p.pdf`
 - Montage: `output/qa/montage.png`
 - Validation: `output/qa/validation.md`
@@ -169,3 +180,7 @@ open 2026-12-29-weekly-report/output/pdf/2026-12-29-Weekly-Research-Report.pdf
 ## Phase B.5 model-switching slides
 
 Slide 8 introduces the workload-characterization section. Slides 9–11 report GitHub Copilot Coding Agent Traces 2026, June 1–7. Source mapping: `evidence/phase-b5-source-mapping.md`. A standalone three-slide export remains available from `2026-12-29-Phase-B5-Model-Switching.tex`.
+
+## Phase B.6 token-length slides
+
+Slides 12–14 continue the workload-characterization section with Phase B.6 token-length results for the same June 1–7 traces. Source mapping: `evidence/phase-b6-source-mapping.md`. Research commit: `cfefbf012e68965fead9c3bf921cee8cecd03732`.

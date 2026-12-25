@@ -1,0 +1,104 @@
+% Phase B.6 slides: token-length scale, Turn-initial model usage, and output length.
+% Preferred Turn-initial variant: exclude tool-model. Associations are observational.
+% Metric-block and compact-table layout; no copied Phase B.6 heatmaps.
+
+\newlength{\tokenmetricwd}
+\newcommand{\tokenmetric}[4]{%
+\setlength{\tokenmetricwd}{\linewidth}%
+\begin{beamercolorbox}[wd=\tokenmetricwd,rounded=true,sep=.11cm]{#1}%
+\begin{minipage}[t][1.62cm][t]{\dimexpr\tokenmetricwd-0.22cm\relax}%
+\raggedright
+{\fontsize{22}{26}\selectfont\bfseries\color{Accent}#2\par}\vspace{.06cm}%
+{\fontsize{10}{12.5}\selectfont\bfseries\color{Ink}#3\par}\vspace{.03cm}%
+{\fontsize{9}{11.5}\selectfont\color{Muted}#4\par}%
+\end{minipage}%
+\end{beamercolorbox}}
+\newcommand{\tokenmodel}[5]{%
+\setlength{\tokenmetricwd}{\linewidth}%
+\begin{beamercolorbox}[wd=\tokenmetricwd,rounded=true,sep=.13cm]{#1}%
+\begin{minipage}[t][2.92cm][t]{\dimexpr\tokenmetricwd-0.26cm\relax}%
+\raggedright
+{\fontsize{12}{15}\selectfont\bfseries\color{AccentBlue}#2\par}\vspace{.06cm}%
+{\fontsize{26}{30}\selectfont\bfseries\color{Accent}#3\par}\vspace{.03cm}%
+{\fontsize{10}{13}\selectfont\bfseries\color{Ink}Median Output Tokens\par}\vspace{.08cm}%
+{\fontsize{10}{13}\selectfont\color{Ink}#4\par}\vspace{.03cm}%
+{\fontsize{9}{12}\selectfont\color{Muted}#5\par}%
+\end{minipage}%
+\end{beamercolorbox}}
+\newcommand{\tokennote}[1]{%
+{\scriptsize\setlength{\baselineskip}{9.8pt}\setlength{\rightskip}{.08cm plus 1fil}\color{Muted}#1\par}}
+
+\begin{frame}[t]{Token Length Characteristics of Agentic Workloads}
+\sub{Processed Input, Generated Output, and Cached Prompt Tokens}
+\observedtrace{301,026 Sessions · 1,189,581 Turns · 9,310,255 LLM Calls · 9,055,169 valid prompt records.}
+\vspace{.06cm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.24\textwidth}
+\tokenmetric{graybox}{56,826}{Median Input Tokens}{per LLM Call}
+\end{column}
+\begin{column}{.24\textwidth}
+\tokenmetric{graybox}{1,192}{Median Uncached}{Input Tokens / Call}
+\end{column}
+\begin{column}{.24\textwidth}
+\tokenmetric{graybox}{175}{Median Output Tokens}{per LLM Call}
+\end{column}
+\begin{column}{.24\textwidth}
+\tokenmetric{graybox}{85.68\%}{Reported Cached}{Prompt Token Fraction}
+\end{column}
+\end{columns}
+\vspace{.06cm}
+\begin{beamercolorbox}[wd=\textwidth,rounded=true,sep=.08cm]{bluebox}
+{\small\bfseries\color{Ink}P90 Input: 135,184 Tokens}\hspace{.55cm}%
+{\small\bfseries\color{Ink}P90 Output: 1,159 Tokens}
+\end{beamercolorbox}
+\vspace{.05cm}
+\tokennote{\texttt{tokens.prompt} is processed prompt length, including system instructions, conversation history, and tool results. It is not necessarily newly entered user text. \texttt{tokens.cached} is an accounting field, not measured HBM, DRAM, or SSD KV-cache residency. The 85.68\% cached fraction is aggregate cached tokens divided by aggregate processed prompt tokens, not a ratio of the medians. Relevant to prefill, prefix caching, KV-cache management, and memory or energy modeling; these statistics alone do not establish hardware energy savings.}
+\observe{Agentic Coding LLM Calls process long prompts, but a large fraction of processed input tokens is reported as cached.}
+\vspace{.04cm}
+\attrib{Source: GitHub Copilot Coding Agent Traces 2026 (Azure/AzurePublicDataset); Phase B.6 analysis, June 1--7, 2026.}
+\end{frame}
+
+\begin{frame}[t]{Input Length Is Associated with Initial Model Usage}
+\sub{Turn-Initial LLM Call Analysis}
+\observedtrace{Each eligible Turn is counted once. Preferred view excludes \texttt{tool-model}.}
+\vspace{.05cm}
+{\scriptsize\color{Ink}Do Turns with different initial input lengths exhibit different Model usage distributions?\par}
+\vspace{.08cm}
+{\footnotesize\setlength{\tabcolsep}{4.6pt}\renewcommand{\arraystretch}{1.24}%
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+\textbf{Input Length} & \textbf{Initial Model} & \textbf{Observed Share} & \textbf{Baseline Share} & \textbf{Lift} & \textbf{Turns} \\
+\midrule
+4K--16K & Model F & \textbf{\textcolor{Accent}{23.27\%}} & 12.34\% & \textbf{\textcolor{Accent}{1.89$\times$}} & 47,453 / 203,955 \\
+256K+ & Model G & \textbf{\textcolor{Accent}{24.43\%}} & 4.44\% & \textbf{\textcolor{Accent}{5.51$\times$}} & 2,729 / 11,172 \\
+256K+ & Model H & \textbf{\textcolor{Accent}{16.51\%}} & 3.63\% & \textbf{\textcolor{Accent}{4.55$\times$}} & 1,845 / 11,172 \\
+\bottomrule
+\end{tabular*}\par}
+\vspace{.08cm}
+\tokennote{Model F is above baseline on all seven days with sufficient daily support. Weekend 4K--16K Model F share is 50.04\% versus 20.87\% on weekdays. Models G and H are above baseline on each date, but daily 256K+ cells are under-supported. This is an observational association. The traces do not disclose the production routing policy, and first-Call prompt length is not necessarily newly submitted user text.}
+\observe{Turns with different first-Call input lengths exhibit distinct initial Model usage patterns. Model F is overrepresented in 4K--16K Turns, while Models G and H are overrepresented in very long-context Turns.}
+\vspace{.04cm}
+\attrib{Source: GitHub Copilot Coding Agent Traces 2026 (Azure/AzurePublicDataset); Phase B.6 analysis, June 1--7, 2026.}
+\end{frame}
+
+\begin{frame}[t]{Output Token Length Differs Across Models}
+\sub{Observed Completion Length Distribution}
+\observedtrace{Do different Model Labels exhibit different generated-output lengths?}
+\vspace{.10cm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.32\textwidth}
+\tokenmodel{graybox}{Model A}{175}{Mean 582.0 \enspace·\enspace P90 1,107}{2,373,109 valid records}
+\end{column}
+\begin{column}{.32\textwidth}
+\tokenmodel{graybox}{Model F}{208}{Mean 557.4 \enspace·\enspace P90 1,448}{830,164 valid records}
+\end{column}
+\begin{column}{.32\textwidth}
+\tokenmodel{graybox}{Model H}{379}{Mean 1,127.9 \enspace·\enspace P90 2,581}{429,554 valid records}
+\end{column}
+\end{columns}
+\vspace{.08cm}
+\tokennote{Output length is generally observed after model execution. These distributions characterize generation behavior. They do not show that output length was used for model selection, and they do not establish response quality, efficiency, or energy differences.}
+\observe{Different Model Labels exhibit substantially different generated-output length distributions. Model H has a higher observed median and P90 completion length than Models A and F in this dataset.}
+\vspace{.04cm}
+\attrib{Source: GitHub Copilot Coding Agent Traces 2026 (Azure/AzurePublicDataset); Phase B.6 analysis, June 1--7, 2026.}
+\end{frame}

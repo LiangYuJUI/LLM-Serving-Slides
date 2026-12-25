@@ -2,7 +2,7 @@
 
 **Result: PASS**
 
-- Pages expected: 28 (26 main + 2 backup)
+- Pages expected: 31 (29 main + 2 backup)
 - Research commit: `652196a7f5631c84773fa13a8733968ad8c20cbf`
 - Phase 1E commit: `273193ba7eac1da2c38f6d29def724e21a2b3a64`
 - PDF: `output/pdf/2026-12-29-Weekly-Research-Report.pdf`
@@ -50,11 +50,15 @@
 - slide 26: 16:9, non-blank, footer present
 - slide 27: 16:9, non-blank, footer present
 - slide 28: 16:9, non-blank, footer present
+- slide 29: 16:9, non-blank, footer present
+- slide 30: 16:9, non-blank, footer present
+- slide 31: 16:9, non-blank, footer present
 
 - Directory structure, vector figures, 16:9 pages, required values, and provenance checks passed.
 - Phase 1D architecture results and Phase 1E capacity results are both present.
 - Phase 1E capacity-threshold values remain present on the contention slide.
 - A workload-characterization section cover is inserted as slide 8.
 - Phase B.5 model-switching slides are merged as slides 9–11.
-- Paper discussion slides occupy pages 12–20.
-- Embodied carbon modeling slides occupy pages 21–26, with backup slides B1–B2 on pages 27–28.
+- Phase B.6 token-length slides occupy pages 12–14.
+- Paper discussion slides occupy pages 15–23.
+- Embodied carbon modeling slides occupy pages 24–29, with backup slides B1–B2 on pages 30–31.

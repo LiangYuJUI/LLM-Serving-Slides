@@ -34,6 +34,7 @@ REQUIRED_FILES = [
     "frames-kv-cache-validation.tex",
     "frames-dram-contention.tex",
     "frames-model-switching.tex",
+    "frames-token-length.tex",
     "frames-kv-offload-energy.tex",
     "frames-kv-offload-energy-backup.tex",
     "frames-embodied-carbon.tex",
@@ -44,6 +45,7 @@ REQUIRED_FILES = [
     "evidence/simulation-results.md",
     "evidence/source-references.md",
     "evidence/phase-b5-source-mapping.md",
+    "evidence/phase-b6-source-mapping.md",
     "evidence/embodied-carbon-source-references.md",
     "evidence/embodied-carbon-coefficients.md",
     "evidence/embodied-carbon-implementation.md",
@@ -268,8 +270,24 @@ def check_pdf():
         joined_pdf = "\n".join(pages)
         if "session_turn_model_diversity" in joined_pdf or "model_switching_by_boundary" in joined_pdf:
             fail("removed Phase B.5 chart filenames still appear in the PDF")
-        if len(pages) >= 21:
-            paper_cover = pages[11]
+        token_scale = next((text for text in pages if "Token Length Characteristics of Agentic Workloads" in text), "")
+        initial_model = next((text for text in pages if "Input Length Is Associated with Initial Model Usage" in text), "")
+        output_length = next((text for text in pages if "Output Token Length Differs Across Models" in text), "")
+        if not token_scale or not initial_model or not output_length:
+            fail("Phase B.6 token-length slides are missing")
+        if pages.index(token_scale) != 11 or pages.index(initial_model) != 12 or pages.index(output_length) != 13:
+            fail("Phase B.6 slides are not on pages 12–14")
+        for phrase in ["56,826", "1,192", "175", "85.68%", "135,184", "1,159", "9,055,169", "tokens.prompt"]:
+            if phrase not in token_scale:
+                fail(f"token-length slide missing: {phrase}")
+        for phrase in ["23.27%", "12.34%", "1.89", "47,453", "203,955", "24.43%", "4.44%", "5.51", "2,729", "11,172", "16.51%", "3.63%", "4.55", "1,845", "tool-model"]:
+            if phrase not in initial_model:
+                fail(f"turn-initial slide missing: {phrase}")
+        for phrase in ["Model A", "Model F", "Model H", "175", "208", "379", "582.0", "557.4", "1,127.9", "1,107", "1,448", "2,581", "2,373,109", "830,164", "429,554"]:
+            if phrase not in output_length:
+                fail(f"output-length slide missing: {phrase}")
+        if len(pages) >= 24:
+            paper_cover = pages[14]
             for phrase in [
                 "PAPER DISCUSSION",
                 "Energy Characterization of KV Cache",
@@ -281,14 +299,14 @@ def check_pdf():
             ]:
                 if phrase not in paper_cover:
                     fail(f"paper discussion cover missing: {phrase}")
-            overview = pages[12]
-            workloads = pages[13]
-            setup = pages[14]
-            pressure = pages[15]
-            tax = pages[16]
-            capacity = pages[17]
-            transfer = pages[18]
-            implications = pages[19]
+            overview = pages[15]
+            workloads = pages[16]
+            setup = pages[17]
+            pressure = pages[18]
+            tax = pages[19]
+            capacity = pages[20]
+            transfer = pages[21]
+            implications = pages[22]
             for phrase in ["Research Problem", "Research Objective", "Methodology", "Figure 1"]:
                 if phrase not in overview:
                     fail(f"paper overview slide missing: {phrase}")
@@ -409,25 +427,25 @@ def check_pdf():
                 fail("removed paper-comparison backup slide is still present")
             if "official repository" in workloads.lower():
                 fail("workload slide labels the mirror as the official repository")
-        if len(pages) >= 28:
-            ec_cover = pages[20]
+        if len(pages) >= 31:
+            ec_cover = pages[23]
             for phrase in ["RESEARCH MODELING", "Embodied Carbon Modeling for", "Multi-Tier KV Cache Management", "Capacity-Based Carbon Accounting"]:
                 if phrase not in ec_cover:
                     fail(f"embodied carbon cover missing: {phrase}")
             for coeff in ["0.060", "0.030", "0.290", "0.110"]:
-                if coeff not in pages[22]:
+                if coeff not in pages[25]:
                     fail(f"embodied carbon data sources slide missing coefficient: {coeff}")
             for val in ["43,800", "0.351", "0.685", "1.036", "1.695", "2.511", "4.206"]:
-                if val not in pages[24]:
+                if val not in pages[27]:
                     fail(f"embodied carbon example slide missing value: {val}")
             for needle in ["d537a37", "f5bfe73", "652196a", "EmbodiedCarbonModel"]:
-                if needle not in pages[25]:
+                if needle not in pages[28]:
                     fail(f"embodied carbon integration slide missing: {needle}")
             for needle in ["Backup B1", "30.8", "512", "480", "0.29", "0.110"]:
-                if needle not in pages[26]:
+                if needle not in pages[29]:
                     fail(f"embodied carbon backup B1 missing: {needle}")
             for needle in ["Backup B2", "Physical Capacity", "Logical Quota", "Avoided Manufacturing"]:
-                if needle not in pages[27]:
+                if needle not in pages[30]:
                     fail(f"embodied carbon backup B2 missing: {needle}")
     doc.close()
     return pages
@@ -530,8 +548,9 @@ def write_report():
             "- Phase 1E capacity-threshold values remain present on the contention slide.",
             "- A workload-characterization section cover is inserted as slide 8.",
             "- Phase B.5 model-switching slides are merged as slides 9–11.",
-            "- Paper discussion slides occupy pages 12–20.",
-            "- Embodied carbon modeling slides occupy pages 21–26, with backup slides B1–B2 on pages 27–28.",
+            "- Phase B.6 token-length slides occupy pages 12–14.",
+            "- Paper discussion slides occupy pages 15–23.",
+            "- Embodied carbon modeling slides occupy pages 24–29, with backup slides B1–B2 on pages 30–31.",
             "",
         ])
     (QA / "validation.md").write_text("\n".join(lines))
