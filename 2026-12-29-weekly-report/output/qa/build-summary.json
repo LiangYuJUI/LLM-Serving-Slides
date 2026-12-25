@@ -1,6 +1,6 @@
 {
   "status": "PASS",
-  "pages": 10,
+  "pages": 11,
   "pdf": "output/pdf/2026-12-29-Weekly-Research-Report.pdf",
   "figures": [
     "figures/rack-architecture.pdf",

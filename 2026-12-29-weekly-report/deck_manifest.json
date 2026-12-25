@@ -1,6 +1,6 @@
 {
   "2026-12-29-Weekly-Research-Report": {
-    "main_slides": 10,
+    "main_slides": 11,
     "backup_slides": 0,
     "cover_title": "LLMServingSim: Single-Rack Multi-GPU Serving Feasibility",
     "source_filename": "2026-12-29-Weekly-Research-Report.tex",
@@ -15,6 +15,7 @@
       "Node-Local KV Cache Sharing and Isolation",
       "Shared DRAM Capacity Contention Across GPU Instances",
       "Validated Capabilities and Remaining Scope",
+      "Model Selection & Switching in Agentic Workloads",
       "Model Selection Stability Across Sessions and Turns",
       "Model Switching Concentrates at Turn Boundaries",
       "Impact of Special Model Labels"
@@ -27,6 +28,11 @@
     ],
     "required_text": [
       "WEEKLY RESEARCH REPORT",
+      "WORKLOAD CHARACTERIZATION",
+      "Model Selection & Switching in Agentic Workloads",
+      "Session-Level",
+      "Turn-Level",
+      "LLM Call-Level Analysis",
       "Multi-Node Simulation with Heterogeneous DRAM Capacities",
       "4 Nodes",
       "12 GPU Instances",

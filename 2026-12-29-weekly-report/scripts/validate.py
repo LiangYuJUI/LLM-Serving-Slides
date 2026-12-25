@@ -210,11 +210,26 @@ def check_pdf():
             fail("removed backup slide is still present in the PDF")
         if "phase 1b.2" in joined_lower or "one rtx4090 instance per node" in joined_lower:
             fail("obsolete Phase 1B.2 backup content is still present in the PDF")
+        if len(pages) >= 8:
+            cover = pages[7]
+            for phrase in [
+                "WORKLOAD CHARACTERIZATION",
+                "Model Selection & Switching in Agentic Workloads",
+                "Session-Level",
+                "Turn-Level",
+                "LLM Call-Level Analysis",
+                "GitHub Copilot Coding Agent Traces 2026",
+                "June 1",
+            ]:
+                if phrase not in cover and phrase.replace("&", r"\&") not in cover:
+                    fail(f"section cover missing: {phrase}")
         diversity = next((text for text in pages if "Model Selection Stability Across Sessions and Turns" in text), "")
         switching = next((text for text in pages if "Model Switching Concentrates at Turn Boundaries" in text), "")
         labels = next((text for text in pages if "Impact of Special Model Labels" in text), "")
         if not diversity or not switching or not labels:
             fail("merged Phase B.5 slides are missing")
+        if pages.index(diversity) != 8 or pages.index(switching) != 9 or pages.index(labels) != 10:
+            fail("Phase B.5 slides are not on pages 9–11")
         for phrase in ["92.39%", "98.95%", "277,991", "300,888", "1,169,735", "1,182,162", "tool-model", "Phase B.5"]:
             if phrase not in diversity:
                 fail(f"diversity slide missing: {phrase}")
@@ -326,7 +341,8 @@ def write_report():
             "- Directory structure, vector figures, 16:9 pages, required values, and provenance checks passed.",
             "- Phase 1D architecture results and Phase 1E capacity results are both present.",
             "- Phase 1E capacity-threshold values remain present on the contention slide.",
-            "- Phase B.5 model-switching slides are merged as slides 8–10.",
+            "- A workload-characterization section cover is inserted as slide 8.",
+            "- Phase B.5 model-switching slides are merged as slides 9–11.",
             "",
         ])
     (QA / "validation.md").write_text("\n".join(lines))

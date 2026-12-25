@@ -10,7 +10,7 @@ Commit: `2bc1a6a61e128844f730f59b2f3643d9a47ed032`
 
 Dataset: GitHub Copilot Coding Agent Traces 2026, Azure/AzurePublicDataset.
 
-Slides 8–10 report Phase B.5 values as metric blocks. The original analysis figures remain in the research repository and are not copied into this presentation.
+Slide 8 is the workload-characterization section cover. Slides 9–11 report Phase B.5 values as metric blocks. The original analysis figures remain in the research repository and are not copied into this presentation.
 
 Preferred filtering variant on Slides 01 and 02: exclude `tool-model`. Filtering is a sensitivity analysis and does not imply that excluded Calls have no serving cost.
 

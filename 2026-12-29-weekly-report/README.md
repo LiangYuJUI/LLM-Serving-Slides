@@ -1,6 +1,6 @@
 # 2026-12-29 Weekly Research Report
 
-Ten-slide English Beamer deck on LLMServingSim feasibility for one logical rack, four nodes, three independent RTX4090 instances per node, and heterogeneous node-local CPU DRAM, followed by Phase B.5 model-switching characterization of GitHub Copilot Coding Agent Traces 2026. Historical meeting decks are unchanged.
+Eleven-slide English Beamer deck on LLMServingSim feasibility for one logical rack, four nodes, three independent RTX4090 instances per node, and heterogeneous node-local CPU DRAM, followed by a workload-characterization section on Phase B.5 model-switching in GitHub Copilot Coding Agent Traces 2026. Historical meeting decks are unchanged.
 
 The scientific conclusion is that the unmodified official simulator supports the target logical rack topology and reproduces node-local shared-cache capacity behavior. Phase 1D establishes architecture feasibility. Phase 1E adds controlled evidence that prefix retention depends on aggregate cached KV volume in the shared node-local CPU pool.
 
@@ -24,9 +24,10 @@ Phase 1D showed that the configuration executed and that same-node instances can
 5. Node-Local KV Cache Sharing and Isolation
 6. Shared DRAM Capacity Contention Across GPU Instances
 7. Validated Capabilities and Remaining Scope
-8. Model Selection Stability Across Sessions and Turns
-9. Model Switching Concentrates at Turn Boundaries
-10. Impact of Special Model Labels
+8. Section cover — Model Selection & Switching in Agentic Workloads
+9. Model Selection Stability Across Sessions and Turns
+10. Model Switching Concentrates at Turn Boundaries
+11. Impact of Special Model Labels
 
 ## Figures
 
@@ -37,7 +38,7 @@ Phase 1D showed that the configuration executed and that same-node instances can
 | `figures/cache-sharing-comparison.pdf` | Observed Phase 1D M1/M2/M3 comparison |
 | `figures/shared-dram-contention.pdf` | Observed Phase 1E capacity-threshold and writer-count control |
 
-Each rack figure has an editable TikZ source and compiles as a standalone vector PDF. Slides 8–10 use metric blocks rather than copied Phase B.5 bar charts.
+Each rack figure has an editable TikZ source and compiles as a standalone vector PDF. Slides 9–11 use metric blocks rather than copied Phase B.5 bar charts.
 
 ## Evidence
 
@@ -93,7 +94,7 @@ Move the figure PDFs into `figures/` if they were compiled in place. Image paths
 ## Outputs
 
 - PDF: `output/pdf/2026-12-29-Weekly-Research-Report.pdf`
-- QA pages: `output/qa/pages/slide-01.png` … `slide-10.png`
+- QA pages: `output/qa/pages/slide-01.png` … `slide-11.png`
 - Backup of the previous 7-page deck: `output/backup/2026-12-29-Weekly-Research-Report-7p.pdf`
 - Montage: `output/qa/montage.png`
 - Validation: `output/qa/validation.md`
@@ -106,4 +107,4 @@ open 2026-12-29-weekly-report/output/pdf/2026-12-29-Weekly-Research-Report.pdf
 
 ## Phase B.5 model-switching slides
 
-Slides 8–10 report GitHub Copilot Coding Agent Traces 2026, June 1–7. Source mapping: `evidence/phase-b5-source-mapping.md`. A standalone three-slide export remains available from `2026-12-29-Phase-B5-Model-Switching.tex`.
+Slide 8 introduces the workload-characterization section. Slides 9–11 report GitHub Copilot Coding Agent Traces 2026, June 1–7. Source mapping: `evidence/phase-b5-source-mapping.md`. A standalone three-slide export remains available from `2026-12-29-Phase-B5-Model-Switching.tex`.
