@@ -57,7 +57,7 @@ def check_pdf():
     required_by_slide = [
         ["92.39%", "98.95%", "277,991", "300,888", "1,169,735", "1,182,162"],
         ["0.286%", "4.602%", "16.1", "7.23%", "4.92%", "3.65%", "22,908", "8,016,776", "40,549", "881,147"],
-        ["1.20%", "88.87%", "2.5224%", "0.2858%", "2.2524%", "0.0066%"],
+        ["2.5224%", "0.2858%", "2.2524%", "0.0066%"],
     ]
     for index, page in enumerate(doc, 1):
         ratio = page.rect.width / page.rect.height
@@ -93,8 +93,8 @@ def check_pdf():
             fail("slide 1 missing tool-model filtering caveat")
         if "descriptive" not in pages[1]:
             fail("slide 2 missing descriptive-rate caveat")
-        if "sensitivity analysis" not in pages[2] or "serving cost" not in pages[2]:
-            fail("slide 3 missing methodological caveat")
+        if "almost all model switching" not in pages[2] or "tool-model" not in pages[2]:
+            fail("slide 3 missing within-Turn tool-model observation")
         joined = "\n".join(pages).lower()
         for banned in ["tool router", "auxiliary llm", "tool execution model", "dedicated physical model"]:
             if banned in joined:
