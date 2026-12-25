@@ -54,7 +54,7 @@ REQUIRED = [
     *[f"figures/{name}.tex" for name in FIGURES],
     *[f"figures/{name}.pdf" for name in CROP_FIGURES],
 ]
-EXPECTED_PAGES = 31
+EXPECTED_PAGES = 30
 
 
 def require_sources():

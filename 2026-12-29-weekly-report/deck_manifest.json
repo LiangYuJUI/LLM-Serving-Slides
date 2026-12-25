@@ -1,6 +1,6 @@
 {
   "2026-12-29-Weekly-Research-Report": {
-    "main_slides": 29,
+    "main_slides": 28,
     "backup_slides": 2,
     "cover_title": "LLMServingSim: Single-Rack Multi-GPU Serving Feasibility",
     "source_filename": "2026-12-29-Weekly-Research-Report.tex",
@@ -30,7 +30,6 @@
       "KV Cache Pressure and Energy Savings",
       "Understanding the Recomputation Tax",
       "DRAM Capacity and Cache Residency",
-      "Energy Cost of KV Cache Transfer vs. Recomputation",
       "Key Observations and Research Implications",
       "Embodied Carbon Modeling for",
       "Operational Carbon vs. Embodied Carbon",
@@ -124,8 +123,6 @@
       "Llama-3.1-8B-Instruct",
       "31.9%",
       "21.3%",
-      "0.2 nJ/byte",
-      "100 nJ/byte",
       "RESEARCH MODELING",
       "Capacity-Based Carbon Accounting",
       "0.060",

@@ -305,8 +305,7 @@ def check_pdf():
             pressure = pages[18]
             tax = pages[19]
             capacity = pages[20]
-            transfer = pages[21]
-            implications = pages[22]
+            implications = pages[21]
             for phrase in ["Research Problem", "Research Objective", "Methodology", "Figure 1"]:
                 if phrase not in overview:
                     fail(f"paper overview slide missing: {phrase}")
@@ -378,18 +377,15 @@ def check_pdf():
                     fail(f"setup slide still contains removed field: {phrase}")
             for phrase in [
                 "31.9",
-                "14.4",
-                "90%",
                 "Figure 2",
                 "78.8%",
                 "90.7%",
                 "93.8%",
                 "2.1%",
                 "15.3%",
-                "2.0",
-                "3.9%",
                 "Table 1",
                 "gpu-memory-utilization",
+                "DRAM KV cache offloading yields greater energy savings when the OFF baseline exhibits higher KV cache pressure and more frequent preemptions",
             ]:
                 if phrase not in pressure:
                     fail(f"pressure slide missing: {phrase}")
@@ -398,54 +394,75 @@ def check_pdf():
             for phrase in [
                 "Higher KV cache pressure and more frequent preemption create greater opportunities for energy savings through offloading",
                 "Source: Figure 2, Table 1, and Section 4.1",
+                "Low KV Pressure",
+                "High KV Pressure",
+                "Means; preemptions per measurement window",
+                "Numerical summary uses Table 1",
+                "configuration-specific, bracketed by 87.4%",
+                "DRAM KV cache offloading provides significant energy savings under high GPU KV cache pressure",
             ]:
                 if phrase in pressure:
                     fail(f"pressure slide still contains removed field: {phrase}")
             for phrase in ["21.3%", "3.2%", "565", "446", "16.5", "26.5"]:
                 if phrase not in tax:
                     fail(f"recomputation-tax slide missing: {phrase}")
-            for phrase in ["21%", "31.9", "34.8", "8.9", "35.6", "16%", "0.9"]:
+            for phrase in ["21%", "31.9", "34.8", "8.9", "35.6", "0.9"]:
                 if phrase not in capacity:
                     fail(f"capacity slide missing: {phrase}")
+            for phrase in [
+                "Reported plateau, not a continuous measured curve",
+                "external KV transfer volume was below 16%",
+                "Individual savings for 32, 64, 96, and 128 GiB",
+                "not a proven global optimum",
+                "A small buffer may lose reusable KV before the next LLM call",
+                "not a validated predictor or the exact vLLM eviction algorithm",
+            ]:
+                if phrase in capacity:
+                    fail(f"capacity slide still contains removed field: {phrase}")
             if "0.2 nJ/byte" in capacity or "Host Energy" in capacity:
                 fail("capacity slide still contains host-energy material")
-            for phrase in ["0.2 nJ/byte", "100 nJ/byte", "0.015", "0.009", "400"]:
-                if phrase not in transfer:
-                    fail(f"transfer-energy slide missing: {phrase}")
             for phrase in [
                 "Paper Observation",
                 "Implications for Our Research",
-                "Research Takeaway",
-                "throughput collapse",
+                "Paper limitations",
             ]:
                 if phrase not in implications:
                     fail(f"implications slide missing: {phrase}")
+            for phrase in [
+                "Research Takeaway",
+                "throughput collapse",
+                "inherently disadvantageous",
+            ]:
+                if phrase in implications:
+                    fail(f"implications slide still contains removed field: {phrase}")
             joined_pdf = "\n".join(pages)
             if "Throughput Collapse under Extreme Pressure" in joined_pdf:
                 fail("removed throughput-collapse backup slide is still present")
             if "Comparison with Previous KV Cache Papers" in joined_pdf:
                 fail("removed paper-comparison backup slide is still present")
+            if "Energy Cost of KV Cache Transfer vs. Recomputation" in joined_pdf:
+                fail("removed transfer-energy slide is still present")
             if "official repository" in workloads.lower():
                 fail("workload slide labels the mirror as the official repository")
-        if len(pages) >= 31:
-            ec_cover = pages[23]
+        if len(pages) >= 30:
+            ec_cover = pages[22]
             for phrase in ["RESEARCH MODELING", "Embodied Carbon Modeling for", "Multi-Tier KV Cache Management", "Capacity-Based Carbon Accounting"]:
                 if phrase not in ec_cover:
                     fail(f"embodied carbon cover missing: {phrase}")
             for coeff in ["0.060", "0.030", "0.290", "0.110"]:
-                if coeff not in pages[25]:
+                if coeff not in pages[24]:
                     fail(f"embodied carbon data sources slide missing coefficient: {coeff}")
             for val in ["43,800", "0.351", "0.685", "1.036", "1.695", "2.511", "4.206"]:
-                if val not in pages[27]:
+                if val not in pages[26]:
                     fail(f"embodied carbon example slide missing value: {val}")
             for needle in ["d537a37", "f5bfe73", "652196a", "EmbodiedCarbonModel"]:
-                if needle not in pages[28]:
+                if needle not in pages[27]:
                     fail(f"embodied carbon integration slide missing: {needle}")
             for needle in ["Backup B1", "30.8", "512", "480", "0.29", "0.110"]:
-                if needle not in pages[29]:
+                if needle not in pages[28]:
                     fail(f"embodied carbon backup B1 missing: {needle}")
             for needle in ["Backup B2", "Physical Capacity", "Logical Quota", "Avoided Manufacturing"]:
-                if needle not in pages[30]:
+                if needle not in pages[29]:
                     fail(f"embodied carbon backup B2 missing: {needle}")
     doc.close()
     return pages
@@ -549,8 +566,8 @@ def write_report():
             "- A workload-characterization section cover is inserted as slide 8.",
             "- Phase B.5 model-switching slides are merged as slides 9–11.",
             "- Phase B.6 token-length slides occupy pages 12–14.",
-            "- Paper discussion slides occupy pages 15–23.",
-            "- Embodied carbon modeling slides occupy pages 24–29, with backup slides B1–B2 on pages 30–31.",
+            "- Paper discussion slides occupy pages 15–22.",
+            "- Embodied carbon modeling slides occupy pages 23–28, with backup slides B1–B2 on pages 29–30.",
             "",
         ])
     (QA / "validation.md").write_text("\n".join(lines))

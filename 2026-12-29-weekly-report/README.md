@@ -38,16 +38,15 @@ Phase 1D showed that the configuration executed and that same-node instances can
 19. KV Cache Pressure and Energy Savings — published Figure 2 and Table 1 results
 20. Understanding the Recomputation Tax — stacked bars reconstructed from Table 2
 21. DRAM Capacity and Cache Residency — Section 4.2
-22. Energy Cost of KV Cache Transfer vs. Recomputation — Section 4.5
-23. Key Observations and Research Implications — paper findings versus proposed research extensions
-24. Embodied Carbon Modeling cover
-25. Operational Carbon vs. Embodied Carbon
-26. Embodied Carbon Data Sources
-27. Capacity-Based Embodied Carbon Accounting
-28. Embodied Carbon Calculation Example
-29. Integration into LLMServingSim
-30. Backup B1 — Original Carbon Modeling Data Sources
-31. Backup B2 — Accounting Assumptions and Limitations
+22. Key Observations and Research Implications — paper findings versus proposed research extensions
+23. Embodied Carbon Modeling cover
+24. Operational Carbon vs. Embodied Carbon
+25. Embodied Carbon Data Sources
+26. Capacity-Based Embodied Carbon Accounting
+27. Embodied Carbon Calculation Example
+28. Integration into LLMServingSim
+29. Backup B1 — Original Carbon Modeling Data Sources
+30. Backup B2 — Accounting Assumptions and Limitations
 
 ## Figures
 
@@ -66,7 +65,7 @@ Original paper: https://hotcarbon.org/assets/2026/paper-20.pdf
 
 Authors: Gilbert L. Mao and Ruiyang Zhou, Georgia Institute of Technology, HotCarbon 2026.
 
-The discussion occupies slides 15–23. Speaking time is approximately 12 minutes, with 3 minutes reserved for questions. Speaker notes: `notes/kv-offload-energy-speaker-notes.md`.
+The discussion occupies slides 15–22. Speaking time is approximately 12 minutes, with 3 minutes reserved for questions. Speaker notes: `notes/kv-offload-energy-speaker-notes.md`.
 
 | Asset | Usage |
 | --- | --- |
@@ -93,9 +92,8 @@ The original Applied Compute repository previously returned HTTP 404. The GitHub
 | 19 | 2:00 |
 | 20 | 1:30 |
 | 21 | 2:00 |
-| 22 | 1:30 |
-| 23 | 1:00 |
-| Total speaking time | 13:30 |
+| 22 | 1:00 |
+| Total speaking time | 12:00 |
 | Questions | 3:00 |
 
 ### Scientific qualifications
@@ -166,7 +164,7 @@ Move the figure PDFs into `figures/` if they were compiled in place. Image paths
 ## Outputs
 
 - PDF: `output/pdf/2026-12-29-Weekly-Research-Report.pdf`
-- QA pages: `output/qa/pages/slide-01.png` … `slide-31.png`
+- QA pages: `output/qa/pages/slide-01.png` … `slide-30.png`
 - Backup of the previous 7-page deck: `output/backup/2026-12-29-Weekly-Research-Report-7p.pdf`
 - Montage: `output/qa/montage.png`
 - Validation: `output/qa/validation.md`

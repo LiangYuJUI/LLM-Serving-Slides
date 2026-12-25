@@ -206,16 +206,12 @@ e_{\mathrm{GPU}}=\frac{E_{\mathrm{GPU}}-P_{\mathrm{idle}}\Delta t}{N_{\mathrm{ou
 \begin{frame}[t]{KV Cache Pressure and Energy Savings}
 \sub{Offloading benefits emerge under high runtime KV cache pressure}
 \begin{columns}[T,onlytextwidth]
-\begin{column}{.53\textwidth}
-{\centering\kvefig{02}{\linewidth}{4.05cm}\par}
-\vspace{.02cm}
-\published{Figure 2. X: OFF p95 GPU KV utilization. Y: marginal GPU energy savings.}
-\vspace{.02cm}
-{\tiny\color{Muted}Paired ON/OFF runs. \texttt{gm} is \texttt{gpu-memory-utilization}, not runtime KV use.\par}
+\begin{column}{.58\textwidth}
+{\centering\kvefig{02}{\linewidth}{4.85cm}\par}
 \end{column}
-\begin{column}{.45\textwidth}
+\begin{column}{.40\textwidth}
 \wllabel{Accent}{Representative Table 1 results}
-{\scriptsize\renewcommand{\arraystretch}{1.06}\setlength{\tabcolsep}{2.8pt}
+{\scriptsize\renewcommand{\arraystretch}{1.10}\setlength{\tabcolsep}{2.8pt}
 \begin{tabular}{@{}lrrr@{}}
 \toprule
 \textbf{Condition} & \textbf{OFF KV p95} & \textbf{Preempt} & \textbf{$\Delta E$}\\
@@ -225,21 +221,14 @@ Coding c=5 & 90.7\% & 13 & 15.3\%\\
 Coding c=6 & 93.8\% & 55 & 31.9\%\\
 \bottomrule
 \end{tabular}\par}
-\vspace{.04cm}
-{\tiny\color{Muted}Means; preemptions per measurement window. Numerical summary uses Table 1.\par}
-\vspace{.04cm}
-{\tiny\color{Muted}$\sim$90\% is configuration-specific, bracketed by 87.4\% and 90.7\%.\par}
+\vspace{.14cm}
+\infocard{mintbox}{Observation}{DRAM KV cache offloading yields greater energy savings when the OFF baseline exhibits higher KV cache pressure and more frequent preemptions.}
 \end{column}
 \end{columns}
 \vspace{.08cm}
-\begin{columns}[T,onlytextwidth]
-\begin{column}{.49\textwidth}
-\infocard{graybox}{Low KV Pressure}{2.0--3.9\% savings; $<$1 preemption/window; within noise.}
-\end{column}
-\begin{column}{.49\textwidth}
-\infocard{mintbox}{High KV Pressure}{14.4--31.9\% savings; 10.6--32.3\% throughput; $\geq$13 preemptions.}
-\end{column}
-\end{columns}
+\published{Figure 2. X: OFF p95 GPU KV utilization. Y: marginal GPU energy savings.}
+\vspace{.05cm}
+{\footnotesize\color{Muted}Paired ON/OFF runs. \texttt{gm} is \texttt{gpu-memory-utilization}, not runtime KV use.\par}
 \end{frame}
 
 % ------------------------------------------------------------------------------
@@ -295,8 +284,6 @@ DRAM Reload: retrieval of KV cache from host DRAM.\par}
 \metriccard{graybox}{565 W $\rightarrow$ 446 W}{Peak prefill GPU power, Office c=4 OFF versus ON}
 \vspace{.06cm}
 \metriccard{mintbox}{$-$26.5\%}{Marginal GPU energy per output token, not total system energy}
-\vspace{.06cm}
-{\tiny\color{Muted}The 21.3\% compute fraction is not entirely recomputation. The low- versus high-pressure gap estimates the recomputation tax. Peak prefill power is not average GPU power.\par}
 \end{column}
 \end{columns}
 \observe{DRAM reload replaces redundant GPU computation, reducing peak prefill power and energy per output token.}
@@ -306,7 +293,7 @@ DRAM Reload: retrieval of KV cache from host DRAM.\par}
 
 % ------------------------------------------------------------------------------
 % Slide 18 — DRAM Capacity and Cache Residency
-% Source: Section 4.2. Two-group plateau visual is conceptual, not a measured curve.
+% Source: Section 4.2. Table values are as reported; individual 32--128 GiB savings are not separately listed.
 % Residency values are illustrative estimates at 0.9 GiB/s.
 % ------------------------------------------------------------------------------
 \begin{frame}[t]{DRAM Capacity and Cache Residency}
@@ -314,10 +301,10 @@ DRAM Reload: retrieval of KV cache from host DRAM.\par}
 \begin{columns}[T,onlytextwidth]
 \begin{column}{.48\textwidth}
 \wllabel{Accent}{A · Buffer Capacity Sweep}
-{\tiny\color{Muted}Agentic Coding, concurrency 6, GPU memory budget 22\%.\par}
-\vspace{.04cm}
-{\scriptsize\renewcommand{\arraystretch}{1.06}\setlength{\tabcolsep}{3.2pt}
-\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{4.35cm}@{}}
+{\scriptsize\color{Muted}Agentic Coding, concurrency 6, GPU memory budget 22\%.\par}
+\vspace{.10cm}
+{\footnotesize\renewcommand{\arraystretch}{1.28}\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{5.15cm}@{}}
 \toprule
 \textbf{DRAM buffer} & \textbf{Energy benefit}\\
 \midrule
@@ -325,21 +312,6 @@ DRAM Reload: retrieval of KV cache from host DRAM.\par}
 32--128 GiB & Near-full benefit; 31.9--34.8\% savings\\
 \bottomrule
 \end{tabular}\par}
-\vspace{.06cm}
-\concept{Reported plateau, not a continuous measured curve}
-\vspace{.02cm}
-{\centering
-\begin{tikzpicture}[font=\tiny]
-  \fill[SoftGray] (0,0) rectangle (1.15,0.36);
-  \fill[Accent] (0,0) rectangle (0.24,0.36);
-  \node[anchor=west,text=Ink] at (1.26,0.18) {8 GiB: $\sim$21\% of max.\ benefit};
-  \fill[Accent] (0,0.48) rectangle (1.15,0.84);
-  \node[anchor=west,text=Ink] at (1.26,0.66) {32--128 GiB: near-full benefit};
-\end{tikzpicture}\par}
-\vspace{.06cm}
-{\scriptsize With 8 GiB, external KV transfer volume was below 16\% of larger-buffer conditions.\par}
-\vspace{.04cm}
-{\tiny\color{Muted}Individual savings for 32, 64, 96, and 128 GiB are not separately reported. 32 GiB is the smallest tested sufficient capacity, not a proven global optimum.\par}
 \end{column}
 \begin{column}{.50\textwidth}
 \wllabel{AccentBlue}{B · Cache Residency}
@@ -347,7 +319,9 @@ DRAM Reload: retrieval of KV cache from host DRAM.\par}
 T_{\mathrm{residency}}\approx\frac{C_{\mathrm{DRAM}}}{R_{\mathrm{write}}}
 \]
 \vspace{.02cm}
-{\tiny\color{Muted}$C_{\mathrm{DRAM}}$: DRAM KV capacity.\enspace $R_{\mathrm{write}}$: offload write rate.\enspace $T_{\mathrm{residency}}$: approximate turnover time.\par}
+{\scriptsize\color{Muted}$C_{\mathrm{DRAM}}$: DRAM KV capacity.\par
+$R_{\mathrm{write}}$: offload write rate.\par
+$T_{\mathrm{residency}}$: approximate turnover time.\par}
 \vspace{.04cm}
 {\scriptsize Write rate 0.1--0.9 GiB/s; p99 tool-call latency $\approx$ 20 s. Estimates use 0.9 GiB/s.\par}
 \vspace{.04cm}
@@ -361,8 +335,6 @@ T_{\mathrm{residency}}\approx\frac{C_{\mathrm{DRAM}}}{R_{\mathrm{write}}}
 64--128 GiB & 71.1--142.2 s\\
 \bottomrule
 \end{tabular}\par}
-\vspace{.04cm}
-{\tiny\color{Muted}A small buffer may lose reusable KV before the next LLM call. Extra historical capacity does not necessarily add hits or savings. The formula is an approximation, not a validated predictor or the exact vLLM eviction algorithm.\par}
 \end{column}
 \end{columns}
 \observe{Cache capacity should cover important reuse intervals rather than maximize historical KV storage.}
@@ -371,47 +343,13 @@ T_{\mathrm{residency}}\approx\frac{C_{\mathrm{DRAM}}}{R_{\mathrm{write}}}
 \end{frame}
 
 % ------------------------------------------------------------------------------
-% Slide 19 — Energy Cost of KV Cache Transfer vs. Recomputation
-% Source: Section 4.5. nJ/byte values are order-of-magnitude estimates.
-% Host-energy measurements do not imply that DRAM or PCIe transfers consume zero energy.
-% ------------------------------------------------------------------------------
-\begin{frame}[t]{Energy Cost of KV Cache Transfer vs.\ Recomputation}
-\sub{Does host-side data movement offset GPU energy savings?}
-\begin{columns}[T,onlytextwidth]
-\begin{column}{.48\textwidth}
-\wllabel{Accent}{A · Estimated Energy Cost}
-\metriccard{lilacbox}{$\approx$ 0.2 nJ/byte}{DRAM + PCIe data movement}
-\vspace{.04cm}
-\metriccard{mintbox}{$\approx$ 100 nJ/byte}{GPU recomputation}
-\vspace{.04cm}
-\infocard{graybox}{Approximately 500$\times$ difference}{Paper: at least 400$\times$. Order-of-magnitude estimates, not calibrated coefficients.}
-\vspace{.03cm}
-{\tiny\color{Muted}Not universal LLMServingSim coefficients. GPU, PCIe, CPU, and DRAM domains remain distinct.\par}
-\end{column}
-\begin{column}{.50\textwidth}
-\wllabel{AccentBlue}{B · Measured Host Energy}
-\metriccard{lilacbox}{$-0.015 \pm 0.009$ J/token}{Marginal host energy difference, 15 high-pressure samples}
-\vspace{.04cm}
-\metriccard{mintbox}{$<$ 1\%}{95\% confidence upper bound, relative to GPU energy savings}
-\vspace{.04cm}
-{\scriptsize Host-side energy was below measurement noise. DRAM/PCIe transfer energy is not zero.\par}
-\vspace{.03cm}
-{\tiny\color{Muted}Host overhead is relative to GPU savings, not total system energy. SSD energy is not evaluated.\par}
-\end{column}
-\end{columns}
-\observe{Under the evaluated conditions, host-side data movement does not offset the marginal GPU energy savings obtained by avoiding redundant computation.}
-\vspace{.04cm}
-\attrib{Source: Section 4.5.}
-\end{frame}
-
-% ------------------------------------------------------------------------------
-% Slide 20 — Key Observations and Research Implications
+% Slide 19 — Key Observations and Research Implications
 % Source: paper findings versus proposed research extensions.
-% Throughput-collapse details are retained in speaker notes.
+% Throughput-collapse details remain in speaker notes only.
 % ------------------------------------------------------------------------------
 \begin{frame}[t]{Key Observations and Research Implications}
 \sub{Empirical evidence for energy-aware KV cache resource allocation}
-{\scriptsize\renewcommand{\arraystretch}{1.02}\setlength{\tabcolsep}{3.6pt}
+{\footnotesize\renewcommand{\arraystretch}{1.42}\setlength{\tabcolsep}{3.6pt}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{6.15cm}>{\raggedright\arraybackslash}p{6.55cm}@{}}
 \toprule
 \textbf{Paper Observation} & \textbf{Implications for Our Research}\\
@@ -423,11 +361,8 @@ Residency depends on write rate and reuse intervals & Use workload profiles to e
 Transfer energy is lower than recomputation energy in the evaluated setup & Independently calibrate GPU, DRAM, and SSD energy costs.\\
 \bottomrule
 \end{tabular}\par}
-\vspace{.08cm}
+\vspace{.16cm}
 \infocard{graybox}{Paper limitations}{Single-model serving; one GPU type; HBM and DRAM only; no SSD, predictive energy model, carbon optimization, or new cache management policy.}
-\vspace{.06cm}
-{\scriptsize Large-buffer throughput collapse was observed under specific vLLM engine conditions. This does not imply that large DRAM capacity is inherently disadvantageous.\par}
-\keymsg{Research Takeaway}{These empirical observations motivate workload-aware, energy-efficient joint allocation of compute and multi-tier KV cache resources.}
 \end{frame}
 
 \endgroup
