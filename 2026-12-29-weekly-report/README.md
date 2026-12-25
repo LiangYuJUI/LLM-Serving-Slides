@@ -1,6 +1,6 @@
 # 2026-12-29 Weekly Research Report
 
-Eleven-slide English Beamer deck on LLMServingSim feasibility for one logical rack, four nodes, three independent RTX4090 instances per node, and heterogeneous node-local CPU DRAM, followed by a workload-characterization section on Phase B.5 model-switching in GitHub Copilot Coding Agent Traces 2026. Historical meeting decks are unchanged.
+Twenty-one-slide English Beamer deck on LLMServingSim feasibility for one logical rack, four nodes, three independent RTX4090 instances per node, and heterogeneous node-local CPU DRAM, followed by a workload-characterization section on Phase B.5 model-switching in GitHub Copilot Coding Agent Traces 2026 and a paper discussion of HotCarbon 2026 KV-cache offloading energy measurements. Historical meeting decks are unchanged.
 
 The scientific conclusion is that the unmodified official simulator supports the target logical rack topology and reproduces node-local shared-cache capacity behavior. Phase 1D establishes architecture feasibility. Phase 1E adds controlled evidence that prefix retention depends on aggregate cached KV volume in the shared node-local CPU pool.
 
@@ -28,6 +28,16 @@ Phase 1D showed that the configuration executed and that same-node instances can
 9. Model Selection Stability Across Sessions and Turns
 10. Model Switching Concentrates at Turn Boundaries
 11. Impact of Special Model Labels
+12. Paper Discussion cover — Energy Characterization of KV Cache Offloading Under Agentic Workloads
+13. Paper Overview & Research Questions — Figure 1
+14. Production Agentic Workloads — Applied Compute traces and conceptual context accumulation
+15. Experimental Setup & Energy Measurement — H200 hardware, Equation 1
+16. KV Cache Pressure and Energy Savings — scatter plot reconstructed from Table 1
+17. Understanding the Recomputation Tax — stacked bars reconstructed from Table 2
+18. DRAM Buffer Sizing and Host Energy — Sections 4.2 and 4.5
+19. Research Implications — paper findings versus the proposed research extension
+20. Backup — Throughput Collapse under Extreme Pressure
+21. Backup — Comparison with Previous KV Cache Papers
 
 ## Figures
 
@@ -39,6 +49,56 @@ Phase 1D showed that the configuration executed and that same-node instances can
 | `figures/shared-dram-contention.pdf` | Observed Phase 1E capacity-threshold and writer-count control |
 
 Each rack figure has an editable TikZ source and compiles as a standalone vector PDF. Slides 9–11 use metric blocks rather than copied Phase B.5 bar charts.
+
+## Paper discussion
+
+Original paper: https://hotcarbon.org/assets/2026/paper-20.pdf
+
+Authors: Gilbert L. Mao and Ruiyang Zhou, Georgia Institute of Technology, HotCarbon 2026.
+
+The discussion occupies slides 12–19. Backup slides are 20–21. Speaking time is 12 minutes, with 3 minutes reserved for questions. Speaker notes: `notes/kv-offload-energy-speaker-notes.md`.
+
+| Asset | Usage |
+| --- | --- |
+| `Without-Caption/KVOffloadEnergy_Fig01.png` | Slide 13, published Figure 1 |
+| `With-Caption/KVOffloadEnergy_Fig01.png` | Caption verification only |
+| `With-Caption/KVOffloadEnergy_Fig02.png` | Visual reference for KV-pressure characterization; Table 1 is the numerical source |
+| `With-Caption/KVOffloadEnergy_Fig03.png` | Optional supplementary reference; not placed on a main slide |
+| `With-Caption/KVOffloadEnergy_Table01.png` | Authoritative stable-condition energy and throughput values |
+| `With-Caption/KVOffloadEnergy_Table02.png` | Authoritative token-source decomposition |
+
+Workload mirror: https://github.com/crmsndu/trie/tree/main/workloads
+
+The original Applied Compute repository previously returned HTTP 404. The GitHub path above is labeled as an available workload mirror, not as the official repository. Files matching the paper names are present, but byte-for-byte equivalence with the experimental artifact has not been established. Original production token IDs, prompt text, model IDs, and true cross-session prefix relationships are not available.
+
+### Presentation timing
+
+| Slide | Duration |
+| --- | --- |
+| 12 | 0:30 |
+| 13 | 1:00 |
+| 14 | 2:00 |
+| 15 | 2:00 |
+| 16 | 2:00 |
+| 17 | 1:30 |
+| 18 | 2:00 |
+| 19 | 1:00 |
+| Total speaking time | 12:00 |
+| Questions | 3:00 |
+
+### Scientific qualifications
+
+- This is an empirical energy characterization paper. It does not propose a new KV cache eviction algorithm, does not use a simulator, and evaluates single-model HBM+DRAM serving without SSD.
+- The evaluated mechanism is existing vLLM immediate offloading.
+- Table 1 is the numerical source of truth for stable experimental conditions. Figure 2 and Figure 3 are not more precise than Table 1.
+- The approximate 90% p95 KV-utilization threshold is specific to the evaluated configuration.
+- The 32 GiB buffer plateau is workload- and configuration-specific.
+- Energy savings refer to marginal GPU energy per output token, not necessarily total server energy.
+- GPU power, total energy, energy per token, and carbon emissions are distinct metrics.
+- The 0.2 nJ/byte and 100 nJ/byte values are order-of-magnitude estimates, not universal calibrated coefficients.
+- Production trace metadata and synthetic replay content are distinct.
+- The throughput-collapse mechanism is a hypothesis, not a fully verified root cause.
+- Multi-model serving, SSD, carbon accounting, and digital-twin optimization are our proposed extensions, not findings of this paper.
 
 ## Evidence
 
@@ -94,7 +154,7 @@ Move the figure PDFs into `figures/` if they were compiled in place. Image paths
 ## Outputs
 
 - PDF: `output/pdf/2026-12-29-Weekly-Research-Report.pdf`
-- QA pages: `output/qa/pages/slide-01.png` … `slide-11.png`
+- QA pages: `output/qa/pages/slide-01.png` … `slide-21.png`
 - Backup of the previous 7-page deck: `output/backup/2026-12-29-Weekly-Research-Report-7p.pdf`
 - Montage: `output/qa/montage.png`
 - Validation: `output/qa/validation.md`

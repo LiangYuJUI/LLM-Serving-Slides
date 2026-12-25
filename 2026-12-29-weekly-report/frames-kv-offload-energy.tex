@@ -1,0 +1,409 @@
+% Paper Discussion — Energy Characterization of KV Cache Offloading Under Agentic Workloads
+% Mao and Zhou, HotCarbon 2026. https://hotcarbon.org/assets/2026/paper-20.pdf
+% Original PNG crops are used without modification. Table 1 is the numerical source of truth.
+
+% ------------------------------------------------------------------------------
+% Slide 12 — Paper Discussion Cover
+% Source: paper title page. No figure. Conceptual cover only.
+% ------------------------------------------------------------------------------
+\begin{frame}[t]
+\vspace{.72cm}
+{\small\bfseries\color{AccentBlue}PAPER DISCUSSION\par}
+\vspace{.28cm}
+{\fontsize{22}{27}\selectfont\bfseries\color{Ink}
+Energy Characterization of KV Cache\\
+Offloading Under Agentic Workloads\par}
+\vspace{.22cm}
+{\Large\color{Accent}Gilbert L. Mao and Ruiyang Zhou\par}
+\vspace{.10cm}
+{\small\color{Muted}Georgia Institute of Technology \enspace·\enspace HotCarbon 2026\par}
+\vspace{.10cm}
+{\small\color{AccentBlue}\href{https://hotcarbon.org/assets/2026/paper-20.pdf}{\underline{Original paper}}\par}
+\vspace{.38cm}
+{\small\color{Muted}Production Agentic Traces \enspace·\enspace DRAM Offloading \enspace·\enspace Energy Characterization\par}
+\end{frame}
+
+\begingroup
+\setbeamercolor{background canvas}{bg=white}
+\setbeamercolor{frametitle}{fg=Ink,bg=white}
+\setbeamercolor{footline}{fg=Muted,bg=white}
+\newcommand{\kvefig}[3]{\includegraphics[width=#2,height=#3,keepaspectratio]{figures/EnergyCharacterization-KVCache-Offloading-AgenticWorkloads-HotCarbon2026/Without-Caption/KVOffloadEnergy_Fig#1.png}}
+
+% ------------------------------------------------------------------------------
+% Slide 13 — Paper Overview & Research Questions
+% Source: Section 1 and Figure 1. Published figure, not a redraw.
+% ------------------------------------------------------------------------------
+\begin{frame}[t]{Paper Overview \& Research Questions}
+\sub{Empirical characterization of HBM--DRAM KV cache offloading}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}
+\infocard{lilacbox}{Research Problem}{KV cache eviction under memory pressure causes redundant GPU computation and additional energy consumption.}
+\vspace{.10cm}
+\infocard{mintbox}{Research Objective}{Characterize the energy benefit and operating conditions of CPU DRAM KV cache offloading.}
+\vspace{.10cm}
+\infocard{lilacbox}{Methodology}{Real-hardware measurements using existing vLLM offloading, rather than a new scheduling or eviction algorithm.}
+\end{column}
+\begin{column}{.49\textwidth}
+{\centering\kvefig{01}{\linewidth}{3.75cm}\par}
+\vspace{.04cm}
+\published{Figure 1. Fixed GPU KV pool; runtime pressure; recomputation if offloading is off; DRAM reload if offloading is on.}
+\end{column}
+\end{columns}
+\observe{KV cache management can improve energy efficiency by avoiding redundant GPU computation. {\color{Muted}Source: Figure 1 and Section 1.}}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% Slide 14 — Production Agentic Workloads
+% Source: Section 3.2. Workload statistics are published values.
+% Context-accumulation diagram is conceptual. Mirror is not the official repository.
+% ------------------------------------------------------------------------------
+\begin{frame}[t]{Production Agentic Workloads}
+\sub{Applied Compute production multi-turn agent traces}
+{\scriptsize\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{5.5pt}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\textbf{Characteristic} & \textbf{Office Work} & \textbf{Agentic Coding}\\
+\midrule
+Dataset & \texttt{office\_work\_8k} & \texttt{agentic\_coding\_8k}\\
+Traces after filtering & Approximately 8,000 & Approximately 8,000\\
+Median turns & 37 & 13\\
+Peak context & 51,016 tokens & 20,324 tokens\\
+Total tool-call latency & 35.5 s & 26.7 s\\
+\bottomrule
+\end{tabular}\par}
+\vspace{.14cm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}
+\wllabel{AccentBlue}{Recorded trace metadata}
+{\scriptsize\setlength{\baselineskip}{9.4pt}
+Initial prompt length; per-turn assistant and tool output lengths; per-turn tool-call latency; multi-turn context structure.\par}
+\vspace{.08cm}
+\wllabel{Accent}{Replay configuration}
+{\scriptsize\setlength{\baselineskip}{9.4pt}
+Synthetic token content; shared 1,024-token system prompt; context accumulation; fixed output lengths; closed-loop replay with 2--6 workers; peak-context filter at 98,000 tokens.\par}
+\end{column}
+\begin{column}{.50\textwidth}
+\concept{Context accumulation across turns}
+\vspace{.04cm}
+{\centering
+\begin{tikzpicture}[
+  font=\tiny\bfseries,
+  tok/.style={rounded corners=1.5pt, inner sep=1.6pt, minimum height=.34cm, align=center},
+  sys/.style={tok, fill=SoftLilac, draw=ReasonPurple!55, text=Ink},
+  ini/.style={tok, fill=HeatOther, draw=AccentBlue!55, text=Ink},
+  asst/.style={tok, fill=SoftMint, draw=Accent!55, text=Ink},
+  tool/.style={tok, fill=SoftGray, draw=Muted!55, text=Ink}
+]
+  \node[anchor=west, font=\tiny\bfseries, text=Muted] at (0,1.18) {Turn 1};
+  \node[sys, anchor=west] at (0.85,1.18) {System};
+  \node[ini, anchor=west] at (2.05,1.18) {Initial Prompt};
+  \node[anchor=west, font=\tiny\bfseries, text=Muted] at (0,0.62) {Turn 2};
+  \node[sys, anchor=west] at (0.85,0.62) {System};
+  \node[ini, anchor=west] at (2.05,0.62) {Initial};
+  \node[asst, anchor=west] at (3.05,0.62) {Asst.\ 1};
+  \node[tool, anchor=west] at (4.05,0.62) {Tool 1};
+  \node[anchor=west, font=\tiny\bfseries, text=Muted] at (0,0.06) {Turn 3};
+  \node[sys, anchor=west] at (0.85,0.06) {System};
+  \node[ini, anchor=west] at (2.05,0.06) {Initial};
+  \node[asst, anchor=west] at (3.05,0.06) {Asst.\ 1};
+  \node[tool, anchor=west] at (4.05,0.06) {Tool 1};
+  \node[asst, anchor=west] at (5.05,0.06) {Asst.\ 2};
+  \node[tool, anchor=west] at (6.05,0.06) {Tool 2};
+\end{tikzpicture}\par}
+\vspace{.06cm}
+{\scriptsize\color{AccentBlue}\href{https://github.com/crmsndu/trie/tree/main/workloads}{\underline{Available workload mirror}}\par}
+{\tiny\color{Muted}Not the official Applied Compute repository. Byte-for-byte equivalence with the experimental artifact is not established. Original token IDs, prompt text, model IDs, and true cross-session prefix relationships are unavailable.\par}
+\end{column}
+\end{columns}
+\observe{Context growth and tool-call timing jointly influence KV cache pressure and future reuse opportunities.}
+\vspace{.04cm}
+\attrib{Source: Section 3.2.}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% Slide 15 — Experimental Setup & Energy Measurement
+% Source: Sections 3.1--3.3 and Equation 1. Hardware values are as reported.
+% ------------------------------------------------------------------------------
+\begin{frame}[t]{Experimental Setup \& Energy Measurement}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.50\textwidth}
+\wllabel{AccentBlue}{Experimental configuration}
+{\scriptsize\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lp{4.55cm}@{}}
+\toprule
+\textbf{Component} & \textbf{Configuration}\\
+\midrule
+GPU & NVIDIA H200\\
+HBM & 141 GiB HBM3e, as reported\\
+CPU & Dual-socket Intel Xeon Platinum 8562Y+\\
+Host RAM & 256 GiB allocated\\
+Model & Llama-3.1-8B-Instruct\\
+Serving engine & vLLM 0.17.0\\
+KV precision & BF16\\
+GPU memory budget & 22\%; 30\% control\\
+DRAM buffer & 8, 32, 64, 96, 128 GiB\\
+Concurrency / repeats & 2--6; 3 per condition\\
+\bottomrule
+\end{tabular}\par}
+\vspace{.08cm}
+{\scriptsize\setlength{\baselineskip}{9.3pt}
+Single-model serving; HBM + DRAM only; real hardware; no SSD; no simulator. Four physical H200 nodes; ON/OFF pairs are within the same node. Four GPUs do not jointly serve one model. \texttt{gpu-memory-utilization} is an overall vLLM GPU memory budget, not actual KV cache utilization.\par}
+\end{column}
+\begin{column}{.47\textwidth}
+\wllabel{Accent}{Energy measurement}
+{\scriptsize\setlength{\baselineskip}{9.4pt}
+GPU: \texttt{nvmlDeviceGetTotalEnergyConsumption()}.\\
+CPU and DRAM: Intel RAPL package and DRAM counters.\par}
+\vspace{.08cm}
+{\scriptsize\color{Muted}Marginal GPU Energy per Output Token (J/token)\par}
+\[
+e_{\mathrm{GPU}}=\frac{E_{\mathrm{GPU}}-P_{\mathrm{idle}}\Delta t}{N_{\mathrm{output}}}
+\]
+\vspace{-.12cm}
+{\scriptsize\setlength{\baselineskip}{9.4pt}
+Server Restart $\rightarrow$ Idle Baseline (30 s) $\rightarrow$ Warm-up $\rightarrow$ Active Measurement (300--600 s) $\rightarrow$ Thermal Cooldown (45 s).\par}
+\vspace{.08cm}
+{\scriptsize\color{Muted}The experiment measures accumulated hardware energy. It does not predict energy with an analytical model.\par}
+\end{column}
+\end{columns}
+\observe{Paired ON/OFF hardware measurements isolate the energy effect of KV cache offloading.}
+\vspace{.04cm}
+\attrib{Source: Sections 3.1--3.3 and Equation 1.}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% Slide 16 — KV Cache Pressure and Energy Savings
+% Source: Table 1 is authoritative. Figure 2 is a visual reference only.
+% Scatter plot reconstructed from Table 1; no fitted curve.
+% Table 1, buf=64 GiB unless noted; Office c=4 uses buf=32; n=3.
+% Condition, KV p95, Preempt, dE%, SE, dTPS%, SE
+% Office c=2, 81.9, 0, 2.0, 0.6, -1.3, 1.4
+% Coding c=4, 78.8, 0.3, 2.1, 4.8, 1.2, 1.1
+% Control c=4, 81.1, 0, 2.5, 0.8, 0.4, 0.2
+% Office c=3, 87.4, 0.3, 3.9, 5.5, 0.5, 1.4
+% Coding c=5, 90.7, 13, 15.3, 0.3, 10.6, 0.4
+% Control c=5, 91.8, 17, 14.4, 1.3, 18.9, 2.0
+% Office c=4, 92.5, 40, 26.5, 6.2, 16.9, 10.7
+% Control c=6, 95.2, 53, 22.4, 0.8, 11.1, 0.6
+% Coding c=6, 93.8, 55, 31.9, 0.9, 32.3, 1.4
+% ------------------------------------------------------------------------------
+\begin{frame}[t]{KV Cache Pressure and Energy Savings}
+\sub{Energy savings emerge under high runtime KV cache pressure}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.62\textwidth}
+{\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=7.95cm,height=4.42cm,
+  xlabel={p95 KV Cache Utilization (\%)},
+  ylabel={Marginal GPU Energy Savings (\%)},
+  xmin=76.5,xmax=97.2,ymin=-5.2,ymax=40.5,
+  xtick={78,82,86,90,94},
+  ytick={0,10,20,30,40},
+  tick label style={font=\tiny,color=Ink},
+  label style={font=\scriptsize,color=Ink},
+  legend style={font=\tiny,draw=SoftGray,fill=white,at={(0.02,0.98)},anchor=north west},
+  grid=both,grid style={SoftGray},
+  axis line style={Muted},
+  clip=false
+]
+\addplot[AccentBlue,only marks,mark=*,mark size=1.7pt,
+  error bars/.cd,y dir=both,y explicit]
+  coordinates {(81.9,2.0)+-(0,0.6) (87.4,3.9)+-(0,5.5) (92.5,26.5)+-(0,6.2)};
+\addlegendentry{Office}
+\addplot[Accent,only marks,mark=square*,mark size=1.7pt,
+  error bars/.cd,y dir=both,y explicit]
+  coordinates {(78.8,2.1)+-(0,4.8) (90.7,15.3)+-(0,0.3) (93.8,31.9)+-(0,0.9)};
+\addlegendentry{Coding}
+\addplot[ReasonPurple,only marks,mark=triangle*,mark size=2.0pt,
+  error bars/.cd,y dir=both,y explicit]
+  coordinates {(81.1,2.5)+-(0,0.8) (91.8,14.4)+-(0,1.3) (95.2,22.4)+-(0,0.8)};
+\addlegendentry{Control}
+\draw[dashed,Muted] (axis cs:90,-5.2) -- (axis cs:90,40.5);
+\node[font=\tiny,text=Muted,anchor=north] at (axis cs:83.2,38.8) {Low pressure};
+\node[font=\tiny,text=Muted,anchor=north] at (axis cs:93.6,38.8) {High pressure};
+\end{axis}
+\end{tikzpicture}\par}
+\vspace{-.04cm}
+{\tiny\color{Muted}Reconstructed from Table 1. Vertical bars are standard errors. KV p95 and preemptions are measured with offloading disabled. Most conditions use a 64 GiB buffer; Office c=4 uses a stable 32 GiB buffer. $n=3$.\par}
+\end{column}
+\begin{column}{.36\textwidth}
+\infocard{graybox}{Low KV Pressure}{Approximately 2--4\% energy savings, within measurement noise. Fewer than one preemption per measurement window.}
+\vspace{.08cm}
+\infocard{mintbox}{High KV Pressure}{14.4--31.9\% marginal GPU energy savings and 10.6--32.3\% throughput improvement. At least 13 preemptions per measurement window.}
+\vspace{.08cm}
+{\tiny\color{Muted}Threshold bracketed by 87.4\% and 90.7\%. The $\sim$90\% value is configuration-specific, not a universal vLLM threshold.\par}
+\end{column}
+\end{columns}
+\observe{DRAM offloading becomes beneficial when KV cache pressure causes frequent preemption and redundant GPU computation.}
+\vspace{.04cm}
+\attrib{Source: Figure 2, Table 1, and Section 4.1.}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% Slide 17 — Understanding the Recomputation Tax
+% Source: Table 2 and Section 4.4. Stacked bars reconstructed from Table 2.
+% Remaining Table 2 rows, buf=64 GiB except Office c=4 ON which is buf=32, n=3:
+% Office c=2 ON: compute 3.4, cache 96.2, ext_kv 0.4
+% Office c=3 OFF: compute 5.2, cache 94.8, ext_kv 0
+% Office c=3 ON: compute 3.3, cache 94.9, ext_kv 1.8
+% ------------------------------------------------------------------------------
+\begin{frame}[t]{Understanding the Recomputation Tax}
+\sub{Prompt token source decomposition under different cache pressures}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.58\textwidth}
+{\centering
+\begin{tikzpicture}[x=0.062cm,y=0.78cm,font=\scriptsize]
+  \node[anchor=east,text=Ink] at (-1.0,2.15) {c=2 OFF};
+  \fill[ReasonPurple] (0,1.92) rectangle (3.9,2.38);
+  \fill[AccentBlue] (3.9,1.92) rectangle (100,2.38);
+  \node[anchor=west,text=ReasonPurple,font=\tiny\bfseries] at (0.2,2.58) {3.9};
+  \node[text=Paper,font=\tiny\bfseries] at (52,2.15) {96.1};
+
+  \node[anchor=east,text=Ink] at (-1.0,1.15) {c=4 OFF};
+  \fill[ReasonPurple] (0,0.92) rectangle (21.3,1.38);
+  \fill[AccentBlue] (21.3,0.92) rectangle (100,1.38);
+  \node[text=Paper,font=\tiny\bfseries] at (10.6,1.15) {21.3};
+  \node[text=Paper,font=\tiny\bfseries] at (60.6,1.15) {78.7};
+
+  \node[anchor=east,text=Ink] at (-1.0,0.15) {c=4 ON};
+  \fill[ReasonPurple] (0,-0.08) rectangle (3.2,0.38);
+  \fill[AccentBlue] (3.2,-0.08) rectangle (83.5,0.38);
+  \fill[Accent] (83.5,-0.08) rectangle (100,0.38);
+  \node[anchor=west,text=ReasonPurple,font=\tiny\bfseries] at (0.2,-0.28) {3.2};
+  \node[text=Paper,font=\tiny\bfseries] at (43.3,0.15) {80.3};
+  \node[text=Paper,font=\tiny\bfseries] at (91.7,0.15) {16.5};
+\end{tikzpicture}\par}
+\vspace{.04cm}
+{\tiny\color{Muted}Office Work conditions.\par}
+\vspace{.10cm}
+{\tiny\color{Muted}%
+\textcolor{ReasonPurple}{\rule{1.4ex}{1.4ex}} GPU Compute\quad
+\textcolor{AccentBlue}{\rule{1.4ex}{1.4ex}} HBM Cache Hit\quad
+\textcolor{Accent}{\rule{1.4ex}{1.4ex}} DRAM Reload\par}
+\vspace{.04cm}
+{\tiny\color{Muted}Reconstructed from Table 2. Shares are percentages of total prompt tokens. Office c=4 ON uses a 32 GiB buffer.\par}
+\end{column}
+\begin{column}{.40\textwidth}
+\infocard{lilacbox}{Office c=4, OFF $\rightarrow$ ON}{GPU compute fraction: \textbf{21.3\% $\rightarrow$ 3.2\%}. Peak prefill power: \textbf{565 W $\rightarrow$ 446 W}. Marginal GPU energy per output token: \textbf{$-$26.5\%}.}
+\vspace{.08cm}
+{\scriptsize\setlength{\baselineskip}{9.3pt}
+\texttt{local\_compute}: fresh GPU computation, including first-time compute and recomputation.\\
+\texttt{local\_cache\_hit}: GPU prefix-cache hit.\\
+\texttt{external\_kv\_transfer}: KV reload from CPU DRAM.\par}
+\vspace{.06cm}
+{\tiny\color{Muted}The 21.3\% compute fraction is not entirely recomputation. The paper estimates the recomputation tax by comparing low- and high-pressure compute fractions. The counters do not separate preemption recovery from concurrent prefix-cache eviction.\par}
+\end{column}
+\end{columns}
+\observe{Reloading cached KV states replaces redundant GPU computation, improving both energy efficiency and throughput.}
+\vspace{.04cm}
+\attrib{Source: Table 2 and Section 4.4.}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% Slide 18 — DRAM Buffer Sizing and Host Energy
+% Source: Sections 4.2 and 4.5. Buffer comparison is a two-group reported result.
+% The plateau visual is conceptual. nJ/byte values are order-of-magnitude estimates.
+% ------------------------------------------------------------------------------
+\begin{frame}[t]{DRAM Buffer Sizing and Host Energy}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.49\textwidth}
+\wllabel{Accent}{A · Buffer Capacity and Cache Residency}
+{\scriptsize\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{4.55cm}@{}}
+\toprule
+\textbf{DRAM buffer} & \textbf{Reported result}\\
+\midrule
+8 GiB & Approximately 21\% of maximum benefit\\
+32--128 GiB & Near-full benefit; 31.9--34.8\% savings at Coding c=6\\
+\bottomrule
+\end{tabular}\par}
+\vspace{.06cm}
+\concept{Reported plateau, not per-capacity measurements}
+\vspace{.02cm}
+{\centering
+\begin{tikzpicture}[font=\tiny]
+  \fill[SoftGray] (0,0) rectangle (1.05,0.38);
+  \fill[Accent] (0,0) rectangle (0.22,0.38);
+  \node[anchor=west,text=Ink] at (1.16,0.19) {8 GiB: $\sim$21\% of max.\ benefit};
+  \fill[Accent] (0,0.50) rectangle (1.05,0.88);
+  \node[anchor=west,text=Ink] at (1.16,0.69) {32--128 GiB: near-full benefit};
+\end{tikzpicture}\par}
+\vspace{.06cm}
+{\scriptsize\setlength{\baselineskip}{9.1pt}
+p99 tool-call latency $\approx$ 20 s. Offload write rate 0.1--0.9 GiB/s. With 8 GiB, external KV transfer is $<$16\% of buffers $\geq$32 GiB under high pressure. A large enough DRAM buffer can keep reusable KV states until later LLM calls. No universal buffer-sizing formula is independently validated.\par}
+\end{column}
+\begin{column}{.48\textwidth}
+\wllabel{AccentBlue}{B · Transfer vs.\ Recomputation Energy}
+\infocard{lilacbox}{DRAM + PCIe Data Movement}{Approximately 0.2 nJ/byte}
+\vspace{.06cm}
+\infocard{mintbox}{GPU Recomputation}{Approximately 100 nJ/byte}
+\vspace{.06cm}
+{\scriptsize\setlength{\baselineskip}{9.1pt}
+Approximate ratio 500$\times$; the paper describes at least a 400$\times$ gap. Order-of-magnitude estimates, not universal calibrated coefficients.\par}
+\vspace{.04cm}
+{\scriptsize Measured marginal host energy difference: $-0.015 \pm 0.009$ J/token.\par}
+\vspace{.04cm}
+{\scriptsize\setlength{\baselineskip}{9.1pt}
+Additional host energy is statistically indistinguishable from zero. The 95\% confidence upper bound is below 1\% of GPU energy savings. DRAM energy is not zero.\par}
+\end{column}
+\end{columns}
+\observe{DRAM capacity should cover important reuse intervals; under the evaluated conditions, host energy overhead does not offset the GPU energy savings.}
+\vspace{.04cm}
+\attrib{Source: Sections 4.2 and 4.5.}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% Slide 19 — Research Implications
+% Source: paper scope versus our proposed research direction.
+% Pipeline diagram is conceptual. Multi-model, SSD, carbon, and digital-twin
+% extensions are not findings of this paper and are not yet implemented.
+% ------------------------------------------------------------------------------
+\begin{frame}[t]{Research Implications}
+\sub{From single-model characterization to joint resource optimization}
+{\scriptsize\renewcommand{\arraystretch}{1.02}\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{2.55cm}p{4.55cm}p{5.55cm}@{}}
+\toprule
+\textbf{Dimension} & \textbf{This Paper} & \textbf{Our Research Direction}\\
+\midrule
+Model serving & Single model & Multi-model\\
+Cache hierarchy & HBM + DRAM & HBM + DRAM + SSD\\
+Evaluation & Real hardware measurements & Hardware calibration + simulation\\
+Energy & Empirical characterization & Predictive energy modeling\\
+Resource allocation & Parameter sweep & Joint compute and cache allocation\\
+Carbon & Not evaluated & Operational and embodied carbon\\
+Decision framework & Operator recommendations & Digital twin-based optimization\\
+\bottomrule
+\end{tabular}\par}
+\vspace{.14cm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.50\textwidth}
+\concept{Proposed evaluation path; not yet implemented}
+\vspace{.06cm}
+{\scriptsize\setlength{\baselineskip}{9.6pt}
+\textbf{\color{Accent}Demonstrated in the paper.} Single-model HBM--DRAM offloading can save marginal GPU energy under high KV pressure.\par
+\vspace{.06cm}
+\textbf{\color{Accent}Proposed extension.} Joint compute and multi-tier KV cache allocation across multiple LLMs.\par
+\vspace{.06cm}
+\textbf{\color{Muted}Not yet implemented.} Multi-model serving, SSD, carbon accounting, and digital-twin optimization.\par}
+\end{column}
+\begin{column}{.47\textwidth}
+{\centering
+\begin{tikzpicture}[
+  font=\tiny\bfseries,
+  box/.style={rounded corners=2pt, fill=SoftMint, draw=Accent!55, minimum width=5.35cm, minimum height=.30cm, align=center, text=Ink},
+  arr/.style={-{Stealth[length=3pt,width=3pt]}, thick, Accent}
+]
+  \node[box] (a) {Workload \& Hardware Profile};
+  \node[box,below=.06cm of a] (b) {Candidate Compute + KV Configuration};
+  \node[box,fill=SoftLilac,draw=ReasonPurple!55,below=.06cm of b] (c) {LLMServingSim Digital Twin};
+  \node[box,below=.06cm of c] (d) {Performance / Energy / Carbon};
+  \node[box,below=.06cm of d] (e) {Joint Resource Allocation};
+  \draw[arr] (a)--(b); \draw[arr] (b)--(c); \draw[arr] (c)--(d); \draw[arr] (d)--(e);
+\end{tikzpicture}\par}
+\end{column}
+\end{columns}
+\observe{\textbf{Research Opportunity:} Can we jointly allocate GPU compute and multi-tier KV cache resources across multiple LLMs to minimize energy and carbon under SLO constraints?}
+\end{frame}
+
+\endgroup

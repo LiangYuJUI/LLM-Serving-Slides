@@ -1,7 +1,7 @@
 {
   "2026-12-29-Weekly-Research-Report": {
-    "main_slides": 11,
-    "backup_slides": 0,
+    "main_slides": 19,
+    "backup_slides": 2,
     "cover_title": "LLMServingSim: Single-Rack Multi-GPU Serving Feasibility",
     "source_filename": "2026-12-29-Weekly-Research-Report.tex",
     "pdf_filename": "2026-12-29-Weekly-Research-Report.pdf",
@@ -18,7 +18,17 @@
       "Model Selection & Switching in Agentic Workloads",
       "Model Selection Stability Across Sessions and Turns",
       "Model Switching Concentrates at Turn Boundaries",
-      "Impact of Special Model Labels"
+      "Impact of Special Model Labels",
+      "Energy Characterization of KV Cache Offloading Under Agentic Workloads",
+      "Paper Overview & Research Questions",
+      "Production Agentic Workloads",
+      "Experimental Setup & Energy Measurement",
+      "KV Cache Pressure and Energy Savings",
+      "Understanding the Recomputation Tax",
+      "DRAM Buffer Sizing and Host Energy",
+      "Research Implications",
+      "Throughput Collapse under Extreme Pressure",
+      "Comparison with Previous KV Cache Papers"
     ],
     "figures": [
       "figures/rack-architecture.pdf",
@@ -72,7 +82,17 @@
       "2.5224%",
       "0.2858%",
       "2.2524%",
-      "0.0066%"
+      "0.0066%",
+      "PAPER DISCUSSION",
+      "Gilbert L. Mao and Ruiyang Zhou",
+      "HotCarbon 2026",
+      "51,016",
+      "20,324",
+      "Llama-3.1-8B-Instruct",
+      "31.9%",
+      "21.3%",
+      "0.2 nJ/byte",
+      "100 nJ/byte"
     ]
   }
 }

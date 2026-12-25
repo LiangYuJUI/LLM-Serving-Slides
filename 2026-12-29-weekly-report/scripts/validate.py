@@ -25,6 +25,9 @@ REQUIRED_FILES = [
     "frames-kv-cache-validation.tex",
     "frames-dram-contention.tex",
     "frames-model-switching.tex",
+    "frames-kv-offload-energy.tex",
+    "frames-kv-offload-energy-backup.tex",
+    "notes/kv-offload-energy-speaker-notes.md",
     "README.md",
     "deck_manifest.json",
     "evidence/simulation-results.md",
@@ -37,6 +40,11 @@ REQUIRED_FILES = [
     *[f"figures/{name}.tex" for name in FIGURES],
     *[f"figures/{name}.pdf" for name in FIGURES],
     *[f"output/qa/pages/slide-{index:02}.png" for index in range(1, EXPECTED + 1)],
+    "figures/EnergyCharacterization-KVCache-Offloading-AgenticWorkloads-HotCarbon2026/Without-Caption/KVOffloadEnergy_Fig01.png",
+    "figures/EnergyCharacterization-KVCache-Offloading-AgenticWorkloads-HotCarbon2026/With-Caption/KVOffloadEnergy_Fig01.png",
+    "figures/EnergyCharacterization-KVCache-Offloading-AgenticWorkloads-HotCarbon2026/Without-Caption/KVOffloadEnergy_Fig02.png",
+    "figures/EnergyCharacterization-KVCache-Offloading-AgenticWorkloads-HotCarbon2026/With-Caption/KVOffloadEnergy_Table01.png",
+    "figures/EnergyCharacterization-KVCache-Offloading-AgenticWorkloads-HotCarbon2026/With-Caption/KVOffloadEnergy_Table02.png",
 ]
 REQUIRED_VALUES = [
     "4 nodes",
@@ -245,6 +253,57 @@ def check_pdf():
         joined_pdf = "\n".join(pages)
         if "session_turn_model_diversity" in joined_pdf or "model_switching_by_boundary" in joined_pdf:
             fail("removed Phase B.5 chart filenames still appear in the PDF")
+        if len(pages) >= 21:
+            paper_cover = pages[11]
+            for phrase in [
+                "PAPER DISCUSSION",
+                "Energy Characterization of KV Cache",
+                "Offloading Under Agentic Workloads",
+                "Gilbert L. Mao and Ruiyang Zhou",
+                "Georgia Institute of Technology",
+                "HotCarbon 2026",
+                "Production Agentic Traces",
+            ]:
+                if phrase not in paper_cover:
+                    fail(f"paper discussion cover missing: {phrase}")
+            overview = pages[12]
+            workloads = pages[13]
+            setup = pages[14]
+            pressure = pages[15]
+            tax = pages[16]
+            buffer = pages[17]
+            implications = pages[18]
+            collapse = pages[19]
+            comparison = pages[20]
+            for phrase in ["Research Problem", "Research Objective", "Methodology", "Figure 1"]:
+                if phrase not in overview:
+                    fail(f"paper overview slide missing: {phrase}")
+            for phrase in ["office_work_8k", "agentic_coding_8k", "51,016", "20,324", "Available workload mirror"]:
+                if phrase not in workloads:
+                    fail(f"workload slide missing: {phrase}")
+            for phrase in ["NVIDIA H200", "Llama-3.1-8B-Instruct", "vLLM 0.17.0", "nvmlDeviceGetTotalEnergyConsumption"]:
+                if phrase not in setup:
+                    fail(f"setup slide missing: {phrase}")
+            for phrase in ["31.9", "14.4", "90%", "Table 1"]:
+                if phrase not in pressure:
+                    fail(f"pressure slide missing: {phrase}")
+            for phrase in ["21.3%", "3.2%", "565", "446", "16.5"]:
+                if phrase not in tax:
+                    fail(f"recomputation-tax slide missing: {phrase}")
+            for phrase in ["0.2 nJ/byte", "100 nJ/byte", "0.015", "32"]:
+                if phrase not in buffer:
+                    fail(f"buffer slide missing: {phrase}")
+            for phrase in ["This Paper", "Our Research Direction", "Research Opportunity"]:
+                if phrase not in implications:
+                    fail(f"implications slide missing: {phrase}")
+            for phrase in ["6 of 9", "177", "Section 4.6"]:
+                if phrase not in collapse:
+                    fail(f"collapse backup slide missing: {phrase}")
+            for phrase in ["KVFlow", "Copilot Trace / LRI", "Energy Characterization"]:
+                if phrase not in comparison:
+                    fail(f"comparison backup slide missing: {phrase}")
+            if "official repository" in workloads.lower():
+                fail("workload slide labels the mirror as the official repository")
     doc.close()
     return pages
 
@@ -346,6 +405,7 @@ def write_report():
             "- Phase 1E capacity-threshold values remain present on the contention slide.",
             "- A workload-characterization section cover is inserted as slide 8.",
             "- Phase B.5 model-switching slides are merged as slides 9–11.",
+            "- Paper discussion slides occupy pages 12–19, with backup slides on pages 20–21.",
             "",
         ])
     (QA / "validation.md").write_text("\n".join(lines))

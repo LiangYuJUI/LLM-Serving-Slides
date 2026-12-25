@@ -1,0 +1,74 @@
+% Backup slides for the KV-offload energy paper discussion.
+% Placed after the main narrative. Not part of the 12-minute speaking slot.
+
+\begingroup
+\setbeamercolor{background canvas}{bg=white}
+\setbeamercolor{frametitle}{fg=Ink,bg=white}
+\setbeamercolor{footline}{fg=Muted,bg=white}
+
+% ------------------------------------------------------------------------------
+% Slide 20 — Backup 01: Throughput Collapse under Extreme Pressure
+% Source: Section 4.6. Collapse mechanism is a hypothesis, not a verified root cause.
+% ------------------------------------------------------------------------------
+\begin{frame}[t]{Throughput Collapse under Extreme Pressure}
+\sub{Backup · Office Work, concurrency 4, DRAM buffer $\geq$ 64 GiB}
+{\footnotesize\renewcommand{\arraystretch}{1.18}\setlength{\tabcolsep}{8pt}
+\begin{tabular}{@{}lr@{}}
+\toprule
+\textbf{Metric} & \textbf{Result}\\
+\midrule
+Failure frequency & 6 of 9 runs\\
+Normal output tokens & 117K--158K\\
+Collapsed output tokens & Approximately 27K\\
+Collapsed GPU power & 177--182 W\\
+Preemption count during collapse & 0\\
+\bottomrule
+\end{tabular}\par}
+\vspace{.16cm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}
+\infocard{lilacbox}{Author hypothesis}{An engine-level synchronization defect may suppress normal scheduler preemption when large offload buffers accumulate under sustained pressure.}
+\end{column}
+\begin{column}{.49\textwidth}
+\infocard{graybox}{Verification status}{The thread-level mechanism was not independently verified. This is not evidence that larger DRAM capacity is fundamentally disadvantageous.}
+\end{column}
+\end{columns}
+\observe{Low GPU power does not necessarily imply energy-efficient serving.}
+\vspace{.04cm}
+\attrib{Source: Section 4.6.}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% Slide 21 — Backup 02: Comparison with Previous KV Cache Papers
+% Source: KVFlow (Dec 22 discussion), Copilot Trace / LRI (Dec 22 discussion),
+% and this HotCarbon 2026 paper. Comparison is interpretive, not a new experiment.
+% ------------------------------------------------------------------------------
+\begin{frame}[t]{Comparison with Previous KV Cache Papers}
+\sub{Backup · KVFlow, Copilot Trace / LRI, and this energy characterization}
+{\scriptsize\renewcommand{\arraystretch}{1.14}\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}p{2.55cm}p{3.35cm}p{3.55cm}p{3.55cm}@{}}
+\toprule
+\textbf{Dimension} & \textbf{KVFlow} & \textbf{Copilot Trace / LRI} & \textbf{Energy Characterization}\\
+\midrule
+Primary objective & Workflow latency & TTFT & Energy/token\\
+Main approach & STE-based eviction & Idle-time prediction & Offload characterization\\
+Workload & Constructed agentic workflows & Production Copilot traces & Applied Compute traces\\
+HBM + DRAM & Yes & Yes & Yes\\
+SSD & No & Simulation only & No\\
+Energy characterization & Not primary focus & Not primary focus & Yes\\
+New cache policy & Yes & Yes & No\\
+\bottomrule
+\end{tabular}\par}
+\vspace{.16cm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}
+\infocard{mintbox}{Future-aware cache management}{KVFlow and LRI change eviction ranking to keep soon-needed prefixes available and reduce latency.}
+\end{column}
+\begin{column}{.49\textwidth}
+\infocard{lilacbox}{Energy-aware resource allocation}{This paper measures when existing DRAM offloading saves energy. It does not propose a new cache policy.}
+\end{column}
+\end{columns}
+\observe{Future-aware cache management and energy-aware resource allocation address complementary research problems.}
+\end{frame}
+
+\endgroup

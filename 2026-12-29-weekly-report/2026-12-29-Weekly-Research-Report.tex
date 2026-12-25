@@ -7,7 +7,8 @@
 \usepackage[english]{babel}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,booktabs,array,amsmath,colortbl,tikz,graphicx}
+\usepackage{lmodern,booktabs,array,amsmath,pgfplots,colortbl,tikz,graphicx}
+\pgfplotsset{compat=1.18}
 \usetikzlibrary{arrows.meta,positioning}
 \usetheme{Madrid}
 \hypersetup{pdftitle={2026-12-29 Weekly Research Report},pdfauthor={Yu-Jui Liang}}
@@ -48,6 +49,12 @@
 \AtBeginSection{}
 
 \newcommand{\sub}[1]{{\small\color{Muted}#1\par}\vspace{.08cm}}
+\newcommand{\wllabel}[2]{{\noindent\scriptsize\bfseries\color{#1}#2\par}\vspace{.02cm}}
+\newcommand{\infocard}[3]{%
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.10cm]{#1}%
+{\scriptsize\bfseries\color{Accent}#2\par}\vspace{.04cm}%
+{\footnotesize\setlength{\rightskip}{.08cm plus 1fil}#3\par}%
+\end{beamercolorbox}}
 \newcommand{\pinbottom}{\par\vspace{0pt plus 1filll}}
 \newcommand{\observe}[1]{%
 \pinbottom
@@ -55,6 +62,7 @@
 {\scriptsize\bfseries\color{Accent}Observation}\hspace{.22cm}%
 {\scriptsize\setlength{\baselineskip}{10.2pt}\setlength{\rightskip}{.15cm plus 1fil}#1\par}%
 \end{beamercolorbox}}
+\newcommand{\published}[1]{{\scriptsize\bfseries\color{AccentBlue}Published figure}\enspace{\scriptsize\color{Muted}#1\par}}
 \newcommand{\concept}[1]{{\scriptsize\bfseries\color{Accent}Conceptual diagram}\enspace{\scriptsize\color{Muted}#1\par}}
 \newcommand{\observed}[1]{{\scriptsize\bfseries\color{AccentBlue}Observed simulator result}\enspace{\scriptsize\color{Muted}#1\par}}
 \newcommand{\observedtrace}[1]{{\scriptsize\bfseries\color{AccentBlue}Observed trace result}\enspace{\scriptsize\color{Muted}#1\par}}
@@ -115,5 +123,7 @@ in Agentic Workloads\par}
 \end{frame}
 
 \input{frames-model-switching.tex}
+\input{frames-kv-offload-energy.tex}
+\input{frames-kv-offload-energy-backup.tex}
 
 \end{document}

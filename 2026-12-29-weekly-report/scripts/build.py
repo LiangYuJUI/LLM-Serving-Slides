@@ -26,6 +26,9 @@ REQUIRED = [
     "frames-kv-cache-validation.tex",
     "frames-dram-contention.tex",
     "frames-model-switching.tex",
+    "frames-kv-offload-energy.tex",
+    "frames-kv-offload-energy-backup.tex",
+    "notes/kv-offload-energy-speaker-notes.md",
     "README.md",
     "deck_manifest.json",
     "evidence/simulation-results.md",
@@ -34,7 +37,7 @@ REQUIRED = [
     "scripts/validate.py",
     *[f"figures/{name}.tex" for name in FIGURES],
 ]
-EXPECTED_PAGES = 11
+EXPECTED_PAGES = 21
 
 
 def require_sources():
