@@ -93,8 +93,10 @@ def check_pdf():
             fail("slide 1 missing tool-model filtering caveat")
         if "descriptive" not in pages[1]:
             fail("slide 2 missing descriptive-rate caveat")
-        if "almost all model switching" not in pages[2] or "tool-model" not in pages[2]:
+        if "88.87%" not in pages[2] or "tool-model" not in pages[2] or "involve" not in pages[2]:
             fail("slide 3 missing within-Turn tool-model observation")
+        if "caused by" in pages[2].lower():
+            fail("slide 3 still claims that tool-model caused switching")
         joined = "\n".join(pages).lower()
         for banned in ["tool router", "auxiliary llm", "tool execution model", "dedicated physical model"]:
             if banned in joined:

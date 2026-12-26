@@ -65,14 +65,14 @@
 \metriclarge{graybox}{98.95\%}{Single-Model Turns}{1,169,735 / 1,182,162 non-empty Turns}
 \end{column}
 \end{columns}
-\observe{Most Sessions and nearly all Turns use a single model. Model selection is especially stable within a Turn.}
+\observe{Most Sessions and nearly all Turns use a single Model Label. Model usage is especially stable within a Turn.}
 \vspace{.06cm}
 \attrib{Source: GitHub Copilot Coding Agent Traces 2026 (Azure/AzurePublicDataset).}
 \end{frame}
 
 \begin{frame}[t]{Model Switching Concentrates at Turn Boundaries}
 \observedtracelarge{Preferred view excludes \texttt{tool-model}. Rates use eligible consecutive LLM transitions.}
-\vspace{.08cm}
+\vspace{.01cm}
 \begin{columns}[T,onlytextwidth]
 \begin{column}{.32\textwidth}
 \metrictriple{graybox}{0.286\%}{Within-Turn Switch Rate}{22,908 / 8,016,776 transitions}
@@ -84,7 +84,7 @@
 \metrictriple{graybox}{16.1$\times$}{Higher Switch Rate\\at Turn Boundaries}{Across-Turn rate relative to Within-Turn}
 \end{column}
 \end{columns}
-\vspace{.14cm}
+\vspace{.08cm}
 \begin{columns}[T,onlytextwidth]
 \begin{column}{.32\textwidth}
 \metricboundary{graybox}{7.23\%}{Turn 1 $\rightarrow$ 2}{11,060 / 153,018 transitions}
@@ -96,8 +96,9 @@
 \metricboundary{graybox}{3.65\%}{Later boundaries}{16,784 / 460,414 transitions}
 \end{column}
 \end{columns}
+{\scriptsize\color{Muted}Turn-position rates use their own eligible boundary populations; they do not represent shares of all switches.\par}
 \observe{Model switching is substantially more frequent between Turns than within a Turn.}
-\vspace{.06cm}
+\vspace{.01cm}
 \attrib{Source: GitHub Copilot Coding Agent Traces 2026 (Azure/AzurePublicDataset).}
 \end{frame}
 
@@ -122,7 +123,7 @@
 \metriccompact{graybox}{0.0066\%}{Exclude Both}{526 / 7,992,749 transitions}
 \end{column}
 \end{columns}
-\observe{Within a Turn, almost all model switching is caused by \texttt{tool-model}.}
+\observe{88.87\% of within-Turn model switches involve \texttt{tool-model}. Switching among explicitly enumerated model labels is extremely rare (0.0066\%).}
 \vspace{.06cm}
 \attrib{Source: GitHub Copilot Coding Agent Traces 2026 (Azure/AzurePublicDataset).}
 \end{frame}

@@ -247,15 +247,19 @@ def check_pdf():
             fail("merged Phase B.5 slides are missing")
         if pages.index(diversity) != 8 or pages.index(switching) != 9 or pages.index(labels) != 10:
             fail("Phase B.5 slides are not on pages 9–11")
-        for phrase in ["92.39%", "98.95%", "277,991", "300,888", "1,169,735", "1,182,162", "tool-model"]:
+        for phrase in ["92.39%", "98.95%", "277,991", "300,888", "1,169,735", "1,182,162", "tool-model", "single Model Label"]:
             if phrase not in diversity:
                 fail(f"diversity slide missing: {phrase}")
-        for phrase in ["0.286%", "4.602%", "16.1", "22,908", "8,016,776", "40,549", "881,147", "7.23%", "4.92%", "3.65%", "tool-model"]:
+        if "single model." in diversity.lower() and "single Model Label" not in diversity:
+            fail("diversity slide still refers to a single model rather than a Model Label")
+        for phrase in ["0.286%", "4.602%", "16.1", "22,908", "8,016,776", "40,549", "881,147", "7.23%", "4.92%", "3.65%", "tool-model", "eligible boundary populations", "shares of all switches"]:
             if phrase not in switching:
                 fail(f"switching slide missing: {phrase}")
-        for phrase in ["2.5224%", "0.2858%", "2.2524%", "0.0066%"]:
+        for phrase in ["2.5224%", "0.2858%", "2.2524%", "0.0066%", "88.87%", "involve"]:
             if phrase not in labels:
                 fail(f"tool-model slide missing: {phrase}")
+        if "caused by" in labels.lower():
+            fail("tool-model slide still claims causal responsibility")
         for slide_name, slide_text in [("diversity", diversity), ("switching", switching), ("labels", labels)]:
             if "analysis: Phase B.5" in slide_text:
                 fail(f"{slide_name} slide still contains the removed Phase B.5 analysis footer")
