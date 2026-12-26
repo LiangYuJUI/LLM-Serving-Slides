@@ -28,6 +28,7 @@ REQUIRED = [
     "frames-dram-contention.tex",
     "frames-model-switching.tex",
     "frames-token-length.tex",
+    "frames-tool-cache-characteristics.tex",
     "frames-kv-offload-energy.tex",
     "frames-kv-offload-energy-backup.tex",
     "frames-embodied-carbon.tex",
@@ -39,6 +40,7 @@ REQUIRED = [
     "evidence/source-references.md",
     "evidence/phase-b5-source-mapping.md",
     "evidence/phase-b6-source-mapping.md",
+    "evidence/phase-b4-tool-cache-source-mapping.md",
     "evidence/embodied-carbon-source-references.md",
     "evidence/embodied-carbon-coefficients.md",
     "evidence/embodied-carbon-implementation.md",
@@ -46,7 +48,7 @@ REQUIRED = [
     *[f"figures/{name}.tex" for name in FIGURES],
     *[f"figures/{name}.pdf" for name in CROP_FIGURES],
 ]
-EXPECTED_PAGES = 26
+EXPECTED_PAGES = 28
 
 
 def require_sources():

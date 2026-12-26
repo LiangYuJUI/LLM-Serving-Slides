@@ -1,6 +1,6 @@
 # 2026-12-29 Weekly Research Report
 
-English Beamer deck on LLMServingSim feasibility for one logical rack, four nodes, three independent RTX4090 instances per node, and heterogeneous node-local CPU DRAM, followed by a workload-characterization section on Phase B.5 model-switching and Phase B.6 token-length model usage in GitHub Copilot Coding Agent Traces 2026, a paper discussion of HotCarbon 2026 KV-cache offloading energy measurements, and an embodied-carbon modeling section. Historical meeting decks are unchanged.
+English Beamer deck on LLMServingSim feasibility for one logical rack, four nodes, three independent RTX4090 instances per node, and heterogeneous node-local CPU DRAM, followed by a workload-characterization section on Phase B.5 model-switching, Phase B.6 token-length model usage, Phase B.4 Model–Tool associations, and Phase B.6 cached-token characteristics in GitHub Copilot Coding Agent Traces 2026, a paper discussion of HotCarbon 2026 KV-cache offloading energy measurements, and an embodied-carbon modeling section. Historical meeting decks are unchanged.
 
 The scientific conclusion is that the unmodified official simulator supports the target logical rack topology and reproduces node-local shared-cache capacity behavior. Phase 1D establishes architecture feasibility. Phase 1E adds controlled evidence that prefix retention depends on aggregate cached KV volume in the shared node-local CPU pool.
 
@@ -31,18 +31,20 @@ Phase 1D showed that the configuration executed and that same-node instances can
 12. Token Length Characteristics of Agentic Workloads
 13. Input Length Is Associated with Initial Model Usage
 14. Output Token Length Differs Across Models
-15. Paper Discussion cover — Energy Characterization of KV Cache Offloading Under Agentic Workloads
-16. Paper Overview & Research Questions — Figure 1
-17. Production Agentic Workloads — Applied Compute traces and conceptual context accumulation
-18. Experimental Setup & Energy Measurement — H200 hardware, Equation 1
-19. KV Cache Pressure and Energy Savings — published Figure 2 and Table 1 results
-20. Understanding the Recomputation Tax — stacked bars reconstructed from Table 2
-21. DRAM Capacity and Cache Residency — Section 4.2
-22. Key Observations and Research Implications — paper findings versus proposed research extensions
-23. Embodied Carbon Modeling cover
-24. Operational Carbon vs. Embodied Carbon
-25. Embodied Carbon Data Sources
-26. Device Lifetime-Aware Resource Allocation — open questions on heterogeneous device ages and configurations
+15. Model Usage Is Associated with Tool Types
+16. Model-Specific Cached and Uncached Token Characteristics
+17. Paper Discussion cover — Energy Characterization of KV Cache Offloading Under Agentic Workloads
+18. Paper Overview & Research Questions — Figure 1
+19. Production Agentic Workloads — Applied Compute traces and conceptual context accumulation
+20. Experimental Setup & Energy Measurement — H200 hardware, Equation 1
+21. KV Cache Pressure and Energy Savings — published Figure 2 and Table 1 results
+22. Understanding the Recomputation Tax — stacked bars reconstructed from Table 2
+23. DRAM Capacity and Cache Residency — Section 4.2
+24. Key Observations and Research Implications — paper findings versus proposed research extensions
+25. Embodied Carbon Modeling cover
+26. Operational Carbon vs. Embodied Carbon
+27. Embodied Carbon Data Sources
+28. Device Lifetime-Aware Resource Allocation — open questions on heterogeneous device ages and configurations
 
 ## Figures
 
@@ -53,7 +55,7 @@ Phase 1D showed that the configuration executed and that same-node instances can
 | `figures/cache-sharing-comparison.pdf` | Observed Phase 1D M1/M2/M3 comparison |
 | `figures/shared-dram-contention.pdf` | Observed Phase 1E capacity-threshold and writer-count control |
 
-Each rack figure has an editable TikZ source and compiles as a standalone vector PDF. Slides 9–11 use metric blocks rather than copied Phase B.5 bar charts. Slides 12–14 use metric blocks and one compact comparison table rather than copied Phase B.6 heatmaps.
+Each rack figure has an editable TikZ source and compiles as a standalone vector PDF. Slides 9–11 use metric blocks rather than copied Phase B.5 bar charts. Slides 12–14 use metric blocks and one compact comparison table rather than copied Phase B.6 heatmaps. Slides 15–16 use one compact comparison table and three metric blocks rather than copied Phase B.4/B.6 heatmaps.
 
 ## Paper discussion
 
@@ -61,7 +63,7 @@ Original paper: https://hotcarbon.org/assets/2026/paper-20.pdf
 
 Authors: Gilbert L. Mao and Ruiyang Zhou, Georgia Institute of Technology, HotCarbon 2026.
 
-The discussion occupies slides 15–22. Speaking time is approximately 12 minutes, with 3 minutes reserved for questions. Speaker notes: `notes/kv-offload-energy-speaker-notes.md`.
+The discussion occupies slides 17–24. Speaking time is approximately 12 minutes, with 3 minutes reserved for questions. Speaker notes: `notes/kv-offload-energy-speaker-notes.md`.
 
 | Asset | Usage |
 | --- | --- |
@@ -81,14 +83,14 @@ The original Applied Compute repository previously returned HTTP 404. The GitHub
 
 | Slide | Duration |
 | --- | --- |
-| 15 | 0:30 |
-| 16 | 1:00 |
-| 17 | 2:00 |
-| 18 | 2:00 |
+| 17 | 0:30 |
+| 18 | 1:00 |
 | 19 | 2:00 |
-| 20 | 1:30 |
+| 20 | 2:00 |
 | 21 | 2:00 |
-| 22 | 1:00 |
+| 22 | 1:30 |
+| 23 | 2:00 |
+| 24 | 1:00 |
 | Total speaking time | 12:00 |
 | Questions | 3:00 |
 
@@ -160,7 +162,7 @@ Move the figure PDFs into `figures/` if they were compiled in place. Image paths
 ## Outputs
 
 - PDF: `output/pdf/2026-12-29-Weekly-Research-Report.pdf`
-- QA pages: `output/qa/pages/slide-01.png` … `slide-26.png`
+- QA pages: `output/qa/pages/slide-01.png` … `slide-28.png`
 - Backup of the previous 7-page deck: `output/backup/2026-12-29-Weekly-Research-Report-7p.pdf`
 - Montage: `output/qa/montage.png`
 - Validation: `output/qa/validation.md`
@@ -179,6 +181,10 @@ Slide 8 introduces the workload-characterization section. Slides 9–11 report G
 
 Slides 12–14 continue the workload-characterization section with Phase B.6 token-length results for the same June 1–7 traces. Source mapping: `evidence/phase-b6-source-mapping.md`. Research commit: `cfefbf012e68965fead9c3bf921cee8cecd03732`.
 
+## Phase B.4 / B.6 tool-cache slides
+
+Slides 15–16 continue the workload-characterization section with Phase B.4 Model–Tool request-rate associations and Phase B.6 model-specific cached / uncached prompt-token characteristics. Source mapping: `evidence/phase-b4-tool-cache-source-mapping.md`. Research commits: `12398693d42ee9e5c2f1565d63d25ee60eddeb98` and `cfefbf012e68965fead9c3bf921cee8cecd03732`.
+
 ## Embodied carbon slides
 
-Slides 23–26 cover embodied-carbon definition, GreenCache/EcoServe coefficient sources, and open questions on device lifetime-aware resource allocation. Speaker notes: `notes/embodied-carbon-speaker-notes.md`. Evidence registers remain in `evidence/embodied-carbon-*.md`.
+Slides 25–28 cover embodied-carbon definition, GreenCache/EcoServe coefficient sources, and open questions on device lifetime-aware resource allocation. Speaker notes: `notes/embodied-carbon-speaker-notes.md`. Evidence registers remain in `evidence/embodied-carbon-*.md`.

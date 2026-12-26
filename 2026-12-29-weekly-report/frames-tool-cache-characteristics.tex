@@ -1,0 +1,65 @@
+% Phase B.4 / B.6 slides: Model-Tool associations and cached-token characteristics.
+% Associations are observational. Parent Model is not Next Model.
+% Metric-block and compact-table layout; no copied Phase B.4/B.6 heatmaps.
+
+\newlength{\cachemetricwd}
+\newcommand{\cachemodel}[5]{%
+\setlength{\cachemetricwd}{\linewidth}%
+\begin{beamercolorbox}[wd=\cachemetricwd,rounded=true,sep=.13cm]{#1}%
+\begin{minipage}[t][2.74cm][t]{\dimexpr\cachemetricwd-0.26cm\relax}%
+\raggedright
+{\fontsize{12}{14}\selectfont\bfseries\color{AccentBlue}#2\par}\vspace{.04cm}%
+{\fontsize{22}{26}\selectfont\bfseries\color{Accent}#3\par}\vspace{.03cm}%
+{\fontsize{8.8}{10.8}\selectfont\bfseries\color{Ink}Reported Cached Prompt\\Fraction\par}\vspace{.06cm}%
+{\fontsize{9.5}{12}\selectfont\color{Ink}#4\par}\vspace{.02cm}%
+{\fontsize{9}{11.5}\selectfont\color{Muted}#5\par}%
+\end{minipage}%
+\end{beamercolorbox}}
+\newcommand{\toolcachenote}[1]{%
+{\scriptsize\setlength{\baselineskip}{9.4pt}\setlength{\rightskip}{.08cm plus 1fil}\color{Muted}#1\par}}
+
+\begin{frame}[t]{Model Usage Is Associated with Tool Types}
+\sub{Conditional Tool Usage across Anonymized Models}
+\observedtrace{301,026 Sessions · 1,189,581 Turns · 9,310,255 LLM Calls · 8,681,190 Function Calls.}
+\vspace{.04cm}
+{\scriptsize\color{Ink}Are particular Model Labels associated with different Tool usage patterns?\par}
+\vspace{.08cm}
+{\footnotesize\setlength{\tabcolsep}{5.2pt}\renewcommand{\arraystretch}{1.26}%
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrr@{}}
+\toprule
+\textbf{Model Label} & \textbf{Tool} & \textbf{Tool Usage Rate} & \textbf{Lift vs Baseline} \\
+\midrule
+Model T & \texttt{run\_command\_in\_terminal} & \textbf{\textcolor{Accent}{35.41\%}} & \textbf{\textcolor{Accent}{2.44$\times$}} \\
+Model E & \texttt{replace\_string\_in\_file} & \textbf{\textcolor{Accent}{16.76\%}} & \textbf{\textcolor{Accent}{1.95$\times$}} \\
+Model G & \texttt{run\_command\_in\_terminal} & \textbf{\textcolor{Accent}{26.98\%}} & \textbf{\textcolor{Accent}{1.86$\times$}} \\
+Model I & \texttt{code\_search} & \textbf{\textcolor{Accent}{11.50\%}} & \textbf{\textcolor{Accent}{1.57$\times$}} \\
+\bottomrule
+\end{tabular*}\par}
+\vspace{.08cm}
+\toolcachenote{\textbf{Usage Rate = P(Tool | Parent Model); Lift compares that rate with the overall Tool baseline.} A Tool is counted at most once per LLM Call. These rates are not P(Model | Tool), next-model probabilities, or Tool execution success rates. Weekly rows require at least 100 Model LLM Calls and 100 Tool uses.}
+\observe{Different Model Labels exhibit distinct Tool usage patterns, with several Model--Tool pairs substantially above their baseline rates.}
+\vspace{.04cm}
+\attrib{Source: GitHub Copilot Coding Agent Traces 2026 (Azure/AzurePublicDataset), Phase B.4, June 1--7, 2026.}
+\end{frame}
+
+\begin{frame}[t]{Model-Specific Cached and Uncached Token Characteristics}
+\sub{Prompt Caching Characteristics across Model Labels}
+\observedtrace{Do different Model Labels exhibit different Cached / Uncached Prompt Token characteristics?}
+\vspace{.02cm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.32\textwidth}
+\cachemodel{graybox}{Model A}{86.47\%}{Median Input: 59,379}{Median Uncached: 1,111}
+\end{column}
+\begin{column}{.32\textwidth}
+\cachemodel{graybox}{Model G}{81.06\%}{Median Input: 83,589}{Median Uncached: 2,273}
+\end{column}
+\begin{column}{.32\textwidth}
+\cachemodel{graybox}{Model H}{88.31\%}{Median Input: 84,813}{Median Uncached: 1,566}
+\end{column}
+\end{columns}
+\vspace{.03cm}
+\toolcachenote{Models G and H have similar median processed prompt lengths, but different cached-token fractions and uncached-token distributions. Cached Fraction uses aggregate Token totals. Median Uncached is the per-Call median of \texttt{tokens.prompt} $-$ \texttt{tokens.cached}. \texttt{tokens.cached} is reported accounting, not HBM/DRAM/SSD residency or a hardware hit rate, and does not establish an energy advantage.}
+\observe{Model Labels with similarly long processed prompts can exhibit different cached-token fractions and uncached-token distributions.}
+\vspace{.01cm}
+\attrib{Source: GitHub Copilot Coding Agent Traces 2026 (Azure/AzurePublicDataset), Phase B.6, June 1--7, 2026.}
+\end{frame}

@@ -27,6 +27,7 @@ REQUIRED_FILES = [
     "frames-dram-contention.tex",
     "frames-model-switching.tex",
     "frames-token-length.tex",
+    "frames-tool-cache-characteristics.tex",
     "frames-kv-offload-energy.tex",
     "frames-kv-offload-energy-backup.tex",
     "frames-embodied-carbon.tex",
@@ -38,6 +39,7 @@ REQUIRED_FILES = [
     "evidence/source-references.md",
     "evidence/phase-b5-source-mapping.md",
     "evidence/phase-b6-source-mapping.md",
+    "evidence/phase-b4-tool-cache-source-mapping.md",
     "evidence/embodied-carbon-source-references.md",
     "evidence/embodied-carbon-coefficients.md",
     "evidence/embodied-carbon-implementation.md",
@@ -282,8 +284,70 @@ def check_pdf():
         for phrase in ["Model A", "Model F", "Model H", "175", "208", "379", "582.0", "557.4", "1,127.9", "1,107", "1,448", "2,581", "2,373,109", "830,164", "429,554"]:
             if phrase not in output_length:
                 fail(f"output-length slide missing: {phrase}")
-        if len(pages) >= 24:
-            paper_cover = pages[14]
+        tool_assoc = next((text for text in pages if "Model Usage Is Associated with Tool Types" in text), "")
+        cache_chars = next((text for text in pages if "Model-Specific Cached and Uncached Token Characteristics" in text), "")
+        if not tool_assoc or not cache_chars:
+            fail("tool-model association or cache-characteristic slides are missing")
+        if pages.index(tool_assoc) != 14 or pages.index(cache_chars) != 15:
+            fail("tool-cache slides are not on pages 15–16")
+        for phrase in [
+            "Conditional Tool Usage across Anonymized Models",
+            "Are particular Model Labels associated with different Tool usage patterns?",
+            "Model T",
+            "Model E",
+            "Model G",
+            "Model I",
+            "run_command_in_terminal",
+            "replace_string_in_file",
+            "code_search",
+            "35.41%",
+            "16.76%",
+            "26.98%",
+            "11.50%",
+            "2.44",
+            "1.95",
+            "1.86",
+            "1.57",
+            "P(Tool | Parent Model)",
+            "301,026",
+            "1,189,581",
+            "9,310,255",
+            "8,681,190",
+            "Different Model Labels exhibit distinct Tool usage patterns",
+            "Phase B.4",
+        ]:
+            if phrase not in tool_assoc:
+                fail(f"tool-association slide missing: {phrase}")
+        if "P(Model | Tool)" in tool_assoc and "not P(Model | Tool)" not in tool_assoc:
+            fail("tool-association slide may confuse P(Tool | Model) with P(Model | Tool)")
+        for phrase in [
+            "Prompt Caching Characteristics across Model Labels",
+            "Do different Model Labels exhibit different Cached / Uncached Prompt Token characteristics?",
+            "Model A",
+            "Model G",
+            "Model H",
+            "86.47%",
+            "81.06%",
+            "88.31%",
+            "59,379",
+            "83,589",
+            "84,813",
+            "1,111",
+            "2,273",
+            "1,566",
+            "Reported Cached Prompt Fraction",
+            "Models G and H have similar median processed prompt lengths",
+            "tokens.cached",
+            "Phase B.6",
+        ]:
+            if phrase not in cache_chars:
+                fail(f"cache-characteristic slide missing: {phrase}")
+        cache_lower = cache_chars.lower()
+        for banned in ["kv cache hit rate", "hbm hit rate", "dram cache hit rate", "gpu memory cache efficiency"]:
+            if banned in cache_lower:
+                fail(f"cache-characteristic slide uses unsupported metric name: {banned}")
+        if len(pages) >= 26:
+            paper_cover = pages[16]
             for phrase in [
                 "PAPER DISCUSSION",
                 "Energy Characterization of KV Cache",
@@ -295,13 +359,13 @@ def check_pdf():
             ]:
                 if phrase not in paper_cover:
                     fail(f"paper discussion cover missing: {phrase}")
-            overview = pages[15]
-            workloads = pages[16]
-            setup = pages[17]
-            pressure = pages[18]
-            tax = pages[19]
-            capacity = pages[20]
-            implications = pages[21]
+            overview = pages[17]
+            workloads = pages[18]
+            setup = pages[19]
+            pressure = pages[20]
+            tax = pages[21]
+            capacity = pages[22]
+            implications = pages[23]
             for phrase in ["Research Problem", "Research Objective", "Methodology", "Figure 1"]:
                 if phrase not in overview:
                     fail(f"paper overview slide missing: {phrase}")
@@ -440,17 +504,17 @@ def check_pdf():
                 fail("removed transfer-energy slide is still present")
             if "official repository" in workloads.lower():
                 fail("workload slide labels the mirror as the official repository")
-        if len(pages) >= 26:
-            ec_cover = pages[22]
+        if len(pages) >= 28:
+            ec_cover = pages[24]
             for phrase in ["RESEARCH MODELING", "Embodied Carbon Modeling for", "Multi-Tier KV Cache Management", "Capacity-Based Carbon Accounting"]:
                 if phrase not in ec_cover:
                     fail(f"embodied carbon cover missing: {phrase}")
-            operational = pages[23]
+            operational = pages[25]
             if "Allocates hardware manufacturing emissions based on reserved capacity and allocation duration" not in operational:
                 fail("operational vs embodied slide missing updated embodied-carbon boundary")
             if "Attributes manufacturing footprint across service duration" in operational:
                 fail("operational vs embodied slide still contains the previous boundary statement")
-            data_sources = pages[24]
+            data_sources = pages[26]
             for coeff in ["0.060", "0.030", "0.290", "0.110"]:
                 if coeff not in data_sources:
                     fail(f"embodied carbon data sources slide missing coefficient: {coeff}")
@@ -459,7 +523,7 @@ def check_pdf():
                     fail(f"embodied carbon data sources slide missing: {phrase}")
             if "Backup B1" in data_sources or "Original tables" in data_sources:
                 fail("embodied carbon data sources slide still contains backup navigation")
-            discussion = pages[25]
+            discussion = pages[27]
             for phrase in [
                 "Device Lifetime-Aware Resource Allocation",
                 "Open Questions for Heterogeneous Memory and Storage Devices",
@@ -598,8 +662,9 @@ def write_report():
             "- A workload-characterization section cover is inserted as slide 8.",
             "- Phase B.5 model-switching slides are merged as slides 9–11.",
             "- Phase B.6 token-length slides occupy pages 12–14.",
-            "- Paper discussion slides occupy pages 15–22.",
-            "- Embodied carbon modeling slides occupy pages 23–26.",
+            "- Tool-association and cache-characteristic slides occupy pages 15–16.",
+            "- Paper discussion slides occupy pages 17–24.",
+            "- Embodied carbon modeling slides occupy pages 25–28.",
             "",
         ])
     (QA / "validation.md").write_text("\n".join(lines))
