@@ -1,0 +1,197 @@
+% Embodied Carbon Modeling for Multi-Tier KV Cache Management
+% Primary sources: GreenCache (arXiv:2505.23970v3, SIGMETRICS 2026 / PACM MACS),
+%   EcoServe (arXiv:2502.05043v1 & v2, 2025), ACT (ISCA 2022).
+
+% ==============================================================================
+% SECTION COVER
+% ==============================================================================
+\begin{frame}[t]
+\vspace{.72cm}
+{\small\bfseries\color{AccentBlue}RESEARCH MODELING\par}
+\vspace{.28cm}
+{\fontsize{22}{27}\selectfont\bfseries\color{Ink}
+Embodied Carbon Modeling for\\
+Multi-Tier KV Cache Management\par}
+\vspace{.22cm}
+{\large\color{Accent}Capacity-Based Carbon Accounting\par}
+\vspace{.38cm}
+{\color{Accent}\rule{2.2cm}{1.2pt}\par}
+\vspace{.22cm}
+{\small\color{Muted}GreenCache \enspace·\enspace EcoServe \enspace·\enspace LLMServingSim 2.0\par}
+\end{frame}
+
+% ==============================================================================
+% OPERATIONAL CARBON VS. EMBODIED CARBON
+% ==============================================================================
+\begin{frame}[t]{Operational Carbon vs.\ Embodied Carbon}
+\sub{Separating runtime electricity emissions from amortized hardware manufacturing footprint}
+\vspace{.02cm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.14cm]{graybox}
+  {\normalsize\bfseries\color{Ink}Operational Carbon}\hfill\pill{Muted}{Paper}{OUT OF SCOPE}\par
+  \vspace{.03cm}
+  {\scriptsize\color{Muted}Electricity Consumption During Execution\par}
+  \vspace{.08cm}
+  \begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.10cm]{normal text}
+    \centering
+    $\displaystyle C_{\mathrm{op}} = E_{\mathrm{IT}} \times \mathrm{PUE} \times \mathrm{CI}$
+  \end{beamercolorbox}
+  \vspace{.08cm}
+  {\scriptsize\bfseries\color{Ink}Primary Drivers\par}
+  \citem{Muted}{GPU computation (prefill \& decode)}
+  \citem{Muted}{DRAM / SSD active access energy}
+  \citem{Muted}{Idle and standby system power}
+  \citem{Muted}{PCIe / interconnect data movement}
+  \vspace{.07cm}
+  {\scriptsize\color{Muted}\textbf{Boundary:} $E_{\mathrm{IT}}$ must be IT-only energy to avoid PUE double counting. Operational energy modeling is not expanded in this section.\par}
+\end{beamercolorbox}
+\end{column}
+\begin{column}{.49\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.14cm]{mintbox}
+  {\normalsize\bfseries\color{Accent}Embodied Carbon}\hfill\pill{Accent}{Paper}{FOCUS OF THIS SECTION}\par
+  \vspace{.03cm}
+  {\scriptsize\color{Ink}Hardware Manufacturing / Lifecycle Footprint\par}
+  \vspace{.08cm}
+  \begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.10cm]{normal text}
+    \centering
+    $\displaystyle C_{\mathrm{emb}} = \gamma\, S_{\mathrm{alloc}}\, \frac{T}{LT}$
+  \end{beamercolorbox}
+  \vspace{.08cm}
+  {\scriptsize\bfseries\color{Accent}Accounting Inputs\par}
+  \citem{Accent}{Hardware capacity allocated ($S_{\mathrm{alloc}}$ in GB)}
+  \citem{Accent}{Embodied carbon coefficient ($\gamma$ in kgCO$_2$e/GB)}
+  \citem{Accent}{Allocation duration ($T$ in hours)}
+  \citem{Accent}{Hardware lifetime ($LT$ in hours)}
+  \vspace{.07cm}
+  {\scriptsize\color{Ink}\textbf{Boundary:} Allocates hardware manufacturing emissions based on reserved capacity and allocation duration, rather than modeling runtime power or energy consumption.\par}
+\end{beamercolorbox}
+\end{column}
+\end{columns}
+\observe{\textbf{Embodied carbon accounting and operational energy modeling require different data sources and assumptions.}}
+\end{frame}
+
+% ==============================================================================
+% EMBODIED CARBON DATA SOURCES
+% ==============================================================================
+\begin{frame}[t]{Embodied Carbon Data Sources}
+\hypertarget{ec:sources}{}
+\sub{Capacity-based DRAM \& SSD estimation \enspace·\enspace Unit: kgCO$_2$e/GB \enspace·\enspace DRAM baseline: DDR4}
+\vspace{.02cm}
+{\footnotesize\setlength{\tabcolsep}{7pt}\renewcommand{\arraystretch}{1.28}%
+\begin{tabular}{@{}l p{4.25cm} p{7.75cm}@{}}
+\toprule
+\textbf{Component} & \textbf{GreenCache (2026)} & \textbf{EcoServe (2025)} \enspace\pill{Accent}{Paper}{SELECTED COEFFICIENTS}\\
+\midrule
+\textbf{DRAM} {\scriptsize\color{Muted}(DDR4)} &
+  \hlval{SoftGray}{Ink}{0.060}\enspace {\scriptsize ACT (ISCA 2022) \newline\color{Muted}30.8\,kgCO$_2$e / 512\,GB DDR4} &
+  \hlval{Accent}{Paper}{0.290}\enspace {\scriptsize TechInsights (2023--2024), wafer-level carbon model \newline\color{Muted}Technology-specific bit density: SK hynix, Micron, Samsung} \\
+\addlinespace[4pt]
+\textbf{SSD} &
+  \hlval{SoftGray}{Ink}{0.030}\enspace {\scriptsize ACT (ISCA 2022) \newline\color{Muted}480\,kgCO$_2$e / 16\,TB SSD} &
+  \hlval{Accent}{Paper}{0.110}\enspace {\scriptsize Dell Technologies / thinkstep, PowerEdge R740 LCA (2019) \newline\color{Muted}Cross-referenced with SCARIF (2024)} \\
+\bottomrule
+\end{tabular}\par}
+\vspace{.22cm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.13cm]{bluebox}
+  {\footnotesize\bfseries\color{AccentBlue}Why EcoServe?\par}
+  \sitem{AccentBlue}{More recent DRAM manufacturing and technology data (2023--2024 wafer fab model).}
+  \sitem{AccentBlue}{Technology-specific estimates informed by major memory vendors (SK hynix, Micron, Samsung).}
+  \sitem{AccentBlue}{Traceable server-level life cycle assessment for SSDs (Dell PowerEdge R740 LCA + SCARIF).}
+\end{beamercolorbox}
+\end{column}
+\begin{column}{.49\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.13cm]{mintbox}
+  {\footnotesize\bfseries\color{Accent}Our Modeling Decision\par}
+  \vspace{.08cm}
+  {\scriptsize\bfseries\color{Ink}Carbon Coefficients --- EcoServe\par}
+  \vspace{.05cm}
+  {\scriptsize DRAM: \textbf{0.29\,kgCO$_2$e/GB}\par}
+  \vspace{.05cm}
+  {\scriptsize SSD: \textbf{0.11\,kgCO$_2$e/GB}\par}
+  \vspace{.12cm}
+  {\scriptsize\bfseries\color{Ink}Accounting Methodology --- GreenCache\par}
+  \vspace{.05cm}
+  {\scriptsize Lifetime-amortized embodied carbon attribution based on allocated capacity over time.\par}
+\end{beamercolorbox}
+\end{column}
+\end{columns}
+\pinbottom
+{\scriptsize\color{Muted}Source: GreenCache, Table~1; EcoServe, Table~I.\par}
+\end{frame}
+
+% ==============================================================================
+% DEVICE LIFETIME-AWARE RESOURCE ALLOCATION
+% ==============================================================================
+\begin{frame}[t]{Device Lifetime-Aware Resource Allocation}
+\hypertarget{ec:lifetime}{}
+\sub{Open Questions for Heterogeneous Memory and Storage Devices}
+\vspace{.02cm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.08cm]{graybox}
+  {\footnotesize\bfseries\color{AccentBlue}Same Node, Different Device Generations\par}
+  \vspace{.05cm}
+  \centering
+  \begin{tikzpicture}[
+    font=\sffamily\scriptsize,
+    device/.style={rounded corners=2.5pt, inner sep=4pt, align=left, text width=6.35cm}
+  ]
+    \node[device, draw=AccentBlue!55, fill=HeatOther] (old) {%
+      {\scriptsize\bfseries\color{AccentBlue}Existing Device}\\[1pt]
+      {\scriptsize\color{Ink}Installed 2023 \enspace·\enspace Age 3\,yr \enspace·\enspace Lifetime 5\,yr}\\
+      {\scriptsize\color{Ink}Remaining nominal lifetime: 2\,yr}\\
+      {\scriptsize\color{Muted}Hardware Configuration A \enspace·\enspace $\gamma_{\mathrm{old}}$?}\\[3pt]
+      \begin{tikzpicture}[x=1cm,y=1cm]
+        \fill[AccentBlue!55] (0,0) rectangle (3.72,0.22);
+        \fill[AccentBlue!18] (3.72,0) rectangle (6.20,0.22);
+        \draw[AccentBlue!70, line width=0.5pt] (0,0) rectangle (6.20,0.22);
+      \end{tikzpicture}\\[-1pt]
+      {\scriptsize\color{Muted}60\% elapsed \hfill 40\% remaining}
+    };
+    \node[device, draw=Accent, fill=SoftMint, below=0.10cm of old] (new) {%
+      {\scriptsize\bfseries\color{Accent}New Device}\\[1pt]
+      {\scriptsize\color{Ink}Installed 2026 \enspace·\enspace Age 0\,yr \enspace·\enspace Lifetime 5\,yr}\\
+      {\scriptsize\color{Ink}Remaining nominal lifetime: 5\,yr}\\
+      {\scriptsize\color{Muted}Hardware Configuration B \enspace·\enspace $\gamma_{\mathrm{new}}$?}\\[3pt]
+      \begin{tikzpicture}[x=1cm,y=1cm]
+        \fill[Accent!35] (0,0) rectangle (6.20,0.22);
+        \draw[Accent, line width=0.5pt] (0,0) rectangle (6.20,0.22);
+      \end{tikzpicture}\\[-1pt]
+      {\scriptsize\color{Muted}0\% elapsed \hfill 100\% remaining}
+    };
+  \end{tikzpicture}\par
+  \vspace{.06cm}
+  {\scriptsize\color{Muted}Illustrative example assuming identical five-year nominal lifetimes.\par}
+\end{beamercolorbox}
+\end{column}
+\begin{column}{.50\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.08cm]{bluebox}
+  {\footnotesize\bfseries\color{Accent}Discussion Questions\par}
+  \vspace{.10cm}
+  {\scriptsize\bfseries\color{AccentBlue}01 --- Allocation Priority\par}
+  \vspace{.03cm}
+  {\scriptsize\color{Ink}Should older or newer devices be prioritized for resource allocation?\par}
+  \vspace{.14cm}
+  {\scriptsize\bfseries\color{AccentBlue}02 --- Device Lifetime\par}
+  \vspace{.03cm}
+  {\scriptsize\color{Ink}Should remaining useful lifetime and SSD write endurance influence allocation decisions?\par}
+  \vspace{.14cm}
+  {\scriptsize\bfseries\color{AccentBlue}03 --- Hardware Heterogeneity\par}
+  \vspace{.03cm}
+  {\scriptsize\color{Ink}Should different device generations, technologies, and hardware configurations use different embodied carbon coefficients?\par}
+  \vspace{.14cm}
+  {\scriptsize\bfseries\color{AccentBlue}04 --- Carbon Amortization\par}
+  \vspace{.03cm}
+  {\scriptsize\color{Ink}Should devices of different ages follow different embodied carbon amortization schemes?\par}
+  \vspace{.14cm}
+  {\scriptsize\bfseries\color{AccentBlue}05 --- Unallocated Capacity\par}
+  \vspace{.03cm}
+  {\scriptsize\color{Ink}How should embodied carbon be accounted for when physical capacity is not allocated to any service?\par}
+\end{beamercolorbox}
+\end{column}
+\end{columns}
+\keymsg{Open Modeling Decision}{\textbf{Service-level carbon attribution vs.\ rack-level lifecycle carbon optimization.}}
+\end{frame}

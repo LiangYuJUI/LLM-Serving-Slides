@@ -1,0 +1,15 @@
+output/build/
+figures/*.aux
+figures/*.log
+figures/*.pdf
+!figures/rack-architecture.pdf
+!figures/instance-memory-hierarchy.pdf
+!figures/cache-sharing-comparison.pdf
+!figures/shared-dram-contention.pdf
+!figures/time-varying-quota.pdf
+!figures/calculation-comparison.pdf
+!figures/simulator-architecture.pdf
+!figures/capacity-vs-quota.pdf
+!figures/greencache-table1-crop.pdf
+!figures/ecoserve-table1-crop.pdf
+!figures/ecoserve-fig2-crop.pdf

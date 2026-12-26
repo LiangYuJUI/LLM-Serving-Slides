@@ -1,0 +1,153 @@
+% 2026-12-29 Weekly Research Report
+% Design system matches 2026-12-22-weekly-report (16:9, Madrid overrides, Ink/Accent palette).
+% Evidence: Phase 1D commit 652196a7f5631c84773fa13a8733968ad8c20cbf.
+% Phase 1E values are the supplied validated results for commit 273193ba7eac1da2c38f6d29def724e21a2b3a64.
+% Phase B.5 model-switching slides use commit 2bc1a6a61e128844f730f59b2f3643d9a47ed032.
+% Phase B.6 token-length slides use commit cfefbf012e68965fead9c3bf921cee8cecd03732.
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage[english]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,booktabs,array,amsmath,pgfplots,colortbl,tikz,graphicx}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning}
+\usetheme{Madrid}
+\hypersetup{pdftitle={2026-12-29 Weekly Research Report},pdfauthor={Yu-Jui Liang}}
+
+\definecolor{Ink}{HTML}{243748}
+\definecolor{Muted}{HTML}{667B8B}
+\definecolor{Accent}{HTML}{347E74}
+\definecolor{AccentBlue}{HTML}{507DAD}
+\definecolor{SoftMint}{HTML}{E6F4EE}
+\definecolor{SoftLilac}{HTML}{F1EEF8}
+\definecolor{Paper}{HTML}{FBFCFE}
+\definecolor{ReasonPurple}{HTML}{74658F}
+\definecolor{SoftGray}{HTML}{E4EAED}
+\definecolor{HeatOther}{HTML}{E4EEF6}
+\definecolor{MissTone}{HTML}{B07A4E}
+\definecolor{SoftMiss}{HTML}{F6EBE3}
+
+\setbeamercolor{background canvas}{bg=Paper}
+\setbeamercolor{normal text}{fg=Ink}
+\setbeamercolor{structure}{fg=Accent}
+\setbeamercolor{frametitle}{fg=Ink,bg=Paper}
+\setbeamercolor{footline}{fg=Muted,bg=Paper}
+\setbeamercolor{mintbox}{fg=Ink,bg=SoftMint}
+\setbeamercolor{lilacbox}{fg=Ink,bg=SoftLilac}
+\setbeamercolor{graybox}{fg=Ink,bg=SoftGray}
+\setbeamercolor{bluebox}{fg=Ink,bg=HeatOther}
+\setbeamercolor{missbox}{fg=Ink,bg=SoftMiss}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamertemplate{headline}{}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=.48cm,text margin right=.48cm}
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip\begin{beamercolorbox}[wd=\paperwidth,ht=.74cm,dp=.14cm,leftskip=.55cm]{frametitle}%
+  \usebeamerfont{frametitle}\insertframetitle\end{beamercolorbox}}
+\setbeamertemplate{footline}{%
+  \begin{beamercolorbox}[wd=\paperwidth,ht=.36cm,dp=.18cm,leftskip=.48cm,rightskip=.48cm]{footline}%
+  \hfill{\scriptsize\insertframenumber\,/\,\inserttotalframenumber}%
+  \end{beamercolorbox}}
+\setlength{\emergencystretch}{2em}
+\AtBeginSection{}
+
+\newcommand{\sub}[1]{{\small\color{Muted}#1\par}\vspace{.08cm}}
+\newcommand{\wllabel}[2]{{\noindent\scriptsize\bfseries\color{#1}#2\par}\vspace{.02cm}}
+\newcommand{\infocard}[3]{%
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.10cm]{#1}%
+{\scriptsize\bfseries\color{Accent}#2\par}\vspace{.04cm}%
+{\footnotesize\setlength{\rightskip}{.08cm plus 1fil}#3\par}%
+\end{beamercolorbox}}
+\newcommand{\pinbottom}{\par\vspace{0pt plus 1filll}}
+\newcommand{\observe}[1]{%
+\pinbottom
+\begin{beamercolorbox}[wd=\textwidth,rounded=true,sep=.12cm]{mintbox}%
+{\scriptsize\bfseries\color{Accent}Observation}\hspace{.22cm}%
+{\scriptsize\setlength{\baselineskip}{10.2pt}\setlength{\rightskip}{.15cm plus 1fil}#1\par}%
+\end{beamercolorbox}}
+\newcommand{\published}[1]{{\scriptsize\bfseries\color{AccentBlue}Published figure}\enspace{\scriptsize\color{Muted}#1\par}}
+\newcommand{\concept}[1]{{\scriptsize\bfseries\color{Accent}Conceptual diagram}\enspace{\scriptsize\color{Muted}#1\par}}
+\newcommand{\observed}[1]{{\scriptsize\bfseries\color{AccentBlue}Observed simulator result}\enspace{\scriptsize\color{Muted}#1\par}}
+\newcommand{\observedtrace}[1]{{\scriptsize\bfseries\color{AccentBlue}Observed trace result}\enspace{\scriptsize\color{Muted}#1\par}}
+\newcommand{\observedtracelarge}[1]{{\small\bfseries\color{AccentBlue}Observed trace result}\enspace{\small\color{Muted}#1\par}}
+\newcommand{\planned}[1]{{\scriptsize\bfseries\color{ReasonPurple}Planned experiment}\enspace{\scriptsize\color{Muted}#1\par}}
+\newcommand{\attrib}[1]{{\scriptsize\color{Muted}#1\par}}
+
+\newcommand{\metriccard}[3]{%
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.11cm]{#1}%
+{\fontsize{15}{17}\selectfont\bfseries\color{Accent}#2\par}\vspace{.03cm}%
+{\scriptsize\setlength{\rightskip}{.08cm plus 1fil}#3\par}%
+\end{beamercolorbox}}
+
+\newcommand{\valitem}[2]{%
+  \par\vspace{.015cm}%
+  {\scriptsize\setlength{\baselineskip}{9.6pt}\noindent
+   \textcolor{#1}{\textbullet}\hspace{.12cm}#2\par}}
+
+\newcommand{\keymsg}[2]{%
+\pinbottom
+\begin{beamercolorbox}[wd=\textwidth,rounded=true,sep=.11cm]{mintbox}%
+{\scriptsize\bfseries\color{Accent}#1}\hspace{.22cm}%
+{\scriptsize\setlength{\baselineskip}{10.2pt}\setlength{\rightskip}{.12cm plus 1fil}#2\par}%
+\end{beamercolorbox}}
+\newcommand{\pill}[3]{%
+  \tikz[baseline=(n.base)]\node[fill=#1,text=#2,rounded corners=2pt,inner xsep=4pt,inner ysep=1.5pt,font=\sffamily\tiny\bfseries] (n) {#3};}
+\newcommand{\hlval}[3]{%
+  \tikz[baseline=(n.base)]\node[fill=#1,text=#2,rounded corners=2pt,inner xsep=4.5pt,inner ysep=1.6pt,font=\sffamily\footnotesize\bfseries] (n) {#3};}
+\newcommand{\citem}[2]{%
+  \par\vspace{.03cm}%
+  {\footnotesize\setlength{\baselineskip}{10.8pt}\noindent
+   \textcolor{#1}{\textbullet}\hspace{.14cm}#2\par}}
+\newcommand{\sitem}[2]{%
+  \par\vspace{.02cm}%
+  {\scriptsize\setlength{\baselineskip}{10.0pt}\noindent
+   \textcolor{#1}{\textbullet}\hspace{.12cm}#2\par}}
+
+\begin{document}
+
+\begin{frame}[t]
+\vspace{.72cm}
+{\small\bfseries\color{AccentBlue}WEEKLY RESEARCH REPORT\par}
+\vspace{.28cm}
+{\fontsize{22}{27}\selectfont\bfseries\color{Ink}
+LLMServingSim: Single-Rack\\
+Multi-GPU Serving Feasibility\par}
+\vspace{.22cm}
+{\large\color{Accent}Multi-Node Simulation with Heterogeneous DRAM Capacities\par}
+\vspace{.38cm}
+{\color{Accent}\rule{2.2cm}{1.2pt}\par}
+\vspace{.22cm}
+{\small\color{Muted}4 Nodes \enspace·\enspace 12 GPU Instances \enspace·\enspace Node-Local KV Cache Sharing\par}
+\pinbottom
+{\small Yu-Jui Liang\quad Advisor: Hsiang-Yun Cheng\par}
+\vspace{.06cm}
+{\small\color{Muted}National Taiwan University / Academia Sinica\par}
+\vspace{.04cm}
+{\small\color{Muted}December 29, 2026\par}
+\vspace{.04cm}
+\end{frame}
+
+\input{frames-rack-feasibility.tex}
+\input{frames-kv-cache-validation.tex}
+\input{frames-dram-contention.tex}
+
+\begin{frame}[t]
+\vspace{.72cm}
+{\small\bfseries\color{AccentBlue}WORKLOAD CHARACTERIZATION\par}
+\vspace{.28cm}
+{\fontsize{24}{29}\selectfont\bfseries\color{Ink}
+Model Selection \& Switching\\
+in Agentic Workloads\par}
+\vspace{.22cm}
+{\Large\color{Accent}Session-Level \enspace·\enspace Turn-Level \enspace·\enspace LLM Call-Level Analysis\par}
+\vspace{.38cm}
+{\small\color{Muted}GitHub Copilot Coding Agent Traces 2026 \enspace|\enspace June 1--7, 2026\par}
+\end{frame}
+
+\input{frames-model-switching.tex}
+\input{frames-token-length.tex}
+\input{frames-kv-offload-energy.tex}
+\input{frames-kv-offload-energy-backup.tex}
+\input{frames-embodied-carbon.tex}
+
+\end{document}

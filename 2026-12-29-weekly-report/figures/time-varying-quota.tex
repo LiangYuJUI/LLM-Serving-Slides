@@ -1,0 +1,77 @@
+% Standalone TikZ figure: Time-varying allocated DRAM quota step chart (Slide 04).
+% Conceptual illustration only — not an experimental trace.
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+
+\definecolor{Ink}{HTML}{243748}
+\definecolor{Muted}{HTML}{667B8B}
+\definecolor{Accent}{HTML}{347E74}
+\definecolor{AccentBlue}{HTML}{507DAD}
+\definecolor{SoftMint}{HTML}{E6F4EE}
+\definecolor{SoftLilac}{HTML}{F1EEF8}
+\definecolor{Paper}{HTML}{FBFCFE}
+\definecolor{SoftGray}{HTML}{E4EAED}
+\definecolor{HeatOther}{HTML}{E4EEF6}
+
+\begin{document}
+\begin{tikzpicture}[font=\sffamily\footnotesize, x=1.55cm, y=0.0112cm]
+  % Grid lines
+  \foreach \y in {64,128,192,256} {
+    \draw[SoftGray, line width=0.55pt] (0,\y) -- (4.22,\y);
+    \node[anchor=east, text=Muted, font=\sffamily\scriptsize] at (-0.08,\y) {\y};
+  }
+  \node[anchor=east, text=Muted, font=\sffamily\scriptsize] at (-0.08,0) {0};
+
+  % Shaded area bars (capacity x duration)
+  \fill[SoftMint] (0,0) rectangle (1,128);
+  \fill[Accent!22] (1,0) rectangle (2,256);
+  \fill[HeatOther] (2,0) rectangle (3,192);
+  \fill[SoftLilac] (3,0) rectangle (4,64);
+
+  % Subtle vertical window separators
+  \foreach \x in {1,2,3,4} {
+    \draw[Muted!55, dashed, line width=0.5pt] (\x,0) -- (\x,272);
+  }
+
+  % Step curve outline
+  \draw[Accent, line width=1.65pt]
+    (0,128) -- (1,128) -- (1,256) -- (2,256) -- (2,192) -- (3,192) -- (3,64) -- (4,64) -- (4,0);
+
+  % Labels inside each allocation window
+  \node[font=\sffamily\scriptsize\bfseries, text=Ink] at (0.5,72) {128 GB};
+  \node[font=\sffamily\tiny, text=Muted] at (0.5,42) {$\Delta t_1 = 1$\,h};
+
+  \node[font=\sffamily\scriptsize\bfseries, text=Accent] at (1.5,146) {256 GB};
+  \node[font=\sffamily\tiny, text=Muted] at (1.5,116) {$\Delta t_2 = 1$\,h};
+
+  \node[font=\sffamily\scriptsize\bfseries, text=AccentBlue] at (2.5,110) {192 GB};
+  \node[font=\sffamily\tiny, text=Muted] at (2.5,80) {$\Delta t_3 = 1$\,h};
+
+  \node[font=\sffamily\scriptsize\bfseries, text=Ink] at (3.5,42) {64 GB};
+  \node[font=\sffamily\tiny, text=Muted] at (3.5,16) {$\Delta t_4 = 1$\,h};
+
+  % Axes
+  \draw[-{Stealth[length=2mm]}, Ink, line width=0.8pt] (0,0) -- (4.35,0)
+    node[anchor=north, pos=0.5, yshift=-14pt, font=\sffamily\scriptsize\bfseries, text=Ink]
+    {Allocation Window (hours)};
+  \draw[-{Stealth[length=2mm]}, Ink, line width=0.8pt] (0,0) -- (0,316);
+
+  % Rotated y-axis label on left (zero collision with top callout)
+  \node[rotate=90, anchor=south, font=\sffamily\scriptsize\bfseries, text=Ink] at (-0.54,148)
+    {DRAM Quota $S_{\mathrm{alloc}}$ (GB)};
+
+  % X-axis ticks
+  \foreach \x in {0,1,2,3,4} {
+    \draw[Ink, line width=0.6pt] (\x,0) -- (\x,-6);
+    \node[anchor=north, font=\sffamily\scriptsize, text=Ink] at (\x,-8) {\x};
+  }
+
+  % Area annotation callout placed cleanly above the bars
+  \node[draw=Accent!65, fill=Paper, rounded corners=2pt, inner sep=3.2pt,
+        font=\sffamily\scriptsize, text=Ink, anchor=north east] at (4.22,316)
+        {Shaded area $= \sum_k S_{\mathrm{alloc}}(k)\,\Delta t_k = 640\text{ GB}\cdot\text{h}$};
+\end{tikzpicture}
+\end{document}
