@@ -42,11 +42,7 @@ Phase 1D showed that the configuration executed and that same-node instances can
 23. Embodied Carbon Modeling cover
 24. Operational Carbon vs. Embodied Carbon
 25. Embodied Carbon Data Sources
-26. Capacity-Based Embodied Carbon Accounting
-27. Embodied Carbon Calculation Example
-28. Integration into LLMServingSim
-29. Backup B1 — Original Carbon Modeling Data Sources
-30. Backup B2 — Accounting Assumptions and Limitations
+26. Device Lifetime-Aware Resource Allocation — open questions on heterogeneous device ages and configurations
 
 ## Figures
 
@@ -164,7 +160,7 @@ Move the figure PDFs into `figures/` if they were compiled in place. Image paths
 ## Outputs
 
 - PDF: `output/pdf/2026-12-29-Weekly-Research-Report.pdf`
-- QA pages: `output/qa/pages/slide-01.png` … `slide-30.png`
+- QA pages: `output/qa/pages/slide-01.png` … `slide-26.png`
 - Backup of the previous 7-page deck: `output/backup/2026-12-29-Weekly-Research-Report-7p.pdf`
 - Montage: `output/qa/montage.png`
 - Validation: `output/qa/validation.md`
@@ -182,3 +178,7 @@ Slide 8 introduces the workload-characterization section. Slides 9–11 report G
 ## Phase B.6 token-length slides
 
 Slides 12–14 continue the workload-characterization section with Phase B.6 token-length results for the same June 1–7 traces. Source mapping: `evidence/phase-b6-source-mapping.md`. Research commit: `cfefbf012e68965fead9c3bf921cee8cecd03732`.
+
+## Embodied carbon slides
+
+Slides 23–26 cover embodied-carbon definition, GreenCache/EcoServe coefficient sources, and open questions on device lifetime-aware resource allocation. Speaker notes: `notes/embodied-carbon-speaker-notes.md`. Evidence registers remain in `evidence/embodied-carbon-*.md`.

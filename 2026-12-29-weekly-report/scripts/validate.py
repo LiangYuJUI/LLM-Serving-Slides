@@ -18,16 +18,8 @@ FIGURES = [
     "instance-memory-hierarchy",
     "cache-sharing-comparison",
     "shared-dram-contention",
-    "time-varying-quota",
-    "calculation-comparison",
-    "simulator-architecture",
-    "capacity-vs-quota",
 ]
-CROP_FIGURES = [
-    "greencache-table1-crop",
-    "ecoserve-table1-crop",
-    "ecoserve-fig2-crop",
-]
+CROP_FIGURES = []
 REQUIRED_FILES = [
     "2026-12-29-Weekly-Research-Report.tex",
     "frames-rack-feasibility.tex",
@@ -38,8 +30,8 @@ REQUIRED_FILES = [
     "frames-kv-offload-energy.tex",
     "frames-kv-offload-energy-backup.tex",
     "frames-embodied-carbon.tex",
-    "frames-embodied-carbon-backup.tex",
     "notes/kv-offload-energy-speaker-notes.md",
+    "notes/embodied-carbon-speaker-notes.md",
     "README.md",
     "deck_manifest.json",
     "evidence/simulation-results.md",
@@ -444,26 +436,62 @@ def check_pdf():
                 fail("removed transfer-energy slide is still present")
             if "official repository" in workloads.lower():
                 fail("workload slide labels the mirror as the official repository")
-        if len(pages) >= 30:
+        if len(pages) >= 26:
             ec_cover = pages[22]
             for phrase in ["RESEARCH MODELING", "Embodied Carbon Modeling for", "Multi-Tier KV Cache Management", "Capacity-Based Carbon Accounting"]:
                 if phrase not in ec_cover:
                     fail(f"embodied carbon cover missing: {phrase}")
+            operational = pages[23]
+            if "Allocates hardware manufacturing emissions based on reserved capacity and allocation duration" not in operational:
+                fail("operational vs embodied slide missing updated embodied-carbon boundary")
+            if "Attributes manufacturing footprint across service duration" in operational:
+                fail("operational vs embodied slide still contains the previous boundary statement")
+            data_sources = pages[24]
             for coeff in ["0.060", "0.030", "0.290", "0.110"]:
-                if coeff not in pages[24]:
+                if coeff not in data_sources:
                     fail(f"embodied carbon data sources slide missing coefficient: {coeff}")
-            for val in ["43,800", "0.351", "0.685", "1.036", "1.695", "2.511", "4.206"]:
-                if val not in pages[26]:
-                    fail(f"embodied carbon example slide missing value: {val}")
-            for needle in ["d537a37", "f5bfe73", "652196a", "EmbodiedCarbonModel"]:
-                if needle not in pages[27]:
-                    fail(f"embodied carbon integration slide missing: {needle}")
-            for needle in ["Backup B1", "30.8", "512", "480", "0.29", "0.110"]:
-                if needle not in pages[28]:
-                    fail(f"embodied carbon backup B1 missing: {needle}")
-            for needle in ["Backup B2", "Physical Capacity", "Logical Quota", "Avoided Manufacturing"]:
-                if needle not in pages[29]:
-                    fail(f"embodied carbon backup B2 missing: {needle}")
+            for phrase in ["ACT (ISCA 2022)", "TechInsights", "SK hynix, Micron, Samsung", "PowerEdge R740 LCA", "SCARIF", "GreenCache", "EcoServe"]:
+                if phrase not in data_sources:
+                    fail(f"embodied carbon data sources slide missing: {phrase}")
+            if "Backup B1" in data_sources or "Original tables" in data_sources:
+                fail("embodied carbon data sources slide still contains backup navigation")
+            discussion = pages[25]
+            for phrase in [
+                "Device Lifetime-Aware Resource Allocation",
+                "Open Questions for Heterogeneous Memory and Storage Devices",
+                "Same Node, Different Device Generations",
+                "Existing Device",
+                "New Device",
+                "Installed 2023",
+                "Installed 2026",
+                "Illustrative example assuming identical five-year nominal lifetimes",
+                "Allocation Priority",
+                "Should older or newer devices be prioritized for resource allocation?",
+                "Device Lifetime",
+                "Should remaining useful lifetime and SSD write endurance influence allocation decisions?",
+                "Hardware Heterogeneity",
+                "Should different device generations, technologies, and hardware configurations use different embodied carbon coefficients?",
+                "Carbon Amortization",
+                "Should devices of different ages follow different embodied carbon amortization schemes?",
+                "Unallocated Capacity",
+                "How should embodied carbon be accounted for when physical capacity is not allocated to any service?",
+                "Open Modeling Decision",
+                "Service-level carbon attribution vs. rack-level lifecycle carbon optimization",
+            ]:
+                if phrase not in discussion:
+                    fail(f"device lifetime discussion slide missing: {phrase}")
+            joined_pdf = "\n".join(pages)
+            for title in [
+                "Capacity-Based Embodied Carbon Accounting",
+                "Embodied Carbon Calculation Example",
+                "Integration into LLMServingSim",
+                "Original Carbon Modeling Data Sources",
+                "Accounting Assumptions and Limitations",
+            ]:
+                if title in joined_pdf:
+                    fail(f"removed embodied carbon slide is still present: {title}")
+            if "Backup B1" in joined_pdf or "Backup B2" in joined_pdf:
+                fail("stale embodied carbon backup navigation remains in the PDF")
     doc.close()
     return pages
 
@@ -567,7 +595,7 @@ def write_report():
             "- Phase B.5 model-switching slides are merged as slides 9–11.",
             "- Phase B.6 token-length slides occupy pages 12–14.",
             "- Paper discussion slides occupy pages 15–22.",
-            "- Embodied carbon modeling slides occupy pages 23–28, with backup slides B1–B2 on pages 29–30.",
+            "- Embodied carbon modeling slides occupy pages 23–26.",
             "",
         ])
     (QA / "validation.md").write_text("\n".join(lines))

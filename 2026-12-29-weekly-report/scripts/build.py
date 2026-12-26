@@ -19,16 +19,8 @@ FIGURES = [
     "instance-memory-hierarchy",
     "cache-sharing-comparison",
     "shared-dram-contention",
-    "time-varying-quota",
-    "calculation-comparison",
-    "simulator-architecture",
-    "capacity-vs-quota",
 ]
-CROP_FIGURES = [
-    "greencache-table1-crop",
-    "ecoserve-table1-crop",
-    "ecoserve-fig2-crop",
-]
+CROP_FIGURES = []
 REQUIRED = [
     SOURCE,
     "frames-rack-feasibility.tex",
@@ -39,8 +31,8 @@ REQUIRED = [
     "frames-kv-offload-energy.tex",
     "frames-kv-offload-energy-backup.tex",
     "frames-embodied-carbon.tex",
-    "frames-embodied-carbon-backup.tex",
     "notes/kv-offload-energy-speaker-notes.md",
+    "notes/embodied-carbon-speaker-notes.md",
     "README.md",
     "deck_manifest.json",
     "evidence/simulation-results.md",
@@ -54,7 +46,7 @@ REQUIRED = [
     *[f"figures/{name}.tex" for name in FIGURES],
     *[f"figures/{name}.pdf" for name in CROP_FIGURES],
 ]
-EXPECTED_PAGES = 30
+EXPECTED_PAGES = 26
 
 
 def require_sources():
