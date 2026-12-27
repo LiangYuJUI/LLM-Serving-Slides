@@ -5,10 +5,10 @@
 \newlength{\metricwd}
 \newcommand{\metricblock}[4]{%
 \setlength{\metricwd}{\linewidth}%
-\begin{beamercolorbox}[wd=\metricwd,rounded=true,sep=.16cm]{#1}%
-\begin{minipage}[t][1.82cm][t]{\dimexpr\metricwd-0.32cm\relax}%
+\begin{beamercolorbox}[wd=\metricwd,rounded=true,sep=.15cm]{#1}%
+\begin{minipage}[t][1.76cm][t]{\dimexpr\metricwd-0.30cm\relax}%
 \raggedright
-{\fontsize{26}{30}\selectfont\bfseries\color{Accent}#2\par}\vspace{.07cm}%
+{\fontsize{22}{26}\selectfont\bfseries\color{Accent}#2\par}\vspace{.06cm}%
 {\small\bfseries\color{Ink}#3\par}\vspace{.03cm}%
 {\scriptsize\color{Muted}#4\par}%
 \end{minipage}%
@@ -16,41 +16,41 @@
 \newcommand{\metriclarge}[4]{%
 \setlength{\metricwd}{\linewidth}%
 \begin{beamercolorbox}[wd=\metricwd,rounded=true,sep=.18cm]{#1}%
-\begin{minipage}[t][2.42cm][t]{\dimexpr\metricwd-0.36cm\relax}%
+\begin{minipage}[t][2.26cm][t]{\dimexpr\metricwd-0.36cm\relax}%
 \raggedright
-{\fontsize{26}{30}\selectfont\bfseries\color{Accent}#2\par}\vspace{.16cm}%
-{\fontsize{13}{16}\selectfont\bfseries\color{Ink}#3\par}\vspace{.10cm}%
-{\fontsize{11}{14}\selectfont\color{Muted}#4\par}%
+{\fontsize{22}{26}\selectfont\bfseries\color{Accent}#2\par}\vspace{.14cm}%
+{\fontsize{11.5}{14}\selectfont\bfseries\color{Ink}#3\par}\vspace{.08cm}%
+{\fontsize{9.5}{12}\selectfont\color{Muted}#4\par}%
 \end{minipage}%
 \end{beamercolorbox}}
 \newcommand{\metrictriple}[4]{%
 \setlength{\metricwd}{\linewidth}%
 \begin{beamercolorbox}[wd=\metricwd,rounded=true,sep=.12cm]{#1}%
-\begin{minipage}[t][2.52cm][t]{\dimexpr\metricwd-0.24cm\relax}%
+\begin{minipage}[t][2.28cm][t]{\dimexpr\metricwd-0.24cm\relax}%
 \raggedright
-{\fontsize{26}{30}\selectfont\bfseries\color{Accent}#2\par}\vspace{.08cm}%
-{\fontsize{11}{14}\selectfont\bfseries\color{Ink}#3\par}\vspace{.05cm}%
-{\fontsize{10}{13}\selectfont\color{Muted}#4\par}%
+{\fontsize{20}{23}\selectfont\bfseries\color{Accent}#2\par}\vspace{.06cm}%
+{\fontsize{9.5}{11.5}\selectfont\bfseries\color{Ink}#3\par}\vspace{.04cm}%
+{\fontsize{8.2}{10.2}\selectfont\color{Muted}#4\par}%
 \end{minipage}%
 \end{beamercolorbox}}
 \newcommand{\metriccompact}[4]{%
 \setlength{\metricwd}{\linewidth}%
 \begin{beamercolorbox}[wd=\metricwd,rounded=true,sep=.12cm]{#1}%
-\begin{minipage}[t][1.48cm][t]{\dimexpr\metricwd-0.24cm\relax}%
+\begin{minipage}[t][1.52cm][t]{\dimexpr\metricwd-0.24cm\relax}%
 \raggedright
-{\fontsize{24}{28}\selectfont\bfseries\color{Accent}#2\par}\vspace{.05cm}%
-{\small\bfseries\color{Ink}#3\par}\vspace{.02cm}%
+{\fontsize{19}{22}\selectfont\bfseries\color{Accent}#2\par}\vspace{.05cm}%
+{\small\bfseries\color{Ink}#3\par}\vspace{.03cm}%
 {\scriptsize\color{Muted}#4\par}%
 \end{minipage}%
 \end{beamercolorbox}}
 \newcommand{\metricboundary}[4]{%
 \setlength{\metricwd}{\linewidth}%
-\begin{beamercolorbox}[wd=\metricwd,rounded=true,sep=.10cm]{#1}%
-\begin{minipage}[t][1.52cm][t]{\dimexpr\metricwd-0.20cm\relax}%
+\begin{beamercolorbox}[wd=\metricwd,rounded=true,sep=.11cm]{#1}%
+\begin{minipage}[t][1.58cm][t]{\dimexpr\metricwd-0.22cm\relax}%
 \raggedright
-{\fontsize{22}{26}\selectfont\bfseries\color{Accent}#2\par}\vspace{.05cm}%
-{\fontsize{11}{14}\selectfont\bfseries\color{Ink}#3\par}\vspace{.03cm}%
-{\fontsize{10}{13}\selectfont\color{Muted}#4\par}%
+{\fontsize{18}{21}\selectfont\bfseries\color{Accent}#2\par}\vspace{.05cm}%
+{\fontsize{9.5}{11.5}\selectfont\bfseries\color{Ink}#3\par}\vspace{.03cm}%
+{\fontsize{8.2}{10.2}\selectfont\color{Muted}#4\par}%
 \end{minipage}%
 \end{beamercolorbox}}
 
@@ -84,7 +84,7 @@
 \metrictriple{graybox}{16.1$\times$}{Higher Switch Rate\\at Turn Boundaries}{Across-Turn rate relative to Within-Turn}
 \end{column}
 \end{columns}
-\vspace{.08cm}
+\vspace{.14cm}
 \begin{columns}[T,onlytextwidth]
 \begin{column}{.32\textwidth}
 \metricboundary{graybox}{7.23\%}{Turn 1 $\rightarrow$ 2}{11,060 / 153,018 transitions}
@@ -96,6 +96,7 @@
 \metricboundary{graybox}{3.65\%}{Later boundaries}{16,784 / 460,414 transitions}
 \end{column}
 \end{columns}
+\vspace{.10cm}
 {\scriptsize\color{Muted}Turn-position rates use their own eligible boundary populations; they do not represent shares of all switches.\par}
 \observe{Model switching is substantially more frequent between Turns than within a Turn.}
 \vspace{.01cm}
@@ -114,7 +115,7 @@
 \metriccompact{graybox}{0.2858\%}{Exclude \texttt{tool-model}}{22,908 / 8,016,776 transitions}
 \end{column}
 \end{columns}
-\vspace{.10cm}
+\vspace{.14cm}
 \begin{columns}[T,onlytextwidth]
 \begin{column}{.48\textwidth}
 \metriccompact{graybox}{2.2524\%}{Exclude Model Other}{182,525 / 8,103,502 transitions}

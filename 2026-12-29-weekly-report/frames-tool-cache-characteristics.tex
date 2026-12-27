@@ -6,17 +6,17 @@
 \newcommand{\cachemodel}[5]{%
 \setlength{\cachemetricwd}{\linewidth}%
 \begin{beamercolorbox}[wd=\cachemetricwd,rounded=true,sep=.13cm]{#1}%
-\begin{minipage}[t][2.74cm][t]{\dimexpr\cachemetricwd-0.26cm\relax}%
+\begin{minipage}[t][2.82cm][t]{\dimexpr\cachemetricwd-0.26cm\relax}%
 \raggedright
-{\fontsize{12}{14}\selectfont\bfseries\color{AccentBlue}#2\par}\vspace{.04cm}%
-{\fontsize{22}{26}\selectfont\bfseries\color{Accent}#3\par}\vspace{.03cm}%
-{\fontsize{8.8}{10.8}\selectfont\bfseries\color{Ink}Reported Cached Prompt\\Fraction\par}\vspace{.06cm}%
-{\fontsize{9.5}{12}\selectfont\color{Ink}#4\par}\vspace{.02cm}%
-{\fontsize{9}{11.5}\selectfont\color{Muted}#5\par}%
+{\fontsize{10.5}{12.5}\selectfont\bfseries\color{AccentBlue}#2\par}\vspace{.04cm}%
+{\fontsize{18.5}{21.5}\selectfont\bfseries\color{Accent}#3\par}\vspace{.03cm}%
+{\fontsize{8}{9.8}\selectfont\bfseries\color{Ink}Reported Cached Prompt\\Fraction\par}\vspace{.05cm}%
+{\fontsize{8.5}{10.5}\selectfont\color{Ink}#4\par}\vspace{.02cm}%
+{\fontsize{8}{10}\selectfont\color{Muted}#5\par}%
 \end{minipage}%
 \end{beamercolorbox}}
 \newcommand{\toolcachenote}[1]{%
-{\scriptsize\setlength{\baselineskip}{9.4pt}\setlength{\rightskip}{.08cm plus 1fil}\color{Muted}#1\par}}
+{\scriptsize\setlength{\baselineskip}{8.6pt}\setlength{\rightskip}{.08cm plus 1fil}\color{Muted}#1\par}}
 
 \begin{frame}[t]{Model Usage Is Associated with Tool Types}
 \sub{Conditional Tool Usage across Anonymized Models}
@@ -57,7 +57,7 @@ Model I & \texttt{code\_search} & \textbf{\textcolor{Accent}{11.50\%}} & \textbf
 \cachemodel{graybox}{Model H}{88.31\%}{Median Input: 84,813}{Median Uncached: 1,566}
 \end{column}
 \end{columns}
-\vspace{.03cm}
+\vspace{.10cm}
 \toolcachenote{Models G and H have similar median processed prompt lengths, but different cached-token fractions and uncached-token distributions. Cached Fraction uses aggregate Token totals. Median Uncached is the per-Call median of \texttt{tokens.prompt} $-$ \texttt{tokens.cached}. \texttt{tokens.cached} is reported accounting, not HBM/DRAM/SSD residency or a hardware hit rate, and does not establish an energy advantage.}
 \observe{Model Labels with similarly long processed prompts can exhibit different cached-token fractions and uncached-token distributions.}
 \vspace{.01cm}

@@ -5,7 +5,7 @@
 % Phase B.5 model-switching slides use commit 2bc1a6a61e128844f730f59b2f3643d9a47ed032.
 % Phase B.6 token-length slides use commit cfefbf012e68965fead9c3bf921cee8cecd03732.
 % Phase B.4 tool-model association slides use commit 12398693d42ee9e5c2f1565d63d25ee60eddeb98.
-\documentclass[aspectratio=169,10pt]{beamer}
+\documentclass[aspectratio=169,9pt]{beamer}
 \usepackage[english]{babel}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
@@ -64,7 +64,7 @@
 \pinbottom
 \begin{beamercolorbox}[wd=\textwidth,rounded=true,sep=.12cm]{mintbox}%
 {\scriptsize\bfseries\color{Accent}Observation}\hspace{.22cm}%
-{\scriptsize\setlength{\baselineskip}{10.2pt}\setlength{\rightskip}{.15cm plus 1fil}#1\par}%
+{\scriptsize\setlength{\baselineskip}{9.2pt}\setlength{\rightskip}{.15cm plus 1fil}#1\par}%
 \end{beamercolorbox}}
 \newcommand{\published}[1]{{\scriptsize\bfseries\color{AccentBlue}Published figure}\enspace{\scriptsize\color{Muted}#1\par}}
 \newcommand{\concept}[1]{{\scriptsize\bfseries\color{Accent}Conceptual diagram}\enspace{\scriptsize\color{Muted}#1\par}}
@@ -76,20 +76,20 @@
 
 \newcommand{\metriccard}[3]{%
 \begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.11cm]{#1}%
-{\fontsize{15}{17}\selectfont\bfseries\color{Accent}#2\par}\vspace{.03cm}%
+{\fontsize{13.5}{15.5}\selectfont\bfseries\color{Accent}#2\par}\vspace{.03cm}%
 {\scriptsize\setlength{\rightskip}{.08cm plus 1fil}#3\par}%
 \end{beamercolorbox}}
 
 \newcommand{\valitem}[2]{%
   \par\vspace{.015cm}%
-  {\scriptsize\setlength{\baselineskip}{9.6pt}\noindent
+  {\scriptsize\setlength{\baselineskip}{8.8pt}\noindent
    \textcolor{#1}{\textbullet}\hspace{.12cm}#2\par}}
 
 \newcommand{\keymsg}[2]{%
 \pinbottom
 \begin{beamercolorbox}[wd=\textwidth,rounded=true,sep=.11cm]{mintbox}%
 {\scriptsize\bfseries\color{Accent}#1}\hspace{.22cm}%
-{\scriptsize\setlength{\baselineskip}{10.2pt}\setlength{\rightskip}{.12cm plus 1fil}#2\par}%
+{\scriptsize\setlength{\baselineskip}{9.2pt}\setlength{\rightskip}{.12cm plus 1fil}#2\par}%
 \end{beamercolorbox}}
 \newcommand{\pill}[3]{%
   \tikz[baseline=(n.base)]\node[fill=#1,text=#2,rounded corners=2pt,inner xsep=4pt,inner ysep=1.5pt,font=\sffamily\tiny\bfseries] (n) {#3};}
@@ -97,11 +97,11 @@
   \tikz[baseline=(n.base)]\node[fill=#1,text=#2,rounded corners=2pt,inner xsep=4.5pt,inner ysep=1.6pt,font=\sffamily\footnotesize\bfseries] (n) {#3};}
 \newcommand{\citem}[2]{%
   \par\vspace{.03cm}%
-  {\footnotesize\setlength{\baselineskip}{10.8pt}\noindent
+  {\footnotesize\setlength{\baselineskip}{9.8pt}\noindent
    \textcolor{#1}{\textbullet}\hspace{.14cm}#2\par}}
 \newcommand{\sitem}[2]{%
   \par\vspace{.02cm}%
-  {\scriptsize\setlength{\baselineskip}{10.0pt}\noindent
+  {\scriptsize\setlength{\baselineskip}{9.2pt}\noindent
    \textcolor{#1}{\textbullet}\hspace{.12cm}#2\par}}
 
 \begin{document}
@@ -110,7 +110,7 @@
 \vspace{.72cm}
 {\small\bfseries\color{AccentBlue}WEEKLY RESEARCH REPORT\par}
 \vspace{.28cm}
-{\fontsize{22}{27}\selectfont\bfseries\color{Ink}
+{\fontsize{20}{24}\selectfont\bfseries\color{Ink}
 LLMServingSim: Single-Rack\\
 Multi-GPU Serving Feasibility\par}
 \vspace{.22cm}
@@ -136,7 +136,7 @@ Multi-GPU Serving Feasibility\par}
 \vspace{.72cm}
 {\small\bfseries\color{AccentBlue}WORKLOAD CHARACTERIZATION\par}
 \vspace{.28cm}
-{\fontsize{24}{29}\selectfont\bfseries\color{Ink}
+{\fontsize{21}{25}\selectfont\bfseries\color{Ink}
 Model Selection \& Switching\\
 in Agentic Workloads\par}
 \vspace{.22cm}

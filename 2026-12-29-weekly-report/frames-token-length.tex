@@ -6,27 +6,27 @@
 \newcommand{\tokenmetric}[4]{%
 \setlength{\tokenmetricwd}{\linewidth}%
 \begin{beamercolorbox}[wd=\tokenmetricwd,rounded=true,sep=.11cm]{#1}%
-\begin{minipage}[t][1.62cm][t]{\dimexpr\tokenmetricwd-0.22cm\relax}%
+\begin{minipage}[t][1.68cm][t]{\dimexpr\tokenmetricwd-0.22cm\relax}%
 \raggedright
-{\fontsize{22}{26}\selectfont\bfseries\color{Accent}#2\par}\vspace{.06cm}%
-{\fontsize{10}{12.5}\selectfont\bfseries\color{Ink}#3\par}\vspace{.03cm}%
-{\fontsize{9}{11.5}\selectfont\color{Muted}#4\par}%
+{\fontsize{18}{21}\selectfont\bfseries\color{Accent}#2\par}\vspace{.05cm}%
+{\fontsize{8.8}{10.8}\selectfont\bfseries\color{Ink}#3\par}\vspace{.03cm}%
+{\fontsize{8}{10}\selectfont\color{Muted}#4\par}%
 \end{minipage}%
 \end{beamercolorbox}}
 \newcommand{\tokenmodel}[5]{%
 \setlength{\tokenmetricwd}{\linewidth}%
 \begin{beamercolorbox}[wd=\tokenmetricwd,rounded=true,sep=.13cm]{#1}%
-\begin{minipage}[t][2.92cm][t]{\dimexpr\tokenmetricwd-0.26cm\relax}%
+\begin{minipage}[t][2.78cm][t]{\dimexpr\tokenmetricwd-0.26cm\relax}%
 \raggedright
-{\fontsize{12}{15}\selectfont\bfseries\color{AccentBlue}#2\par}\vspace{.06cm}%
-{\fontsize{26}{30}\selectfont\bfseries\color{Accent}#3\par}\vspace{.03cm}%
-{\fontsize{10}{13}\selectfont\bfseries\color{Ink}Median Output Tokens\par}\vspace{.08cm}%
-{\fontsize{10}{13}\selectfont\color{Ink}#4\par}\vspace{.03cm}%
-{\fontsize{9}{12}\selectfont\color{Muted}#5\par}%
+{\fontsize{10.5}{13}\selectfont\bfseries\color{AccentBlue}#2\par}\vspace{.05cm}%
+{\fontsize{21}{24}\selectfont\bfseries\color{Accent}#3\par}\vspace{.03cm}%
+{\fontsize{9}{11.2}\selectfont\bfseries\color{Ink}Median Output Tokens\par}\vspace{.06cm}%
+{\fontsize{8.8}{11}\selectfont\color{Ink}#4\par}\vspace{.03cm}%
+{\fontsize{8}{10}\selectfont\color{Muted}#5\par}%
 \end{minipage}%
 \end{beamercolorbox}}
 \newcommand{\tokennote}[1]{%
-{\scriptsize\setlength{\baselineskip}{9.8pt}\setlength{\rightskip}{.08cm plus 1fil}\color{Muted}#1\par}}
+{\scriptsize\setlength{\baselineskip}{8.8pt}\setlength{\rightskip}{.08cm plus 1fil}\color{Muted}#1\par}}
 
 \begin{frame}[t]{Token Length Characteristics of Agentic Workloads}
 \sub{Processed Input, Generated Output, and Cached Prompt Tokens}
@@ -46,7 +46,7 @@
 \tokenmetric{graybox}{85.68\%}{Reported Cached}{Prompt Token Fraction}
 \end{column}
 \end{columns}
-\vspace{.06cm}
+\vspace{.10cm}
 \begin{beamercolorbox}[wd=\textwidth,rounded=true,sep=.08cm]{bluebox}
 {\small\bfseries\color{Ink}P90 Input: 135,184 Tokens}\hspace{.55cm}%
 {\small\bfseries\color{Ink}P90 Output: 1,159 Tokens}
@@ -96,7 +96,7 @@
 \tokenmodel{graybox}{Model H}{379}{Mean 1,127.9 \enspace·\enspace P90 2,581}{429,554 valid records}
 \end{column}
 \end{columns}
-\vspace{.08cm}
+\vspace{.12cm}
 \tokennote{Output length is generally observed after model execution. These distributions characterize generation behavior. They do not show that output length was used for model selection, and they do not establish response quality, efficiency, or energy differences.}
 \observe{Different Model Labels exhibit substantially different generated-output length distributions. Model H has a higher observed median and P90 completion length than Models A and F in this dataset.}
 \vspace{.04cm}
