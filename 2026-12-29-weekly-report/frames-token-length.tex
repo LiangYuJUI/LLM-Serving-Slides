@@ -5,8 +5,8 @@
 \newlength{\tokenmetricwd}
 \newcommand{\tokenmetric}[4]{%
 \setlength{\tokenmetricwd}{\linewidth}%
-\begin{beamercolorbox}[wd=\tokenmetricwd,rounded=true,sep=.11cm]{#1}%
-\begin{minipage}[t][1.68cm][t]{\dimexpr\tokenmetricwd-0.22cm\relax}%
+\begin{beamercolorbox}[wd=\tokenmetricwd,rounded=true,sep=.09cm]{#1}%
+\begin{minipage}[t][1.38cm][t]{\dimexpr\tokenmetricwd-0.18cm\relax}%
 \raggedright
 {\fontsize{18}{21}\selectfont\bfseries\color{Accent}#2\par}\vspace{.05cm}%
 {\fontsize{8.8}{10.8}\selectfont\bfseries\color{Ink}#3\par}\vspace{.03cm}%
@@ -27,11 +27,15 @@
 \end{beamercolorbox}}
 \newcommand{\tokennote}[1]{%
 {\scriptsize\setlength{\baselineskip}{8.8pt}\setlength{\rightskip}{.08cm plus 1fil}\color{Muted}#1\par}}
+\newcommand{\tokenfieldrow}[3]{%
+\begin{beamercolorbox}[wd=\textwidth,rounded=true,sep=.045cm]{graybox}%
+\noindent\tikz[baseline=(n.base)]\node[fill=#1,text=Paper,rounded corners=2pt,minimum width=2.35cm,inner xsep=4pt,inner ysep=1.8pt,font=\sffamily\scriptsize\bfseries,align=center] (n) {#2};\hspace{.24cm}{\footnotesize\color{Ink}#3}\par%
+\end{beamercolorbox}}
 
 \begin{frame}[t]{Token Length Characteristics of Agentic Workloads}
-\sub{Processed Input, Generated Output, and Cached Prompt Tokens}
+\sub{Processed Input, Generated Output, and Observed Prompt Cache Reuse}
 \observedtrace{301,026 Sessions · 1,189,581 Turns · 9,310,255 LLM Calls · 9,055,169 valid prompt records.}
-\vspace{.06cm}
+\vspace{.05cm}
 \begin{columns}[T,onlytextwidth]
 \begin{column}{.24\textwidth}
 \tokenmetric{graybox}{56,826}{Median Input Tokens}{per LLM Call}
@@ -46,16 +50,18 @@
 \tokenmetric{graybox}{85.68\%}{Reported Cached}{Prompt Token Fraction}
 \end{column}
 \end{columns}
-\vspace{.10cm}
-\begin{beamercolorbox}[wd=\textwidth,rounded=true,sep=.08cm]{bluebox}
+\vspace{.06cm}
+\begin{beamercolorbox}[wd=\textwidth,rounded=true,sep=.06cm]{bluebox}
 {\small\bfseries\color{Ink}P90 Input: 135,184 Tokens}\hspace{.55cm}%
 {\small\bfseries\color{Ink}P90 Output: 1,159 Tokens}
 \end{beamercolorbox}
-\vspace{.05cm}
-\tokennote{\texttt{tokens.prompt} is processed prompt length, including system instructions, conversation history, and tool results. It is not necessarily newly entered user text. \texttt{tokens.cached} is an accounting field, not measured HBM, DRAM, or SSD KV-cache residency. The 85.68\% cached fraction is aggregate cached tokens divided by aggregate processed prompt tokens, not a ratio of the medians. Relevant to prefill, prefix caching, KV-cache management, and memory or energy modeling; these statistics alone do not establish hardware energy savings.}
-\observe{Agentic Coding LLM Calls process long prompts, but a large fraction of processed input tokens is reported as cached.}
-\vspace{.04cm}
-\attrib{Source: GitHub Copilot Coding Agent Traces 2026 (Azure/AzurePublicDataset); Phase B.6 analysis, June 1--7, 2026.}
+\vspace{.07cm}
+\wllabel{AccentBlue}{How to Interpret the Trace Fields}
+\vspace{.01cm}
+\tokenfieldrow{AccentBlue}{Input Tokens}{Complete processed prompt, including conversation history, system instructions, and tool results.}\par\nointerlineskip\vspace{.05cm}%
+\tokenfieldrow{Accent}{Cached Tokens}{Prompt tokens reported as reused by the original serving system.}\par\nointerlineskip\vspace{.05cm}%
+\tokenfieldrow{MissTone}{Uncached Tokens}{Tokens not reported as reused; they may be new or previously seen but unavailable in cache.}
+\observe{Cached and uncached token counts reflect observed prompt-cache behavior, not all potentially reusable prefixes.}
 \end{frame}
 
 \begin{frame}[t]{Input Length Is Associated with Initial Model Usage}

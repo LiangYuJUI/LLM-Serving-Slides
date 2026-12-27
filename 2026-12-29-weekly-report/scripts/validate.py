@@ -275,9 +275,27 @@ def check_pdf():
             fail("Phase B.6 token-length slides are missing")
         if pages.index(token_scale) != 11 or pages.index(initial_model) != 12 or pages.index(output_length) != 13:
             fail("Phase B.6 slides are not on pages 12–14")
-        for phrase in ["56,826", "1,192", "175", "85.68%", "135,184", "1,159", "9,055,169", "tokens.prompt"]:
+        for phrase in [
+            "56,826",
+            "1,192",
+            "175",
+            "85.68%",
+            "135,184",
+            "1,159",
+            "9,055,169",
+            "Processed Input, Generated Output, and Observed Prompt Cache Reuse",
+            "How to Interpret the Trace Fields",
+            "Input Tokens",
+            "Cached Tokens",
+            "Uncached Tokens",
+            "Cached and uncached token counts reflect observed prompt-cache behavior, not all potentially reusable prefixes.",
+        ]:
             if phrase not in token_scale:
                 fail(f"token-length slide missing: {phrase}")
+        if "tokens.prompt" in token_scale:
+            fail("token-length slide still contains removed long tokens.prompt explanation")
+        if "Source: GitHub Copilot" in token_scale:
+            fail("token-length slide still contains removed Source footer")
         for phrase in ["23.27%", "12.34%", "1.89", "47,453", "203,955", "24.43%", "4.44%", "5.51", "2,729", "11,172", "16.51%", "3.63%", "4.55", "1,845", "tool-model"]:
             if phrase not in initial_model:
                 fail(f"turn-initial slide missing: {phrase}")
