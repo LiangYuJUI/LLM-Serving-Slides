@@ -1,0 +1,14 @@
+profile_id: CUSTOM_SYNTHETIC
+physical_interconnect: synthetic analytical link
+intended_transport_protocol: none
+simulated_protocol: none
+backend: ASTRA-Sim Analytical congestion-unaware
+congestion_model: unaware
+topology: FullyConnected
+collective_algorithm: Ring
+modeling_fidelity: Analytical Equivalent Modeling
+bandwidth_gib_s: null
+latency_ns: null
+parameter_provenance: synthetic_assumption
+scope: Configurable
+notes: Used by the one-factor bandwidth and latency sweeps.

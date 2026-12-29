@@ -1,0 +1,8 @@
+case_id,run_id,status,expected_clocks_ns,observed_clocks_ns,matches_baseline,mean_ttft_ms,mean_tpot_ms,network_yml,notes
+BASE-dual_node_moe_dp_ep,iv_BASE-dual_node_moe_dp_ep,Passed,1475884259,1475884259,True,23.728123800000002,8.8441912,"topology: [FullyConnected, FullyConnected] | npus_count: [2, 2] | bandwidth: [128.0, 16.0] | latency: [500.0, 20000.0] | ",
+BASE-dual_node_multi,iv_BASE-dual_node_multi,Passed,1679062212,1679062212,True,17.489304899999997,11.171391199999999,"topology: [FullyConnected, FullyConnected] | npus_count: [1, 4] | bandwidth: [16.0, 16.0] | latency: [20000.0, 20000.0] | ",
+BASE-dual_prefix_cpu_pool,iv_BASE-dual_prefix_cpu_pool,Passed,1679062212,1679062212,True,17.489304899999997,11.171391199999999,"topology: [FullyConnected, FullyConnected] | npus_count: [1, 4] | bandwidth: [16.0, 16.0] | latency: [20000.0, 20000.0] | ",
+BASE-moe_dp_ep,iv_BASE-moe_dp_ep,Passed,2034182393,2034182393,True,46.235435,15.516190400000001,"topology: [FullyConnected, FullyConnected] | npus_count: [1, 2] | bandwidth: [16.0, 16.0] | latency: [20000.0, 20000.0] | ",
+BASE-pd,iv_BASE-pd,Passed,1662365757,1662365757,True,11.836677,11.3616295,"topology: [FullyConnected, FullyConnected] | npus_count: [1, 3] | bandwidth: [16.0, 16.0] | latency: [20000.0, 20000.0] | ",
+BASE-rtx4090_tp2,iv_BASE-rtx4090_tp2,Failed,,,,,,topology: [FullyConnected] | npus_count: [2] | bandwidth: [16.0] | latency: [1000.0] | ,No RTX4090 Llama-3.1-8B tp2 profile exists in this checkout.
+BASE-single,iv_BASE-single,Passed,1677097640,1677097640,True,25.903333399999998,11.1757761,topology: [FullyConnected] | npus_count: [1] | bandwidth: [16.0] | latency: [20000.0] | ,

@@ -1,0 +1,131 @@
+% 2027-01-05 Weekly Research Report
+% Design system matches 2026-12-29-weekly-report (16:9, Madrid overrides, Ink/Accent palette).
+% Experiment runs: f487ea2f11c01ccd422d248e01336ffd527fc88b
+% Validation docs: bcb761ab706e6623ae3d8ff74aa847e95f9b9cd6
+% Pinned merge commit: df05036fbcd522b4853a2879a07e057fa252ebe6
+\documentclass[aspectratio=169,9pt]{beamer}
+\usepackage[english]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,booktabs,array,amsmath,pgfplots,colortbl,tikz,graphicx}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning}
+\usetheme{Madrid}
+\hypersetup{pdftitle={2027-01-05 Weekly Research Report},pdfauthor={Yu-Jui Liang}}
+
+\definecolor{Ink}{HTML}{243748}
+\definecolor{Muted}{HTML}{667B8B}
+\definecolor{Accent}{HTML}{347E74}
+\definecolor{AccentBlue}{HTML}{507DAD}
+\definecolor{SoftMint}{HTML}{E6F4EE}
+\definecolor{SoftLilac}{HTML}{F1EEF8}
+\definecolor{Paper}{HTML}{FBFCFE}
+\definecolor{ReasonPurple}{HTML}{74658F}
+\definecolor{SoftGray}{HTML}{E4EAED}
+\definecolor{HeatOther}{HTML}{E4EEF6}
+\definecolor{MissTone}{HTML}{B07A4E}
+\definecolor{SoftMiss}{HTML}{F6EBE3}
+
+\setbeamercolor{background canvas}{bg=Paper}
+\setbeamercolor{normal text}{fg=Ink}
+\setbeamercolor{structure}{fg=Accent}
+\setbeamercolor{frametitle}{fg=Ink,bg=Paper}
+\setbeamercolor{footline}{fg=Muted,bg=Paper}
+\setbeamercolor{mintbox}{fg=Ink,bg=SoftMint}
+\setbeamercolor{lilacbox}{fg=Ink,bg=SoftLilac}
+\setbeamercolor{graybox}{fg=Ink,bg=SoftGray}
+\setbeamercolor{bluebox}{fg=Ink,bg=HeatOther}
+\setbeamercolor{missbox}{fg=Ink,bg=SoftMiss}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamertemplate{headline}{}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=.48cm,text margin right=.48cm}
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip\begin{beamercolorbox}[wd=\paperwidth,ht=.74cm,dp=.14cm,leftskip=.55cm]{frametitle}%
+  \usebeamerfont{frametitle}\insertframetitle\end{beamercolorbox}}
+\setbeamertemplate{footline}{%
+  \begin{beamercolorbox}[wd=\paperwidth,ht=.36cm,dp=.18cm,leftskip=.48cm,rightskip=.48cm]{footline}%
+  \hfill{\scriptsize\insertframenumber\,/\,\inserttotalframenumber}%
+  \end{beamercolorbox}}
+\setlength{\emergencystretch}{2em}
+\AtBeginSection{}
+
+\newcommand{\sub}[1]{{\small\color{Muted}#1\par}\vspace{.08cm}}
+\newcommand{\wllabel}[2]{{\noindent\scriptsize\bfseries\color{#1}#2\par}\vspace{.02cm}}
+\newcommand{\infocard}[3]{%
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.10cm]{#1}%
+{\scriptsize\bfseries\color{Accent}#2\par}\vspace{.04cm}%
+{\footnotesize\setlength{\rightskip}{.08cm plus 1fil}#3\par}%
+\end{beamercolorbox}}
+\newcommand{\pinbottom}{\par\vspace{0pt plus 1filll}}
+\newcommand{\observe}[1]{%
+\pinbottom
+\begin{beamercolorbox}[wd=\textwidth,rounded=true,sep=.10cm]{mintbox}%
+{\scriptsize\bfseries\color{Accent}Observation}\hspace{.22cm}%
+{\scriptsize\setlength{\baselineskip}{9.2pt}\setlength{\rightskip}{.15cm plus 1fil}#1\par}%
+\end{beamercolorbox}}
+\newcommand{\concept}[1]{{\scriptsize\bfseries\color{Accent}Conceptual diagram}\enspace{\scriptsize\color{Muted}#1\par}}
+\newcommand{\observed}[1]{{\scriptsize\bfseries\color{AccentBlue}Observed simulator result}\enspace{\scriptsize\color{Muted}#1\par}}
+\newcommand{\standalone}[1]{{\scriptsize\bfseries\color{ReasonPurple}ASTRA-Sim standalone result}\enspace{\scriptsize\color{Muted}#1\par}}
+\newcommand{\proposed}[1]{{\scriptsize\bfseries\color{ReasonPurple}Proposed extension}\enspace{\scriptsize\color{Muted}#1\par}}
+\newcommand{\attrib}[1]{{\scriptsize\color{Muted}#1\par}}
+\newcommand{\metriccard}[3]{%
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.11cm]{#1}%
+{\fontsize{13.5}{15.5}\selectfont\bfseries\color{Accent}#2\par}\vspace{.03cm}%
+{\scriptsize\setlength{\rightskip}{.08cm plus 1fil}#3\par}%
+\end{beamercolorbox}}
+\newcommand{\valitem}[2]{%
+  \par\vspace{.015cm}%
+  {\scriptsize\setlength{\baselineskip}{8.8pt}\noindent
+   \textcolor{#1}{\textbullet}\hspace{.12cm}#2\par}}
+\newcommand{\sitem}[2]{%
+  \par\vspace{.02cm}%
+  {\scriptsize\setlength{\baselineskip}{9.2pt}\noindent
+   \textcolor{#1}{\textbullet}\hspace{.12cm}#2\par}}
+
+\begin{document}
+
+\begin{frame}[t]
+\vspace{.72cm}
+{\small\bfseries\color{AccentBlue}WEEKLY RESEARCH REPORT\par}
+\vspace{.28cm}
+{\fontsize{20}{24}\selectfont\bfseries\color{Ink}
+LLMServingSim: Intra-Rack and\\
+Inter-Node Interconnect Modeling\par}
+\vspace{.22cm}
+{\large\color{Accent}Bandwidth, Latency, Topology, and KV Transfer Validation\par}
+\vspace{.38cm}
+{\color{Accent}\rule{2.2cm}{1.2pt}\par}
+\vspace{.22cm}
+{\small\color{Muted}Analytical Equivalents \enspace·\enspace No Native Protocol Simulation\par}
+\pinbottom
+{\small Yu-Jui Liang\quad Advisor: Hsiang-Yun Cheng\par}
+\vspace{.06cm}
+{\small\color{Muted}National Taiwan University / Academia Sinica\par}
+\vspace{.04cm}
+{\small\color{Muted}January 5, 2027\par}
+\vspace{.04cm}
+\end{frame}
+
+\begin{frame}[t]{Report Agenda}
+\sub{Capability study of GPU, node, and rack communication modeling}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}
+\infocard{mintbox}{1. Architecture and capabilities}{Which interconnects can be configured, and what is actually simulated?}
+\vspace{.10cm}
+\infocard{mintbox}{2. Intra-node and inter-node cost}{How do analytical bandwidth and latency change serving metrics?}
+\end{column}
+\begin{column}{.48\textwidth}
+\infocard{lilacbox}{3. Placement, KV, and topology}{Does physical placement change cost, and can KV move across nodes?}
+\vspace{.10cm}
+\infocard{lilacbox}{4. Digital-twin implications}{What is usable now, and what remains missing for a physical interconnect model?}
+\end{column}
+\end{columns}
+\vspace{.18cm}
+{\scriptsize\color{Muted}All numerical results come from experiment commit \texttt{f487ea2}. Hardware names are analytical equivalents. Simulated protocol: none.\par}
+\end{frame}
+
+\input{frames-interconnect.tex}
+\input{frames-appendix.tex}
+
+\end{document}

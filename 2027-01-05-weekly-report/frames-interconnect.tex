@@ -1,0 +1,264 @@
+% Core research slides.
+
+\begin{frame}[t]{Intra-Rack Interconnect Architecture}
+\sub{Physical hardware concept versus the analytical simulation scope}
+\concept{Two nodes in one rack. NIC, switch, and rack fabric are conceptual.}
+\vspace{.01cm}
+\centering
+\includegraphics[width=\textwidth,height=5.30cm,keepaspectratio]{figures/rack-interconnect.pdf}\par
+\vspace{.02cm}
+{\scriptsize\color{Muted}Source: Interconnect validation architecture audit, commit bcb761a.\par}
+\observe{A serving digital twin must distinguish intra-node GPU links, inter-node communication, and rack-level network fabrics.}
+\end{frame}
+
+\begin{frame}[t]{LLMServingSim Interconnect Modeling Capabilities}
+\sub{Native protocol support versus analytical bandwidth / latency equivalents}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.54\textwidth}
+{\scriptsize\setlength{\tabcolsep}{5.2pt}\renewcommand{\arraystretch}{1.10}%
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Interconnect} & \textbf{Native} & \textbf{Analytical equivalent}\\
+\midrule
+PCIe & No & Yes\\
+NVLink & No & Yes\\
+NVSwitch & No & Limited approximation\\
+InfiniBand & No & Yes\\
+Ethernet & No & Yes\\
+RoCE / RDMA & No & Bandwidth / latency only\\
+\bottomrule
+\end{tabular}\par}
+\vspace{.08cm}
+{\scriptsize\bfseries\color{Accent}Generated network config\par}
+\vspace{.02cm}
+{\ttfamily\scriptsize
+topology: [FullyConnected, FullyConnected]\\
+npus\_count: [2, 2]\\
+bandwidth: [128, 16]\\
+latency: [500, 20000]\par}
+\vspace{.05cm}
+{\scriptsize\color{Muted}Bandwidth: GiB/s. Latency: ns per hop. simulated protocol: none. Default congestion model: unaware.\par}
+\end{column}
+\begin{column}{.43\textwidth}
+\infocard{bluebox}{Simulator pipeline}{LLMServingSim $\rightarrow$ Chakra execution trace $\rightarrow$ ASTRA-Sim analytical backend $\rightarrow$ network dimensions, bandwidth, and latency.}
+\vspace{.07cm}
+\infocard{missbox}{Fidelity}{RTX PRO 6000 compute profiles plus an NVLink-equivalent link are counterfactual. RTX PRO 6000 does not provide NVLink.}
+\vspace{.07cm}
+\infocard{lilacbox}{Frontend topology}{The serving frontend always emits FullyConnected dimensions derived from TP / PP / DP layout.}
+\end{column}
+\end{columns}
+\vspace{.04cm}
+{\scriptsize\color{Muted}Source: capability audit and interconnect profiles, commit f487ea2.\par}
+\observe{LLMServingSim models communication costs using configurable analytical links rather than native hardware protocols.}
+\end{frame}
+
+\begin{frame}[t]{Intra-Node GPU Communication}
+\sub{Qwen3-32B \enspace·\enspace 1 node \enspace·\enspace 2 GPUs \enspace·\enspace RTX PRO 6000 \enspace·\enspace TP2 \enspace·\enspace 512 / 16 tokens}
+\observed{Isolated request. FullyConnected. Latency fixed at 500 ns. Synthetic bandwidth sweep.}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.56\textwidth}
+\centering
+\includegraphics[width=\linewidth,height=3.72cm,keepaspectratio]{figures/intra-node-bandwidth.pdf}\par
+\vspace{.03cm}
+{\scriptsize\color{Muted}TTFT: 92.019 / 72.331 / 62.486 / 57.565 / 55.103 / 53.873 ms.\par}
+\end{column}
+\begin{column}{.41\textwidth}
+\metriccard{mintbox}{41.5\%}{TTFT reduction from 16 to 512 GiB/s: 92.019 $\rightarrow$ 53.873 ms.}
+\vspace{.04cm}
+\metriccard{lilacbox}{8.4\%}{Simulation duration reduction over the same bandwidth sweep.}
+\vspace{.04cm}
+\infocard{bluebox}{Latency at 128 GiB/s}{500 ns $\rightarrow$ TPOT 24.973 ms. 20{,}000 ns $\rightarrow$ TPOT 30.023 ms.}
+\vspace{.04cm}
+\infocard{graybox}{Negative control}{Two independent TP1 instances: identical duration at 16 / 128 / 512 GiB/s and zero AllReduce bytes.}
+\end{column}
+\end{columns}
+\vspace{.01cm}
+{\scriptsize\color{Muted}Source: E01, experiment\_01\_summary.csv, commit f487ea2.\par}
+\observe{Higher analytical bandwidth reduces TP overhead. Link latency has a stronger effect on decode performance in this workload.}
+\end{frame}
+
+\begin{frame}[t]{Inter-Node GPU Rank Mapping}
+\sub{Qwen3-30B-A3B \enspace·\enspace 2 nodes \enspace·\enspace 2 GPUs / node \enspace·\enspace TP2 / DP2 / EP4 \enspace·\enspace dims [2, 2]}
+\observed{Logical ranks follow node order. Network dimensions come from parallelism, not from a physical rack fabric.}
+\vspace{.04cm}
+\centering
+\includegraphics[width=.92\textwidth,height=3.88cm,keepaspectratio]{figures/inter-node-mapping.pdf}\par
+\vspace{.06cm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}
+\infocard{bluebox}{Dimension 0}{Intra-node TP links between GPU 0--1 and GPU 2--3.}
+\end{column}
+\begin{column}{.48\textwidth}
+\infocard{mintbox}{Dimension 1}{Inter-node logical links: GPU 0$\leftrightarrow$GPU 2 and GPU 1$\leftrightarrow$GPU 3.}
+\end{column}
+\end{columns}
+\vspace{.04cm}
+{\scriptsize\color{Muted}Source: E02 topology and rank mapping, commit f487ea2. Simulated protocol: none.\par}
+\observe{Different logical network dimensions can independently model intra-node and inter-node communication costs.}
+\end{frame}
+
+\begin{frame}[t]{Inter-Node Bandwidth and Latency}
+\sub{Isolated request. Intra-node 128 GiB/s and 500 ns. Inter-node latency 20{,}000 ns unless noted.}
+\observed{Serving traces use AllGather and ReduceScatter. Logical bytes are not physical hop traffic.}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.54\textwidth}
+\centering
+\includegraphics[width=\linewidth,height=3.28cm,keepaspectratio]{figures/inter-node-bandwidth.pdf}\par
+\end{column}
+\begin{column}{.43\textwidth}
+{\scriptsize\setlength{\tabcolsep}{6pt}\renewcommand{\arraystretch}{1.02}%
+\begin{tabular}{@{}rr@{}}
+\toprule
+\textbf{Inter-node BW} & \textbf{TTFT (ms)}\\
+\midrule
+8 GiB/s & 29.234\\
+16 GiB/s & 25.198\\
+128 GiB/s & 21.666\\
+\bottomrule
+\end{tabular}\par}
+\vspace{.03cm}
+\metriccard{mintbox}{25.9\%}{TTFT reduction from 8 to 128 GiB/s inter-node bandwidth.}
+\vspace{.03cm}
+\infocard{bluebox}{Latency sweep at 16 GiB/s}{500 ns: TPOT 3.985 ms. 50{,}000 ns: TPOT 8.737 ms.}
+\vspace{.03cm}
+\infocard{lilacbox}{EP collectives}{AllGather + ReduceScatter logical bytes. Not an ALLTOALL opcode.}
+\end{column}
+\end{columns}
+\vspace{.02cm}
+{\scriptsize\color{Muted}Source: E02, experiment\_02\_summary.csv, commit f487ea2.\par}
+\observe{Raising inter-node analytical bandwidth reduces TTFT, while inter-node latency has a stronger effect on decode TPOT in this workload.}
+\end{frame}
+
+\begin{frame}[t]{Physical GPU Placement Sensitivity}
+\sub{Does physical node placement automatically change communication cost?}
+\observed{Same model, 4 GPUs, TP2 / DP2 / EP4, same workload, power modeling disabled.}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.56\textwidth}
+\centering
+\includegraphics[width=\linewidth,height=3.45cm,keepaspectratio]{figures/placement-sensitivity.pdf}\par
+\end{column}
+\begin{column}{.41\textwidth}
+\infocard{mintbox}{A. 1 node $\times$ 4 GPUs}{BW [128, 128], latency [500, 500]. Duration 80.262 ms.}
+\vspace{.03cm}
+\infocard{mintbox}{B. 2 nodes $\times$ 2 GPUs}{Same uniform links. Duration 80.262 ms.}
+\vspace{.03cm}
+\infocard{missbox}{C. Hierarchical links}{BW [128, 16], latency [500, 20000]. Duration 114.056 ms, +42.1\%.}
+\vspace{.03cm}
+\infocard{graybox}{Cross-node TP}{Not configurable. One serving instance cannot span nodes.}
+\end{column}
+\end{columns}
+\vspace{.02cm}
+{\scriptsize\color{Muted}Source: E03, experiment\_03\_summary.csv, commit f487ea2.\par}
+\observe{Physical node boundaries do not automatically determine network costs. Cost follows logical dimensions and configured links.}
+\end{frame}
+
+\begin{frame}[t]{KV Cache Transfer Path}
+\sub{Llama-3.1-8B P/D disaggregation. Expected physical path versus the observed Chakra SEND.}
+\observed{SEND destination is the prefill virtual rank. Decode rank 2 has no observed KV RECV.}
+\vspace{.04cm}
+\centering
+\includegraphics[width=.92\textwidth,height=4.55cm,keepaspectratio]{figures/kv-transfer-paths.pdf}\par
+\vspace{.06cm}
+{\scriptsize\color{Muted}Source: E04, kv\_transfer\_summary.csv, commit f487ea2. KV transfer latency is unavailable, not zero.\par}
+\observe{The observed SEND stops at virtual rank 1, which is colocated with prefill and is not the remote decode GPU.}
+\end{frame}
+
+\begin{frame}[t]{KV Payload and Placement Comparison}
+\sub{Logical KV payload grows with input length. TTFT is serving latency, not KV transfer latency.}
+\observed{Same-parameter placement uses 64 GiB/s and 5{,}000 ns. Cross-node placement does not move the SEND.}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}
+\centering
+{\small\setlength{\tabcolsep}{8pt}\renewcommand{\arraystretch}{1.18}%
+\begin{tabular}{@{}rr@{}}
+\toprule
+\textbf{Input tokens} & \textbf{Logical KV payload}\\
+\midrule
+512 & 64 MiB\\
+2{,}048 & 256 MiB\\
+8{,}192 & 1 GiB\\
+16{,}384 & 2 GiB\\
+\bottomrule
+\end{tabular}\par}
+\vspace{.12cm}
+\infocard{bluebox}{8{,}192-token case}{1 GiB logical KV payload. 128 events to virtual rank 1.}
+\end{column}
+\begin{column}{.48\textwidth}
+\metriccard{mintbox}{398.043 ms}{Same-node P/D placement TTFT under identical link parameters.}
+\vspace{.08cm}
+\metriccard{mintbox}{398.043 ms}{Cross-node P/D placement TTFT. This is not a measured cross-node KV transfer.}
+\vspace{.08cm}
+\infocard{lilacbox}{Prefix sharing}{CPU prefix sharing can reduce TTFT. No cross-node network SEND was observed.}
+\end{column}
+\end{columns}
+\vspace{.04cm}
+{\scriptsize\color{Muted}Source: E04, experiment\_04\_summary.csv and kv\_transfer\_summary.csv, commit f487ea2.\par}
+\observe{The existing P/D model accounts for KV payload transfer, but does not explicitly transfer KV data to a remote decode GPU.}
+\end{frame}
+
+\begin{frame}[t]{Network Topology and Rack-Level Support}
+\sub{Frontend FullyConnected topology versus extra ASTRA-Sim standalone models}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.52\textwidth}
+\standalone{4 ranks, 50 GiB/s, 500 ns, 1 MiB AllReduce.}
+\centering
+\includegraphics[width=\linewidth,height=3.18cm,keepaspectratio]{figures/topology-comparison.pdf}\par
+\end{column}
+\begin{column}{.45\textwidth}
+\infocard{mintbox}{LLMServingSim frontend}{FullyConnected analytical topology and per-dimension bandwidth / latency.}
+\vspace{.03cm}
+\infocard{lilacbox}{ASTRA-Sim standalone}{FullyConnected, Ring, and Switch. Not serving-frontend features.}
+\vspace{.03cm}
+\infocard{missbox}{Rack limitation}{No native rack hierarchy, ToR switch, or physical rack routing.}
+\vspace{.03cm}
+\infocard{graybox}{3-D standalone candidate}{0$\rightarrow$1 dim 0; 0$\rightarrow$2 dim 1; 0$\rightarrow$4 dim 2; 0$\rightarrow$7 first differing dim only.}
+\end{column}
+\end{columns}
+\vspace{.02cm}
+{\scriptsize\color{Muted}Source: E05 / E06, standalone\_astra.csv. Congestion-unaware backend. Ring collective algorithm is not Ring network topology.\par}
+\observe{ASTRA-Sim offers additional standalone topology models, but LLMServingSim does not yet expose a complete physical rack-level network.}
+\end{frame}
+
+\begin{frame}[t]{Digital Twin Research Implications}
+\sub{Currently usable analytical support versus missing physical interconnect modeling}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.32\textwidth}
+\wllabel{Accent}{Currently available}
+\sitem{Accent}{Intra-node TP communication}
+\sitem{Accent}{Multi-node DP / EP communication}
+\sitem{Accent}{Configurable logical network dimensions}
+\sitem{Accent}{Per-dimension bandwidth and latency}
+\sitem{Accent}{Analytical communication cost estimation}
+\sitem{Accent}{Aggregated communication energy}
+\end{column}
+\begin{column}{.32\textwidth}
+\wllabel{MissTone}{Missing or limited}
+\sitem{MissTone}{Native interconnect protocol modeling}
+\sitem{MissTone}{Arbitrary GPU-to-GPU adjacency}
+\sitem{MissTone}{Cross-node tensor parallelism}
+\sitem{MissTone}{Physical rack hierarchy}
+\sitem{MissTone}{Routing and congestion in default serving}
+\sitem{MissTone}{Explicit cross-node KV cache transfer}
+\sitem{MissTone}{Hardware-specific link energy accounting}
+\end{column}
+\begin{column}{.32\textwidth}
+\proposed{Future hardware profile}
+\vspace{.04cm}
+{\scriptsize\ttfamily
+Hardware Profile\\
+|-- Rack / Node / GPU Identity\\
+|-- GPU Compute Profile\\
+|-- Memory Capacity\\
+|-- Interconnect Hardware\\
+|-- Network Topology\\
+|-- Bandwidth / Latency\\
+|-- Energy Parameters\\
+|-- Parameter Provenance\par}
+\vspace{.08cm}
+{\scriptsize Existing simulator parameters: per-dimension bandwidth and latency. Proposed extensions are not implemented features.\par}
+\end{column}
+\end{columns}
+\vspace{.06cm}
+{\scriptsize\color{Muted}Source: capability audit and experiment results, commits f487ea2 and bcb761a.\par}
+\observe{LLMServingSim provides a useful analytical foundation for communication-aware serving simulation, but a physical interconnect-aware digital twin requires additional topology, routing, and KV transfer modeling.}
+\end{frame}

@@ -1,0 +1,50 @@
+% Expected physical P/D path versus observed Chakra SEND destination.
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+
+\definecolor{Ink}{HTML}{243748}
+\definecolor{Muted}{HTML}{667B8B}
+\definecolor{Accent}{HTML}{347E74}
+\definecolor{AccentBlue}{HTML}{507DAD}
+\definecolor{HeatOther}{HTML}{E4EEF6}
+\definecolor{SoftMint}{HTML}{E6F4EE}
+\definecolor{MissTone}{HTML}{B07A4E}
+\definecolor{SoftMiss}{HTML}{F6EBE3}
+\definecolor{SoftLilac}{HTML}{F1EEF8}
+
+\begin{document}
+\begin{tikzpicture}[
+  font=\sffamily\footnotesize,
+  box/.style={draw=AccentBlue, fill=HeatOther, rounded corners=2pt,
+    minimum width=3.15cm, minimum height=0.78cm, align=center, text=Ink},
+  virt/.style={draw=Accent, fill=SoftMint, rounded corners=2pt,
+    minimum width=3.15cm, minimum height=0.78cm, align=center, text=Ink},
+  miss/.style={draw=MissTone, fill=SoftMiss, rounded corners=2pt, dashed,
+    minimum width=3.15cm, minimum height=0.78cm, align=center, text=Ink},
+  arr/.style={-{Stealth[length=1.9mm]}, AccentBlue, line width=0.85pt},
+  missarr/.style={-{Stealth[length=1.9mm]}, MissTone, line width=0.8pt, dashed}
+]
+\draw[AccentBlue, rounded corners=3pt, line width=0.9pt] (-6.55,-3.55) rectangle (-0.25,2.55);
+\node[font=\sffamily\bfseries\small, text=AccentBlue] at (-3.40,2.22) {Expected physical path};
+\node[box] (ep) at (-3.40,1.15) {Node 0 · Prefill GPU};
+\node[miss] (ex) at (-3.40,0.05) {Cross-node interconnect};
+\node[box] (ed) at (-3.40,-1.05) {Node 1 · Decode GPU};
+\draw[missarr] (ep) -- (ex);
+\draw[missarr] (ex) -- (ed);
+\node[align=center, font=\sffamily\tiny, text=Muted] at (-3.40,-2.35)
+  {Not observed as a Chakra KV SEND\\to the remote decode GPU.};
+
+\draw[Accent, rounded corners=3pt, line width=0.9pt] (0.25,-3.55) rectangle (6.55,2.55);
+\node[font=\sffamily\bfseries\small, text=Accent] at (3.40,2.22) {Observed simulator path};
+\node[box] (op) at (3.40,1.15) {Prefill Rank 0};
+\node[virt] (ov) at (3.40,0.05) {Virtual Rank 1};
+\node[miss] (od) at (3.40,-1.05) {Decode Rank 2};
+\draw[arr] (op) -- node[right, font=\sffamily\tiny, text=Accent] {Chakra SEND} (ov);
+\node[font=\sffamily\tiny, text=MissTone] at (3.40,-1.85) {no observed KV RECV};
+\node[align=center, font=\sffamily\tiny, text=Muted] at (3.40,-2.55)
+  {Virtual rank is colocated with prefill,\\not a physical decode GPU.};
+\end{tikzpicture}
+\end{document}

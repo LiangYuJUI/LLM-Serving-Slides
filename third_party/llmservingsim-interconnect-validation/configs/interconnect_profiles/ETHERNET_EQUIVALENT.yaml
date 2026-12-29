@@ -1,0 +1,14 @@
+profile_id: ETHERNET_EQUIVALENT
+physical_interconnect: Ethernet
+intended_transport_protocol: Ethernet
+simulated_protocol: none
+backend: ASTRA-Sim Analytical congestion-unaware
+congestion_model: unaware
+topology: FullyConnected
+collective_algorithm: Ring
+modeling_fidelity: Analytical Equivalent Modeling
+bandwidth_gib_s: 46.566129
+latency_ns: 20000
+parameter_provenance: synthetic_assumption
+scope: Inter-Node
+notes: Bandwidth uses 400 GbE line rate. Latency is the repository dual-node example delay, not a measured Ethernet RTT.

@@ -1,0 +1,96 @@
+experiment_id,run_id,case_id,workload_id,model_name,gpu_profile,num_racks,num_nodes,num_physical_gpus,num_logical_ranks,num_requests,completed_requests,tp_size,pp_size,dp_size,ep_size,mean_ttft_ms,p50_ttft_ms,p95_ttft_ms,mean_tpot_ms,p50_tpot_ms,p95_tpot_ms,mean_e2e_latency_ms,p95_e2e_latency_ms,request_throughput,output_token_throughput,total_token_throughput,simulation_duration_ns,wall_clock_runtime_s,status,exposed_comm_max_rank_sum_cycles,exposed_comm_rank_summed_cycles,exposed_comm_max_rank_sum_ms,allreduce_count,allreduce_logical_bytes,allgather_count,allgather_logical_bytes,reducescatter_count,reducescatter_logical_bytes,pd_kv_bytes,pd_kv_events,link_energy_j,nic_energy_j,total_energy_kj,cpu_prefix_hit_tokens,cpu_prefix_hit_ratio_pct,simulation_duration_s,git_sha,astra_sim_sha,analytical_backend_sha,workload_hash,metric_notes,network_yml,link_bw,link_latency,npus_count
+E02,iv_E02-B-BW128,E02-B-BW128,wl_b_qwen30,Qwen/Qwen3-30B-A3B-Instruct-2507,RTXPRO6000,1,2,4,4,16,16,2,1,2,4,39.023961625,39.5681055,49.34086425,12.702017375,12.7172705,13.40646425,432.786513,448.02115875,32.92,1053.3,17906.07,486092193,6.049,Passed,1854712881,7364899334,1854.712881,3626,375316480,7175,493273088,3552,871366656,0,0,,,,,,0.486092193,f487ea2f11c01ccd422d248e01336ffd527fc88b,df1bdba4d4a09deb3f1dd6738d17a9ab86ae9ba6,5dc02322f04ac42fcfbb5304d5f7f2fa20d25e3e,5d0c2907489b1d3cda0862e8dda6210c06a5597424af350c7f2f5cfe9d06033f,TTFT/TPOT from per-request CSV in ns converted to ms; throughput from simulator stdout; exposed comm is the max over ranks of the sum of per-iteration exposed-communication cycles. This sum can exceed simulation duration and is not a runtime percentage.,"topology: [FullyConnected, FullyConnected]
+npus_count: [2, 2]
+bandwidth: [128.0, 128.0]
+latency: [500.0, 20000.0]
+","[128.0, 128.0]","[500.0, 20000.0]","[2, 2]"
+E02,iv_E02-B-BW16,E02-B-BW16,wl_b_qwen30,Qwen/Qwen3-30B-A3B-Instruct-2507,RTXPRO6000,1,2,4,4,16,16,2,1,2,4,43.3052901875,44.304708,57.2113055,12.8665564375,12.805336,13.5709705,442.1685500625,459.39930475,32.2,1030.27,17514.65,496955543,5.779,Passed,2218956373,8821098194,2218.956373,3626,374915072,7175,493273088,3552,871366656,0,0,,,,,,0.496955543,f487ea2f11c01ccd422d248e01336ffd527fc88b,df1bdba4d4a09deb3f1dd6738d17a9ab86ae9ba6,5dc02322f04ac42fcfbb5304d5f7f2fa20d25e3e,5d0c2907489b1d3cda0862e8dda6210c06a5597424af350c7f2f5cfe9d06033f,TTFT/TPOT from per-request CSV in ns converted to ms; throughput from simulator stdout; exposed comm is the max over ranks of the sum of per-iteration exposed-communication cycles. This sum can exceed simulation duration and is not a runtime percentage.,"topology: [FullyConnected, FullyConnected]
+npus_count: [2, 2]
+bandwidth: [128.0, 16.0]
+latency: [500.0, 20000.0]
+","[128.0, 16.0]","[500.0, 20000.0]","[2, 2]"
+E02,iv_E02-BW-008,E02-BW-008,wl_a_qwen30,Qwen/Qwen3-30B-A3B-Instruct-2507,RTXPRO6000,1,2,4,4,1,1,2,1,2,4,29.234073,29.234073,29.234073,5.880761,5.880761,5.880761,117.4455,117.4455,8.44,135.08,4457.75,118445500,4.935,Passed,550762932,2007876000,550.762932,1568,108982272,3088,136566784,1536,292552704,0,0,,,,,,0.1184455,f487ea2f11c01ccd422d248e01336ffd527fc88b,df1bdba4d4a09deb3f1dd6738d17a9ab86ae9ba6,5dc02322f04ac42fcfbb5304d5f7f2fa20d25e3e,4266551bf4ffa1c7b186f8693fcac51993b3e9c5a229a8adeb956128703b9f8a,TTFT/TPOT from per-request CSV in ns converted to ms; throughput from simulator stdout; exposed comm is the max over ranks of the sum of per-iteration exposed-communication cycles. This sum can exceed simulation duration and is not a runtime percentage.,"topology: [FullyConnected, FullyConnected]
+npus_count: [2, 2]
+bandwidth: [128.0, 8.0]
+latency: [500.0, 20000.0]
+","[128.0, 8.0]","[500.0, 20000.0]","[2, 2]"
+E02,iv_E02-BW-016,E02-BW-016,wl_a_qwen30,Qwen/Qwen3-30B-A3B-Instruct-2507,RTXPRO6000,1,2,4,4,1,1,2,1,2,4,25.197849,25.197849,25.197849,5.857193,5.857193,5.857193,113.055756,113.055756,8.77,140.28,4629.31,114055756,4.931,Passed,483399528,1738333704,483.399528,1568,108982272,3088,136566784,1536,292552704,0,0,,,,,,0.114055756,f487ea2f11c01ccd422d248e01336ffd527fc88b,df1bdba4d4a09deb3f1dd6738d17a9ab86ae9ba6,5dc02322f04ac42fcfbb5304d5f7f2fa20d25e3e,4266551bf4ffa1c7b186f8693fcac51993b3e9c5a229a8adeb956128703b9f8a,TTFT/TPOT from per-request CSV in ns converted to ms; throughput from simulator stdout; exposed comm is the max over ranks of the sum of per-iteration exposed-communication cycles. This sum can exceed simulation duration and is not a runtime percentage.,"topology: [FullyConnected, FullyConnected]
+npus_count: [2, 2]
+bandwidth: [128.0, 16.0]
+latency: [500.0, 20000.0]
+","[128.0, 16.0]","[500.0, 20000.0]","[2, 2]"
+E02,iv_E02-BW-032,E02-BW-032,wl_a_qwen30,Qwen/Qwen3-30B-A3B-Instruct-2507,RTXPRO6000,1,2,4,4,1,1,2,1,2,4,23.179737,23.179737,23.179737,5.845385,5.845385,5.845385,110.860524,110.860524,8.94,143.04,4720.16,111860524,4.99,Passed,449714946,1603551036,449.714946,1568,108982272,3088,136566784,1536,292552704,0,0,,,,,,0.111860524,f487ea2f11c01ccd422d248e01336ffd527fc88b,df1bdba4d4a09deb3f1dd6738d17a9ab86ae9ba6,5dc02322f04ac42fcfbb5304d5f7f2fa20d25e3e,4266551bf4ffa1c7b186f8693fcac51993b3e9c5a229a8adeb956128703b9f8a,TTFT/TPOT from per-request CSV in ns converted to ms; throughput from simulator stdout; exposed comm is the max over ranks of the sum of per-iteration exposed-communication cycles. This sum can exceed simulation duration and is not a runtime percentage.,"topology: [FullyConnected, FullyConnected]
+npus_count: [2, 2]
+bandwidth: [128.0, 32.0]
+latency: [500.0, 20000.0]
+","[128.0, 32.0]","[500.0, 20000.0]","[2, 2]"
+E02,iv_E02-BW-064,E02-BW-064,wl_a_qwen30,Qwen/Qwen3-30B-A3B-Instruct-2507,RTXPRO6000,1,2,4,4,1,1,2,1,2,4,22.170729,22.170729,22.170729,5.839481,5.839481,5.839481,109.762956,109.762956,9.03,144.45,4766.94,110762956,4.948,Passed,432873430,1536162788,432.87343,1568,108982272,3088,136566784,1536,292552704,0,0,,,,,,0.110762956,f487ea2f11c01ccd422d248e01336ffd527fc88b,df1bdba4d4a09deb3f1dd6738d17a9ab86ae9ba6,5dc02322f04ac42fcfbb5304d5f7f2fa20d25e3e,4266551bf4ffa1c7b186f8693fcac51993b3e9c5a229a8adeb956128703b9f8a,TTFT/TPOT from per-request CSV in ns converted to ms; throughput from simulator stdout; exposed comm is the max over ranks of the sum of per-iteration exposed-communication cycles. This sum can exceed simulation duration and is not a runtime percentage.,"topology: [FullyConnected, FullyConnected]
+npus_count: [2, 2]
+bandwidth: [128.0, 64.0]
+latency: [500.0, 20000.0]
+","[128.0, 64.0]","[500.0, 20000.0]","[2, 2]"
+E02,iv_E02-BW-128,E02-BW-128,wl_a_qwen30,Qwen/Qwen3-30B-A3B-Instruct-2507,RTXPRO6000,1,2,4,4,1,1,2,1,2,4,21.666201,21.666201,21.666201,5.836505,5.836505,5.836505,109.213788,109.213788,9.07,145.17,4790.69,110213788,5.049,Passed,424449408,1502455608,424.449408,1568,108982272,3088,136566784,1536,292552704,0,0,,,,,,0.110213788,f487ea2f11c01ccd422d248e01336ffd527fc88b,df1bdba4d4a09deb3f1dd6738d17a9ab86ae9ba6,5dc02322f04ac42fcfbb5304d5f7f2fa20d25e3e,4266551bf4ffa1c7b186f8693fcac51993b3e9c5a229a8adeb956128703b9f8a,TTFT/TPOT from per-request CSV in ns converted to ms; throughput from simulator stdout; exposed comm is the max over ranks of the sum of per-iteration exposed-communication cycles. This sum can exceed simulation duration and is not a runtime percentage.,"topology: [FullyConnected, FullyConnected]
+npus_count: [2, 2]
+bandwidth: [128.0, 128.0]
+latency: [500.0, 20000.0]
+","[128.0, 128.0]","[500.0, 20000.0]","[2, 2]"
+E02,iv_E02-HW-NVLINK-IB,E02-HW-NVLINK-IB,wl_a_qwen30,Qwen/Qwen3-30B-A3B-Instruct-2507,RTXPRO6000,1,2,4,4,1,1,2,1,2,4,19.020832,19.020832,19.020832,4.105384,4.105384,4.105384,80.601604,80.601604,12.25,196.07,6470.46,81601604,5.046,Passed,174688723,502813390,174.688723,1568,108982272,3088,136566784,1536,292552704,0,0,,,,,,0.081601604,f487ea2f11c01ccd422d248e01336ffd527fc88b,df1bdba4d4a09deb3f1dd6738d17a9ab86ae9ba6,5dc02322f04ac42fcfbb5304d5f7f2fa20d25e3e,4266551bf4ffa1c7b186f8693fcac51993b3e9c5a229a8adeb956128703b9f8a,TTFT/TPOT from per-request CSV in ns converted to ms; throughput from simulator stdout; exposed comm is the max over ranks of the sum of per-iteration exposed-communication cycles. This sum can exceed simulation duration and is not a runtime percentage.,"topology: [FullyConnected, FullyConnected]
+npus_count: [2, 2]
+bandwidth: [838.1903, 46.5661]
+latency: [500.0, 2000.0]
+","[838.1903, 46.5661]","[500.0, 2000.0]","[2, 2]"
+E02,iv_E02-HW-NVLINK-ROCE,E02-HW-NVLINK-ROCE,wl_a_qwen30,Qwen/Qwen3-30B-A3B-Instruct-2507,RTXPRO6000,1,2,4,4,1,1,2,1,2,4,19.308832,19.308832,19.308832,4.393384,4.393384,4.393384,85.209604,85.209604,11.6,185.59,6124.61,86209604,5.094,Passed,213808723,659389390,213.808723,1568,108982272,3088,136566784,1536,292552704,0,0,,,,,,0.086209604,f487ea2f11c01ccd422d248e01336ffd527fc88b,df1bdba4d4a09deb3f1dd6738d17a9ab86ae9ba6,5dc02322f04ac42fcfbb5304d5f7f2fa20d25e3e,4266551bf4ffa1c7b186f8693fcac51993b3e9c5a229a8adeb956128703b9f8a,TTFT/TPOT from per-request CSV in ns converted to ms; throughput from simulator stdout; exposed comm is the max over ranks of the sum of per-iteration exposed-communication cycles. This sum can exceed simulation duration and is not a runtime percentage.,"topology: [FullyConnected, FullyConnected]
+npus_count: [2, 2]
+bandwidth: [838.1903, 46.5661]
+latency: [500.0, 5000.0]
+","[838.1903, 46.5661]","[500.0, 5000.0]","[2, 2]"
+E02,iv_E02-HW-PCIE-ETH,E02-HW-PCIE-ETH,wl_a_qwen30,Qwen/Qwen3-30B-A3B-Instruct-2507,RTXPRO6000,1,2,4,4,1,1,2,1,2,4,25.056951,25.056951,25.056951,5.853399,5.853399,5.853399,112.857948,112.857948,8.78,140.53,4637.36,113857948,4.905,Passed,480689125,1727493602,480.689125,1568,108982272,3088,136566784,1536,292552704,0,0,,,,,,0.113857948,f487ea2f11c01ccd422d248e01336ffd527fc88b,df1bdba4d4a09deb3f1dd6738d17a9ab86ae9ba6,5dc02322f04ac42fcfbb5304d5f7f2fa20d25e3e,4266551bf4ffa1c7b186f8693fcac51993b3e9c5a229a8adeb956128703b9f8a,TTFT/TPOT from per-request CSV in ns converted to ms; throughput from simulator stdout; exposed comm is the max over ranks of the sum of per-iteration exposed-communication cycles. This sum can exceed simulation duration and is not a runtime percentage.,"topology: [FullyConnected, FullyConnected]
+npus_count: [2, 2]
+bandwidth: [58.6877, 46.5661]
+latency: [500.0, 20000.0]
+","[58.6877, 46.5661]","[500.0, 20000.0]","[2, 2]"
+E02,iv_E02-INTRA-016,E02-INTRA-016,wl_a_qwen30,Qwen/Qwen3-30B-A3B-Instruct-2507,RTXPRO6000,1,2,4,4,1,1,2,1,2,4,40.066207,40.066207,40.066207,5.926533,5.926533,5.926533,128.964214,128.964214,7.69,123.11,4062.66,129964214,5.107,Passed,729437051,2722837806,729.437051,1568,108982272,3088,136566784,1536,292552704,0,0,,,,,,0.129964214,f487ea2f11c01ccd422d248e01336ffd527fc88b,df1bdba4d4a09deb3f1dd6738d17a9ab86ae9ba6,5dc02322f04ac42fcfbb5304d5f7f2fa20d25e3e,4266551bf4ffa1c7b186f8693fcac51993b3e9c5a229a8adeb956128703b9f8a,TTFT/TPOT from per-request CSV in ns converted to ms; throughput from simulator stdout; exposed comm is the max over ranks of the sum of per-iteration exposed-communication cycles. This sum can exceed simulation duration and is not a runtime percentage.,"topology: [FullyConnected, FullyConnected]
+npus_count: [2, 2]
+bandwidth: [16.0, 16.0]
+latency: [500.0, 20000.0]
+","[16.0, 16.0]","[500.0, 20000.0]","[2, 2]"
+E02,iv_E02-INTRA-064,E02-INTRA-064,wl_a_qwen30,Qwen/Qwen3-30B-A3B-Instruct-2507,RTXPRO6000,1,2,4,4,1,1,2,1,2,4,27.321796,27.321796,27.321796,5.867112,5.867112,5.867112,115.328488,115.328488,8.6,137.54,4538.87,116328488,5.066,Passed,518547681,1878976874,518.547681,1568,108982272,3088,136566784,1536,292552704,0,0,,,,,,0.116328488,f487ea2f11c01ccd422d248e01336ffd527fc88b,df1bdba4d4a09deb3f1dd6738d17a9ab86ae9ba6,5dc02322f04ac42fcfbb5304d5f7f2fa20d25e3e,4266551bf4ffa1c7b186f8693fcac51993b3e9c5a229a8adeb956128703b9f8a,TTFT/TPOT from per-request CSV in ns converted to ms; throughput from simulator stdout; exposed comm is the max over ranks of the sum of per-iteration exposed-communication cycles. This sum can exceed simulation duration and is not a runtime percentage.,"topology: [FullyConnected, FullyConnected]
+npus_count: [2, 2]
+bandwidth: [64.0, 16.0]
+latency: [500.0, 20000.0]
+","[64.0, 16.0]","[500.0, 20000.0]","[2, 2]"
+E02,iv_E02-INTRA-128,E02-INTRA-128,wl_a_qwen30,Qwen/Qwen3-30B-A3B-Instruct-2507,RTXPRO6000,1,2,4,4,1,1,2,1,2,4,25.197849,25.197849,25.197849,5.857193,5.857193,5.857193,113.055756,113.055756,8.77,140.28,4629.31,114055756,4.954,Passed,483399528,1738333704,483.399528,1568,108982272,3088,136566784,1536,292552704,0,0,,,,,,0.114055756,f487ea2f11c01ccd422d248e01336ffd527fc88b,df1bdba4d4a09deb3f1dd6738d17a9ab86ae9ba6,5dc02322f04ac42fcfbb5304d5f7f2fa20d25e3e,4266551bf4ffa1c7b186f8693fcac51993b3e9c5a229a8adeb956128703b9f8a,TTFT/TPOT from per-request CSV in ns converted to ms; throughput from simulator stdout; exposed comm is the max over ranks of the sum of per-iteration exposed-communication cycles. This sum can exceed simulation duration and is not a runtime percentage.,"topology: [FullyConnected, FullyConnected]
+npus_count: [2, 2]
+bandwidth: [128.0, 16.0]
+latency: [500.0, 20000.0]
+","[128.0, 16.0]","[500.0, 20000.0]","[2, 2]"
+E02,iv_E02-INTRA-256,E02-INTRA-256,wl_a_qwen30,Qwen/Qwen3-30B-A3B-Instruct-2507,RTXPRO6000,1,2,4,4,1,1,2,1,2,4,24.135778,24.135778,24.135778,5.852258,5.852258,5.852258,111.91966,111.91966,8.86,141.69,4675.89,112919660,5.082,Passed,465826840,1668017656,465.82684,1568,108982272,3088,136566784,1536,292552704,0,0,,,,,,0.11291966,f487ea2f11c01ccd422d248e01336ffd527fc88b,df1bdba4d4a09deb3f1dd6738d17a9ab86ae9ba6,5dc02322f04ac42fcfbb5304d5f7f2fa20d25e3e,4266551bf4ffa1c7b186f8693fcac51993b3e9c5a229a8adeb956128703b9f8a,TTFT/TPOT from per-request CSV in ns converted to ms; throughput from simulator stdout; exposed comm is the max over ranks of the sum of per-iteration exposed-communication cycles. This sum can exceed simulation duration and is not a runtime percentage.,"topology: [FullyConnected, FullyConnected]
+npus_count: [2, 2]
+bandwidth: [256.0, 16.0]
+latency: [500.0, 20000.0]
+","[256.0, 16.0]","[500.0, 20000.0]","[2, 2]"
+E02,iv_E02-LAT-10000,E02-LAT-10000,wl_a_qwen30,Qwen/Qwen3-30B-A3B-Instruct-2507,RTXPRO6000,1,2,4,4,1,1,2,1,2,4,24.237849,24.237849,24.237849,4.897193,4.897193,4.897193,97.695756,97.695756,10.13,162.11,5349.77,98695756,4.915,Passed,352999528,1216413704,352.999528,1568,108982272,3088,136566784,1536,292552704,0,0,,,,,,0.098695756,f487ea2f11c01ccd422d248e01336ffd527fc88b,df1bdba4d4a09deb3f1dd6738d17a9ab86ae9ba6,5dc02322f04ac42fcfbb5304d5f7f2fa20d25e3e,4266551bf4ffa1c7b186f8693fcac51993b3e9c5a229a8adeb956128703b9f8a,TTFT/TPOT from per-request CSV in ns converted to ms; throughput from simulator stdout; exposed comm is the max over ranks of the sum of per-iteration exposed-communication cycles. This sum can exceed simulation duration and is not a runtime percentage.,"topology: [FullyConnected, FullyConnected]
+npus_count: [2, 2]
+bandwidth: [128.0, 16.0]
+latency: [500.0, 10000.0]
+","[128.0, 16.0]","[500.0, 10000.0]","[2, 2]"
+E02,iv_E02-LAT-20000,E02-LAT-20000,wl_a_qwen30,Qwen/Qwen3-30B-A3B-Instruct-2507,RTXPRO6000,1,2,4,4,1,1,2,1,2,4,25.197849,25.197849,25.197849,5.857193,5.857193,5.857193,113.055756,113.055756,8.77,140.28,4629.31,114055756,5.067,Passed,483399528,1738333704,483.399528,1568,108982272,3088,136566784,1536,292552704,0,0,,,,,,0.114055756,f487ea2f11c01ccd422d248e01336ffd527fc88b,df1bdba4d4a09deb3f1dd6738d17a9ab86ae9ba6,5dc02322f04ac42fcfbb5304d5f7f2fa20d25e3e,4266551bf4ffa1c7b186f8693fcac51993b3e9c5a229a8adeb956128703b9f8a,TTFT/TPOT from per-request CSV in ns converted to ms; throughput from simulator stdout; exposed comm is the max over ranks of the sum of per-iteration exposed-communication cycles. This sum can exceed simulation duration and is not a runtime percentage.,"topology: [FullyConnected, FullyConnected]
+npus_count: [2, 2]
+bandwidth: [128.0, 16.0]
+latency: [500.0, 20000.0]
+","[128.0, 16.0]","[500.0, 20000.0]","[2, 2]"
+E02,iv_E02-LAT-500,E02-LAT-500,wl_a_qwen30,Qwen/Qwen3-30B-A3B-Instruct-2507,RTXPRO6000,1,2,4,4,1,1,2,1,2,4,23.325849,23.325849,23.325849,3.985193,3.985193,3.985193,83.103756,83.103756,11.89,190.24,6277.96,84103756,5.055,Passed,229119528,720589704,229.119528,1568,108982272,3088,136566784,1536,292552704,0,0,,,,,,0.084103756,f487ea2f11c01ccd422d248e01336ffd527fc88b,df1bdba4d4a09deb3f1dd6738d17a9ab86ae9ba6,5dc02322f04ac42fcfbb5304d5f7f2fa20d25e3e,4266551bf4ffa1c7b186f8693fcac51993b3e9c5a229a8adeb956128703b9f8a,TTFT/TPOT from per-request CSV in ns converted to ms; throughput from simulator stdout; exposed comm is the max over ranks of the sum of per-iteration exposed-communication cycles. This sum can exceed simulation duration and is not a runtime percentage.,"topology: [FullyConnected, FullyConnected]
+npus_count: [2, 2]
+bandwidth: [128.0, 16.0]
+latency: [500.0, 500.0]
+","[128.0, 16.0]","[500.0, 500.0]","[2, 2]"
+E02,iv_E02-LAT-5000,E02-LAT-5000,wl_a_qwen30,Qwen/Qwen3-30B-A3B-Instruct-2507,RTXPRO6000,1,2,4,4,1,1,2,1,2,4,23.757849,23.757849,23.757849,4.417193,4.417193,4.417193,90.015756,90.015756,10.99,175.79,5801.19,91015756,4.905,Passed,287799528,955453704,287.799528,1568,108982272,3088,136566784,1536,292552704,0,0,,,,,,0.091015756,f487ea2f11c01ccd422d248e01336ffd527fc88b,df1bdba4d4a09deb3f1dd6738d17a9ab86ae9ba6,5dc02322f04ac42fcfbb5304d5f7f2fa20d25e3e,4266551bf4ffa1c7b186f8693fcac51993b3e9c5a229a8adeb956128703b9f8a,TTFT/TPOT from per-request CSV in ns converted to ms; throughput from simulator stdout; exposed comm is the max over ranks of the sum of per-iteration exposed-communication cycles. This sum can exceed simulation duration and is not a runtime percentage.,"topology: [FullyConnected, FullyConnected]
+npus_count: [2, 2]
+bandwidth: [128.0, 16.0]
+latency: [500.0, 5000.0]
+","[128.0, 16.0]","[500.0, 5000.0]","[2, 2]"
+E02,iv_E02-LAT-50000,E02-LAT-50000,wl_a_qwen30,Qwen/Qwen3-30B-A3B-Instruct-2507,RTXPRO6000,1,2,4,4,1,1,2,1,2,4,28.077849,28.077849,28.077849,8.737193,8.737193,8.737193,159.135756,159.135756,6.24,99.92,3297.2,160135756,4.922,Passed,874599528,3304093704,874.599528,1568,108982272,3088,136566784,1536,292552704,0,0,,,,,,0.160135756,f487ea2f11c01ccd422d248e01336ffd527fc88b,df1bdba4d4a09deb3f1dd6738d17a9ab86ae9ba6,5dc02322f04ac42fcfbb5304d5f7f2fa20d25e3e,4266551bf4ffa1c7b186f8693fcac51993b3e9c5a229a8adeb956128703b9f8a,TTFT/TPOT from per-request CSV in ns converted to ms; throughput from simulator stdout; exposed comm is the max over ranks of the sum of per-iteration exposed-communication cycles. This sum can exceed simulation duration and is not a runtime percentage.,"topology: [FullyConnected, FullyConnected]
+npus_count: [2, 2]
+bandwidth: [128.0, 16.0]
+latency: [500.0, 50000.0]
+","[128.0, 16.0]","[500.0, 50000.0]","[2, 2]"

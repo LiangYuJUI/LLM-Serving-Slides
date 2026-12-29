@@ -1,0 +1,5 @@
+experiment_id,run_id,case_id,status,exit_code,failed_stage,error_summary
+BASELINE,iv_BASE-rtx4090_tp2,BASE-rtx4090_tp2,Failed,1,profile_load,No RTX4090 Llama-3.1-8B tp2 profile exists in this checkout.
+E03,iv_E03-CROSS-NODE-TP,E03-CROSS-NODE-TP,Blocked,,configuration,Cross-node TP is not expressible: each instance is allocated contiguous NPUs inside one node.
+E05,iv_E05-NS3,E05-NS3,Blocked,,backend_build,ns-3 binary is not built; serving integration is marked WIP and hardcodes logical_8nodes_1D.json.
+E06,iv_E06-MULTIRACK-SERVING,E06-MULTIRACK-SERVING,Blocked,,capability,No rack hierarchy in LLMServingSim; 3-D network can only be a standalone analytical candidate.

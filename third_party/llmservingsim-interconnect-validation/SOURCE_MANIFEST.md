@@ -1,0 +1,339 @@
+# Source Manifest — LLMServingSim Interconnect Validation
+
+Original downloaded research assets are stored unmodified. This manifest records provenance only.
+
+## Provenance
+
+- Repository URL: https://github.com/LiangYuJUI/llmservingsim-research.git
+- Source branch: `research-main`
+- Pinned merge commit: `df05036fbcd522b4853a2879a07e057fa252ebe6`
+- Original interconnect validation commit: `bcb761ab706e6623ae3d8ff74aa847e95f9b9cd6`
+- Original experiment base commit: `f487ea2f11c01ccd422d248e01336ffd527fc88b`
+- ASTRA-Sim commit: `df1bdba4d4a09deb3f1dd6738d17a9ab86ae9ba6`
+- Analytical backend commit: `5dc02322f04ac42fcfbb5304d5f7f2fa20d25e3e`
+- Research directory: `experiments/interconnect_validation/`
+- Download date: 2026-12-29
+- Download method: Git partial clone, sparse checkout, detached checkout of the pinned merge commit
+- Local copy path: `third_party/llmservingsim-interconnect-validation/`
+
+The merge commit `df05036` packages the validation reports and results. Experiment runs recorded in `summaries/analysis_stamp.json` used experiment-base commit `f487ea2`. The analysis stamp was not modified. Experiments were not re-executed on the Mac or on the later merge commit.
+
+## Inventory counts
+
+- Figure files: 33 (expected 33 = 11 figures × PNG/SVG/PDF)
+- Summary files: 23 (expected 23)
+- Report files: 4 (expected 4)
+- Total downloaded files inventoried: 304, excluding this local `SOURCE_MANIFEST.md`
+- Missing expected files: none
+- Git LFS pointer placeholders: none
+- Corrupted graphics: none observed after opening PNG and PDF figures
+
+## File checksums (SHA-256)
+
+| Path | Bytes | SHA-256 |
+|---|---:|---|
+| `README.md` | 1487 | `ee7be654f87a84879bd08d6ba03ba15bfcedb6fc6f9016f8b15c0b00f4efe7f9` |
+| `configs/e01/E01-B-BW128.json` | 542 | `e24885b0cf2dda1f0cfc9dabb7e10d0985dc7895cc92c9bdc670700fd442ec0d` |
+| `configs/e01/E01-B-BW16.json` | 541 | `6b12303c69a9f521fbc878483c052fb26c334d8ae030a309deb9d2640d314a94` |
+| `configs/e01/E01-BW-016.json` | 541 | `6b12303c69a9f521fbc878483c052fb26c334d8ae030a309deb9d2640d314a94` |
+| `configs/e01/E01-BW-032.json` | 541 | `37c71720c22eabfb0cbf38365246dd6958bb5eb6a38fdca163eb3521b6bcdd2b` |
+| `configs/e01/E01-BW-064.json` | 541 | `a301d628eeb189df7aaae4560a844e751f8a8928af6aeb5396451d0d74697ff0` |
+| `configs/e01/E01-BW-128.json` | 542 | `e24885b0cf2dda1f0cfc9dabb7e10d0985dc7895cc92c9bdc670700fd442ec0d` |
+| `configs/e01/E01-BW-256.json` | 542 | `a9e696e88ec4fff495f97e1035c0e1de5ba07147ff9aef37db07570b27dfcc22` |
+| `configs/e01/E01-BW-512.json` | 542 | `8aaec6ab649df47c15c9d8a1b56777a612c1218bbfe375f78f7944d78913942f` |
+| `configs/e01/E01-HW-NVLINK-EQ.json` | 547 | `cfa60c23080bb59f3bd148d84655942c1e3b86e828690b54e209a12a17873102` |
+| `configs/e01/E01-HW-NVSWITCH-EQ.json` | 547 | `5395c71462749fd583feb6ea1770fb456bd027fc1c3bbf750df7feb33c91440b` |
+| `configs/e01/E01-HW-PCIE-MEASURED.json` | 549 | `960b011d068ee80c75ac5debf06910feb393a0b591358612d1f79ff3483fddc2` |
+| `configs/e01/E01-HW-PCIE-PEAK.json` | 546 | `c6eecb97eec47cc7b52c2e96867906266d05deeb00d577cf90407b00b2c3212d` |
+| `configs/e01/E01-LAT-1000.json` | 543 | `f0a405c22938c7b57b4b65699300bfa743da6367707451581deec07dc4fafaa4` |
+| `configs/e01/E01-LAT-10000.json` | 544 | `6f43e1c3934b9e38c6351d1c698bb0f6450dee88b66400b2ec146eabc7f173b2` |
+| `configs/e01/E01-LAT-20000.json` | 544 | `8cc270e1feba7a1f5b76c08dce65d520bd1b80950b9ee06f08abf79f6e9f2c87` |
+| `configs/e01/E01-LAT-500.json` | 542 | `e24885b0cf2dda1f0cfc9dabb7e10d0985dc7895cc92c9bdc670700fd442ec0d` |
+| `configs/e01/E01-LAT-5000.json` | 543 | `60e3ebe10f644c787b8308216d411adc8e91ab2e8d8ce5d384e23b2f0901bfb6` |
+| `configs/e01/E01-NEG-BW128.json` | 837 | `22559d5025fbe4273e516ab6c1ee7e62db549911ba2e76293fd99634189d6d66` |
+| `configs/e01/E01-NEG-BW16.json` | 836 | `bc1417e5c497444aa97c2089ff236b23e2511a3b11d80029597651ae104f13e5` |
+| `configs/e01/E01-NEG-BW512.json` | 837 | `c56c49163126ae7e53d43a42db4736a3a1eaeef19c2320e901aeb0836e47e1ef` |
+| `configs/e01/E01-REPEAT-BW128.json` | 542 | `e24885b0cf2dda1f0cfc9dabb7e10d0985dc7895cc92c9bdc670700fd442ec0d` |
+| `configs/e02/E02-B-BW128.json` | 1183 | `9e3ff75eb71b30d752b219bb6144e6fe5f01adc3cd5f4d35fa3ad6984ce42509` |
+| `configs/e02/E02-B-BW16.json` | 1182 | `afb75e50ec010d6b0b8205b362b8470e592235ff6457797deae71ce4cc3d0cba` |
+| `configs/e02/E02-BW-008.json` | 1181 | `6a713f3b27ecd6d15c9fbcdf9025d74f8039d96d0dd06af7e5677f602bdbad9c` |
+| `configs/e02/E02-BW-016.json` | 1182 | `afb75e50ec010d6b0b8205b362b8470e592235ff6457797deae71ce4cc3d0cba` |
+| `configs/e02/E02-BW-032.json` | 1182 | `3e1b4e85521185408eddd8d89724b731a05eace10d4c73dc765455c0887f0890` |
+| `configs/e02/E02-BW-064.json` | 1182 | `5f6d657856998011f5ecc596c079cf1206cd709974110f2eebf0f57cb29d8471` |
+| `configs/e02/E02-BW-128.json` | 1183 | `9e3ff75eb71b30d752b219bb6144e6fe5f01adc3cd5f4d35fa3ad6984ce42509` |
+| `configs/e02/E02-HW-NVLINK-IB.json` | 1191 | `a67b84da67401c2bbe922c96b657a6dfbec4b9dd6df6ecbe1d0d9203d706656a` |
+| `configs/e02/E02-HW-NVLINK-ROCE.json` | 1191 | `e2feb6bc436cb59c7baaa3e9cb7626abd1fda5c51b071873abbaa036dfda6fae` |
+| `configs/e02/E02-HW-PCIE-ETH.json` | 1191 | `9de740ed2c7a6cc812fbf2bc7e837bea385d0db6935a4be8032ab24a3b07e3a6` |
+| `configs/e02/E02-INTRA-016.json` | 1181 | `2d81d14c3349ea8a6dad35d9e319dbe1b586f7c8c0751c54ba02771d45568246` |
+| `configs/e02/E02-INTRA-064.json` | 1181 | `44e124ee552773983abc4c30349a3295189af8e258dc133d54cf94f72506280e` |
+| `configs/e02/E02-INTRA-128.json` | 1182 | `afb75e50ec010d6b0b8205b362b8470e592235ff6457797deae71ce4cc3d0cba` |
+| `configs/e02/E02-INTRA-256.json` | 1182 | `33ad725bb8a3dea18d4d8713b7b290fca671f518a6051ed42a716df3c974163a` |
+| `configs/e02/E02-LAT-10000.json` | 1182 | `0f5d1aa62c90ef2baa0da412a25cf5c291bdd8afa23e9ede7b34cc4ef9ef209b` |
+| `configs/e02/E02-LAT-20000.json` | 1182 | `afb75e50ec010d6b0b8205b362b8470e592235ff6457797deae71ce4cc3d0cba` |
+| `configs/e02/E02-LAT-500.json` | 1180 | `2830ccb7e4d185c4334a9f57241549453c73a7eaf4ede1c774473e68efcf14b9` |
+| `configs/e02/E02-LAT-5000.json` | 1181 | `075fa22afe03273274746dd1d35423457143304ac057e948aef98c3579b51da1` |
+| `configs/e02/E02-LAT-50000.json` | 1182 | `c2fe79da498d154808b88e1aae35c35a4b903a1f1d55850186d527506a2ef840` |
+| `configs/e03/E03-A-1NODE.json` | 1013 | `5c80a329262a93b30ff2d13302405ad7460b8fbde2085ab303f1c39a59bd462d` |
+| `configs/e03/E03-B-2NODE.json` | 1181 | `c8149147ddfe1ec395ffcf4006888e35eed75edca66f4a9ed54c61f306066744` |
+| `configs/e03/E03-C-1NODE.json` | 1013 | `5c80a329262a93b30ff2d13302405ad7460b8fbde2085ab303f1c39a59bd462d` |
+| `configs/e03/E03-D-2NODE-HIER.json` | 1182 | `afb75e50ec010d6b0b8205b362b8470e592235ff6457797deae71ce4cc3d0cba` |
+| `configs/e04/E04-BW-016-INTER.json` | 981 | `495dc5843f9e2c1e591d25c74369fe1e8265036babeb4cdf5006f1cd8d8ad65c` |
+| `configs/e04/E04-BW-016-INTRA.json` | 813 | `c52cac1de0b8bbaf197d0c2598a0a8508ed90e2e8db66178c754374ebcf41f4e` |
+| `configs/e04/E04-BW-032-INTER.json` | 981 | `5e6ee5879ecc3c2fba3b2a061d00ae6ce92070d3a4b88f4d573a5af251a44b2d` |
+| `configs/e04/E04-BW-032-INTRA.json` | 813 | `855f849cffed256f8b383fa7f0f597591e69df27fe2cabc7fd3dd8b2741d63e6` |
+| `configs/e04/E04-BW-064-INTER.json` | 981 | `85766691230545c3c0ed63e13b58d8d4a6e8efb3ad702ba9625077485550219f` |
+| `configs/e04/E04-BW-064-INTRA.json` | 813 | `78832e9f859713647f8780eb9df8df893a2bdd13b03574bd532ce1f5d149e862` |
+| `configs/e04/E04-BW-128-INTER.json` | 982 | `e54225d57071eb7518e9127c3fadd7cf243837ff5ba713f8929677e7ff6be9f6` |
+| `configs/e04/E04-BW-128-INTRA.json` | 814 | `0c9c63a6b772f6b1b7c911df5119667f6cc96543c0f5ed9c67923b5805272b1b` |
+| `configs/e04/E04-ISL-16384-INTER.json` | 983 | `af1d32da1879f02099d1d273b05253116124c369300e0ec4dcd21032b6cff04d` |
+| `configs/e04/E04-ISL-16384-INTRA.json` | 814 | `0c9c63a6b772f6b1b7c911df5119667f6cc96543c0f5ed9c67923b5805272b1b` |
+| `configs/e04/E04-ISL-2048-INTER.json` | 983 | `af1d32da1879f02099d1d273b05253116124c369300e0ec4dcd21032b6cff04d` |
+| `configs/e04/E04-ISL-2048-INTRA.json` | 814 | `0c9c63a6b772f6b1b7c911df5119667f6cc96543c0f5ed9c67923b5805272b1b` |
+| `configs/e04/E04-ISL-512-INTER.json` | 983 | `af1d32da1879f02099d1d273b05253116124c369300e0ec4dcd21032b6cff04d` |
+| `configs/e04/E04-ISL-512-INTRA.json` | 814 | `0c9c63a6b772f6b1b7c911df5119667f6cc96543c0f5ed9c67923b5805272b1b` |
+| `configs/e04/E04-ISL-8192-INTER.json` | 983 | `af1d32da1879f02099d1d273b05253116124c369300e0ec4dcd21032b6cff04d` |
+| `configs/e04/E04-ISL-8192-INTRA.json` | 814 | `0c9c63a6b772f6b1b7c911df5119667f6cc96543c0f5ed9c67923b5805272b1b` |
+| `configs/e04/E04-PLACE-INTER-SAME.json` | 982 | `c9909c99405944a5a37ccd9bdbacc867e6e70b638a990588ace1a42ca5779d4d` |
+| `configs/e04/E04-PLACE-INTRA-SAME.json` | 814 | `118e9fc1a09b778d5932d78f617caaa58c2ba26008a4752ab9fbc13e9280a536` |
+| `configs/e07/E07-BASE-POWER.json` | 1288 | `346d2ad71b85616465e6eb4930d503d817a00070e436414f1c61c7f10044dcbd` |
+| `configs/e07/E07-MOE-DUAL.json` | 2704 | `12c8ae32929f2cc34a73a9259df3d798224d362a314df89838b3daab18b30dec` |
+| `configs/e07/E07-MOE-EPB16.json` | 2706 | `bc0dc1406646ec2fdfbee904c8de0ee09affef61e82cfbdb97d03df7fbcc3044` |
+| `configs/e07/E07-TP2-DEFAULT.json` | 1303 | `956e705f9c24cf26611390a1b2bd1f3dae47965e523c937730da370dc5f88e8b` |
+| `configs/e07/E07-TP2-EPB16.json` | 1304 | `323506ab3f9f5ab9fafb1c7a4abdf8ffcdda416edb5c67b792de4000c20f4da7` |
+| `configs/e07/E07-TP2-IDLE.json` | 1304 | `9dadce001b2206da549720d30250d770a4c51bd95bcc2fa35671f315851134f7` |
+| `configs/experiment_03/E03-CROSS-NODE-TP-ATTEMPT.json` | 860 | `104007bedddc3a42ab78d056aa6704a2e780e5aa5ce2953e96a4ae28ed59b14d` |
+| `configs/interconnect_profiles/CROSS_RACK_EQUIVALENT.yaml` | 515 | `77ab2186e6e9efed84b4fb7f9afd2d956caa799fd985d7192c32a13c57a92312` |
+| `configs/interconnect_profiles/CUSTOM_SYNTHETIC.yaml` | 476 | `3c16cee16058380e26650724b0e8e989c4a9cb033926adafdbef910c7d8d7048` |
+| `configs/interconnect_profiles/ETHERNET_EQUIVALENT.yaml` | 531 | `a92db18024fe5948945b86238cff0de3bd3e988c66a93c4a278089124bc0b19e` |
+| `configs/interconnect_profiles/IB_EQUIVALENT.yaml` | 518 | `b216ffbe3ff0140cdda8a563f8f4bdac6287caf5ded240e3411b8caad575c773` |
+| `configs/interconnect_profiles/NVLINK_EQUIVALENT.yaml` | 535 | `d86354bd22e048715400bdc42589954bdcaa4265bdcd6a86ca7a5de3cd8e585f` |
+| `configs/interconnect_profiles/NVSWITCH_EQUIVALENT.yaml` | 546 | `61296418e9b98fbc461cf59152ad809a533400267044216701f4ef54e20d2db8` |
+| `configs/interconnect_profiles/PCIE_BASELINE.yaml` | 474 | `d4aa5ff24b9220dd20eb7f7863f3a2ca6c3c1880af89f7f9fdb11fb6ea058f33` |
+| `configs/interconnect_profiles/ROCE_EQUIVALENT.yaml` | 485 | `77b9ee1c6770f3e3b738f991351c4580fa5284c24c044d0e936ce9baeac9475a` |
+| `figures/figure_01_supported_interconnect_architecture.pdf` | 27974 | `4216bbe08642daabf371a541815ea77a1990b197c1037f2770dad3b582bd9ff8` |
+| `figures/figure_01_supported_interconnect_architecture.png` | 205321 | `3a28550940b95547966cdc6cd42acb12ab4610be3dacf8275c9e08f8eae43d08` |
+| `figures/figure_01_supported_interconnect_architecture.svg` | 85455 | `b55b92df6ee26907d00fcacf25da1e3962d2d9ef04b253971927714bb47ce482` |
+| `figures/figure_02_intra_node_bandwidth.pdf` | 21132 | `a33ff0e242f1e6a7405f73b680939584e8359cb3777c7acbfadec01be51dd475` |
+| `figures/figure_02_intra_node_bandwidth.png` | 274817 | `15726e5953e7052e07707e2abb7518bf37f72ddd630188a281bc49fc241219a7` |
+| `figures/figure_02_intra_node_bandwidth.svg` | 79481 | `8efc3cfceb674e38a417097c34888989c393dae8f6186e0ed00b09f3e47dda7f` |
+| `figures/figure_03_intra_node_latency.pdf` | 20390 | `1c5f54a5999e33756a996e8fec1db40047a88c9d9799f8e3378f6d9f0d1d15a4` |
+| `figures/figure_03_intra_node_latency.png` | 292177 | `1f58302082f564f43bbd5fb056ff1f270241a7fec8e79df160b611d13da8539a` |
+| `figures/figure_03_intra_node_latency.svg` | 80164 | `220fbb4f7c419b82b15def72da67958a052bdd140993280799791ca15dc22bbb` |
+| `figures/figure_04_inter_node_bandwidth.pdf` | 21027 | `85f3a7d3fc55397f5ebb66289fae52888caa03fc050fb1a92804965b3b7044f4` |
+| `figures/figure_04_inter_node_bandwidth.png` | 296278 | `637f84d4aa8dd6d246bdb72e6757613c26cddb1d49b6765a77eafae6131e32a3` |
+| `figures/figure_04_inter_node_bandwidth.svg` | 80357 | `bc97660b219efdb3cb2603752a9923b51b7195c919ba5b4feab6c7c073ed6c2f` |
+| `figures/figure_05_placement.pdf` | 14984 | `c356fd0891d4fde4f3e4051a4e3c61b4020d56f9b0ede35544d02248fb4c20b4` |
+| `figures/figure_05_placement.png` | 164088 | `2de7bd931d8a67f21cb86179d72d3601cbb45689e3f85f61c822f9c1530e8fa5` |
+| `figures/figure_05_placement.svg` | 48929 | `c89ad82ac898128e0ff5cb289c73950a6f4becef6bc80ba7c4edb7497202ac3e` |
+| `figures/figure_06_communication_traffic_breakdown.pdf` | 20842 | `6cd790e37ed83f3378cdddf920a5561e4ad76ef10b6f944105b82d113c45e248` |
+| `figures/figure_06_communication_traffic_breakdown.png` | 171187 | `76789a9c84e63ea241d3cda0076e944dc7181d51d3cbb49e9b8586286ec1cc4e` |
+| `figures/figure_06_communication_traffic_breakdown.svg` | 61806 | `90adeb563c9669c214166e07eb58ec2538cd2b46b7cb18f6274c8af90a136bdd` |
+| `figures/figure_07_kv_transfer_size.pdf` | 17492 | `1a58109edbc3fceef6dcf96ddeac17ad5e6a3ec3ed8775d63cdfbe158f802f37` |
+| `figures/figure_07_kv_transfer_size.png` | 140034 | `6b62a25675abccefa04e656ab5d0481db2854957d93d2aa39384f41bf2952b58` |
+| `figures/figure_07_kv_transfer_size.svg` | 44897 | `2560af50598baa534ba695984bab4a1dc76c1d2234be1163f5766b54193d3cba` |
+| `figures/figure_08_kv_transfer_bandwidth.pdf` | 18706 | `5b19247b88c2fc64a66039d38720d5c33783be789a235a3cc385cf4a41635a62` |
+| `figures/figure_08_kv_transfer_bandwidth.png` | 113668 | `6793cdd4d066611db3aad870b20f567c89aaa60bffa85f6dcb12b61e4f856d26` |
+| `figures/figure_08_kv_transfer_bandwidth.svg` | 44201 | `8cba4773a13d44730795d42b256bbf30b8078f663ac913f17f6f8e86457368b7` |
+| `figures/figure_09_network_topology_comparison.pdf` | 15020 | `51e126824a97b425076ccda2eb614883953bae2f8e4aca8772e63e06d1e3af65` |
+| `figures/figure_09_network_topology_comparison.png` | 90114 | `9d01d730c36cf9a3e295f2f367b0ec0dc135287b0557eca596ba5c5cbcff837c` |
+| `figures/figure_09_network_topology_comparison.svg` | 34162 | `f4152a88facc3251b5e680c5e396cef16cbaab25f930fef05cf651de5b2bc213` |
+| `figures/figure_10_interconnect_capability_matrix.pdf` | 19447 | `79bd92bacd45e3973dbac26ce529e4970669631ba9d335a1a994e696c752d0c1` |
+| `figures/figure_10_interconnect_capability_matrix.png` | 183134 | `315013af586ae9d717475f62bf0494c4e30d39f3568e2cb33d09225db1ac5193` |
+| `figures/figure_10_interconnect_capability_matrix.svg` | 67140 | `749c9059efdf88a7662693176c827ac917faf6008f3e081a6c766ab886f3d84b` |
+| `figures/figure_11_network_energy_breakdown.pdf` | 15238 | `bec529966f655835f2a19666f6d8d9171243d97f5343b9e869aa38b08416a297` |
+| `figures/figure_11_network_energy_breakdown.png` | 106600 | `969287857063b3493e2960f36a638a7fea2ebae2f9201a053adda924b9cb92fa` |
+| `figures/figure_11_network_energy_breakdown.svg` | 35509 | `b3e0df7608135fd06824101bdc2f6b4fbfd5995cc176bf1679283bb52714c1e8` |
+| `manifests/serving_runs.json` | 250811 | `639ae709c18c49f52761b4d4b3e7da6d98f022663c6ab31142c8072c50386b8b` |
+| `reports/INTERCONNECT_CAPABILITY_AUDIT.md` | 5893 | `04c33b46362db1aedfcb2dcaf5564e36b7fd586e297cc8fcc2723e276ddd49b7` |
+| `reports/INTERCONNECT_EXPERIMENT_METHODOLOGY.md` | 3641 | `99a72f2e75a31592a0f7a814fb3c01450c8114c87acdf15f3757d87d535ce772` |
+| `reports/INTERCONNECT_EXPERIMENT_RESULTS.md` | 9590 | `6e7d98bfabda449ea3a86baaa7c43a020e41ba13f7f335f5cf92a9ecc9a0842d` |
+| `reports/WEEKLY_REPORT_2027-01-05.md` | 4333 | `424384a5b501783825bcf545f56d5bd2740ce69f29f5ca2a85ab91d644ca8917` |
+| `summaries/analysis_stamp.json` | 249 | `413171f27cfa0f4bf7e457abf9a76afd66f751f76fc53dfa49b9322850ef915f` |
+| `summaries/baseline_validation_summary.csv` | 1667 | `2edaee448e2a29144f1a74ef96a3948f9e8c97c12103ae84ee9abe1426327369` |
+| `summaries/communication_metrics.csv` | 38730 | `77c2e61564227f6c0543ab3453be514996fcb9a3dfe6a5a8e27de5d2454ba5eb` |
+| `summaries/communication_paths.csv` | 96684 | `4d982a58a5bf9d57fbaf3c37e4f6950d0a4b1c212d791e1d8380c0246c9b2f0d` |
+| `summaries/congestion_standalone.csv` | 733 | `3d4505218849e5b761bc6a73bc7e8666df9f82d1dbfeeccd5309942ed76d2403` |
+| `summaries/experiment_01_summary.csv` | 18720 | `02314df3eb446088fd377e75b28d143891c6256759d3c1fd84902d80ed807f82` |
+| `summaries/experiment_02_summary.csv` | 18650 | `d6add7c5ce58e887d0616243d8f41ce32a084b07bb1b3736368494202c4a18a6` |
+| `summaries/experiment_03_summary.csv` | 4605 | `430cb3ba75a8075a5596833b2cfee9002b73e854db5610f57ce5fc016bf2272b` |
+| `summaries/experiment_04_summary.csv` | 19223 | `5b5677eacfac38cfc060b239e797d21c44067d7a6d462618602659f392dac09d` |
+| `summaries/experiment_05_summary.csv` | 7555 | `2ec0d055bc50a059df3edd52c11356916715cb36df34f5c24f23ab16665fb61e` |
+| `summaries/experiment_06_summary.csv` | 775 | `70b91c132cda9a6f1ecad3c0d73cb59b23dd9731d813e4a26b898ccbf16bdc33` |
+| `summaries/experiment_07_summary.csv` | 6186 | `bd3dc9c26fa7b07683d5b1f1c5ae56c37624e15e307a012b3b257787fe17bde0` |
+| `summaries/experiment_manifest.csv` | 30326 | `7be08f563f9eba4e010c89be27641ff0fb6780b9ae088c6ff2f5bc726ef62f94` |
+| `summaries/failed_or_unsupported_cases.csv` | 677 | `5ab5349295490680c7f3e10f5020eb2fc21050c48b2a26d4122afdced2a5e823` |
+| `summaries/hardware_parameter_sources.csv` | 1972 | `fe5dc4ead4f13030a94c9d291a42ccbfd097a3fab646e2d2814946cde8875029` |
+| `summaries/interconnect_capability_matrix.csv` | 7824 | `1740194e129e806a868da34ea515b1214f7eec0df644cdc4f3ecbfb87bfb24c2` |
+| `summaries/interconnect_profiles.csv` | 2832 | `9e01cb9a392ddb7fd1c120a0f6dc8040de93eff56e9a2a16b671ad40e3c53ffe` |
+| `summaries/kv_transfer_summary.csv` | 8871 | `d2ceb760ae48961aab0e15fc42d73a534326d2ee7d17c09dabcd6b1f5c746ea9` |
+| `summaries/network_energy_summary.csv` | 1394 | `7183a32bc47a01ead59c6f3cac38f19903d123dcc05c4f4a1b544aef2b1c461e` |
+| `summaries/rank_node_rack_mapping.csv` | 24961 | `70f0a8a3add18796fd743c56cf86b7fd7bdcc609d0b72830d2938331ccff0bba` |
+| `summaries/serving_metrics.csv` | 59237 | `0d9ce497e1ab4390b5b429eefe7853a6b27d74617fe1f7423b7656b7a24f1e7a` |
+| `summaries/standalone_astra.csv` | 7591 | `6670f005c31dbf7a5284dd58d6e75b308eccff5ec0d1814a5f2e670c42d29ac8` |
+| `summaries/topology_validation.csv` | 17407 | `f62e348b9e85901ca850e773ed80bb21e596a26a3374d205681ddaf4986c6e1d` |
+| `topology/iv_BASE-dual_node_moe_dp_ep_network.yml` | 113 | `89af5720f1f176d72644d57c7d6fff454eae88e0d1b835b21d422b3f82a8eca9` |
+| `topology/iv_BASE-dual_node_moe_dp_ep_system.json` | 462 | `da6e2b96c2fc4cd1199571460cf77d20542e708144ec437fc75069e8479b80a7` |
+| `topology/iv_BASE-dual_node_multi_network.yml` | 114 | `3634bf79a1608199a85c44f334957c1a44d6a5beee857e248598f532a82e0e20` |
+| `topology/iv_BASE-dual_node_multi_system.json` | 462 | `da6e2b96c2fc4cd1199571460cf77d20542e708144ec437fc75069e8479b80a7` |
+| `topology/iv_BASE-dual_prefix_cpu_pool_network.yml` | 114 | `3634bf79a1608199a85c44f334957c1a44d6a5beee857e248598f532a82e0e20` |
+| `topology/iv_BASE-dual_prefix_cpu_pool_system.json` | 462 | `da6e2b96c2fc4cd1199571460cf77d20542e708144ec437fc75069e8479b80a7` |
+| `topology/iv_BASE-moe_dp_ep_network.yml` | 114 | `fb802533d18535afd32faa500c7d43a0ab86eea51e5f89a121ae72d27dc1c736` |
+| `topology/iv_BASE-moe_dp_ep_system.json` | 462 | `da6e2b96c2fc4cd1199571460cf77d20542e708144ec437fc75069e8479b80a7` |
+| `topology/iv_BASE-pd_network.yml` | 114 | `03a8aa2533aed46dbbda371a2e0c166cfa655bb1e4271b847ea2c5c0a07fb392` |
+| `topology/iv_BASE-pd_system.json` | 462 | `da6e2b96c2fc4cd1199571460cf77d20542e708144ec437fc75069e8479b80a7` |
+| `topology/iv_BASE-rtx4090_tp2_network.yml` | 79 | `63dd4f6dd13505dc8720e682bd81929bf5d29bec4ceff0c0a8ad94e0f0a8d187` |
+| `topology/iv_BASE-rtx4090_tp2_system.json` | 414 | `52c2a49cec3d839904d43b7806acbbef5153ede4b863d3679d915509963704a6` |
+| `topology/iv_BASE-single_network.yml` | 80 | `2f1da802ce048fa5c9ce1ef89ba6015c7c73183d280851fd535ae370d2e5d10c` |
+| `topology/iv_BASE-single_system.json` | 414 | `b2cf62643b641bf2599a1032fdd2a5c97b3378944f29b32f37c567bceb089c89` |
+| `topology/iv_E01-B-BW128_network.yml` | 79 | `4d68b06954e67d46a9e0e1d75d3107e7614dde465569449bedaca22fbe66e6ae` |
+| `topology/iv_E01-B-BW128_system.json` | 414 | `b2cf62643b641bf2599a1032fdd2a5c97b3378944f29b32f37c567bceb089c89` |
+| `topology/iv_E01-B-BW16_network.yml` | 78 | `6c8aa1e23a95f32c6c2ac3a6438d697c0d173a1702b29928c599c0203f1343f9` |
+| `topology/iv_E01-B-BW16_system.json` | 414 | `b2cf62643b641bf2599a1032fdd2a5c97b3378944f29b32f37c567bceb089c89` |
+| `topology/iv_E01-BW-016_network.yml` | 78 | `6c8aa1e23a95f32c6c2ac3a6438d697c0d173a1702b29928c599c0203f1343f9` |
+| `topology/iv_E01-BW-016_system.json` | 414 | `b2cf62643b641bf2599a1032fdd2a5c97b3378944f29b32f37c567bceb089c89` |
+| `topology/iv_E01-BW-032_network.yml` | 78 | `b5e7608f03eac4fad23c91f0ba5c160950f19586fd5087c82d9db5bf0d79a804` |
+| `topology/iv_E01-BW-032_system.json` | 414 | `b2cf62643b641bf2599a1032fdd2a5c97b3378944f29b32f37c567bceb089c89` |
+| `topology/iv_E01-BW-064_network.yml` | 78 | `ffc18ab0155d9979b78b489dcc8d2a59b77443c2a8143fd66881a1e3c3a66314` |
+| `topology/iv_E01-BW-064_system.json` | 414 | `b2cf62643b641bf2599a1032fdd2a5c97b3378944f29b32f37c567bceb089c89` |
+| `topology/iv_E01-BW-128_network.yml` | 79 | `4d68b06954e67d46a9e0e1d75d3107e7614dde465569449bedaca22fbe66e6ae` |
+| `topology/iv_E01-BW-128_system.json` | 414 | `b2cf62643b641bf2599a1032fdd2a5c97b3378944f29b32f37c567bceb089c89` |
+| `topology/iv_E01-BW-256_network.yml` | 79 | `a4ee4e26e8f514aed8b4fcc764deab1e23bced6fd887f65023ff5860a3fb02f7` |
+| `topology/iv_E01-BW-256_system.json` | 414 | `b2cf62643b641bf2599a1032fdd2a5c97b3378944f29b32f37c567bceb089c89` |
+| `topology/iv_E01-BW-512_network.yml` | 79 | `b3e9d4e846739e18514414d442ce506616428f48695f5976c4299159c254fe6d` |
+| `topology/iv_E01-BW-512_system.json` | 414 | `b2cf62643b641bf2599a1032fdd2a5c97b3378944f29b32f37c567bceb089c89` |
+| `topology/iv_E01-HW-NVLINK-EQ_network.yml` | 82 | `645b355a27e95be50b53861adee17d7219dd2c3f09c1ebca35a723f90927ebac` |
+| `topology/iv_E01-HW-NVLINK-EQ_system.json` | 414 | `b2cf62643b641bf2599a1032fdd2a5c97b3378944f29b32f37c567bceb089c89` |
+| `topology/iv_E01-HW-NVSWITCH-EQ_network.yml` | 82 | `a8ccbd38f8bd1dba4b17337b565df54e558173db9265a9645ab0e391c78424dc` |
+| `topology/iv_E01-HW-NVSWITCH-EQ_system.json` | 414 | `b2cf62643b641bf2599a1032fdd2a5c97b3378944f29b32f37c567bceb089c89` |
+| `topology/iv_E01-HW-PCIE-MEASURED_network.yml` | 84 | `4e45615423f5e63c189c6cd35539671af1f5e1899dea8d4a480e2e1bac363905` |
+| `topology/iv_E01-HW-PCIE-MEASURED_system.json` | 414 | `b2cf62643b641bf2599a1032fdd2a5c97b3378944f29b32f37c567bceb089c89` |
+| `topology/iv_E01-HW-PCIE-PEAK_network.yml` | 81 | `db62f632e385166de3b507de0a88e8d9091f54b84ed5aae22100635bace8f65b` |
+| `topology/iv_E01-HW-PCIE-PEAK_system.json` | 414 | `b2cf62643b641bf2599a1032fdd2a5c97b3378944f29b32f37c567bceb089c89` |
+| `topology/iv_E01-LAT-10000_network.yml` | 81 | `0a8938ae19108af0e11654b4bcb4dfa9ca66dc16b322b5596cb63f4a557a0ba3` |
+| `topology/iv_E01-LAT-10000_system.json` | 414 | `b2cf62643b641bf2599a1032fdd2a5c97b3378944f29b32f37c567bceb089c89` |
+| `topology/iv_E01-LAT-1000_network.yml` | 80 | `b943343d248d44bd4351ba70a057c073cfb98b143950b49d5c5813a78090d473` |
+| `topology/iv_E01-LAT-1000_system.json` | 414 | `b2cf62643b641bf2599a1032fdd2a5c97b3378944f29b32f37c567bceb089c89` |
+| `topology/iv_E01-LAT-20000_network.yml` | 81 | `b6e044a6d23b893de2a2564ae229e781fbf9511cce721ec0b51db69bb6df1527` |
+| `topology/iv_E01-LAT-20000_system.json` | 414 | `b2cf62643b641bf2599a1032fdd2a5c97b3378944f29b32f37c567bceb089c89` |
+| `topology/iv_E01-LAT-5000_network.yml` | 80 | `8ffa8f0d1110c44ae820435bd89ebcc4d458a624f59501d8d30c3128012fa8f5` |
+| `topology/iv_E01-LAT-5000_system.json` | 414 | `b2cf62643b641bf2599a1032fdd2a5c97b3378944f29b32f37c567bceb089c89` |
+| `topology/iv_E01-LAT-500_network.yml` | 79 | `4d68b06954e67d46a9e0e1d75d3107e7614dde465569449bedaca22fbe66e6ae` |
+| `topology/iv_E01-LAT-500_system.json` | 414 | `b2cf62643b641bf2599a1032fdd2a5c97b3378944f29b32f37c567bceb089c89` |
+| `topology/iv_E01-NEG-BW128_network.yml` | 112 | `00b2082d15a2238b605d2f868bd7412e217a7969fe26a6bf147fa3d3437b5164` |
+| `topology/iv_E01-NEG-BW128_system.json` | 462 | `da6e2b96c2fc4cd1199571460cf77d20542e708144ec437fc75069e8479b80a7` |
+| `topology/iv_E01-NEG-BW16_network.yml` | 110 | `557b701c26b11d4a5dc901625c647688443a6e33ba479a3be9284525b28ec557` |
+| `topology/iv_E01-NEG-BW16_system.json` | 462 | `da6e2b96c2fc4cd1199571460cf77d20542e708144ec437fc75069e8479b80a7` |
+| `topology/iv_E01-NEG-BW512_network.yml` | 112 | `c2af381a25ebab7d9f7eb8d9f4e368c5bc4bbe965d371dd13ad371e285754926` |
+| `topology/iv_E01-NEG-BW512_system.json` | 462 | `da6e2b96c2fc4cd1199571460cf77d20542e708144ec437fc75069e8479b80a7` |
+| `topology/iv_E01-REPEAT-BW128_network.yml` | 79 | `4d68b06954e67d46a9e0e1d75d3107e7614dde465569449bedaca22fbe66e6ae` |
+| `topology/iv_E01-REPEAT-BW128_system.json` | 414 | `b2cf62643b641bf2599a1032fdd2a5c97b3378944f29b32f37c567bceb089c89` |
+| `topology/iv_E02-B-BW128_network.yml` | 114 | `741e5a9709b4f3abe4d61a50bd249b68d7114d940b5840026b5c9a9dd9bd5c4a` |
+| `topology/iv_E02-B-BW128_system.json` | 462 | `da6e2b96c2fc4cd1199571460cf77d20542e708144ec437fc75069e8479b80a7` |
+| `topology/iv_E02-B-BW16_network.yml` | 113 | `89af5720f1f176d72644d57c7d6fff454eae88e0d1b835b21d422b3f82a8eca9` |
+| `topology/iv_E02-B-BW16_system.json` | 462 | `da6e2b96c2fc4cd1199571460cf77d20542e708144ec437fc75069e8479b80a7` |
+| `topology/iv_E02-BW-008_network.yml` | 112 | `066e16aee4325e3b74a53da1c0036c7d356161be0623b70b814ec12869c07aa6` |
+| `topology/iv_E02-BW-008_system.json` | 462 | `da6e2b96c2fc4cd1199571460cf77d20542e708144ec437fc75069e8479b80a7` |
+| `topology/iv_E02-BW-016_network.yml` | 113 | `89af5720f1f176d72644d57c7d6fff454eae88e0d1b835b21d422b3f82a8eca9` |
+| `topology/iv_E02-BW-016_system.json` | 462 | `da6e2b96c2fc4cd1199571460cf77d20542e708144ec437fc75069e8479b80a7` |
+| `topology/iv_E02-BW-032_network.yml` | 113 | `4e30694152696dd575b0ae1c291c0f72e0031f1f6fcb5517c2a6fea756c3e7de` |
+| `topology/iv_E02-BW-032_system.json` | 462 | `da6e2b96c2fc4cd1199571460cf77d20542e708144ec437fc75069e8479b80a7` |
+| `topology/iv_E02-BW-064_network.yml` | 113 | `dfa3a0424f6a534b7401a480fb0d754263420feea65a692abd85eed93791459f` |
+| `topology/iv_E02-BW-064_system.json` | 462 | `da6e2b96c2fc4cd1199571460cf77d20542e708144ec437fc75069e8479b80a7` |
+| `topology/iv_E02-BW-128_network.yml` | 114 | `741e5a9709b4f3abe4d61a50bd249b68d7114d940b5840026b5c9a9dd9bd5c4a` |
+| `topology/iv_E02-BW-128_system.json` | 462 | `da6e2b96c2fc4cd1199571460cf77d20542e708144ec437fc75069e8479b80a7` |
+| `topology/iv_E02-HW-NVLINK-IB_network.yml` | 118 | `7d65f61ae2fa202cd91861c33b6171bd5e43483d7a09684ce84fbb0787f7f452` |
+| `topology/iv_E02-HW-NVLINK-IB_system.json` | 462 | `da6e2b96c2fc4cd1199571460cf77d20542e708144ec437fc75069e8479b80a7` |
+| `topology/iv_E02-HW-NVLINK-ROCE_network.yml` | 118 | `a58a10b6446bef066746460a3f47c9a45d0f096623fe17e75836fc5554778417` |
+| `topology/iv_E02-HW-NVLINK-ROCE_system.json` | 462 | `da6e2b96c2fc4cd1199571460cf77d20542e708144ec437fc75069e8479b80a7` |
+| `topology/iv_E02-HW-PCIE-ETH_network.yml` | 118 | `654936da019d9a2618e1b805c6d6c2c6463e4eeefad5bd27eb7cb14ae6f58fa3` |
+| `topology/iv_E02-HW-PCIE-ETH_system.json` | 462 | `da6e2b96c2fc4cd1199571460cf77d20542e708144ec437fc75069e8479b80a7` |
+| `topology/iv_E02-INTRA-016_network.yml` | 112 | `2f5a79af4b1734d4082c948f025cbfffaa81c5f12949fabf1fb999dd6ca73841` |
+| `topology/iv_E02-INTRA-016_system.json` | 462 | `da6e2b96c2fc4cd1199571460cf77d20542e708144ec437fc75069e8479b80a7` |
+| `topology/iv_E02-INTRA-064_network.yml` | 112 | `24aa3b2f5afe07db936c019f4923acb9fb096686d286c114153a862a7c40e235` |
+| `topology/iv_E02-INTRA-064_system.json` | 462 | `da6e2b96c2fc4cd1199571460cf77d20542e708144ec437fc75069e8479b80a7` |
+| `topology/iv_E02-INTRA-128_network.yml` | 113 | `89af5720f1f176d72644d57c7d6fff454eae88e0d1b835b21d422b3f82a8eca9` |
+| `topology/iv_E02-INTRA-128_system.json` | 462 | `da6e2b96c2fc4cd1199571460cf77d20542e708144ec437fc75069e8479b80a7` |
+| `topology/iv_E02-INTRA-256_network.yml` | 113 | `db272c743894a43ccb77f3e9846806ba359259f76f58af38e7723b88c4388dc9` |
+| `topology/iv_E02-INTRA-256_system.json` | 462 | `da6e2b96c2fc4cd1199571460cf77d20542e708144ec437fc75069e8479b80a7` |
+| `topology/iv_E02-LAT-10000_network.yml` | 113 | `76d535879ad9050a114fcf7b295cea0b2e31e095598a6042a5a39847062f95ef` |
+| `topology/iv_E02-LAT-10000_system.json` | 462 | `da6e2b96c2fc4cd1199571460cf77d20542e708144ec437fc75069e8479b80a7` |
+| `topology/iv_E02-LAT-20000_network.yml` | 113 | `89af5720f1f176d72644d57c7d6fff454eae88e0d1b835b21d422b3f82a8eca9` |
+| `topology/iv_E02-LAT-20000_system.json` | 462 | `da6e2b96c2fc4cd1199571460cf77d20542e708144ec437fc75069e8479b80a7` |
+| `topology/iv_E02-LAT-50000_network.yml` | 113 | `fdcef5dc0ee595f4f24575913882b6b96c2581bf86a38c5178ef7adcabd5adf4` |
+| `topology/iv_E02-LAT-50000_system.json` | 462 | `da6e2b96c2fc4cd1199571460cf77d20542e708144ec437fc75069e8479b80a7` |
+| `topology/iv_E02-LAT-5000_network.yml` | 112 | `216f7904102fbbff59cb907018d799b595d8c43484bb9ce01a60fd721c673bb2` |
+| `topology/iv_E02-LAT-5000_system.json` | 462 | `da6e2b96c2fc4cd1199571460cf77d20542e708144ec437fc75069e8479b80a7` |
+| `topology/iv_E02-LAT-500_network.yml` | 111 | `f8a96325d156903c4ecb5ab4448fc57f3f16cc8ffaf327734cd966a74f519218` |
+| `topology/iv_E02-LAT-500_system.json` | 462 | `da6e2b96c2fc4cd1199571460cf77d20542e708144ec437fc75069e8479b80a7` |
+| `topology/iv_E03-A-1NODE_network.yml` | 112 | `7aa359c6a49e0aabaf04b7be8e755ec05bbe232e1adea927fe7b3f3c4ab11b99` |
+| `topology/iv_E03-A-1NODE_system.json` | 462 | `da6e2b96c2fc4cd1199571460cf77d20542e708144ec437fc75069e8479b80a7` |
+| `topology/iv_E03-B-2NODE_network.yml` | 112 | `7aa359c6a49e0aabaf04b7be8e755ec05bbe232e1adea927fe7b3f3c4ab11b99` |
+| `topology/iv_E03-B-2NODE_system.json` | 462 | `da6e2b96c2fc4cd1199571460cf77d20542e708144ec437fc75069e8479b80a7` |
+| `topology/iv_E03-C-1NODE_network.yml` | 112 | `7aa359c6a49e0aabaf04b7be8e755ec05bbe232e1adea927fe7b3f3c4ab11b99` |
+| `topology/iv_E03-C-1NODE_system.json` | 462 | `da6e2b96c2fc4cd1199571460cf77d20542e708144ec437fc75069e8479b80a7` |
+| `topology/iv_E03-D-2NODE-HIER_network.yml` | 113 | `89af5720f1f176d72644d57c7d6fff454eae88e0d1b835b21d422b3f82a8eca9` |
+| `topology/iv_E03-D-2NODE-HIER_system.json` | 462 | `da6e2b96c2fc4cd1199571460cf77d20542e708144ec437fc75069e8479b80a7` |
+| `topology/iv_E04-BW-016-INTER_network.yml` | 110 | `e4873de27956d3605761ef9f16ba43370ff8cf1612913d67ab8841006969e158` |
+| `topology/iv_E04-BW-016-INTER_system.json` | 462 | `da6e2b96c2fc4cd1199571460cf77d20542e708144ec437fc75069e8479b80a7` |
+| `topology/iv_E04-BW-016-INTRA_network.yml` | 110 | `e4873de27956d3605761ef9f16ba43370ff8cf1612913d67ab8841006969e158` |
+| `topology/iv_E04-BW-016-INTRA_system.json` | 462 | `da6e2b96c2fc4cd1199571460cf77d20542e708144ec437fc75069e8479b80a7` |
+| `topology/iv_E04-BW-032-INTER_network.yml` | 110 | `9e6e0e3b7de1e244a01dad97f53cbcc48b401c4d65850e25796a95f8a0457040` |
+| `topology/iv_E04-BW-032-INTER_system.json` | 462 | `da6e2b96c2fc4cd1199571460cf77d20542e708144ec437fc75069e8479b80a7` |
+| `topology/iv_E04-BW-032-INTRA_network.yml` | 110 | `9e6e0e3b7de1e244a01dad97f53cbcc48b401c4d65850e25796a95f8a0457040` |
+| `topology/iv_E04-BW-032-INTRA_system.json` | 462 | `da6e2b96c2fc4cd1199571460cf77d20542e708144ec437fc75069e8479b80a7` |
+| `topology/iv_E04-BW-064-INTER_network.yml` | 110 | `b4fd3a16d26501daf51c63c8ba3495965615eb32b95cc0d5dfdbd82d2002c198` |
+| `topology/iv_E04-BW-064-INTER_system.json` | 462 | `da6e2b96c2fc4cd1199571460cf77d20542e708144ec437fc75069e8479b80a7` |
+| `topology/iv_E04-BW-064-INTRA_network.yml` | 110 | `b4fd3a16d26501daf51c63c8ba3495965615eb32b95cc0d5dfdbd82d2002c198` |
+| `topology/iv_E04-BW-064-INTRA_system.json` | 462 | `da6e2b96c2fc4cd1199571460cf77d20542e708144ec437fc75069e8479b80a7` |
+| `topology/iv_E04-BW-128-INTER_network.yml` | 112 | `7bbed8799ab6efac5c2a71ec5f5364e1736d45a36b66c0af1a4ed9886da5caad` |
+| `topology/iv_E04-BW-128-INTER_system.json` | 462 | `da6e2b96c2fc4cd1199571460cf77d20542e708144ec437fc75069e8479b80a7` |
+| `topology/iv_E04-BW-128-INTRA_network.yml` | 112 | `7bbed8799ab6efac5c2a71ec5f5364e1736d45a36b66c0af1a4ed9886da5caad` |
+| `topology/iv_E04-BW-128-INTRA_system.json` | 462 | `da6e2b96c2fc4cd1199571460cf77d20542e708144ec437fc75069e8479b80a7` |
+| `topology/iv_E04-ISL-16384-INTER_network.yml` | 114 | `03a8aa2533aed46dbbda371a2e0c166cfa655bb1e4271b847ea2c5c0a07fb392` |
+| `topology/iv_E04-ISL-16384-INTER_system.json` | 462 | `da6e2b96c2fc4cd1199571460cf77d20542e708144ec437fc75069e8479b80a7` |
+| `topology/iv_E04-ISL-16384-INTRA_network.yml` | 112 | `7bbed8799ab6efac5c2a71ec5f5364e1736d45a36b66c0af1a4ed9886da5caad` |
+| `topology/iv_E04-ISL-16384-INTRA_system.json` | 462 | `da6e2b96c2fc4cd1199571460cf77d20542e708144ec437fc75069e8479b80a7` |
+| `topology/iv_E04-ISL-2048-INTER_network.yml` | 114 | `03a8aa2533aed46dbbda371a2e0c166cfa655bb1e4271b847ea2c5c0a07fb392` |
+| `topology/iv_E04-ISL-2048-INTER_system.json` | 462 | `da6e2b96c2fc4cd1199571460cf77d20542e708144ec437fc75069e8479b80a7` |
+| `topology/iv_E04-ISL-2048-INTRA_network.yml` | 112 | `7bbed8799ab6efac5c2a71ec5f5364e1736d45a36b66c0af1a4ed9886da5caad` |
+| `topology/iv_E04-ISL-2048-INTRA_system.json` | 462 | `da6e2b96c2fc4cd1199571460cf77d20542e708144ec437fc75069e8479b80a7` |
+| `topology/iv_E04-ISL-512-INTER_network.yml` | 114 | `03a8aa2533aed46dbbda371a2e0c166cfa655bb1e4271b847ea2c5c0a07fb392` |
+| `topology/iv_E04-ISL-512-INTER_system.json` | 462 | `da6e2b96c2fc4cd1199571460cf77d20542e708144ec437fc75069e8479b80a7` |
+| `topology/iv_E04-ISL-512-INTRA_network.yml` | 112 | `7bbed8799ab6efac5c2a71ec5f5364e1736d45a36b66c0af1a4ed9886da5caad` |
+| `topology/iv_E04-ISL-512-INTRA_system.json` | 462 | `da6e2b96c2fc4cd1199571460cf77d20542e708144ec437fc75069e8479b80a7` |
+| `topology/iv_E04-ISL-8192-INTER_network.yml` | 114 | `03a8aa2533aed46dbbda371a2e0c166cfa655bb1e4271b847ea2c5c0a07fb392` |
+| `topology/iv_E04-ISL-8192-INTER_system.json` | 462 | `da6e2b96c2fc4cd1199571460cf77d20542e708144ec437fc75069e8479b80a7` |
+| `topology/iv_E04-ISL-8192-INTRA_network.yml` | 112 | `7bbed8799ab6efac5c2a71ec5f5364e1736d45a36b66c0af1a4ed9886da5caad` |
+| `topology/iv_E04-ISL-8192-INTRA_system.json` | 462 | `da6e2b96c2fc4cd1199571460cf77d20542e708144ec437fc75069e8479b80a7` |
+| `topology/iv_E04-PLACE-INTER-SAME_network.yml` | 112 | `130f07bcb8cc9d235e64688a6e61261c0db7c069539a8037940ed07e0124e4c8` |
+| `topology/iv_E04-PLACE-INTER-SAME_system.json` | 462 | `da6e2b96c2fc4cd1199571460cf77d20542e708144ec437fc75069e8479b80a7` |
+| `topology/iv_E04-PLACE-INTRA-SAME_network.yml` | 112 | `130f07bcb8cc9d235e64688a6e61261c0db7c069539a8037940ed07e0124e4c8` |
+| `topology/iv_E04-PLACE-INTRA-SAME_system.json` | 462 | `da6e2b96c2fc4cd1199571460cf77d20542e708144ec437fc75069e8479b80a7` |
+| `topology/iv_E04-PREFIX-DUAL-CPU_network.yml` | 114 | `3634bf79a1608199a85c44f334957c1a44d6a5beee857e248598f532a82e0e20` |
+| `topology/iv_E04-PREFIX-DUAL-CPU_system.json` | 462 | `da6e2b96c2fc4cd1199571460cf77d20542e708144ec437fc75069e8479b80a7` |
+| `topology/iv_E04-PREFIX-DUAL-NOPREFIX_network.yml` | 114 | `3634bf79a1608199a85c44f334957c1a44d6a5beee857e248598f532a82e0e20` |
+| `topology/iv_E04-PREFIX-DUAL-NOPREFIX_system.json` | 462 | `da6e2b96c2fc4cd1199571460cf77d20542e708144ec437fc75069e8479b80a7` |
+| `topology/iv_E07-BASE-POWER_network.yml` | 80 | `2f1da802ce048fa5c9ce1ef89ba6015c7c73183d280851fd535ae370d2e5d10c` |
+| `topology/iv_E07-BASE-POWER_system.json` | 414 | `b2cf62643b641bf2599a1032fdd2a5c97b3378944f29b32f37c567bceb089c89` |
+| `topology/iv_E07-MOE-DUAL_network.yml` | 113 | `89af5720f1f176d72644d57c7d6fff454eae88e0d1b835b21d422b3f82a8eca9` |
+| `topology/iv_E07-MOE-DUAL_system.json` | 462 | `da6e2b96c2fc4cd1199571460cf77d20542e708144ec437fc75069e8479b80a7` |
+| `topology/iv_E07-MOE-EPB16_network.yml` | 113 | `89af5720f1f176d72644d57c7d6fff454eae88e0d1b835b21d422b3f82a8eca9` |
+| `topology/iv_E07-MOE-EPB16_system.json` | 462 | `da6e2b96c2fc4cd1199571460cf77d20542e708144ec437fc75069e8479b80a7` |
+| `topology/iv_E07-TP2-DEFAULT_network.yml` | 79 | `4d68b06954e67d46a9e0e1d75d3107e7614dde465569449bedaca22fbe66e6ae` |
+| `topology/iv_E07-TP2-DEFAULT_system.json` | 414 | `b2cf62643b641bf2599a1032fdd2a5c97b3378944f29b32f37c567bceb089c89` |
+| `topology/iv_E07-TP2-EPB16_network.yml` | 79 | `4d68b06954e67d46a9e0e1d75d3107e7614dde465569449bedaca22fbe66e6ae` |
+| `topology/iv_E07-TP2-EPB16_system.json` | 414 | `b2cf62643b641bf2599a1032fdd2a5c97b3378944f29b32f37c567bceb089c89` |
+| `topology/iv_E07-TP2-IDLE_network.yml` | 79 | `4d68b06954e67d46a9e0e1d75d3107e7614dde465569449bedaca22fbe66e6ae` |
+| `topology/iv_E07-TP2-IDLE_system.json` | 414 | `b2cf62643b641bf2599a1032fdd2a5c97b3378944f29b32f37c567bceb089c89` |
+| `workloads/wl_a_llama_isl512_osl16.jsonl` | 2680 | `4266551bf4ffa1c7b186f8693fcac51993b3e9c5a229a8adeb956128703b9f8a` |
+| `workloads/wl_a_qwen30_isl512_osl16.jsonl` | 2680 | `4266551bf4ffa1c7b186f8693fcac51993b3e9c5a229a8adeb956128703b9f8a` |
+| `workloads/wl_a_qwen32_isl512_osl16.jsonl` | 2680 | `4266551bf4ffa1c7b186f8693fcac51993b3e9c5a229a8adeb956128703b9f8a` |
+| `workloads/wl_b_llama_n16_isl512_osl32.jsonl` | 45032 | `5d0c2907489b1d3cda0862e8dda6210c06a5597424af350c7f2f5cfe9d06033f` |
+| `workloads/wl_b_qwen30_n16_isl512_osl32.jsonl` | 45032 | `5d0c2907489b1d3cda0862e8dda6210c06a5597424af350c7f2f5cfe9d06033f` |
+| `workloads/wl_b_qwen32_n16_isl512_osl32.jsonl` | 45032 | `5d0c2907489b1d3cda0862e8dda6210c06a5597424af350c7f2f5cfe9d06033f` |
+| `workloads/wl_kv_llama_isl16384_osl32.jsonl` | 103940 | `3b34c27318cd42f68ad1ffeacff6fed4ab63f37c474c6eb25e0772d3530ce6d1` |
+| `workloads/wl_kv_llama_isl2048_osl32.jsonl` | 11538 | `4d140dd834a47ac070132c4bc8c9be3888531992212b18e537b4ccf69a506c6b` |
+| `workloads/wl_kv_llama_isl512_osl32.jsonl` | 2808 | `1cc1c8ebcc39133cd9adcdfdf86a967d1c9156048f5db67a2a8e3e221b6c4468` |
+| `workloads/wl_kv_llama_isl8192_osl32.jsonl` | 48402 | `15f9a1bb767d46dbb4fdcf2d0944d9cbdb64ec199bd5a0b309df45e9b0c5bc83` |
+| `workloads/wl_prefix_llama_n8.jsonl` | 14829 | `1086cf5b5ca151ee59258b3b050285f5a6021f3f5919a3ca788f3c7973f97c8d` |
+
