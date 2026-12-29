@@ -1,0 +1,148 @@
+% Conceptual compute-communication overlap timelines for Slide 4.
+% Same time scale across both panels; no fabricated numeric timestamps.
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\definecolor{Ink}{HTML}{243748}
+\definecolor{Muted}{HTML}{667B8B}
+\definecolor{Accent}{HTML}{347E74}
+\definecolor{AccentBlue}{HTML}{507DAD}
+\definecolor{SoftMint}{HTML}{E6F4EE}
+\definecolor{Paper}{HTML}{FBFCFE}
+\definecolor{SoftGray}{HTML}{E4EAED}
+\definecolor{HeatOther}{HTML}{E4EEF6}
+\definecolor{MissTone}{HTML}{B07A4E}
+\definecolor{SoftMiss}{HTML}{F6EBE3}
+
+\begin{document}
+\begin{tikzpicture}[
+  font=\sffamily,
+  comp/.style={draw=AccentBlue, fill=AccentBlue!78, rounded corners=1.2pt, line width=0.5pt},
+  xfer/.style={draw=Accent, fill=Accent!78, rounded corners=1.2pt, line width=0.5pt},
+  waitbox/.style={draw=Muted!75, fill=SoftGray!55, dashed, rounded corners=1.2pt, line width=0.55pt},
+  axis/.style={-{Stealth[length=2.1mm]}, Muted!85, line width=0.7pt},
+  ttftline/.style={Ink!80, dashed, line width=0.95pt},
+  tailarr/.style={{Stealth[length=1.9mm]}-{Stealth[length=1.9mm]}, MissTone, line width=1.1pt}
+]
+
+% Shared legend (top right)
+\fill[AccentBlue!78, draw=AccentBlue, rounded corners=1pt] (9.55,3.56) rectangle (9.95,3.78);
+\node[anchor=west, font=\sffamily\footnotesize, text=Ink] at (10.02,3.67) {Prefill Compute};
+\fill[Accent!78, draw=Accent, rounded corners=1pt] (12.65,3.56) rectangle (13.05,3.78);
+\node[anchor=west, font=\sffamily\footnotesize, text=Ink] at (13.12,3.67) {KV Transfer};
+
+% ============================================================
+% Timeline 1: Sufficient Bandwidth
+% ============================================================
+\node[anchor=west, font=\sffamily\bfseries\small, text=Ink] at (0,3.67)
+  {Sufficient Bandwidth};
+
+% Background panel 1
+\draw[SoftGray, line width=0.75pt, rounded corners=3.5pt, fill=Paper]
+  (0,1.92) rectangle (15.20,3.44);
+
+% Row labels
+\node[anchor=east, font=\sffamily\footnotesize\bfseries, text=AccentBlue] at (2.36,3.00)
+  {Prefill Compute};
+\node[anchor=east, font=\sffamily\footnotesize\bfseries, text=Accent] at (2.36,2.44)
+  {KV Transfer};
+
+% Time axis 1
+\draw[axis] (2.50,2.08) -- (12.00,2.08);
+\node[anchor=west, font=\sffamily\scriptsize, text=Muted] at (12.06,2.08) {Time};
+
+% Prefill Compute blocks (8 layer blocks: x = 2.58 to 8.10)
+\foreach \i in {0,...,7} {
+  \pgfmathsetmacro{\xstart}{2.58 + \i * 0.70}
+  \pgfmathsetmacro{\xend}{\xstart + 0.62}
+  \draw[comp] (\xstart,2.83) rectangle (\xend,3.17);
+}
+
+% Short non-overlapping KV Transfer blocks finishing before Prefill ends
+\foreach \i in {0,...,6} {
+  \pgfmathsetmacro{\xstart}{3.22 + \i * 0.70}
+  \pgfmathsetmacro{\xend}{\xstart + 0.28}
+  \draw[xfer] (\xstart,2.27) rectangle (\xend,2.61);
+}
+\draw[xfer] (7.76,2.27) rectangle (8.04,2.61);
+
+% TTFT marker for Timeline 1 (at x = 8.10)
+\draw[ttftline] (8.10,2.04) -- (8.10,3.34);
+\node[anchor=west, font=\sffamily\bfseries\footnotesize, text=Ink, inner sep=1.5pt]
+  at (8.18,3.20) {TTFT};
+
+% Right-side status badge 1
+\node[anchor=east, draw=Accent!75, fill=SoftMint, rounded corners=2.5pt,
+  line width=0.65pt, inner sep=4pt, font=\sffamily\bfseries\footnotesize, text=Accent]
+  at (14.95,2.72) {100\% overlap};
+
+% ============================================================
+% Timeline 2: Insufficient Bandwidth (same time scale!)
+% ============================================================
+\node[anchor=west, font=\sffamily\bfseries\small, text=Ink] at (0,1.67)
+  {Insufficient Bandwidth};
+
+% Background panel 2
+\draw[SoftGray, line width=0.75pt, rounded corners=3.5pt, fill=Paper]
+  (0,-0.12) rectangle (15.20,1.46);
+
+% Row labels
+\node[anchor=east, font=\sffamily\footnotesize\bfseries, text=AccentBlue] at (2.36,0.96)
+  {Prefill Compute};
+\node[anchor=east, font=\sffamily\footnotesize\bfseries, text=Accent] at (2.36,0.40)
+  {KV Transfer};
+
+% Time axis 2
+\draw[axis] (2.50,0.04) -- (12.00,0.04);
+\node[anchor=west, font=\sffamily\scriptsize, text=Muted] at (12.06,0.04) {Time};
+
+% Chunk 0 Prefill Compute (4 layer blocks: x = 2.58 to 5.30)
+\foreach \i in {0,...,3} {
+  \pgfmathsetmacro{\xstart}{2.58 + \i * 0.70}
+  \pgfmathsetmacro{\xend}{\xstart + 0.62}
+  \draw[comp] (\xstart,0.79) rectangle (\xend,1.13);
+}
+
+% Wait interval in Prefill Compute (x = 5.38 to 6.82)
+\draw[waitbox] (5.38,0.79) rectangle (6.82,1.13);
+\node[font=\sffamily\scriptsize\itshape, text=Muted] at (6.10,0.96) {Wait};
+
+% Chunk 1 Prefill Compute (4 layer blocks: x = 6.90 to 9.62)
+\foreach \i in {0,...,3} {
+  \pgfmathsetmacro{\xstart}{6.90 + \i * 0.70}
+  \pgfmathsetmacro{\xend}{\xstart + 0.62}
+  \draw[comp] (\xstart,0.79) rectangle (\xend,1.13);
+}
+
+% Long serialized KV Transfer blocks (8 blocks from 3.22 to 11.48)
+\foreach \i in {0,...,7} {
+  \pgfmathsetmacro{\xstart}{3.22 + \i * 1.04}
+  \pgfmathsetmacro{\xend}{\xstart + 0.98}
+  \draw[xfer] (\xstart,0.23) rectangle (\xend,0.57);
+}
+
+% Transfer Tail highlight (from Prefill Compute end 9.62 to last KV Transfer end 11.48)
+\draw[MissTone, dashed, line width=0.75pt] (9.62,0.60) -- (9.62,1.22);
+\draw[tailarr] (9.66,0.92) -- (11.44,0.92);
+\node[anchor=south, font=\sffamily\bfseries\scriptsize, text=MissTone, inner sep=1.5pt]
+  at (10.55,0.99) {Transfer Tail};
+
+% TTFT marker for Timeline 2 (at x = 11.48)
+\draw[ttftline] (11.48,0.00) -- (11.48,1.36);
+\node[anchor=west, font=\sffamily\bfseries\footnotesize, text=Ink, inner sep=1.5pt]
+  at (11.55,1.22) {TTFT};
+
+% Right-side status badge 2
+\node[anchor=east, draw=MissTone!80, fill=SoftMiss, rounded corners=2.5pt,
+  line width=0.65pt, inner sep=4pt, font=\sffamily\bfseries\footnotesize, text=MissTone]
+  at (14.95,0.70) {Partial overlap};
+
+% Caption below timelines
+\node[anchor=north, font=\sffamily\footnotesize, text=Muted] at (7.60,-0.18)
+  {Conceptual timeline --- Layer-wise KV transfer};
+
+\end{tikzpicture}
+\end{document}

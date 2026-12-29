@@ -17,19 +17,12 @@ QA = ROOT / "output" / "qa"
 ASSET_FIG = ROOT / "assets" / "interconnect-validation" / "figures"
 FIGURES = [
     "rack-interconnect",
-    "intra-node-bandwidth",
-    "intra-node-latency",
-    "inter-node-mapping",
-    "inter-node-bandwidth",
-    "placement-sensitivity",
-    "kv-transfer-paths",
-    "topology-comparison",
-    "network-energy",
+    "kv-pd-setup",
+    "kv-overlap-timeline",
 ]
 REQUIRED = [
     SOURCE,
     "frames-interconnect.tex",
-    "frames-appendix.tex",
     "README.md",
     "deck_manifest.json",
     "evidence/source-mapping.md",
@@ -37,6 +30,7 @@ REQUIRED = [
     "evidence/visual-qa.md",
     "scripts/validate.py",
     "assets/interconnect-validation/SOURCE_MANIFEST.md",
+    "assets/kv-transfer-timing-validation/SOURCE_MANIFEST.md",
     *[f"figures/{name}.tex" for name in FIGURES],
 ]
 MANIFEST = json.loads((ROOT / "deck_manifest.json").read_text())

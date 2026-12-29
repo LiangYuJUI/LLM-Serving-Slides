@@ -2,8 +2,8 @@
 
 **Result: PASS**
 
-- Pages expected: 14 (11 main + 3 appendix)
-- Experiment commit: `f487ea2f11c01ccd422d248e01336ffd527fc88b`
+- Pages expected: 4 (4 main + 0 appendix)
+- Experiment commit: `dc72775fd82926256a1a70526083918eb40962d6`
 - Validation commit: `bcb761ab706e6623ae3d8ff74aa847e95f9b9cd6`
 - Pinned merge commit: `df05036fbcd522b4853a2879a07e057fa252ebe6`
 - PDF: `output/pdf/2027-01-05-Weekly-Research-Report.pdf`
@@ -13,33 +13,14 @@
 ### Notes
 
 - figure rack-interconnect.pdf: 1 page, vector, extractable text
-- figure intra-node-bandwidth.pdf: 1 page, vector, extractable text
-- figure intra-node-latency.pdf: 1 page, vector, extractable text
-- figure inter-node-mapping.pdf: 1 page, vector, extractable text
-- figure inter-node-bandwidth.pdf: 1 page, vector, extractable text
-- figure placement-sensitivity.pdf: 1 page, vector, extractable text
-- figure kv-transfer-paths.pdf: 1 page, vector, extractable text
-- figure topology-comparison.pdf: 1 page, vector, extractable text
-- figure network-energy.pdf: 1 page, vector, extractable text
+- figure kv-pd-setup.pdf: 1 page, vector, extractable text
+- figure kv-overlap-timeline.pdf: 1 page, vector, extractable text
 - slide 1: 16:9, non-blank, footer present
 - slide 2: 16:9, non-blank, footer present
 - slide 3: 16:9, non-blank, footer present
 - slide 4: 16:9, non-blank, footer present
-- slide 5: 16:9, non-blank, footer present
-- slide 6: 16:9, non-blank, footer present
-- slide 7: 16:9, non-blank, footer present
-- slide 8: 16:9, non-blank, footer present
-- slide 9: 16:9, non-blank, footer present
-- slide 10: 16:9, non-blank, footer present
-- slide 11: 16:9, non-blank, footer present
-- slide 12: 16:9, non-blank, footer present
-- slide 13: 16:9, non-blank, footer present
-- slide 14: 16:9, non-blank, footer present
 
 - Directory structure, vector figures, 16:9 pages, required values, and provenance checks passed.
-- Slide 02 models intra-node and inter-node communication with configurable analytical links.
-- Slide 06 reports AllGather and ReduceScatter rather than an ALLTOALL opcode.
-- Slide 07 shows identical 80.262 ms results for the two uniform-link placements.
-- Slide 08 identifies the SEND destination as the prefill virtual rank.
-- Slide 10 labels Ring / Switch results as ASTRA-Sim standalone.
-- Slide 11 marks proposed hardware-profile fields as future extensions.
+- Slide 02 shows Rack 0 / Node 0 / Node 1 configurable analytical links.
+- Slide 03 validates KV transfer timing against configured bandwidth/latency and notes the prefill virtual rank limitation.
+- Slide 04 presents conceptual compute-transfer overlap timelines and matches CSV TTFT / overlap values.

@@ -15,25 +15,20 @@ CFG = next(iter(MANIFEST.values()))
 EXPECTED = CFG["main_slides"] + CFG["backup_slides"]
 FIGURES = [
     "rack-interconnect",
-    "intra-node-bandwidth",
-    "intra-node-latency",
-    "inter-node-mapping",
-    "inter-node-bandwidth",
-    "placement-sensitivity",
-    "kv-transfer-paths",
-    "topology-comparison",
-    "network-energy",
+    "kv-pd-setup",
+    "kv-overlap-timeline",
 ]
 REQUIRED_FILES = [
     "2027-01-05-Weekly-Research-Report.tex",
     "frames-interconnect.tex",
-    "frames-appendix.tex",
     "README.md",
     "deck_manifest.json",
     "evidence/source-mapping.md",
     "evidence/numerical-validation.md",
     "scripts/build.py",
     "scripts/validate.py",
+    "assets/kv-transfer-timing-validation/data/experiment_summary.csv",
+    "assets/kv-transfer-timing-validation/data/overlap_summary.csv",
     "output/pdf/2027-01-05-Weekly-Research-Report.pdf",
     "output/qa/montage.png",
     *[f"figures/{name}.tex" for name in FIGURES],
@@ -139,51 +134,21 @@ def check_pdf():
             if phrase not in joined and phrase.replace("---", "—") not in joined and phrase not in joined_flat:
                 fail(f"required text missing from PDF: {phrase}")
         arch = next((text for text in pages if "Intra-Rack Interconnect Architecture" in text), "")
-        caps = next((text for text in pages if "LLMServingSim Interconnect Modeling Capabilities" in text), "")
-        intra = next((text for text in pages if "Intra-Node GPU Communication" in text), "")
-        inter = next((text for text in pages if "Inter-Node Bandwidth and Latency" in text), "")
-        mapping = next((text for text in pages if "Inter-Node GPU Rank Mapping" in text), "")
-        place = next((text for text in pages if "Physical GPU Placement Sensitivity" in text), "")
-        kv = next((text for text in pages if "KV Payload and Placement Comparison" in text), "")
-        kvpath = next((text for text in pages if "KV Cache Transfer Path" in text), "")
-        topo = next((text for text in pages if "Network Topology and Rack-Level Support" in text), "")
-        impl = next((text for text in pages if "Digital Twin Research Implications" in text), "")
+        kv_val = next((text for text in pages if "KV Cache Transfer Validation" in text), "")
+        kv_ttft = next((text for text in pages if "Impact of KV Cache Transfer on TTFT" in text), "")
         if "configurable analytical links" not in arch.lower() or "Rack 0" not in arch or "Node 0" not in arch or "Node 1" not in arch:
-            fail("architecture slide must show Rack 0 / Node 0 / Node 1 and configurable analytical links subtitle")
+            fail("slide 2 must show Rack 0 / Node 0 / Node 1 and configurable analytical links subtitle")
         if "supports all interconnect" in arch.lower():
-            fail("architecture slide must not claim native support for all interconnect technologies")
-        if "simulated protocol: none" not in caps.lower() and "Simulated protocol: none" not in caps:
-            fail("capability slide missing simulated protocol none")
-        if "92.019" not in intra or "53.873" not in intra or "41.5%" not in intra:
-            fail("intra-node slide missing bandwidth-sweep values")
-        if "24.973" not in intra or "30.023" not in intra:
-            fail("intra-node slide missing latency-sweep TPOT values")
-        if "dimension 0" not in mapping.lower() and "Dimension 0" not in mapping:
-            fail("rank-mapping slide missing dimension 0")
-        inter_flat = inter.replace(",", "")
-        if "ALLTOALL" in inter and "Not an ALLTOALL opcode" not in inter and "not an ALLTOALL opcode" not in inter:
-            fail("inter-node slide must not describe EP communication as ALLTOALL")
-        if "AllGather" not in inter or "ReduceScatter" not in inter:
-            fail("inter-node slide missing AllGather / ReduceScatter")
-        if place.count("80.262") < 2:
-            fail("placement slide must show identical 80.262 ms uniform-link results")
-        if "114.056" not in place or "42.1%" not in place:
-            fail("placement slide missing hierarchical duration")
-        if "Virtual Rank 1" not in kvpath and "virtual rank" not in kvpath.lower():
-            fail("KV path slide missing virtual-rank destination")
-        if "398.043" not in kv:
-            fail("KV payload slide missing same-parameter TTFT")
-        if "transfer latency" in kv.lower() and "not KV transfer latency" not in kv and "not kv transfer latency" not in kv.lower():
-            fail("KV slide may label TTFT as KV transfer latency")
-        if "standalone" not in topo.lower():
-            fail("topology slide must label standalone results")
-        topo_flat = topo.replace(",", "")
-        if "33829" not in topo_flat or "36829" not in topo_flat:
-            fail("topology slide missing standalone cycle counts")
-        if "Proposed" not in impl and "proposed" not in impl.lower():
-            fail("implications slide must mark proposed extensions")
-        if "already complete" in impl.lower() or "now supports native" in impl.lower():
-            fail("implications slide describes proposed extensions as completed")
+            fail("slide 2 must not claim native support for all interconnect technologies")
+        for token in ["Llama-3.1-8B", "RTX PRO 6000", "61.535", "488.781", "81.035", "508.281", "Single-hop analytical model", "prefill virtual rank"]:
+            if token not in kv_val:
+                fail(f"slide 3 missing required content: {token}")
+        kv_ttft_flat = kv_ttft.replace(",", "")
+        for token in ["7.88", "62.56", "250.06", "1000.06", "398.03", "39.66%", "1001.43", "Fixed link latency: 500 ns", "Conceptual timeline", "In this experiment"]:
+            if token not in kv_ttft_flat:
+                fail(f"slide 4 missing required content: {token}")
+        if "minimum required bandwidth" in kv_ttft.lower():
+            fail("slide 4 must not claim an exact minimum required bandwidth threshold")
     doc.close()
     return pages
 
@@ -206,13 +171,14 @@ def check_sources():
     evidence = (ROOT / "evidence/source-mapping.md").read_text()
     numbers = (ROOT / "evidence/numerical-validation.md").read_text()
     for token in [
-        "df05036fbcd522b4853a2879a07e057fa252ebe6",
-        "bcb761ab706e6623ae3d8ff74aa847e95f9b9cd6",
-        "f487ea2f11c01ccd422d248e01336ffd527fc88b",
-        "92.019",
-        "80.262",
-        "398.043",
-        "33829",
+        "dc72775fd82926256a1a70526083918eb40962d6",
+        "61.535",
+        "488.781",
+        "81.035",
+        "508.281",
+        "398.03",
+        "39.66%",
+        "1,001.43",
     ]:
         if token not in evidence and token not in numbers:
             fail(f"evidence missing {token}")
@@ -247,12 +213,9 @@ def write_report():
     if status == "PASS":
         lines.extend([
             "- Directory structure, vector figures, 16:9 pages, required values, and provenance checks passed.",
-            "- Slide 02 models intra-node and inter-node communication with configurable analytical links.",
-            "- Slide 06 reports AllGather and ReduceScatter rather than an ALLTOALL opcode.",
-            "- Slide 07 shows identical 80.262 ms results for the two uniform-link placements.",
-            "- Slide 08 identifies the SEND destination as the prefill virtual rank.",
-            "- Slide 10 labels Ring / Switch results as ASTRA-Sim standalone.",
-            "- Slide 11 marks proposed hardware-profile fields as future extensions.",
+            "- Slide 02 shows Rack 0 / Node 0 / Node 1 configurable analytical links.",
+            "- Slide 03 validates KV transfer timing against configured bandwidth/latency and notes the prefill virtual rank limitation.",
+            "- Slide 04 presents conceptual compute-transfer overlap timelines and matches CSV TTFT / overlap values.",
             "",
         ])
     (QA / "validation.md").write_text("\n".join(lines))

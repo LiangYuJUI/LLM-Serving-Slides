@@ -3,6 +3,8 @@ figures/*.aux
 figures/*.log
 figures/*.pdf
 !figures/rack-interconnect.pdf
+!figures/kv-pd-setup.pdf
+!figures/kv-overlap-timeline.pdf
 !figures/intra-node-bandwidth.pdf
 !figures/intra-node-latency.pdf
 !figures/inter-node-mapping.pdf

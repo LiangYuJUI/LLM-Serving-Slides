@@ -1,39 +1,22 @@
 # Visual QA — 2027-01-05 weekly research report
 
 PDF: `output/pdf/2027-01-05-Weekly-Research-Report.pdf`  
-Rendered pages: `output/qa/pages/slide-01.png` … `slide-15.png`  
-Build: `scripts/build.py` PASS, 15 pages, no overfull boxes  
-Validation: `scripts/validate.py` PASS
+Rendered pages: `output/qa/pages/slide-01.png` … `slide-04.png`  
+Build: `scripts/build.py` PASS, 4 pages, no overfull boxes  
+Validation: `scripts/validate.py` PASS  
+Pinned KV research commit: `dc72775fd82926256a1a70526083918eb40962d6`
 
 ## Page-by-page
 
 | Page | Title | Result |
 |---|---|---|
-| 1 | Cover | Title, date, advisor, and footer are intact. |
-| 2 | Report Agenda | Four research questions are readable. Provenance note is present. |
-| 3 | Intra-Rack Interconnect Architecture | NIC, switch, and cross-rack path are dashed and marked conceptual. Labels no longer overlap. |
-| 4 | LLMServingSim Interconnect Modeling Capabilities | Native = No for all six interconnects. `simulated protocol: none` is visible. |
-| 5 | Intra-Node GPU Communication | Bandwidth chart, 41.5%, 8.4%, latency TPOT, and TP1 negative control are readable. |
-| 6 | Inter-Node GPU Rank Mapping | Dimension 0 and dimension 1 arrows are distinct. Simulated protocol: none. |
-| 7 | Inter-Node Bandwidth and Latency | TTFT table and 25.9% highlight match CSV. EP is AllGather + ReduceScatter, not ALLTOALL. |
-| 8 | Physical GPU Placement Sensitivity | Both uniform-link bars are 80.262 ms. Hierarchical bar is 114.056 ms. |
-| 9 | KV Cache Transfer Path | Observed SEND ends at Virtual Rank 1. Decode Rank 2 has no KV RECV. |
-| 10 | KV Payload and Placement Comparison | Payload table is labeled logical. Both placements show TTFT 398.043 ms. TTFT is not called KV transfer latency. |
-| 11 | Network Topology and Rack-Level Support | Cycle counts are labeled ASTRA-Sim standalone. Frontend remains FullyConnected. |
-| 12 | Digital Twin Research Implications | Proposed hardware-profile fields are marked as future extensions. |
-| 13 | Appendix A: Network Energy Modeling | Coefficients and axis labels are marked synthetic. No native protocol power claim. |
-| 14 | Appendix B: Experimental Validation Summary | 77 / 76 / 1, 53 standalone, and 4 congestion records stay separate. |
-| 15 | Appendix C: Unsupported Cases | RTX4090 TP2, cross-node TP, ns-3, and multi-rack serving remain failed or blocked. |
+| 1 | Cover | Title, author, advisor, date, and `1 / 4` footer are intact and unchanged. |
+| 2 | Intra-Rack Interconnect Architecture | Rack 0 / Node 0–1 / GPU 0–3 diagram, bandwidth/latency labels, Note box, and `2 / 4` footer are intact and unchanged. |
+| 3 | KV Cache Transfer Validation | Single-node P/D dashed handoff diagram, compact 4-item config strip, CSV-verified 4-row results table, single-hop analytical formula card, virtual-rank Note, Observation box, and `dc72775` Source footer are clean with zero overlap. |
+| 4 | Impact of KV Cache Transfer on TTFT | Widened dual conceptual timelines share a consistent time scale and legend (`100% overlap` vs `Partial overlap` + `Transfer Tail`), with no label collisions; 4-row table highlights `1 GiB/s` cleanly (`Fixed link latency: 500 ns`), followed by scoped Observation and `dc72775` Source footer. |
 
 ## Corrections made during QA
 
-- Split the original inter-node and KV slides so mapping, sweeps, and the SEND path remain readable.
-- Removed overfull frames on intra-node, inter-node, placement, and topology slides.
-- Redrew the rack figure so Rack / Node / GPU / NIC labels no longer collide.
-- Shortened energy-chart axis labels and mapped them back to the CSV case IDs.
-- Kept observation boxes, footers, and page numbers fully visible on every page.
-
-## Remaining notes
-
-- Architecture labels are compact on the 16:9 slide, but they remain legible and unclipped.
-- Slide 10 and the appendix pages have unused lower space; this does not hide required numbers or observations.
+- Reduced Slide 4 timeline height slightly to eliminate a `0.86 pt` overfull vbox on initial build.
+- Widened `figures/kv-overlap-timeline.tex` so `Transfer Tail`, `TTFT`, and the `Partial overlap` badge sit in non-overlapping horizontal zones and eliminated a slight overlap between the final two green blocks in Timeline 1.
+- Adjusted Slide 4 table column spec (`rrrr`) so the highlighted `1 GiB/s` row forms one continuous flush band matching `\toprule` and `\bottomrule`.
