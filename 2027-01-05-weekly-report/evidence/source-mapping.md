@@ -3,20 +3,19 @@
 | Slide | Research question | Source CSV / report | Figure |
 |---|---|---|---|
 | 1 | Cover | — | — |
-| 2 | What is the scope of this report? | `WEEKLY_REPORT_2027-01-05.md` | — |
-| 3 | Which physical interconnect paths matter inside and across a rack? | `INTERCONNECT_CAPABILITY_AUDIT.md` | `figures/rack-interconnect.pdf` |
-| 4 | Which interconnects does LLMServingSim actually support? | `interconnect_capability_matrix.csv`, `interconnect_profiles.csv`, `iv_E02-BW-016_network.yml` | capability table and generated config |
-| 5 | How sensitive is intra-node TP2 serving to analytical bandwidth and latency? | `experiment_01_summary.csv` | `figures/intra-node-bandwidth.pdf` |
-| 6 | How are ranks and logical dimensions mapped across two nodes? | `rank_node_rack_mapping.csv`, `experiment_02_summary.csv` | `figures/inter-node-mapping.pdf` |
-| 7 | Can inter-node bandwidth and latency change serving cost independently? | `experiment_02_summary.csv` | `figures/inter-node-bandwidth.pdf` |
-| 8 | Does physical node placement automatically change communication cost? | `experiment_03_summary.csv` | `figures/placement-sensitivity.pdf` |
-| 9 | Where does the P/D KV SEND actually go? | `kv_transfer_summary.csv` | `figures/kv-transfer-paths.pdf` |
-| 10 | Does changing decode placement create a measured cross-node KV transfer? | `experiment_04_summary.csv`, `kv_transfer_summary.csv` | payload table and placement TTFT |
-| 11 | Which topologies are frontend features versus standalone backend models? | `standalone_astra.csv`, `experiment_06_summary.csv` | `figures/topology-comparison.pdf` |
-| 12 | What is usable now for a serving digital twin? | `INTERCONNECT_EXPERIMENT_RESULTS.md`, `INTERCONNECT_CAPABILITY_AUDIT.md` | proposed hardware-profile outline |
-| 13 | What does the current network energy model report? | `network_energy_summary.csv` | `figures/network-energy.pdf` |
-| 14 | How complete was the validation campaign? | `analysis_stamp.json`, `experiment_manifest.csv`, `baseline_validation_summary.csv`, `standalone_astra.csv`, `congestion_standalone.csv` | — |
-| 15 | Which cases remain unsupported? | `failed_or_unsupported_cases.csv` | — |
+| 2 | How does LLMServingSim model intra-node and inter-node GPU communication analytically? | `INTERCONNECT_CAPABILITY_AUDIT.md` | `figures/rack-interconnect.pdf` |
+| 3 | Which interconnects does LLMServingSim actually support? | `interconnect_capability_matrix.csv`, `interconnect_profiles.csv`, `iv_E02-BW-016_network.yml` | capability table and generated config |
+| 4 | How sensitive is intra-node TP2 serving to analytical bandwidth and latency? | `experiment_01_summary.csv` | `figures/intra-node-bandwidth.pdf` |
+| 5 | How are ranks and logical dimensions mapped across two nodes? | `rank_node_rack_mapping.csv`, `experiment_02_summary.csv` | `figures/inter-node-mapping.pdf` |
+| 6 | Can inter-node bandwidth and latency change serving cost independently? | `experiment_02_summary.csv` | `figures/inter-node-bandwidth.pdf` |
+| 7 | Does physical node placement automatically change communication cost? | `experiment_03_summary.csv` | `figures/placement-sensitivity.pdf` |
+| 8 | Where does the P/D KV SEND actually go? | `kv_transfer_summary.csv` | `figures/kv-transfer-paths.pdf` |
+| 9 | Does changing decode placement create a measured cross-node KV transfer? | `experiment_04_summary.csv`, `kv_transfer_summary.csv` | payload table and placement TTFT |
+| 10 | Which topologies are frontend features versus standalone backend models? | `standalone_astra.csv`, `experiment_06_summary.csv` | `figures/topology-comparison.pdf` |
+| 11 | What is usable now for a serving digital twin? | `INTERCONNECT_EXPERIMENT_RESULTS.md`, `INTERCONNECT_CAPABILITY_AUDIT.md` | proposed hardware-profile outline |
+| 12 | What does the current network energy model report? | `network_energy_summary.csv` | `figures/network-energy.pdf` |
+| 13 | How complete was the validation campaign? | `analysis_stamp.json`, `experiment_manifest.csv`, `baseline_validation_summary.csv`, `standalone_astra.csv`, `congestion_standalone.csv` | — |
+| 14 | Which cases remain unsupported? | `failed_or_unsupported_cases.csv` | — |
 
 The inter-node and KV research questions are split so rank mapping, numerical sweeps, and the observed SEND path remain readable.
 

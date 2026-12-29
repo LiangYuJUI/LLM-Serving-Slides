@@ -1,6 +1,6 @@
 {
   "status": "PASS",
-  "pages": 15,
+  "pages": 14,
   "pdf": "output/pdf/2027-01-05-Weekly-Research-Report.pdf",
   "figures": [
     "figures/rack-interconnect.pdf",

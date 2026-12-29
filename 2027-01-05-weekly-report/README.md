@@ -9,20 +9,19 @@ Answer which GPU, node, and rack interconnects LLMServingSim can model, and whet
 ## Slides
 
 1. Cover — LLMServingSim: Intra-Rack and Inter-Node Interconnect Modeling
-2. Report Agenda
-3. Intra-Rack Interconnect Architecture
-4. LLMServingSim Interconnect Modeling Capabilities
-5. Intra-Node GPU Communication
-6. Inter-Node GPU Rank Mapping
-7. Inter-Node Bandwidth and Latency
-8. Physical GPU Placement Sensitivity
-9. KV Cache Transfer Path
-10. KV Payload and Placement Comparison
-11. Network Topology and Rack-Level Support
-12. Digital Twin Research Implications
-13. Appendix A: Network Energy Modeling
-14. Appendix B: Experimental Validation Summary
-15. Appendix C: Unsupported Cases
+2. Intra-Rack Interconnect Architecture
+3. LLMServingSim Interconnect Modeling Capabilities
+4. Intra-Node GPU Communication
+5. Inter-Node GPU Rank Mapping
+6. Inter-Node Bandwidth and Latency
+7. Physical GPU Placement Sensitivity
+8. KV Cache Transfer Path
+9. KV Payload and Placement Comparison
+10. Network Topology and Rack-Level Support
+11. Digital Twin Research Implications
+12. Appendix A: Network Energy Modeling
+13. Appendix B: Experimental Validation Summary
+14. Appendix C: Unsupported Cases
 
 ## Provenance
 

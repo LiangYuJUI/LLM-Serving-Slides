@@ -1,14 +1,15 @@
 % Core research slides.
 
 \begin{frame}[t]{Intra-Rack Interconnect Architecture}
-\sub{Physical hardware concept versus the analytical simulation scope}
-\concept{Two nodes in one rack. NIC, switch, and rack fabric are conceptual.}
-\vspace{.01cm}
+\sub{Configurable Analytical Links for GPU Communication}
+\vfill
 \centering
-\includegraphics[width=\textwidth,height=5.30cm,keepaspectratio]{figures/rack-interconnect.pdf}\par
-\vspace{.02cm}
-{\scriptsize\color{Muted}Source: Interconnect validation architecture audit, commit bcb761a.\par}
-\observe{A serving digital twin must distinguish intra-node GPU links, inter-node communication, and rack-level network fabrics.}
+\includegraphics[width=.80\textwidth,height=5.00cm,keepaspectratio]{figures/rack-interconnect.pdf}\par
+\pinbottom
+\begin{beamercolorbox}[wd=\textwidth,rounded=true,sep=.13cm]{mintbox}%
+{\fontsize{9.5}{12.5}\selectfont\bfseries\color{Accent}Note}\hspace{.25cm}%
+{\fontsize{9.5}{12.5}\selectfont\setlength{\rightskip}{.12cm plus 1fil}Analytical modeling does not assume any specific interconnect hardware or protocol; users must configure the transfer bandwidth and latency between hardware instances.\par}%
+\end{beamercolorbox}
 \end{frame}
 
 \begin{frame}[t]{LLMServingSim Interconnect Modeling Capabilities}

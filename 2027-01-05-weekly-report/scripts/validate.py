@@ -148,8 +148,10 @@ def check_pdf():
         kvpath = next((text for text in pages if "KV Cache Transfer Path" in text), "")
         topo = next((text for text in pages if "Network Topology and Rack-Level Support" in text), "")
         impl = next((text for text in pages if "Digital Twin Research Implications" in text), "")
-        if "conceptual" not in arch.lower() or "NIC" not in arch:
-            fail("architecture slide must mark NIC / switch as conceptual")
+        if "configurable analytical links" not in arch.lower() or "Rack 0" not in arch or "Node 0" not in arch or "Node 1" not in arch:
+            fail("architecture slide must show Rack 0 / Node 0 / Node 1 and configurable analytical links subtitle")
+        if "supports all interconnect" in arch.lower():
+            fail("architecture slide must not claim native support for all interconnect technologies")
         if "simulated protocol: none" not in caps.lower() and "Simulated protocol: none" not in caps:
             fail("capability slide missing simulated protocol none")
         if "92.019" not in intra or "53.873" not in intra or "41.5%" not in intra:
@@ -245,12 +247,12 @@ def write_report():
     if status == "PASS":
         lines.extend([
             "- Directory structure, vector figures, 16:9 pages, required values, and provenance checks passed.",
-            "- Slide 03 marks NIC / switch / rack fabric as conceptual.",
-            "- Slide 07 reports AllGather and ReduceScatter rather than an ALLTOALL opcode.",
-            "- Slide 08 shows identical 80.262 ms results for the two uniform-link placements.",
-            "- Slide 09 identifies the SEND destination as the prefill virtual rank.",
-            "- Slide 11 labels Ring / Switch results as ASTRA-Sim standalone.",
-            "- Slide 12 marks proposed hardware-profile fields as future extensions.",
+            "- Slide 02 models intra-node and inter-node communication with configurable analytical links.",
+            "- Slide 06 reports AllGather and ReduceScatter rather than an ALLTOALL opcode.",
+            "- Slide 07 shows identical 80.262 ms results for the two uniform-link placements.",
+            "- Slide 08 identifies the SEND destination as the prefill virtual rank.",
+            "- Slide 10 labels Ring / Switch results as ASTRA-Sim standalone.",
+            "- Slide 11 marks proposed hardware-profile fields as future extensions.",
             "",
         ])
     (QA / "validation.md").write_text("\n".join(lines))

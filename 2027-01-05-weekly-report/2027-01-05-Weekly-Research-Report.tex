@@ -9,7 +9,7 @@
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,booktabs,array,amsmath,pgfplots,colortbl,tikz,graphicx}
 \pgfplotsset{compat=1.18}
-\usetikzlibrary{arrows.meta,positioning}
+\usetikzlibrary{arrows.meta,positioning,calc}
 \usetheme{Madrid}
 \hypersetup{pdftitle={2027-01-05 Weekly Research Report},pdfauthor={Yu-Jui Liang}}
 
@@ -105,24 +105,6 @@ Inter-Node Interconnect Modeling\par}
 \vspace{.04cm}
 {\small\color{Muted}January 5, 2027\par}
 \vspace{.04cm}
-\end{frame}
-
-\begin{frame}[t]{Report Agenda}
-\sub{Capability study of GPU, node, and rack communication modeling}
-\begin{columns}[T,onlytextwidth]
-\begin{column}{.48\textwidth}
-\infocard{mintbox}{1. Architecture and capabilities}{Which interconnects can be configured, and what is actually simulated?}
-\vspace{.10cm}
-\infocard{mintbox}{2. Intra-node and inter-node cost}{How do analytical bandwidth and latency change serving metrics?}
-\end{column}
-\begin{column}{.48\textwidth}
-\infocard{lilacbox}{3. Placement, KV, and topology}{Does physical placement change cost, and can KV move across nodes?}
-\vspace{.10cm}
-\infocard{lilacbox}{4. Digital-twin implications}{What is usable now, and what remains missing for a physical interconnect model?}
-\end{column}
-\end{columns}
-\vspace{.18cm}
-{\scriptsize\color{Muted}All numerical results come from experiment commit \texttt{f487ea2}. Hardware names are analytical equivalents. Simulated protocol: none.\par}
 \end{frame}
 
 \input{frames-interconnect.tex}

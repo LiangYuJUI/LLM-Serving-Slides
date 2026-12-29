@@ -39,7 +39,9 @@ REQUIRED = [
     "assets/interconnect-validation/SOURCE_MANIFEST.md",
     *[f"figures/{name}.tex" for name in FIGURES],
 ]
-EXPECTED_PAGES = 15
+MANIFEST = json.loads((ROOT / "deck_manifest.json").read_text())
+CFG = next(iter(MANIFEST.values()))
+EXPECTED_PAGES = CFG["main_slides"] + CFG["backup_slides"]
 
 
 def require_sources():

@@ -2,7 +2,7 @@
 
 **Result: PASS**
 
-- Pages expected: 15 (12 main + 3 appendix)
+- Pages expected: 14 (11 main + 3 appendix)
 - Experiment commit: `f487ea2f11c01ccd422d248e01336ffd527fc88b`
 - Validation commit: `bcb761ab706e6623ae3d8ff74aa847e95f9b9cd6`
 - Pinned merge commit: `df05036fbcd522b4853a2879a07e057fa252ebe6`
@@ -35,12 +35,11 @@
 - slide 12: 16:9, non-blank, footer present
 - slide 13: 16:9, non-blank, footer present
 - slide 14: 16:9, non-blank, footer present
-- slide 15: 16:9, non-blank, footer present
 
 - Directory structure, vector figures, 16:9 pages, required values, and provenance checks passed.
-- Slide 03 marks NIC / switch / rack fabric as conceptual.
-- Slide 07 reports AllGather and ReduceScatter rather than an ALLTOALL opcode.
-- Slide 08 shows identical 80.262 ms results for the two uniform-link placements.
-- Slide 09 identifies the SEND destination as the prefill virtual rank.
-- Slide 11 labels Ring / Switch results as ASTRA-Sim standalone.
-- Slide 12 marks proposed hardware-profile fields as future extensions.
+- Slide 02 models intra-node and inter-node communication with configurable analytical links.
+- Slide 06 reports AllGather and ReduceScatter rather than an ALLTOALL opcode.
+- Slide 07 shows identical 80.262 ms results for the two uniform-link placements.
+- Slide 08 identifies the SEND destination as the prefill virtual rank.
+- Slide 10 labels Ring / Switch results as ASTRA-Sim standalone.
+- Slide 11 marks proposed hardware-profile fields as future extensions.

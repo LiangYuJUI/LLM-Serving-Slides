@@ -1,6 +1,6 @@
 {
   "2027-01-05-Weekly-Research-Report": {
-    "main_slides": 12,
+    "main_slides": 11,
     "backup_slides": 3,
     "cover_title": "LLMServingSim: Intra-Rack and Inter-Node Interconnect Modeling",
     "source_filename": "2027-01-05-Weekly-Research-Report.tex",
@@ -9,7 +9,6 @@
     "validation_commit": "bcb761ab706e6623ae3d8ff74aa847e95f9b9cd6",
     "merge_commit": "df05036fbcd522b4853a2879a07e057fa252ebe6",
     "titles": [
-      "Report Agenda",
       "Intra-Rack Interconnect Architecture",
       "LLMServingSim Interconnect Modeling Capabilities",
       "Intra-Node GPU Communication",
