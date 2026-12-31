@@ -3,37 +3,46 @@
 PDF: `output/pdf/2027-01-05-Weekly-Research-Report.pdf`  
 Rendered pages: `output/qa/pages/slide-01.png` … `slide-12.png`  
 Montage: `output/qa/montage.png`  
-Build: `scripts/build.py` PASS, 12 pages (6 main + 6 appendix), zero overfull/underfull boxes  
-Validation: `scripts/validate.py` PASS  
+Build: `scripts/build.py` PASS, 12 physical pages (6 main `1/6`–`6/6` + 6 appendix `A1/A6`–`A6/A6`), zero overfull/underfull boxes  
+Validation: `scripts/validate.py` PASS (including separate footer numbering and bidirectional internal PDF hyperlinks)  
 Pinned KV research commit: `dc72775fd82926256a1a70526083918eb40962d6`  
-TokenCake paper verified: `arXiv:2510.18586v5` (EuroSys 2027) & `pku-lemonade/TokenCake` `datasets/README.md`
+TokenCake paper verified: `arXiv:2510.18586v5` (EuroSys 2027) & `pku-lemonade/TokenCake` `datasets/` JSONs + `README.md`
 
 ## Preservation check (Pages 1–4)
 
-Pixel-level diff of `slide-01.png` through `slide-04.png` against the prior 4-page build (`5bb909c`) confirmed all four pages are pixel-identical except for the automatic total-page footer (`1 / 4` … `4 / 4` → `1 / 12` … `4 / 12`, diff bounding box `x ∈ [1063, 1100], y ∈ [613, 629]` on `1134×638` renders).
+Pixel-level diff of `slide-01.png` through `slide-04.png` against `8d1a4a8` confirmed all four pages are pixel-identical except for the automatic page-number denominator (`1 / 12` … `4 / 12` → `1 / 6` … `4 / 6`, diff bounding box `x ∈ [1063, 1100], y ∈ [613, 629]` on `1134×638` renders).
+
+## Hierarchy & navigation verification
+
+- **Main slides (`1 / 6` – `6 / 6`):** Standard `Paper` header background and `N / 6` footline; Main Slides 5 and 6 place unobtrusive appendix links in the bottom-left footline (across from `5 / 6` and `6 / 6`) while keeping Slides 1–4's footline untouched.
+- **Appendix slides (`A1 / A6` – `A6 / A6`, physical pages 7–12):** Distinct `SoftLilac!45` header band, `ReasonPurple` eyebrow (`APPENDIX A1 — WORKLOAD` … `APPENDIX A6 — OPTIMIZATION`), subtle bottom accent rule, and `← Back to Main` in the bottom-left footline across from `A1 / A6`–`A6 / A6`.
+- **PDF links verified via PyMuPDF (`page.get_links()`):**
+  - Page 5 → external Paper (`arXiv:2510.18586v5`), Source Code (`GitHub — TokenCake`), and Open-source Workload (`Fixed DAG Datasets`) links + internal `app-a1` (page 7), `app-a2` (page 8), `app-a3` (page 9).
+  - Page 6 → internal `app-a4` (page 10), `app-a5` (page 11), `app-a6` (page 12).
+  - Page 7 (A1) → external dataset URL + internal `main-workloads` (page 5).
+  - Pages 8–9 (A2–A3) → internal `main-workloads` (page 5).
+  - Pages 10–12 (A4–A6) → internal `main-implications` (page 6).
 
 ## Page-by-page inspection (Full resolution)
 
-| Page | Section | Title | Result |
-|---|---|---|---|
-| 1 | Main | Cover | Title, author, advisor, date, and `1 / 12` footer are intact and unchanged. |
-| 2 | Main | Intra-Rack Interconnect Architecture | Rack 0 / Node 0–1 / GPU 0–3 diagram, bandwidth/latency labels, Note box, and `2 / 12` footer are intact and unchanged. |
-| 3 | Main | KV Cache Transfer Validation | Single-node P/D diagram, config strip, 4-row results table, formula card, virtual-rank Note, Observation box, and `3 / 12` footer are intact and unchanged. |
-| 4 | Main | Impact of KV Cache Transfer on TTFT | Dual conceptual timelines, 4-row table with highlighted `1 GiB/s` row, Observation box, and `4 / 12` footer are intact and unchanged. |
-| 5 | Main | TokenCake: Structured Agentic Workloads | Side-by-side `TokenCake_Fig01a.png` (Code-Writer) and `TokenCake_Fig01b.png` (Deep-Research) cleanly separated by a horizontal divider from the Current Open-source Workload section (`24`, `27`, `36`, `4` rounded metric tiles, clickable `Open-source Workload` link inside content area, static DAG description). Zero overlap or clipping. |
-| 6 | Main | Workload Characteristics and KV Cache Implications | Upper panels pair `TokenCake_Fig02a.png` (Tool-induced Idle Periods) and `TokenCake_Fig03a.png` (Agent Dependency and Contention) with concise paper-observation bullets; lower panel renders a clean 4-profile native TikZ token-segment diagram clearly distinguished as an open-source DAG dataset characteristic with no comparative benchmark claim. |
-| 7 | Appendix | Agentic Workflow Structure | Enlarged `TokenCake_Fig01a.png` and `TokenCake_Fig01b.png` (`4.15 cm` tall) paired with detailed workflow bullets and a full-width native LaTeX `booktabs` comparison table. Clean spacing and alignment. |
-| 8 | Appendix | Prompt Composition and Prefix Sharing | Consistent 5-color legend above a 4-profile multi-request native TikZ diagram (including Conversation join semantics) paired with concise profile behavior bullets and a native `booktabs` Output Token Budget table (`11,300` / `11,300` / `11,300` / `6,464`) clarifying `max_tokens` caps, 18 simulated tool nodes across all 4 profiles, and unmeasured prefix-sharing rankings. |
-| 9 | Appendix | Workload Generation and Tool Characteristics | Native 4-stage TikZ generation pipeline (`ShareGPT / AgentCode` → `Synthetic User Requests` → `Application DAG + Poisson Arrivals` → `LLM Inference + Recorded Tool Replay`) above a native LaTeX `booktabs` reconstruction of Table 1 (verified cell-by-cell against `TokenCake_Table01.png`, zero embedded raster image) and serving-implications panel. |
-| 10 | Appendix | Temporal KV Cache Management | Crisp `TokenCake_Fig07.png` alongside Proactive Offload & Predictive Reload lifecycle, Main Offloading Conditions, and Optimization Objectives. Zero equations or QoR numbers. |
-| 11 | Appendix | Spatial KV Cache Management | Crisp `TokenCake_Fig08.png` paired with Agent Priority (5 static/dynamic signals), Dynamic Memory Partitioning (shared vs. reserved pools under high/low pressure), and Optimization Objectives. Zero priority formulas or numerical thresholds. |
-| 12 | Appendix | Coordinated Optimization | Crisp `TokenCake_Fig06.png` paired with a 4-tier native TikZ Coordinated Architecture flow, a 4-row native `booktabs` Runtime Coordination Policy table, Target Metrics, and Unified Framework Across Workloads explanation. No quantitative QoR results. |
+| Page | Display # | Section | Title | Result |
+|---:|---|---|---|---|
+| 1 | `1 / 6` | Main | Cover | Unchanged except `1 / 6` footer. |
+| 2 | `2 / 6` | Main | Intra-Rack Interconnect Architecture | Unchanged except `2 / 6` footer. |
+| 3 | `3 / 6` | Main | KV Cache Transfer Validation | Unchanged except `3 / 6` footer. |
+| 4 | `4 / 6` | Main | Impact of KV Cache Transfer on TTFT | Unchanged except `4 / 6` footer. |
+| 5 | `5 / 6` | Main | TokenCake: A KV-Cache-centric Serving Framework for LLM-based Multi-Agent Applications | Full paper title, compact 2-line metadata subtitle (Conference, Authors, clickable Paper / Source Code / Open-source Workload links with no raw URLs), large `TokenCake_Fig01a/b.png` (`4.88 cm` tall) with horizontal single-line captions below each figure, and A1–A3 links in the bottom-left footline. |
+| 6 | `6 / 6` | Main | Workload Characteristics and KV Cache Implications | Prompt diagram moved to A2; two prominent columns with enlarged `TokenCake_Fig02a.png` (`Temporal Underutilization`) and `TokenCake_Fig03a.png` (`Spatial Contention`, `3.02 cm` tall), crisp 3-line Workload/Problem/Method breakdowns, compact `Optimization Targets` strip, and A4–A6 links in the bottom-left footline. |
+| 7 | `A1 / A6` | Appendix — WORKLOAD | Agentic Workflow Structure | Upper `Original Paper Workloads — Structural Comparison` `booktabs` table separated by a rule from the moved `Current Open-source Workload` section (`24 Applications`, `29 DAG Nodes`, `27 LLM Calls per DAG`, `4 Prompt Profiles`, profile names, clickable `Open-source Workload` link, and schema summary). |
+| 8 | `A2 / A6` | Appendix — WORKLOAD | Prompt Composition and Prefix Sharing | Dominant 4-profile aligned TikZ token-block diagrams with explicit legend distinguishing `Solid = prompt input` vs. `Dashed = newly generated`, native `booktabs` output-budget table (`11,300` / `6,464`), and schema-verified note (`29` DAG nodes = `27` model-call nodes + `2` local nodes; `18` model calls attach simulated tool-call events across all 4 profiles). |
+| 9 | `A3 / A6` | Appendix — WORKLOAD | Workload Generation and Tool Characteristics | Native 4-stage TikZ pipeline, left-aligned two-phase replay summary, native `booktabs` Table 1 (zero embedded raster), and tightened 3-bullet `Serving Implications`. |
+| 10 | `A4 / A6` | Appendix — OPTIMIZATION | Temporal KV Cache Management | Crisp `TokenCake_Fig07.png`, streamlined Event-Driven Lifecycle, Essential Offloading Conditions, and Optimization Objectives; zero equations or QoR numbers. |
+| 11 | `A5 / A6` | Appendix — OPTIMIZATION | Spatial KV Cache Management | Crisp `TokenCake_Fig08.png` and explicit distinction between Per-Request Priority (scheduling order) and Dynamic Memory Partitioning (per-agent-type reservation). |
+| 12 | `A6 / A6` | Appendix — OPTIMIZATION | Coordinated Optimization | `TokenCake_Fig06.png` serves as the primary architecture diagram (redundant TikZ removed), paired with Coordination Roles & Shared State, 4-row `booktabs` Runtime Coordination Policy table, Optimization Targets, and Fixed Configuration Across Workloads note. |
 
 ## Corrections made during QA
 
-- Resolved Beamer macro-parameter handling inside TikZ styles on Slides 9 and 12 by applying box colors directly on nodes instead of parameterized `#1` style keys.
-- Eliminated initial overfull `\vbox` warnings on Slides 5, 6, 7, 8, 9, 10, and 12 and a `16.2 pt` overfull `\hbox` on Slide 12's architecture diagram so the final build reports zero warnings.
-- Added an explicit `\par` after Slide 6's TikZ diagram so the concluding disclaimer sits cleanly on its own left-aligned line instead of wrapping beside the last profile note.
-- Widened column gutters on Slide 5 (`.232\textwidth` metric cards and `.488\textwidth` upper cards), Slide 6, and Slide 12 (`.485\textwidth` upper cards) so adjacent rounded panels have crisp visual separation.
-- Adjusted Slide 8's left TikZ vertical scaling (`y=0.74cm`) and dashed prefix framing coordinates so the left and right panels balance cleanly and dashed boxes frame token segments with even margins.
-- Adjusted Slide 12's TikZ vertical tier coordinates (`y=0.83cm`) so inter-layer arrows are clearly visible between all four architecture layers.
+- Moved `\makeatletter` outside `\newcommand{\startappendix}` so `@auxout` writes `\mainframenumbertotal` cleanly during the two-pass build.
+- Replaced an inner `\vbox` inside the appendix `frametitle` template with direct `beamercolorbox` paragraphs plus a dedicated `apprule` colorbox, eliminating `31.3 pt` / `27.3 pt` header `\hbox` warnings across A1–A6.
+- Moved Main Slide 5's `Appendix: A1 · A2 · A3` links onto a quiet right-aligned row below the `Profiles:` bar to match Main Slide 6's navigation bar cleanly.
+- Repositioned `aligned prefix` on A2 closer to the dotted prefix box (`x=5.32`) and added `\raggedright` to A3's `Two-Phase Replay:` caption below its centered TikZ pipeline.

@@ -1,174 +1,77 @@
 % TokenCake main slides (Slides 05--06).
-% Scoped macros and styles use the \tc prefix to avoid colliding with interconnect slides.
+% Designed as concise presentation-first overview slides linked to Appendix A1--A6.
 
-\begin{frame}[t]{TokenCake: Structured Agentic Workloads}
-\sub{Original paper applications vs.\ current open-source static DAG workload}
-
-\noindent{\scriptsize\bfseries\color{AccentBlue}Original Paper Workloads}\enspace{\scriptsize\color{Muted}(EuroSys '27 evaluation applications)\par}
-\vspace{.05cm}
+\setfootnav{{\color{Muted}\fontsize{6.6}{7.8}\selectfont Appendix:}\enspace\tcnavlink{app-a1}{A1: Comparison \& Open-source Dataset}\enspace·\enspace\tcnavlink{app-a2}{A2: Prompt Profiles}\enspace·\enspace\tcnavlink{app-a3}{A3: Workload Generation}}
+\begin{frame}[t,label=main-workloads]{{\normalsize TokenCake: A KV-Cache-centric Serving Framework for LLM-based Multi-Agent Applications}}
+\vspace{-.08cm}
+{\scriptsize\setlength{\baselineskip}{10pt}\color{Muted}\noindent
+\textbf{\color{Ink}Conference:} EuroSys 2027\enspace·\enspace
+\textbf{\color{Ink}Authors:} Zhuohang Bian, Feiyang Wu, Zhuoran Li, Teng Ma, Youwei Zhuo\par
+\noindent
+\textbf{\color{Ink}Paper:} \href{https://arxiv.org/abs/2510.18586v5}{\textcolor{AccentBlue}{\underline{arXiv:2510.18586v5}}}\enspace·\enspace
+\textbf{\color{Ink}Source Code:} \href{https://github.com/pku-lemonade/TokenCake}{\textcolor{AccentBlue}{\underline{GitHub --- TokenCake}}}\enspace·\enspace
+\textbf{\color{Ink}Open-source Workload:} \href{https://github.com/pku-lemonade/TokenCake/tree/main/tools/tokencake_experiments/datasets}{\textcolor{AccentBlue}{\underline{Fixed DAG Datasets}}}\par}
+\vspace{.12cm}
 
 \begin{columns}[T,onlytextwidth]
 \begin{column}{.488\textwidth}
-\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.08cm]{tcpanel}
-\begin{columns}[c,onlytextwidth]
-\begin{column}{.45\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.10cm]{tcpanel}
 \centering
-\includegraphics[width=\linewidth,height=2.75cm,keepaspectratio]{figures/TokenCake-KVCacheCentric-MultiAgent-Serving-EuroSys2027/Without-Caption/TokenCake_Fig01a.png}
-\end{column}
-\begin{column}{.53\textwidth}
-{\footnotesize\bfseries\color{AccentBlue}Code-Writer\par}
-\vspace{.04cm}
-\tcitem{AccentBlue}{High agent parallelism across concurrent coding subtasks.}
-\tcitem{AccentBlue}{Frequent file I/O, search, and external testing tools.}
-\tcitem{AccentBlue}{Concurrent KV cache states competing for GPU HBM.}
-\end{column}
-\end{columns}
+\includegraphics[width=\linewidth,height=4.88cm,keepaspectratio]{figures/TokenCake-KVCacheCentric-MultiAgent-Serving-EuroSys2027/Without-Caption/TokenCake_Fig01a.png}\par
+\vspace{.12cm}
+{\small\bfseries\color{AccentBlue}Code-Writer}\enspace{\footnotesize\color{Muted}---}\enspace{\footnotesize\color{Ink}High parallelism; memory contention.\par}
 \end{beamercolorbox}
 \end{column}
 \begin{column}{.488\textwidth}
-\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.08cm]{tcpanel}
-\begin{columns}[c,onlytextwidth]
-\begin{column}{.45\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.10cm]{tcpanel}
 \centering
-\includegraphics[width=\linewidth,height=2.75cm,keepaspectratio]{figures/TokenCake-KVCacheCentric-MultiAgent-Serving-EuroSys2027/Without-Caption/TokenCake_Fig01b.png}
-\end{column}
-\begin{column}{.53\textwidth}
-{\footnotesize\bfseries\color{Accent}Deep-Research\par}
-\vspace{.04cm}
-\tcitem{Accent}{Deeper sequential dependency chains across stages.}
-\tcitem{Accent}{Multi-round research, summarization, and reflection.}
-\tcitem{Accent}{High critical-path sensitivity to tail stalls.}
-\end{column}
-\end{columns}
+\includegraphics[width=\linewidth,height=4.88cm,keepaspectratio]{figures/TokenCake-KVCacheCentric-MultiAgent-Serving-EuroSys2027/Without-Caption/TokenCake_Fig01b.png}\par
+\vspace{.12cm}
+{\small\bfseries\color{Accent}Deep-Research}\enspace{\footnotesize\color{Muted}---}\enspace{\footnotesize\color{Ink}Deep dependencies; critical-path sensitivity.\par}
 \end{beamercolorbox}
 \end{column}
 \end{columns}
-
-\vspace{.10cm}
-{\color{SoftGray}\rule{\textwidth}{0.7pt}\par}
-\vspace{.06cm}
-
-\noindent{\scriptsize\bfseries\color{Accent}Current Open-source Workload}\enspace{\scriptsize\color{Muted}(public repository dataset, distinct from the two paper workloads above)}\hfill{\scriptsize\href{https://github.com/pku-lemonade/TokenCake/tree/main/tools/tokencake_experiments/datasets}{\textcolor{AccentBlue}{\underline{Open-source Workload}}}\par}
-\vspace{.05cm}
-
-\begin{columns}[T,onlytextwidth]
-\begin{column}{.232\textwidth}
-\tcmetric{bluebox}{24}{Applications}
-\end{column}
-\begin{column}{.232\textwidth}
-\tcmetric{bluebox}{27}{LLM Calls per DAG}
-\end{column}
-\begin{column}{.232\textwidth}
-\tcmetric{bluebox}{36}{Dependency Edges per DAG}
-\end{column}
-\begin{column}{.232\textwidth}
-\tcmetric{bluebox}{4}{Prompt Profiles}
-\end{column}
-\end{columns}
-\vspace{.07cm}
-\begin{beamercolorbox}[wd=\textwidth,rounded=true,sep=.07cm]{graybox}
-{\scriptsize\setlength{\baselineskip}{8.8pt}\noindent The public dataset provides a static coding-oriented DAG (29 executable nodes: 27 model calls and 2 local nodes) with explicit dependency ordering, configurable prompt composition, and simulated tool calls.\par}
-\end{beamercolorbox}
 \end{frame}
 
-\begin{frame}[t]{Workload Characteristics and KV Cache Implications}
-\sub{Why multi-agent execution structure stresses GPU memory management}
+\setfootnav{{\color{Muted}\fontsize{6.6}{7.8}\selectfont Appendix:}\enspace\tcnavlink{app-a4}{A4: Temporal Management}\enspace·\enspace\tcnavlink{app-a5}{A5: Spatial Management}\enspace·\enspace\tcnavlink{app-a6}{A6: Coordinated Optimization}}
+\begin{frame}[t,label=main-implications]{Workload Characteristics and KV Cache Implications}
+\sub{Two GPU memory bottlenecks in multi-agent serving and TokenCake's optimization approach}
 
 \begin{columns}[T,onlytextwidth]
 \begin{column}{.488\textwidth}
-\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.08cm]{tcpanel}
-{\footnotesize\bfseries\color{AccentBlue}Tool-induced Idle Periods}\enspace{\scriptsize\color{Muted}(Paper observation)\par}
-\vspace{.04cm}
-\begin{columns}[c,onlytextwidth]
-\begin{column}{.46\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.10cm]{tcpanel}
+{\small\bfseries\color{AccentBlue}Temporal Underutilization\par}
+\vspace{.08cm}
 \centering
-\includegraphics[width=\linewidth,height=2.35cm,keepaspectratio]{figures/TokenCake-KVCacheCentric-MultiAgent-Serving-EuroSys2027/Without-Caption/TokenCake_Fig02a.png}
-\end{column}
-\begin{column}{.52\textwidth}
-\tcitem{AccentBlue}{KV cache remains resident in GPU HBM during external tool execution.}
-\tcitem{AccentBlue}{Idle cache occupies GPU memory needed by active requests.}
-\tcitem{AccentBlue}{Naive eviction frees space but forces costly recomputation on resume.}
-\end{column}
-\end{columns}
+\includegraphics[width=\linewidth,height=3.02cm,keepaspectratio]{figures/TokenCake-KVCacheCentric-MultiAgent-Serving-EuroSys2027/Without-Caption/TokenCake_Fig02a.png}\par
+\vspace{.10cm}
+\raggedright
+\tcitem{AccentBlue}{\textbf{Workload:} External tool waiting.}
+\tcitem{AccentBlue}{\textbf{Problem:} Idle KV cache occupies GPU HBM.}
+\tcitem{AccentBlue}{\textbf{Method:} Selective offloading and predictive reloading between HBM and DRAM.}
 \end{beamercolorbox}
 \end{column}
 \begin{column}{.488\textwidth}
-\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.08cm]{tcpanel}
-{\footnotesize\bfseries\color{ReasonPurple}Agent Dependency and Contention}\enspace{\scriptsize\color{Muted}(Paper observation)\par}
-\vspace{.04cm}
-\begin{columns}[c,onlytextwidth]
-\begin{column}{.45\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.10cm]{tcpanel}
+{\small\bfseries\color{ReasonPurple}Spatial Contention\par}
+\vspace{.08cm}
 \centering
-\includegraphics[width=\linewidth,height=2.35cm,keepaspectratio]{figures/TokenCake-KVCacheCentric-MultiAgent-Serving-EuroSys2027/Without-Caption/TokenCake_Fig03a.png}
-\end{column}
-\begin{column}{.53\textwidth}
-\tcitem{ReasonPurple}{Concurrent agents compete for limited GPU HBM capacity.}
-\tcitem{ReasonPurple}{Non-critical agents may displace critical-path KV caches.}
-\tcitem{ReasonPurple}{Preempting join-blocking branches stalls downstream convergence.}
-\end{column}
-\end{columns}
+\includegraphics[width=\linewidth,height=3.02cm,keepaspectratio]{figures/TokenCake-KVCacheCentric-MultiAgent-Serving-EuroSys2027/Without-Caption/TokenCake_Fig03a.png}\par
+\vspace{.10cm}
+\raggedright
+\tcitem{ReasonPurple}{\textbf{Workload:} Agent concurrency and dependencies.}
+\tcitem{ReasonPurple}{\textbf{Problem:} Non-critical agents may displace critical-path KV caches.}
+\tcitem{ReasonPurple}{\textbf{Method:} Criticality-aware memory reservation.}
 \end{beamercolorbox}
 \end{column}
 \end{columns}
 
-\vspace{.10cm}
+\vspace{.14cm}
 
-\begin{beamercolorbox}[wd=\textwidth,rounded=true,sep=.08cm]{tcpanel}
-{\footnotesize\bfseries\color{Accent}Prompt Composition and Potential Prefix Sharing}\enspace{\scriptsize\color{Muted}(Open-source DAG dataset --- distinct from original paper observations)\par}
-\vspace{.04cm}
-\centering
-\begin{tikzpicture}[
-  x=1cm, y=0.88cm,
-  tseg/.style={rectangle, rounded corners=1.2pt, minimum height=.30cm, inner sep=1.2pt, font=\scriptsize, text=Ink, draw, line width=.5pt},
-  plab/.style={font=\scriptsize\bfseries, text=Ink, anchor=east},
-  pnote/.style={font=\scriptsize, text=Muted, anchor=west}
-]
-  % Legend across top
-  \node[tseg, fill=TcUserFill, draw=AccentBlue] (lu) at (2.8, 1.84) {User Input};
-  \node[tseg, fill=TcRoleFill, draw=ReasonPurple, right=.16cm of lu] (lr) {Role Instr.};
-  \node[tseg, fill=TcOutFill, draw=Accent, right=.16cm of lr] (lo) {Intermediate Output};
-  \node[tseg, fill=TcToolFill, draw=MissTone, right=.16cm of lo] (lt) {Tool Call};
-  \node[tseg, fill=TcResFill, draw=TcResBorder, right=.16cm of lt] (lres) {Tool Result};
-
-  % Profile 1: Frozen
-  \node[plab] at (2.55, 1.32) {Frozen};
-  \node[tseg, fill=TcRoleFill, draw=ReasonPurple, minimum width=1.25cm, anchor=west] (f1) at (2.70, 1.32) {Role B};
-  \node[tseg, fill=TcUserFill, draw=AccentBlue, minimum width=1.75cm, anchor=west] (f2) at (f1.east) {User Input};
-  \node[tseg, fill=TcOutFill, draw=Accent, minimum width=1.35cm, anchor=west] (f3) at (f2.east) {Out A};
-  \node[tseg, fill=TcOutFill, draw=Accent, dashed, minimum width=1.15cm, anchor=west] (f4) at (f3.east) {Gen B};
-  \node[pnote] at (9.65, 1.32) {Role prepended; role switch alters prefix};
-
-  % Profile 2: Continuation
-  \node[plab] at (2.55, 0.88) {Continuation};
-  \node[tseg, fill=TcRoleFill, draw=ReasonPurple, minimum width=1.25cm, anchor=west] (c1) at (2.70, 0.88) {Role A};
-  \node[tseg, fill=TcUserFill, draw=AccentBlue, minimum width=1.75cm, anchor=west] (c2) at (c1.east) {User Input};
-  \node[tseg, fill=TcOutFill, draw=Accent, minimum width=1.35cm, anchor=west] (c3) at (c2.east) {Out A};
-  \node[tseg, fill=TcOutFill, draw=Accent, dashed, minimum width=1.15cm, anchor=west] (c4) at (c3.east) {Repair A};
-  \node[pnote] at (9.65, 0.88) {Preserves prefix in same-role repair stages};
-
-  % Profile 3: Conversation
-  \node[plab] at (2.55, 0.44) {Conversation};
-  \node[tseg, fill=TcUserFill, draw=AccentBlue, minimum width=1.75cm, anchor=west] (v1) at (2.70, 0.44) {User Input};
-  \node[tseg, fill=TcRoleFill, draw=ReasonPurple, minimum width=1.10cm, anchor=west] (v2) at (v1.east) {Role A};
-  \node[tseg, fill=TcOutFill, draw=Accent, minimum width=1.30cm, anchor=west] (v3) at (v2.east) {Out A};
-  \node[tseg, fill=TcRoleFill, draw=ReasonPurple, minimum width=1.10cm, anchor=west] (v4) at (v3.east) {Role B};
-  \node[tseg, fill=TcOutFill, draw=Accent, dashed, minimum width=1.05cm, anchor=west] (v5) at (v4.east) {Gen B};
-  \node[pnote] at (9.65, 0.44) {Appends new role; retains upstream prefix};
-
-  % Profile 4: Conversation-tools
-  \node[plab] at (2.55, 0.00) {Conversation-tools};
-  \node[tseg, fill=TcUserFill, draw=AccentBlue, minimum width=1.75cm, anchor=west] (t1) at (2.70, 0.00) {User Input};
-  \node[tseg, fill=TcRoleFill, draw=ReasonPurple, minimum width=1.10cm, anchor=west] (t2) at (t1.east) {Role A};
-  \node[tseg, fill=TcOutFill, draw=Accent, minimum width=1.30cm, anchor=west] (t3) at (t2.east) {Out A};
-  \node[tseg, fill=TcToolFill, draw=MissTone, minimum width=.82cm, anchor=west] (t4) at (t3.east) {Call};
-  \node[tseg, fill=TcResFill, draw=TcResBorder, minimum width=.90cm, anchor=west] (t5) at (t4.east) {Result};
-  \node[tseg, fill=TcRoleFill, draw=ReasonPurple, minimum width=.95cm, anchor=west] (t6) at (t5.east) {Role B};
-  \node[pnote] at (9.65, 0.00) {Short tool calls + simulated results/waits};
-
-  % Dashed prefix alignment indicator across Conversation rows
-  \draw[Accent, dashed, line width=.75pt] (2.66, 0.65) -- (2.66, -0.21) -- (6.94, -0.21) -- (6.94, 0.65) -- cycle;
-\end{tikzpicture}\par
-\vspace{.05cm}
-{\raggedright\scriptsize\color{Muted}Structural prompt layout suggests differing prefix-reuse potential across profiles; no comparative prefix-sharing benchmark is claimed here.\par}
+\begin{beamercolorbox}[wd=\textwidth,rounded=true,sep=.10cm]{bluebox}
+{\scriptsize\noindent\textbf{\color{Accent}Optimization Targets:}\hspace{.25cm}%
+\textcolor{Accent}{\textbullet}\hspace{.08cm}Reduce application E2E latency\hspace{.40cm}%
+\textcolor{Accent}{\textbullet}\hspace{.08cm}Improve GPU KV cache utilization\hspace{.40cm}%
+\textcolor{Accent}{\textbullet}\hspace{.08cm}Avoid unnecessary recomputation\par}
 \end{beamercolorbox}
 \end{frame}

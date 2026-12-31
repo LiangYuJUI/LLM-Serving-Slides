@@ -15,23 +15,23 @@
 
 ## Slides
 
-### Main slides (1–6)
+### Main slides (`1 / 6` – `6 / 6`)
 
 1. Cover — LLMServingSim: Intra-Rack and Inter-Node Interconnect Modeling
 2. Intra-Rack Interconnect Architecture
 3. KV Cache Transfer Validation
 4. Impact of KV Cache Transfer on TTFT
-5. TokenCake: Structured Agentic Workloads
-6. Workload Characteristics and KV Cache Implications
+5. TokenCake: A KV-Cache-centric Serving Framework for LLM-based Multi-Agent Applications (links to A1–A3)
+6. Workload Characteristics and KV Cache Implications (links to A4–A6)
 
-### Appendix slides (7–12)
+### Appendix slides (`A1 / A6` – `A6 / A6`, physical pages 7–12)
 
-7. Agentic Workflow Structure
-8. Prompt Composition and Prefix Sharing
-9. Workload Generation and Tool Characteristics
-10. Temporal KV Cache Management
-11. Spatial KV Cache Management
-12. Coordinated Optimization
+- **A1 (WORKLOAD):** Agentic Workflow Structure
+- **A2 (WORKLOAD):** Prompt Composition and Prefix Sharing
+- **A3 (WORKLOAD):** Workload Generation and Tool Characteristics
+- **A4 (OPTIMIZATION):** Temporal KV Cache Management
+- **A5 (OPTIMIZATION):** Spatial KV Cache Management
+- **A6 (OPTIMIZATION):** Coordinated Optimization
 
 ## LaTeX module structure
 

@@ -44,16 +44,62 @@
 \setbeamercolor{bluebox}{fg=Ink,bg=HeatOther}
 \setbeamercolor{missbox}{fg=Ink,bg=SoftMiss}
 \setbeamercolor{tcpanel}{fg=Ink,bg=TcPanelBg}
+\setbeamercolor{appheader}{fg=Ink,bg=SoftLilac!45}
+\setbeamercolor{apprule}{fg=Paper,bg=ReasonPurple!45}
+
+\newif\ifinappendix
+\inappendixfalse
+\providecommand{\mainframenumbertotal}{6}
+\newcommand{\tcappendixeyebrow}{}
+\newcommand{\tcbacktarget}{main-workloads}
+\newcommand{\tcbacklabel}{Back to Main}
+\newcommand{\tcfootnav}{}
+\newcommand{\setfootnav}[1]{\gdef\tcfootnav{#1}}
+\newcommand{\tcbacklink}{%
+  \textcolor{ReasonPurple}{\normalfont\fontsize{6.6}{7.8}\selectfont $\leftarrow$\,\underline{\tcbacklabel}}}
+\newcommand{\setappendixmeta}[3]{%
+  \gdef\tcappendixeyebrow{#1}%
+  \gdef\tcbacktarget{#2}%
+  \gdef\tcbacklabel{#3}}
+\makeatletter
+\newcommand{\startappendix}{%
+  \inappendixtrue
+  \immediate\write\@auxout{\string\gdef\string\mainframenumbertotal{\the\c@framenumber}}%
+}
+\makeatother
+\newcommand{\tcnavlink}[2]{%
+  \hyperlink{#1}{\textcolor{ReasonPurple}{\fontsize{6.6}{7.8}\selectfont\underline{#2}}}}
 \setbeamerfont{frametitle}{size=\large,series=\bfseries}
 \setbeamertemplate{headline}{}
 \setbeamertemplate{navigation symbols}{}
 \setbeamersize{text margin left=.48cm,text margin right=.48cm}
 \setbeamertemplate{frametitle}{%
-  \nointerlineskip\begin{beamercolorbox}[wd=\paperwidth,ht=.74cm,dp=.14cm,leftskip=.55cm]{frametitle}%
-  \usebeamerfont{frametitle}\insertframetitle\end{beamercolorbox}}
+  \nointerlineskip
+  \ifinappendix
+    \begin{beamercolorbox}[wd=\paperwidth,ht=.76cm,dp=.12cm,leftskip=.55cm,rightskip=.55cm]{appheader}%
+      {\fontsize{6.6}{7.8}\selectfont\bfseries\color{ReasonPurple}\tcappendixeyebrow}\par
+      \vspace{.04cm}%
+      {\usebeamerfont{frametitle}\color{Ink}\insertframetitle\par}%
+    \end{beamercolorbox}%
+    \nointerlineskip
+    \begin{beamercolorbox}[wd=\paperwidth,ht=.035cm,dp=0cm]{apprule}\end{beamercolorbox}%
+  \else
+    \begin{beamercolorbox}[wd=\paperwidth,ht=.74cm,dp=.14cm,leftskip=.55cm]{frametitle}%
+    \usebeamerfont{frametitle}\insertframetitle\end{beamercolorbox}%
+  \fi}
 \setbeamertemplate{footline}{%
   \begin{beamercolorbox}[wd=\paperwidth,ht=.36cm,dp=.18cm,leftskip=.48cm,rightskip=.48cm]{footline}%
-  \hfill{\scriptsize\insertframenumber\,/\,\inserttotalframenumber}%
+  {\scriptsize\ifinappendix
+    \hyperlink{\tcbacktarget}{\tcbacklink}%
+  \else
+    \tcfootnav
+  \fi}%
+  \hfill{\scriptsize
+    \ifinappendix
+      A\the\numexpr\insertframenumber-\mainframenumbertotal\relax\,/\,A\the\numexpr\inserttotalframenumber-\mainframenumbertotal\relax
+    \else
+      \insertframenumber\,/\,\mainframenumbertotal
+    \fi}%
   \end{beamercolorbox}}
 \setlength{\emergencystretch}{2em}
 \AtBeginSection{}
@@ -95,9 +141,9 @@
   {\scriptsize\setlength{\baselineskip}{9.0pt}\noindent
    \textcolor{#1}{\textbullet}\hspace{.10cm}\hangindent=.26cm\hangafter=1 #2\par}}
 \newcommand{\tcmetric}[3]{%
-\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.08cm]{#1}%
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.055cm]{#1}%
 \centering
-{\fontsize{12.5}{14}\selectfont\bfseries\color{Accent}#2\par}\vspace{.02cm}%
+{\fontsize{11.5}{13}\selectfont\bfseries\color{Accent}#2\par}\vspace{.01cm}%
 {\scriptsize\color{Ink}#3\par}%
 \end{beamercolorbox}}
 
@@ -127,6 +173,7 @@ Inter-Node Interconnect Modeling\par}
 
 \input{frames-interconnect.tex}
 \input{frames-tokencake.tex}
+\startappendix
 \input{frames-tokencake-appendix.tex}
 
 \end{document}

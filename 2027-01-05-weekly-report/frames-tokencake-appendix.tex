@@ -1,172 +1,170 @@
-% TokenCake appendix slides (Slides 07--12).
+% TokenCake appendix slides (Appendix A1--A6, physical PDF pages 7--12).
 
-% --- Slide 07 ---
-\begin{frame}[t]{Agentic Workflow Structure}
-\sub{Appendix · Detailed comparison of original TokenCake paper applications}
+% --- A1 ---
+\setappendixmeta{APPENDIX A1 --- WORKLOAD}{main-workloads}{Back to Main}
+\begin{frame}[t,label=app-a1]{Agentic Workflow Structure}
+\sub{Original EuroSys '27 paper applications vs.\ current open-source static DAG dataset}
 
-\begin{columns}[T,onlytextwidth]
-\begin{column}{.49\textwidth}
-\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.09cm]{tcpanel}
-\begin{columns}[c,onlytextwidth]
-\begin{column}{.54\textwidth}
+\begin{beamercolorbox}[wd=\textwidth,rounded=true,sep=.10cm]{tcpanel}
+{\footnotesize\bfseries\color{AccentBlue}Original Paper Workloads --- Structural Comparison}\enspace{\scriptsize\color{Muted}(EuroSys '27 evaluation applications)\par}
+\vspace{.07cm}
 \centering
-\includegraphics[width=\linewidth,height=4.15cm,keepaspectratio]{figures/TokenCake-KVCacheCentric-MultiAgent-Serving-EuroSys2027/Without-Caption/TokenCake_Fig01a.png}
-\end{column}
-\begin{column}{.44\textwidth}
-{\footnotesize\bfseries\color{AccentBlue}Code-Writer\par}
-\vspace{.05cm}
-\tcitem{AccentBlue}{11 distinct agent types across planning, coding, and QA.}
-\tcitem{AccentBlue}{Parallel code generation across decomposed subtasks.}
-\tcitem{AccentBlue}{Iterative review, checking, and revision stages.}
-\tcitem{AccentBlue}{Wide fork--join synchronization dependencies.}
-\tcitem{AccentBlue}{Heavy GPU HBM contention from concurrent KV states.}
-\end{column}
-\end{columns}
-\end{beamercolorbox}
-\end{column}
-\begin{column}{.49\textwidth}
-\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.09cm]{tcpanel}
-\begin{columns}[c,onlytextwidth]
-\begin{column}{.53\textwidth}
-\centering
-\includegraphics[width=\linewidth,height=4.15cm,keepaspectratio]{figures/TokenCake-KVCacheCentric-MultiAgent-Serving-EuroSys2027/Without-Caption/TokenCake_Fig01b.png}
-\end{column}
-\begin{column}{.45\textwidth}
-{\footnotesize\bfseries\color{Accent}Deep-Research\par}
-\vspace{.05cm}
-\tcitem{Accent}{Planner drives parallel web search and summarization.}
-\tcitem{Accent}{Multi-round reflection loops until context is sufficient.}
-\tcitem{Accent}{Deeper sequential dependency chains.}
-\tcitem{Accent}{Heterogeneous tools (Search, Data Analysis, Image Gen).}
-\tcitem{Accent}{Strong critical-path sensitivity across rounds.}
-\end{column}
-\end{columns}
-\end{beamercolorbox}
-\end{column}
-\end{columns}
-
-\vspace{.14cm}
-\centering
-{\scriptsize\setlength{\tabcolsep}{7pt}\renewcommand{\arraystretch}{1.12}%
-\begin{tabular}{@{}p{2.7cm}p{5.5cm}p{5.5cm}@{}}
+{\scriptsize\setlength{\tabcolsep}{7pt}\renewcommand{\arraystretch}{1.16}%
+\begin{tabular}{@{}p{2.7cm}p{5.45cm}p{5.45cm}@{}}
 \toprule
 \textbf{Dimension} & \textbf{Code-Writer} & \textbf{Deep-Research} \\
 \midrule
-Concurrency \& Depth & High parallelism; 11 agent types; wide fork--join stages & Fewer agent types; deeper multi-round dependency chains \\
+Agent Scale \& Depth & 11 agent types; high parallelism with wide fork--join stages & Fewer agent types; deeper multi-round dependency chains \\
+Workflow Pattern & Plan $\rightarrow$ judge $\rightarrow$ parallel coding $\rightarrow$ check/review $\rightarrow$ revise & Plan $\rightarrow$ parallel search/summary $\rightarrow$ reflect $\rightarrow$ text/image \\
 Dominant Tools & File Search/Write, Git, external checkers and test suites & Web Search, Data Analysis, GPU-backed Image Generation \\
 Primary KV Stress & Concurrent HBM contention and join-point stragglers & Critical-path latency across sequential reflection rounds \\
 \bottomrule
 \end{tabular}\par}
+\end{beamercolorbox}
+
+\vspace{.14cm}
+{\color{SoftGray}\rule{\textwidth}{0.7pt}\par}
+\vspace{.10cm}
+
+\noindent{\footnotesize\bfseries\color{Accent}Current Open-source Workload}\enspace{\scriptsize\color{Muted}(public static coding DAG --- separate from the two paper workloads above)}\hfill{\scriptsize\href{https://github.com/pku-lemonade/TokenCake/tree/main/tools/tokencake_experiments/datasets}{\textcolor{AccentBlue}{\underline{Open-source Workload}}}}\par
+\vspace{.08cm}
+
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.232\textwidth}
+\tcmetric{bluebox}{24}{Applications}
+\end{column}
+\begin{column}{.232\textwidth}
+\tcmetric{bluebox}{29}{DAG Nodes}
+\end{column}
+\begin{column}{.232\textwidth}
+\tcmetric{bluebox}{27}{LLM Calls per DAG}
+\end{column}
+\begin{column}{.232\textwidth}
+\tcmetric{bluebox}{4}{Prompt Profiles}
+\end{column}
+\end{columns}
+
+\vspace{.10cm}
+\begin{beamercolorbox}[wd=\textwidth,rounded=true,sep=.08cm]{graybox}
+\centering
+{\scriptsize\textbf{\color{Ink}Profiles:}\enspace Frozen \enspace/\enspace Continuation \enspace/\enspace Conversation \enspace/\enspace Conversation-tools\par}
+\vspace{.04cm}
+{\scriptsize\color{Muted}Static coding-oriented DAG with 36 dependency edges (29 executable nodes: 27 model calls + 2 local nodes); 18 model calls attach simulated tool-call events across all four profiles.\par}
+\end{beamercolorbox}
 \end{frame}
 
-% --- Slide 08 ---
-\begin{frame}[t]{Prompt Composition and Prefix Sharing}
-\sub{Appendix · Open-source static DAG prompt profiles and configured generation budgets}
+% --- A2 ---
+\setappendixmeta{APPENDIX A2 --- WORKLOAD}{main-workloads}{Back to Main}
+\begin{frame}[t,label=app-a2]{Prompt Composition and Prefix Sharing}
+\sub{Open-source static DAG prompt profiles and configured generation budgets}
 
 \centering
 \begin{tikzpicture}[
   x=1cm, y=1cm,
-  lseg/.style={rectangle, rounded corners=1.2pt, minimum height=.32cm, inner sep=2.5pt, font=\scriptsize, text=Ink, draw, line width=.5pt}
+  lseg/.style={rectangle, rounded corners=1.2pt, minimum height=.30cm, inner sep=2.2pt, font=\fontsize{6.6}{7.5}\selectfont, text=Ink, draw, line width=.5pt}
 ]
-  \node[font=\scriptsize\bfseries, text=Muted] (ltit) at (0,0) {Legend:};
-  \node[lseg, fill=TcUserFill, draw=AccentBlue, right=.18cm of ltit] (a) {User input};
-  \node[lseg, fill=TcRoleFill, draw=ReasonPurple, right=.18cm of a] (b) {Role instructions};
-  \node[lseg, fill=TcOutFill, draw=Accent, right=.18cm of b] (c) {Intermediate outputs};
-  \node[lseg, fill=TcToolFill, draw=MissTone, right=.18cm of c] (d) {Tool call};
-  \node[lseg, fill=TcResFill, draw=TcResBorder, right=.18cm of d] (e) {Tool result};
-\end{tikzpicture}
+  \node[font=\fontsize{6.6}{7.5}\selectfont\bfseries, text=Muted] (ltit) at (0,0) {Blocks:};
+  \node[lseg, fill=TcUserFill, draw=AccentBlue, right=.12cm of ltit] (a) {User input};
+  \node[lseg, fill=TcRoleFill, draw=ReasonPurple, right=.12cm of a] (b) {Role instr.};
+  \node[lseg, fill=TcOutFill, draw=Accent, right=.12cm of b] (c) {Prior output};
+  \node[lseg, fill=TcToolFill, draw=MissTone, right=.12cm of c] (d) {Tool call};
+  \node[lseg, fill=TcResFill, draw=TcResBorder, right=.12cm of d] (e) {Tool result};
+  \node[lseg, fill=Paper, draw=Ink, right=.24cm of e] (f) {Solid = prompt input};
+  \node[lseg, fill=TcOutFill!60, draw=Accent, dashed, right=.12cm of f] (g) {Dashed = newly generated};
+\end{tikzpicture}\par
 
-\vspace{.01cm}
+\vspace{.02cm}
 
 \begin{columns}[T,onlytextwidth]
-\begin{column}{.605\textwidth}
+\begin{column}{.635\textwidth}
 \begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.05cm]{tcpanel}
 \centering
 \begin{tikzpicture}[
-  x=1cm, y=0.74cm,
-  seg/.style={rectangle, rounded corners=1pt, minimum height=.28cm, inner sep=1.0pt, font=\fontsize{6.3}{7.1}\selectfont, text=Ink, draw, line width=.45pt, anchor=west},
+  x=1cm, y=0.69cm,
+  seg/.style={rectangle, rounded corners=1pt, minimum height=.28cm, inner sep=1.2pt, font=\fontsize{6.4}{7.2}\selectfont, text=Ink, draw, line width=.5pt, anchor=west},
   hdr/.style={font=\scriptsize\bfseries, text=Ink, anchor=west},
-  stag/.style={font=\fontsize{6.3}{7.1}\selectfont, text=Muted, anchor=east}
+  stag/.style={font=\fontsize{6.4}{7.2}\selectfont, text=Muted, anchor=east}
 ]
   % 1. Frozen
   \node[hdr, text=AccentBlue] at (0.0, 5.20) {1. Frozen \normalfont\color{Muted}(role-specific template prepended)};
-  \node[stag] at (1.05, 4.80) {Req 1};
-  \node[seg, fill=TcRoleFill, draw=ReasonPurple, minimum width=1.10cm] (fr1a) at (1.12, 4.80) {Role A};
-  \node[seg, fill=TcUserFill, draw=AccentBlue, minimum width=1.55cm] (fr1b) at (fr1a.east) {User Input};
-  \node[seg, fill=TcOutFill, draw=Accent, dashed, minimum width=1.15cm] (fr1c) at (fr1b.east) {Out A};
+  \node[stag] at (1.08, 4.78) {Call 1};
+  \node[seg, fill=TcRoleFill, draw=ReasonPurple, minimum width=1.15cm] (fr1a) at (1.15, 4.78) {Role A};
+  \node[seg, fill=TcUserFill, draw=AccentBlue, minimum width=1.60cm] (fr1b) at (fr1a.east) {User Input};
+  \node[seg, fill=TcOutFill, draw=Accent, dashed, minimum width=1.20cm] (fr1c) at (fr1b.east) {Gen A};
 
-  \node[stag] at (1.05, 4.38) {Req 2};
-  \node[seg, fill=TcRoleFill, draw=ReasonPurple, minimum width=1.10cm] (fr2a) at (1.12, 4.38) {Role B};
-  \node[seg, fill=TcUserFill, draw=AccentBlue, minimum width=1.55cm] (fr2b) at (fr2a.east) {User Input};
-  \node[seg, fill=TcOutFill, draw=Accent, minimum width=1.15cm] (fr2c) at (fr2b.east) {Out A};
-  \node[seg, fill=TcOutFill, draw=Accent, dashed, minimum width=1.10cm] (fr2d) at (fr2c.east) {Out B};
-  \node[font=\fontsize{6.2}{7.2}\selectfont, text=MissTone, anchor=west] at (6.15, 4.38) {prefix shifted};
+  \node[stag] at (1.08, 4.34) {Call 2};
+  \node[seg, fill=TcRoleFill, draw=ReasonPurple, minimum width=1.15cm] (fr2a) at (1.15, 4.34) {Role B};
+  \node[seg, fill=TcUserFill, draw=AccentBlue, minimum width=1.60cm] (fr2b) at (fr2a.east) {User Input};
+  \node[seg, fill=TcOutFill, draw=Accent, minimum width=1.20cm] (fr2c) at (fr2b.east) {Out A};
+  \node[seg, fill=TcOutFill, draw=Accent, dashed, minimum width=1.15cm] (fr2d) at (fr2c.east) {Gen B};
+  \node[font=\fontsize{6.3}{7.2}\selectfont, text=MissTone, anchor=west] at (6.35, 4.34) {prefix shifted};
 
   % 2. Continuation
-  \node[hdr, text=AccentBlue] at (0.0, 3.84) {2. Continuation \normalfont\color{Muted}(same-role validation $\rightarrow$ repair)};
-  \node[stag] at (1.05, 3.44) {Validate};
-  \node[seg, fill=TcRoleFill, draw=ReasonPurple, minimum width=1.15cm] (co1a) at (1.12, 3.44) {Role V};
-  \node[seg, fill=TcUserFill, draw=AccentBlue, minimum width=1.55cm] (co1b) at (co1a.east) {User Input};
-  \node[seg, fill=TcOutFill, draw=Accent, dashed, minimum width=1.25cm] (co1c) at (co1b.east) {Val Out};
+  \node[hdr, text=AccentBlue] at (0.0, 3.80) {2. Continuation \normalfont\color{Muted}(same-role validation $\rightarrow$ repair)};
+  \node[stag] at (1.08, 3.38) {Validate};
+  \node[seg, fill=TcRoleFill, draw=ReasonPurple, minimum width=1.15cm] (co1a) at (1.15, 3.38) {Role V};
+  \node[seg, fill=TcUserFill, draw=AccentBlue, minimum width=1.60cm] (co1b) at (co1a.east) {User Input};
+  \node[seg, fill=TcOutFill, draw=Accent, dashed, minimum width=1.25cm] (co1c) at (co1b.east) {Gen Val};
 
-  \node[stag] at (1.05, 3.02) {Repair};
-  \node[seg, fill=TcRoleFill, draw=ReasonPurple, minimum width=1.15cm] (co2a) at (1.12, 3.02) {Role V};
-  \node[seg, fill=TcUserFill, draw=AccentBlue, minimum width=1.55cm] (co2b) at (co2a.east) {User Input};
+  \node[stag] at (1.08, 2.94) {Repair};
+  \node[seg, fill=TcRoleFill, draw=ReasonPurple, minimum width=1.15cm] (co2a) at (1.15, 2.94) {Role V};
+  \node[seg, fill=TcUserFill, draw=AccentBlue, minimum width=1.60cm] (co2b) at (co2a.east) {User Input};
   \node[seg, fill=TcOutFill, draw=Accent, minimum width=1.25cm] (co2c) at (co2b.east) {Val Out};
-  \node[seg, fill=TcOutFill, draw=Accent, dashed, minimum width=1.20cm] (co2d) at (co2c.east) {Repair Out};
-  \draw[Accent, dashed, line width=.6pt] (1.08, 3.66) -- (1.08, 2.80) -- (5.14, 2.80) -- (5.14, 3.66) -- cycle;
+  \node[seg, fill=TcOutFill, draw=Accent, dashed, minimum width=1.30cm] (co2d) at (co2c.east) {Gen Repair};
+  \draw[Accent, densely dotted, line width=.8pt] (1.11, 3.60) -- (1.11, 2.72) -- (5.22, 2.72) -- (5.22, 3.60) -- cycle;
+  \node[font=\fontsize{6.1}{7.0}\selectfont, text=Accent, anchor=west] at (5.32, 3.38) {aligned prefix};
 
   % 3. Conversation (linear + join)
-  \node[hdr, text=Accent] at (0.0, 2.48) {3. Conversation \normalfont\color{Muted}(append role; join keeps common prefix once)};
-  \node[stag] at (1.05, 2.08) {Branch 1};
-  \node[seg, fill=TcUserFill, draw=AccentBlue, minimum width=1.40cm] (cv1a) at (1.12, 2.08) {Common};
-  \node[seg, fill=TcRoleFill, draw=ReasonPurple, minimum width=.95cm] (cv1b) at (cv1a.east) {Role A};
-  \node[seg, fill=TcOutFill, draw=Accent, minimum width=1.05cm] (cv1c) at (cv1b.east) {Out A};
+  \node[hdr, text=Accent] at (0.0, 2.40) {3. Conversation \normalfont\color{Muted}(append role; join keeps common prefix once)};
+  \node[stag] at (1.08, 1.98) {Branch 1};
+  \node[seg, fill=TcUserFill, draw=AccentBlue, minimum width=1.45cm] (cv1a) at (1.15, 1.98) {Common};
+  \node[seg, fill=TcRoleFill, draw=ReasonPurple, minimum width=1.00cm] (cv1b) at (cv1a.east) {Role A};
+  \node[seg, fill=TcOutFill, draw=Accent, minimum width=1.10cm] (cv1c) at (cv1b.east) {Out A};
 
-  \node[stag] at (1.05, 1.66) {Join};
-  \node[seg, fill=TcUserFill, draw=AccentBlue, minimum width=1.40cm] (cv2a) at (1.12, 1.66) {Common};
-  \node[seg, fill=TcRoleFill, draw=ReasonPurple, minimum width=.95cm] (cv2b) at (cv2a.east) {Role A};
-  \node[seg, fill=TcOutFill, draw=Accent, minimum width=1.05cm] (cv2c) at (cv2b.east) {Out A};
-  \node[seg, fill=TcOutFill, draw=Accent, minimum width=1.15cm] (cv2d) at (cv2c.east) {Branch B};
-  \node[seg, fill=TcRoleFill, draw=ReasonPurple, minimum width=.95cm] (cv2e) at (cv2d.east) {Role J};
-  \node[seg, fill=TcOutFill, draw=Accent, dashed, minimum width=.95cm] (cv2f) at (cv2e.east) {Join Out};
-  \draw[Accent, dashed, line width=.6pt] (1.08, 2.30) -- (1.08, 1.44) -- (4.59, 1.44) -- (4.59, 2.30) -- cycle;
+  \node[stag] at (1.08, 1.54) {Join};
+  \node[seg, fill=TcUserFill, draw=AccentBlue, minimum width=1.45cm] (cv2a) at (1.15, 1.54) {Common};
+  \node[seg, fill=TcRoleFill, draw=ReasonPurple, minimum width=1.00cm] (cv2b) at (cv2a.east) {Role A};
+  \node[seg, fill=TcOutFill, draw=Accent, minimum width=1.10cm] (cv2c) at (cv2b.east) {Out A};
+  \node[seg, fill=TcOutFill, draw=Accent, minimum width=1.20cm] (cv2d) at (cv2c.east) {Branch B};
+  \node[seg, fill=TcRoleFill, draw=ReasonPurple, minimum width=.98cm] (cv2e) at (cv2d.east) {Role J};
+  \node[seg, fill=TcOutFill, draw=Accent, dashed, minimum width=1.02cm] (cv2f) at (cv2e.east) {Gen Join};
+  \draw[Accent, densely dotted, line width=.8pt] (1.11, 2.20) -- (1.11, 1.32) -- (4.76, 1.32) -- (4.76, 2.20) -- cycle;
 
   % 4. Conversation-tools
-  \node[hdr, text=Accent] at (0.0, 1.12) {4. Conversation-tools \normalfont\color{Muted}(shorter tool calls + simulated waits)};
-  \node[stag] at (1.05, 0.72) {Step 1};
-  \node[seg, fill=TcUserFill, draw=AccentBlue, minimum width=1.40cm] (ct1a) at (1.12, 0.72) {User Input};
-  \node[seg, fill=TcRoleFill, draw=ReasonPurple, minimum width=.95cm] (ct1b) at (ct1a.east) {Role A};
-  \node[seg, fill=TcToolFill, draw=MissTone, dashed, minimum width=.95cm] (ct1c) at (ct1b.east) {Tool Call};
+  \node[hdr, text=Accent] at (0.0, 1.00) {4. Conversation-tools \normalfont\color{Muted}(shorter tool calls + simulated waits)};
+  \node[stag] at (1.08, 0.58) {Step 1};
+  \node[seg, fill=TcUserFill, draw=AccentBlue, minimum width=1.45cm] (ct1a) at (1.15, 0.58) {User Input};
+  \node[seg, fill=TcRoleFill, draw=ReasonPurple, minimum width=1.00cm] (ct1b) at (ct1a.east) {Role A};
+  \node[seg, fill=TcToolFill, draw=MissTone, dashed, minimum width=1.05cm] (ct1c) at (ct1b.east) {Gen Call};
 
-  \node[stag] at (1.05, 0.30) {Step 2};
-  \node[seg, fill=TcUserFill, draw=AccentBlue, minimum width=1.40cm] (ct2a) at (1.12, 0.30) {User Input};
-  \node[seg, fill=TcRoleFill, draw=ReasonPurple, minimum width=.95cm] (ct2b) at (ct2a.east) {Role A};
-  \node[seg, fill=TcToolFill, draw=MissTone, minimum width=.95cm] (ct2c) at (ct2b.east) {Tool Call};
-  \node[seg, fill=TcResFill, draw=TcResBorder, minimum width=1.00cm] (ct2d) at (ct2c.east) {Tool Res};
-  \node[seg, fill=TcRoleFill, draw=ReasonPurple, minimum width=.95cm] (ct2e) at (ct2d.east) {Role B};
-  \node[seg, fill=TcOutFill, draw=Accent, dashed, minimum width=.95cm] (ct2f) at (ct2e.east) {Out B};
-  \draw[Accent, dashed, line width=.6pt] (1.08, 0.94) -- (1.08, 0.08) -- (4.53, 0.08) -- (4.53, 0.94) -- cycle;
+  \node[stag] at (1.08, 0.14) {Step 2};
+  \node[seg, fill=TcUserFill, draw=AccentBlue, minimum width=1.45cm] (ct2a) at (1.15, 0.14) {User Input};
+  \node[seg, fill=TcRoleFill, draw=ReasonPurple, minimum width=1.00cm] (ct2b) at (ct2a.east) {Role A};
+  \node[seg, fill=TcToolFill, draw=MissTone, minimum width=1.05cm] (ct2c) at (ct2b.east) {Tool Call};
+  \node[seg, fill=TcResFill, draw=TcResBorder, minimum width=1.08cm] (ct2d) at (ct2c.east) {Tool Res};
+  \node[seg, fill=TcRoleFill, draw=ReasonPurple, minimum width=.98cm] (ct2e) at (ct2d.east) {Role B};
+  \node[seg, fill=TcOutFill, draw=Accent, dashed, minimum width=.95cm] (ct2f) at (ct2e.east) {Gen B};
+  \draw[Accent, densely dotted, line width=.8pt] (1.11, 0.80) -- (1.11, -0.08) -- (4.71, -0.08) -- (4.71, 0.80) -- cycle;
 \end{tikzpicture}
 \end{beamercolorbox}
 \end{column}
-\begin{column}{.375\textwidth}
-\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.05cm]{tcpanel}
-{\scriptsize\bfseries\color{Ink}Profile Behavior\par}
-\tcitem{AccentBlue}{\textbf{Frozen:} Prepends role templates; role switches shift prefix.}
-\tcitem{AccentBlue}{\textbf{Continuation:} Extends same-role validation--repair contexts.}
-\tcitem{Accent}{\textbf{Conversation:} Appends output/role; joins keep common prefix once in predecessor order.}
-\tcitem{Accent}{\textbf{Conversation-tools:} Shorter 128-token tool calls + simulated waits.}
+\begin{column}{.345\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.045cm]{tcpanel}
+{\scriptsize\bfseries\color{Ink}Composition Rules\par}
+\tcitem{AccentBlue}{\textbf{Frozen:} Role prepended; switch shifts prefix.}
+\tcitem{AccentBlue}{\textbf{Continuation:} Same-role repair keeps prefix.}
+\tcitem{Accent}{\textbf{Conversation:} Appends outputs/roles; joins keep common prefix once.}
+\tcitem{Accent}{\textbf{Conversation-tools:} 128-token tool calls + waits.}
 \end{beamercolorbox}
 
-\vspace{.04cm}
+\vspace{.03cm}
 
 \begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.045cm]{graybox}
 \centering
-{\scriptsize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{0.96}%
+{\scriptsize\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{0.96}%
 \begin{tabular}{@{}lr@{}}
 \toprule
-\textbf{Profile} & \textbf{Output Token Budget per DAG} \\
+\textbf{Profile} & \textbf{Output Token Budget / DAG} \\
 \midrule
 Frozen & 11,300 \\
 Continuation & 11,300 \\
@@ -174,24 +172,25 @@ Conversation & 11,300 \\
 Conversation-tools & 6,464 \\
 \bottomrule
 \end{tabular}\par}
-\vspace{.02cm}
-{\raggedright\fontsize{6.1}{7.1}\selectfont\color{Muted}Configured \texttt{max\_tokens} sum across 27 calls (not measured output lengths). All 4 profiles include 18 simulated tool nodes; prefix-sharing rankings remain unmeasured.\par}
+\vspace{.03cm}
+{\raggedright\fontsize{6.0}{7.0}\selectfont\color{Muted}Configured \texttt{max\_tokens} sum across 27 DAG model-call nodes (29 total: 27 model calls + 2 local nodes), not actual outputs. 18 model calls attach simulated tool-call events across all 4 profiles; prefix-sharing rankings remain unmeasured.\par}
 \end{beamercolorbox}
 \end{column}
 \end{columns}
 \end{frame}
 
-% --- Slide 09 ---
-\begin{frame}[t]{Workload Generation and Tool Characteristics}
-\sub{Appendix · Two-phase trace replay methodology and MCP tool latency profiles (original paper)}
+% --- A3 ---
+\setappendixmeta{APPENDIX A3 --- WORKLOAD}{main-workloads}{Back to Main}
+\begin{frame}[t,label=app-a3]{Workload Generation and Tool Characteristics}
+\sub{Two-phase trace replay methodology and MCP tool latency profiles (original paper)}
 
-\begin{beamercolorbox}[wd=\textwidth,rounded=true,sep=.08cm]{tcpanel}
+\begin{beamercolorbox}[wd=\textwidth,rounded=true,sep=.09cm]{tcpanel}
 {\footnotesize\bfseries\color{AccentBlue}Original Paper Workload Generation Pipeline\par}
-\vspace{.05cm}
+\vspace{.06cm}
 \centering
 \begin{tikzpicture}[
   x=1cm, y=1cm,
-  pbox/.style={rectangle, rounded corners=3pt, line width=.75pt, text width=2.95cm, minimum height=0.86cm, align=center, font=\scriptsize\bfseries, text=Ink},
+  pbox/.style={rectangle, rounded corners=3pt, line width=.75pt, text width=2.95cm, minimum height=0.88cm, align=center, font=\scriptsize\bfseries, text=Ink},
   parr/.style={-{Stealth[length=5pt]}, line width=1pt, color=Accent}
 ]
   \node[pbox, draw=AccentBlue, fill=AccentBlue!10] (s1) at (0,0) {ShareGPT /\\AgentCode};
@@ -201,27 +200,20 @@ Conversation-tools & 6,464 \\
   \draw[parr] (s1.east) -- (s2.west);
   \draw[parr] (s2.east) -- (s3.west);
   \draw[parr] (s3.east) -- (s4.west);
-\end{tikzpicture}
-\vspace{.05cm}
-\begin{columns}[T,onlytextwidth]
-\begin{column}{.48\textwidth}
-\tcitem{AccentBlue}{\textbf{Live Recording:} Applications first execute against live external tool endpoints to capture representative tool outputs and latency distributions.}
-\end{column}
-\begin{column}{.49\textwidth}
-\tcitem{ReasonPurple}{\textbf{Deterministic Replay:} During evaluation, a replay server returns recorded outputs while sampling durations from collected distributions for reproducible comparisons.}
-\end{column}
-\end{columns}
+\end{tikzpicture}\par
+\vspace{.06cm}
+{\raggedright\scriptsize\color{Ink}\noindent\textbf{\color{AccentBlue}Two-Phase Replay:}\enspace Applications first run against live tool endpoints to record outputs and latency distributions, then replay recorded outputs with sampled wait durations during evaluation.\par}
 \end{beamercolorbox}
 
-\vspace{.10cm}
+\vspace{.14cm}
 
 \begin{columns}[T,onlytextwidth]
 \begin{column}{.63\textwidth}
-\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.09cm]{tcpanel}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.10cm]{tcpanel}
 {\footnotesize\bfseries\color{Accent}Tool Latency Characteristics in MCP Ecosystem\par}
 \vspace{.06cm}
 \centering
-{\footnotesize\setlength{\tabcolsep}{8pt}\renewcommand{\arraystretch}{1.12}%
+{\footnotesize\setlength{\tabcolsep}{8pt}\renewcommand{\arraystretch}{1.14}%
 \begin{tabular}{@{}llcc@{}}
 \toprule
 \textbf{Tool} &
@@ -239,38 +231,37 @@ AI Generation     & GPU & 5--30 s      & 10--60 s \\
 \end{beamercolorbox}
 \end{column}
 \begin{column}{.35\textwidth}
-\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.11cm]{graybox}
-{\footnotesize\bfseries\color{Ink}Implications for Serving\par}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.10cm]{graybox}
+{\footnotesize\bfseries\color{Ink}Serving Implications\par}
 \vspace{.06cm}
-\tcitem{AccentBlue}{Tool stalls span over two orders of magnitude, from 100 ms local I/O to 30+ s GPU generation.}
-\tcitem{ReasonPurple}{High latency variability prevents fixed static timers from reliably predicting resume time.}
-\tcitem{Accent}{Long CPU/network stalls create windows where GPU KV cache sits idle unless offloaded.}
-\tcitem{MissTone}{Short, unpredictable tools favor keeping KV cache resident to avoid wasted transfers.}
+\tcitem{AccentBlue}{Stalls span 100 ms local I/O to 30+ s GPU generation.}
+\tcitem{ReasonPurple}{High variability prevents reliable fixed-timer prefetching.}
+\tcitem{Accent}{Long stalls justify offloading; short stalls favor keeping KV resident.}
 \end{beamercolorbox}
 \end{column}
 \end{columns}
 \end{frame}
 
-% --- Slide 10 ---
-\begin{frame}[t]{Temporal KV Cache Management}
-\sub{Appendix · Event-driven proactive offloading and predictive reloading across tool stalls}
+% --- A4 ---
+\setappendixmeta{APPENDIX A4 --- OPTIMIZATION}{main-implications}{Back to Main}
+\begin{frame}[t,label=app-a4]{Temporal KV Cache Management}
+\sub{Event-driven proactive offloading and predictive reloading across tool stalls}
 
 \begin{columns}[T,onlytextwidth]
 \begin{column}{.54\textwidth}
 \begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.08cm]{tcpanel}
 \centering
-\includegraphics[width=\linewidth,height=3.35cm,keepaspectratio]{figures/TokenCake-KVCacheCentric-MultiAgent-Serving-EuroSys2027/Without-Caption/TokenCake_Fig07.png}
+\includegraphics[width=\linewidth,height=3.45cm,keepaspectratio]{figures/TokenCake-KVCacheCentric-MultiAgent-Serving-EuroSys2027/Without-Caption/TokenCake_Fig07.png}
 \end{beamercolorbox}
 \end{column}
 \begin{column}{.44\textwidth}
 \begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.10cm]{bluebox}
-{\footnotesize\bfseries\color{AccentBlue}Proactive Offload \& Predictive Reload\par}
+{\footnotesize\bfseries\color{AccentBlue}Event-Driven Lifecycle\par}
 \vspace{.05cm}
-\tcitem{AccentBlue}{Event-driven proactive offloading triggered when a tool call starts.}
-\tcitem{AccentBlue}{Asynchronous GPU HBM to CPU DRAM KV cache block migration.}
-\tcitem{AccentBlue}{Predictive reloading transfers blocks back before expected tool completion.}
-\tcitem{AccentBlue}{Reclaimed GPU HBM immediately serves other waiting agents.}
-\tcitem{AccentBlue}{Tool execution time is estimated from developer-provided hints and runtime history.}
+\tcitem{AccentBlue}{Triggered on tool start (\texttt{/call\_start}) for proactive HBM $\rightarrow$ DRAM offloading.}
+\tcitem{AccentBlue}{Reclaimed HBM blocks immediately serve other waiting agents.}
+\tcitem{AccentBlue}{Predictive reloading stages blocks back before expected tool completion.}
+\tcitem{AccentBlue}{Tool duration forecasted from developer hints and runtime history.}
 \end{beamercolorbox}
 \end{column}
 \end{columns}
@@ -280,40 +271,41 @@ AI Generation     & GPU & 5--30 s      & 10--60 s \\
 \begin{columns}[T,onlytextwidth]
 \begin{column}{.54\textwidth}
 \begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.10cm]{tcpanel}
-{\footnotesize\bfseries\color{Ink}Main Offloading Conditions\par}
+{\footnotesize\bfseries\color{Ink}Essential Offloading Conditions\par}
 \vspace{.04cm}
-\tcitem{Accent}{Sufficient predicted tool waiting time relative to transfer overhead.}
-\tcitem{Accent}{Active GPU memory pressure requiring block reclamation.}
-\tcitem{Accent}{Sufficient CPU DRAM pool capacity for offloaded blocks.}
-\tcitem{Accent}{Waiting requests ready to utilize the reclaimed HBM blocks.}
-\tcitem{Accent}{Safe reload path without displacing higher-priority active work.}
+\tcitem{Accent}{Predicted tool wait exceeds migration overhead.}
+\tcitem{Accent}{Active GPU memory pressure justifies reclamation.}
+\tcitem{Accent}{Sufficient CPU DRAM capacity for offloaded blocks.}
+\tcitem{Accent}{Eligible waiting requests can use reclaimed HBM blocks.}
+\tcitem{Accent}{Safe reload budget without displacing critical work.}
 \end{beamercolorbox}
 \end{column}
 \begin{column}{.44\textwidth}
 \begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.10cm]{lilacbox}
 {\footnotesize\bfseries\color{ReasonPurple}Optimization Objectives\par}
 \vspace{.04cm}
-\tcitem{ReasonPurple}{Reduce idle GPU HBM occupancy during external tool stalls.}
+\tcitem{ReasonPurple}{Reduce idle HBM occupancy during tool stalls.}
 \tcitem{ReasonPurple}{Improve effective GPU KV cache utilization.}
-\tcitem{ReasonPurple}{Avoid costly context recomputation when agents resume.}
+\tcitem{ReasonPurple}{Avoid costly context recomputation on resume.}
 \tcitem{ReasonPurple}{Reduce end-to-end application latency.}
 \end{beamercolorbox}
 \end{column}
 \end{columns}
 \end{frame}
 
-% --- Slide 11 ---
-\begin{frame}[t]{Spatial KV Cache Management}
-\sub{Appendix · Agent-aware priority scheduling and dynamic GPU memory partitioning}
+% --- A5 ---
+\setappendixmeta{APPENDIX A5 --- OPTIMIZATION}{main-implications}{Back to Main}
+\begin{frame}[t,label=app-a5]{Spatial KV Cache Management}
+\sub{Agent-aware priority scheduling and dynamic GPU memory partitioning}
 
 \begin{columns}[T,onlytextwidth]
-\begin{column}{.53\textwidth}
+\begin{column}{.52\textwidth}
 \begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.08cm]{tcpanel}
 \centering
-\includegraphics[width=\linewidth,height=4.30cm,keepaspectratio]{figures/TokenCake-KVCacheCentric-MultiAgent-Serving-EuroSys2027/Without-Caption/TokenCake_Fig08.png}
+\includegraphics[width=\linewidth,height=4.20cm,keepaspectratio]{figures/TokenCake-KVCacheCentric-MultiAgent-Serving-EuroSys2027/Without-Caption/TokenCake_Fig08.png}
 \end{beamercolorbox}
 
-\vspace{.13cm}
+\vspace{.12cm}
 
 \begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.09cm]{lilacbox}
 {\footnotesize\bfseries\color{ReasonPurple}Optimization Objectives\par}
@@ -330,79 +322,62 @@ AI Generation     & GPU & 5--30 s      & 10--60 s \\
 \end{columns}
 \end{beamercolorbox}
 \end{column}
-\begin{column}{.45\textwidth}
-\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.10cm]{tcpanel}
-{\footnotesize\bfseries\color{AccentBlue}Agent Priority (Static + Dynamic Signals)\par}
-\vspace{.05cm}
-\tcitem{AccentBlue}{\textbf{Structural importance:} downstream DAG work unlocked by the agent.}
-\tcitem{AccentBlue}{\textbf{Agent dependencies:} graph depth and fan-in / fan-out role.}
-\tcitem{AccentBlue}{\textbf{Synchronization pressure:} boosts lagging branches blocking joins.}
-\tcitem{AccentBlue}{\textbf{Runtime urgency:} queue wait, aging, and preemption feedback.}
-\tcitem{AccentBlue}{\textbf{Recomputation cost:} protects KV caches expensive to rebuild.}
+\begin{column}{.46\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.09cm]{tcpanel}
+{\footnotesize\bfseries\color{AccentBlue}Per-Request Priority (Scheduling Order)\par}
+\vspace{.04cm}
+\tcitem{AccentBlue}{\textbf{Structural importance:} downstream DAG work unlocked by the request.}
+\tcitem{AccentBlue}{\textbf{Synchronization pressure:} boosts lagging branches at fork--join points.}
+\tcitem{AccentBlue}{\textbf{Temporal aging:} accounts for remaining graph work and queue wait time.}
 \end{beamercolorbox}
 
-\vspace{.14cm}
+\vspace{.12cm}
 
-\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.10cm]{bluebox}
-{\footnotesize\bfseries\color{Accent}Dynamic Memory Partitioning\par}
-\vspace{.05cm}
-\tcitem{Accent}{\textbf{Shared pool:} general GPU KV capacity available to all agents.}
-\tcitem{Accent}{\textbf{Reserved pool:} protected GPU capacity accessible to critical agents.}
-\tcitem{Accent}{\textbf{High GPU pressure:} expands protected capacity to shield critical paths.}
-\tcitem{Accent}{\textbf{Low GPU pressure:} releases reserved capacity back to shared pool.}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.09cm]{bluebox}
+{\footnotesize\bfseries\color{Accent}Dynamic Memory Partitioning (Per-Agent-Type)\par}
+\vspace{.04cm}
+\tcitem{Accent}{\textbf{Critical-type selection:} aggregates static priority, runtime urgency (waits/preemptions), recomputation cost, and graph position.}
+\tcitem{Accent}{\textbf{Shared vs.\ reserved pool:} shared pool serves all agents; reserved pool shields critical agent types.}
+\tcitem{Accent}{\textbf{Pressure adaptation:} expands reserved capacity under high HBM pressure and releases it under low pressure.}
 \end{beamercolorbox}
 \end{column}
 \end{columns}
 \end{frame}
 
-% --- Slide 12 ---
-\begin{frame}[t]{Coordinated Optimization}
-\sub{Appendix · Joint temporal migration and spatial protection via shared pressure state}
+% --- A6 ---
+\setappendixmeta{APPENDIX A6 --- OPTIMIZATION}{main-implications}{Back to Main}
+\begin{frame}[t,label=app-a6]{Coordinated Optimization}
+\sub{Joint temporal migration and spatial protection via shared memory pressure state}
 
 \begin{columns}[T,onlytextwidth]
-\begin{column}{.485\textwidth}
-\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.07cm]{tcpanel}
+\begin{column}{.59\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.08cm]{tcpanel}
 {\scriptsize\bfseries\color{AccentBlue}Step-Level Scheduler Coordination\par}
-\vspace{.04cm}
+\vspace{.05cm}
 \centering
-\includegraphics[width=\linewidth,height=2.24cm,keepaspectratio]{figures/TokenCake-KVCacheCentric-MultiAgent-Serving-EuroSys2027/Without-Caption/TokenCake_Fig06.png}
+\includegraphics[width=\linewidth,height=2.30cm,keepaspectratio]{figures/TokenCake-KVCacheCentric-MultiAgent-Serving-EuroSys2027/Without-Caption/TokenCake_Fig06.png}
 \end{beamercolorbox}
 \end{column}
-\begin{column}{.485\textwidth}
-\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.07cm]{tcpanel}
-{\scriptsize\bfseries\color{Accent}Coordinated Architecture\par}
-\vspace{.02cm}
-\centering
-\begin{tikzpicture}[
-  x=1cm, y=0.83cm,
-  cbox/.style={rectangle, rounded corners=2pt, line width=.6pt, align=center, font=\fontsize{6.2}{7.2}\selectfont, text=Ink, inner sep=2.0pt},
-  carr/.style={-{Stealth[length=3.8pt]}, line width=.7pt, color=Ink!70}
-]
-  \node[cbox, draw=AccentBlue, fill=AccentBlue!10, minimum width=6.40cm] (wl) at (0, 2.38) {\textbf{Agentic Workload} --- DAG Structure / Tool Events / Runtime State};
-  \node[cbox, draw=Accent, fill=Accent!10, minimum width=3.08cm] (ts) at (-1.66, 1.56) {\textbf{Temporal Scheduler}\\When to migrate KV cache};
-  \node[cbox, draw=ReasonPurple, fill=ReasonPurple!10, minimum width=3.08cm] (ss) at (1.66, 1.56) {\textbf{Spatial Scheduler}\\Protected GPU memory};
-  \node[cbox, draw=MissTone, fill=MissTone!10, minimum width=6.40cm] (ps) at (0, 0.72) {\textbf{Shared Memory Pressure State}\\Available $\cdot$ Reserved capacity $\cdot$ Waiting demand $\cdot$ Pending reload};
-  \node[cbox, draw=Ink, fill=Ink!10, minimum width=6.40cm] (hw) at (0, 0.00) {\textbf{GPU HBM} $\longleftrightarrow$ \textbf{CPU DRAM}};
-
-  \draw[carr] (wl.south -| ts.north) -- (ts.north);
-  \draw[carr] (wl.south -| ss.north) -- (ss.north);
-  \draw[carr] (ts.south) -- (ps.north -| ts.south);
-  \draw[carr] (ss.south) -- (ps.north -| ss.south);
-  \draw[carr] (ps.south) -- (hw.north);
-\end{tikzpicture}
+\begin{column}{.39\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.08cm]{tcpanel}
+{\scriptsize\bfseries\color{Accent}Coordination Roles \& Shared State\par}
+\vspace{.03cm}
+\tcitem{Accent}{\textbf{Temporal Scheduler:} decides when to offload and reload KV cache blocks.}
+\tcitem{ReasonPurple}{\textbf{Spatial Scheduler:} decides which critical agents receive protected HBM.}
+\tcitem{MissTone}{\textbf{Shared Pressure Snapshot:} tracks available memory, reserved capacity, waiting demand, and pending reload demand.}
 \end{beamercolorbox}
 \end{column}
 \end{columns}
 
-\vspace{.09cm}
+\vspace{.06cm}
 
 \begin{columns}[T,onlytextwidth]
 \begin{column}{.55\textwidth}
-\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.08cm]{tcpanel}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.07cm]{tcpanel}
 {\scriptsize\bfseries\color{Ink}Runtime Coordination Policy\par}
-\vspace{.04cm}
+\vspace{.03cm}
 \centering
-{\scriptsize\setlength{\tabcolsep}{6pt}\renewcommand{\arraystretch}{1.12}%
+{\scriptsize\setlength{\tabcolsep}{6pt}\renewcommand{\arraystretch}{1.10}%
 \begin{tabular}{@{}p{4.35cm}p{3.05cm}@{}}
 \toprule
 \textbf{Runtime Condition} & \textbf{Optimization Decision} \\
@@ -416,8 +391,8 @@ Low memory pressure & Avoid unnecessary transfers \\
 \end{beamercolorbox}
 \end{column}
 \begin{column}{.43\textwidth}
-\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.09cm]{bluebox}
-{\scriptsize\bfseries\color{AccentBlue}Target Metrics\par}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.08cm]{bluebox}
+{\scriptsize\bfseries\color{AccentBlue}Optimization Targets\par}
 \vspace{.02cm}
 \begin{columns}[T,onlytextwidth]
 \begin{column}{.49\textwidth}
@@ -431,12 +406,12 @@ Low memory pressure & Avoid unnecessary transfers \\
 \end{columns}
 \end{beamercolorbox}
 
-\vspace{.06cm}
+\vspace{.05cm}
 
-\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.08cm]{graybox}
-{\scriptsize\bfseries\color{Accent}Unified Framework Across Workloads\par}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.07cm]{graybox}
+{\scriptsize\bfseries\color{Accent}Fixed Configuration Across Workloads\par}
 \vspace{.03cm}
-{\fontsize{7.0}{8.6}\selectfont\setlength{\rightskip}{.04cm plus 1fil}\noindent The same heuristic framework is applied across both original workloads (Code-Writer and Deep-Research), relying on workload-dependent runtime decisions rather than separate per-application tuning.\par}
+{\fontsize{7.0}{8.6}\selectfont\setlength{\rightskip}{.04cm plus 1fil}\noindent The original paper applies one fixed scheduler configuration across both workloads (Code-Writer and Deep-Research), relying on workload-dependent runtime decisions without per-application tuning.\par}
 \end{beamercolorbox}
 \end{column}
 \end{columns}
