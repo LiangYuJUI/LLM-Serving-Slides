@@ -23,6 +23,8 @@ FIGURES = [
 REQUIRED = [
     SOURCE,
     "frames-interconnect.tex",
+    "frames-tokencake.tex",
+    "frames-tokencake-appendix.tex",
     "README.md",
     "deck_manifest.json",
     "evidence/source-mapping.md",
@@ -36,10 +38,11 @@ REQUIRED = [
 MANIFEST = json.loads((ROOT / "deck_manifest.json").read_text())
 CFG = next(iter(MANIFEST.values()))
 EXPECTED_PAGES = CFG["main_slides"] + CFG["backup_slides"]
+RASTER_FIGURES = CFG.get("raster_figures", [])
 
 
 def require_sources():
-    missing = [path for path in REQUIRED if not (ROOT / path).is_file()]
+    missing = [path for path in [*REQUIRED, *RASTER_FIGURES] if not (ROOT / path).is_file()]
     if missing:
         raise SystemExit("missing required sources:\n" + "\n".join(missing))
 
@@ -122,8 +125,11 @@ def write_summary(pdf):
     summary = {
         "status": "PASS",
         "pages": EXPECTED_PAGES,
+        "main_slides": CFG["main_slides"],
+        "backup_slides": CFG["backup_slides"],
         "pdf": str(PDF_OUT.relative_to(ROOT)),
         "figures": [f"figures/{name}.pdf" for name in FIGURES],
+        "raster_figures": RASTER_FIGURES,
         "qa_pages": "output/qa/pages",
         "montage": "output/qa/montage.png",
     }

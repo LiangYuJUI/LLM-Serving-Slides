@@ -1,13 +1,23 @@
 # Slide source mapping — 2027-01-05
 
-| Slide | Research question | Source CSV / report | Figure |
-|---|---|---|---|
-| 1 | Cover | — | — |
-| 2 | How does LLMServingSim model intra-node and inter-node GPU communication analytically? | `INTERCONNECT_CAPABILITY_AUDIT.md` (`bcb761a`) | `figures/rack-interconnect.pdf` |
-| 3 | Do configured bandwidth and latency directly govern simulated KV cache transfer time? | `experiment_summary.csv`, `transfer_events.csv`, `KV_TRANSFER_SOURCE_AUDIT.md` (`dc72775`) | `figures/kv-pd-setup.pdf` |
-| 4 | How does compute–communication overlap affect the impact of KV transfer bandwidth on TTFT? | `experiment_summary.csv`, `overlap_summary.csv`, `EXPERIMENT_RESULTS.md` (`dc72775`) | `figures/kv-overlap-timeline.pdf` |
+| Slide | Section | Research focus | Primary source | Figure / visual |
+|---|---|---|---|---|
+| 1 | Main | Cover | — | — |
+| 2 | Main | How does LLMServingSim model intra-node and inter-node GPU communication analytically? | `INTERCONNECT_CAPABILITY_AUDIT.md` (`bcb761a`) | `figures/rack-interconnect.pdf` |
+| 3 | Main | Do configured bandwidth and latency directly govern simulated KV cache transfer time? | `experiment_summary.csv`, `transfer_events.csv`, `KV_TRANSFER_SOURCE_AUDIT.md` (`dc72775`) | `figures/kv-pd-setup.pdf` |
+| 4 | Main | How does compute–communication overlap affect the impact of KV transfer bandwidth on TTFT? | `experiment_summary.csv`, `overlap_summary.csv`, `EXPERIMENT_RESULTS.md` (`dc72775`) | `figures/kv-overlap-timeline.pdf` |
+| 5 | Main | TokenCake: Structured Agentic Workloads (original paper apps vs. public DAG dataset) | TokenCake arXiv `2510.18586v5` (§1, §7.1, Fig. 1); `pku-lemonade/TokenCake` `datasets/README.md` & JSONs | `Without-Caption/TokenCake_Fig01a.png`, `TokenCake_Fig01b.png` |
+| 6 | Main | Workload Characteristics and KV Cache Implications | TokenCake arXiv `2510.18586v5` (§2, Figs. 2a & 3a); `datasets/README.md` | `Without-Caption/TokenCake_Fig02a.png`, `TokenCake_Fig03a.png`, native TikZ |
+| 7 | Appendix | Agentic Workflow Structure (detailed comparison of Code-Writer and Deep-Research) | TokenCake arXiv `2510.18586v5` (§1, §2, §7.1, Fig. 1) | `Without-Caption/TokenCake_Fig01a.png`, `TokenCake_Fig01b.png`, native LaTeX table |
+| 8 | Appendix | Prompt Composition and Prefix Sharing (4 open-source DAG profiles & token budgets) | `pku-lemonade/TokenCake` `datasets/README.md`, `frozen.json`, `continuation.json`, `conversation.json`, `conversation-tools.json` | Native TikZ token-block diagrams & native LaTeX table |
+| 9 | Appendix | Workload Generation and Tool Characteristics (two-phase replay & MCP Table 1) | TokenCake arXiv `2510.18586v5` (§2.3 Table 1, §7.1); verified against `TokenCake_Table01.png` | Native TikZ pipeline & native LaTeX `booktabs` Table 1 |
+| 10 | Appendix | Temporal KV Cache Management (event-driven offload & predictive reload) | TokenCake arXiv `2510.18586v5` (§4, Fig. 7) | `Without-Caption/TokenCake_Fig07.png` |
+| 11 | Appendix | Spatial KV Cache Management (agent priority & dynamic memory partitioning) | TokenCake arXiv `2510.18586v5` (§5, Fig. 8) | `Without-Caption/TokenCake_Fig08.png` |
+| 12 | Appendix | Coordinated Optimization (shared pressure state & runtime policy) | TokenCake arXiv `2510.18586v5` (§3.2, Figs. 4 & 6) | `Without-Caption/TokenCake_Fig06.png`, native TikZ coordination flow, native LaTeX table |
 
 ## Full provenance
+
+### Interconnect & KV transfer validation (Slides 1–4)
 
 - Repository: https://github.com/LiangYuJUI/llmservingsim-research.git
 - Branch: `research-main`
@@ -20,4 +30,21 @@
 - Third-party copies:
   - `third_party/llmservingsim-kv-transfer-timing-validation/`
   - `third_party/llmservingsim-interconnect-validation/`
-- Figure scripts: `2027-01-05-weekly-report/figures/rack-interconnect.tex`, `kv-pd-setup.tex`, `kv-overlap-timeline.tex`
+- Vector figure scripts: `2027-01-05-weekly-report/figures/rack-interconnect.tex`, `kv-pd-setup.tex`, `kv-overlap-timeline.tex`
+
+### TokenCake paper & open-source dataset (Slides 5–12)
+
+- Paper: Zhuohang Bian, Feiyang Wu, Zhuoran Li, Teng Ma, and Youwei Zhuo, *TokenCake: A KV-Cache-centric Serving Framework for LLM-based Multi-Agent Applications*, EuroSys 2027.
+- Preprint version verified: https://arxiv.org/pdf/2510.18586v5
+- Official implementation: https://github.com/pku-lemonade/TokenCake
+- Open-source workload directory: https://github.com/pku-lemonade/TokenCake/tree/main/tools/tokencake_experiments/datasets
+- Dataset README: https://github.com/pku-lemonade/TokenCake/blob/main/tools/tokencake_experiments/datasets/README.md
+- Local figure directory: `2027-01-05-weekly-report/figures/TokenCake-KVCacheCentric-MultiAgent-Serving-EuroSys2027/Without-Caption/`
+  - Embedded in slides: `TokenCake_Fig01a.png`, `TokenCake_Fig01b.png`, `TokenCake_Fig02a.png`, `TokenCake_Fig03a.png`, `TokenCake_Fig06.png`, `TokenCake_Fig07.png`, `TokenCake_Fig08.png`.
+  - Local reference only (not embedded as raster): `TokenCake_Table01.png` (reconstructed as native LaTeX `booktabs` on Slide 9) and `TokenCake_Fig04.png` (system overview; Slide 12 uses `TokenCake_Fig06.png` plus a native TikZ coordination diagram).
+
+### Verified workload distinctions & dataset statistics
+
+- **Original paper vs. public dataset:** The EuroSys '27 paper evaluates two applications (`Code-Writer` with 11 agent types, and `Deep-Research`). The current public repository provides a separate static coding-oriented DAG in four prompt-composition JSON profiles (`frozen.json`, `continuation.json`, `conversation.json`, `conversation-tools.json`).
+- **Verified JSON counts across all four profiles:** `24` applications, `29` executable nodes (`27` model calls with `max_tokens > 0` + `2` local nodes with `max_tokens == 0`), `36` dependency edges, and `18` simulated tool nodes per DAG.
+- **Configured output token budgets (`sum(max_tokens)` per DAG):** `11,300` (`frozen`, `continuation`, `conversation`) and `6,464` (`conversation-tools`, which shortens tool-instruction calls to 128-token budgets). These are aggregate configured generation caps rather than measured output lengths.

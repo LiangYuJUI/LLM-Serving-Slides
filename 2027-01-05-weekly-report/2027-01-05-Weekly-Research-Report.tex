@@ -25,6 +25,13 @@
 \definecolor{HeatOther}{HTML}{E4EEF6}
 \definecolor{MissTone}{HTML}{B07A4E}
 \definecolor{SoftMiss}{HTML}{F6EBE3}
+\definecolor{TcPanelBg}{HTML}{F5F8FA}
+\definecolor{TcUserFill}{HTML}{DDEAF5}
+\definecolor{TcRoleFill}{HTML}{EAE4F5}
+\definecolor{TcOutFill}{HTML}{DDF1EA}
+\definecolor{TcToolFill}{HTML}{F5E6D9}
+\definecolor{TcResFill}{HTML}{F3EEDB}
+\definecolor{TcResBorder}{HTML}{8E7735}
 
 \setbeamercolor{background canvas}{bg=Paper}
 \setbeamercolor{normal text}{fg=Ink}
@@ -36,6 +43,7 @@
 \setbeamercolor{graybox}{fg=Ink,bg=SoftGray}
 \setbeamercolor{bluebox}{fg=Ink,bg=HeatOther}
 \setbeamercolor{missbox}{fg=Ink,bg=SoftMiss}
+\setbeamercolor{tcpanel}{fg=Ink,bg=TcPanelBg}
 \setbeamerfont{frametitle}{size=\large,series=\bfseries}
 \setbeamertemplate{headline}{}
 \setbeamertemplate{navigation symbols}{}
@@ -82,6 +90,16 @@
   \par\vspace{.02cm}%
   {\scriptsize\setlength{\baselineskip}{9.2pt}\noindent
    \textcolor{#1}{\textbullet}\hspace{.12cm}#2\par}}
+\newcommand{\tcitem}[2]{%
+  \par\vspace{.03cm}%
+  {\scriptsize\setlength{\baselineskip}{9.0pt}\noindent
+   \textcolor{#1}{\textbullet}\hspace{.10cm}\hangindent=.26cm\hangafter=1 #2\par}}
+\newcommand{\tcmetric}[3]{%
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.08cm]{#1}%
+\centering
+{\fontsize{12.5}{14}\selectfont\bfseries\color{Accent}#2\par}\vspace{.02cm}%
+{\scriptsize\color{Ink}#3\par}%
+\end{beamercolorbox}}
 
 \begin{document}
 
@@ -108,5 +126,7 @@ Inter-Node Interconnect Modeling\par}
 \end{frame}
 
 \input{frames-interconnect.tex}
+\input{frames-tokencake.tex}
+\input{frames-tokencake-appendix.tex}
 
 \end{document}

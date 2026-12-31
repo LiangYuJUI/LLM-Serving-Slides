@@ -6,6 +6,7 @@ import re
 import sys
 
 import pymupdf as fitz
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 QA = ROOT / "output" / "qa"
@@ -18,13 +19,18 @@ FIGURES = [
     "kv-pd-setup",
     "kv-overlap-timeline",
 ]
+RASTER_FIGURES = CFG.get("raster_figures", [])
+REFERENCE_FIGURES = CFG.get("reference_figures", [])
 REQUIRED_FILES = [
     "2027-01-05-Weekly-Research-Report.tex",
     "frames-interconnect.tex",
+    "frames-tokencake.tex",
+    "frames-tokencake-appendix.tex",
     "README.md",
     "deck_manifest.json",
     "evidence/source-mapping.md",
     "evidence/numerical-validation.md",
+    "evidence/visual-qa.md",
     "scripts/build.py",
     "scripts/validate.py",
     "assets/kv-transfer-timing-validation/data/experiment_summary.csv",
@@ -33,6 +39,8 @@ REQUIRED_FILES = [
     "output/qa/montage.png",
     *[f"figures/{name}.tex" for name in FIGURES],
     *[f"figures/{name}.pdf" for name in FIGURES],
+    *RASTER_FIGURES,
+    *REFERENCE_FIGURES,
     *[f"output/qa/pages/slide-{index:02}.png" for index in range(1, EXPECTED + 1)],
 ]
 failures = []
@@ -92,6 +100,32 @@ def check_figures():
         notes.append(f"figure {name}.pdf: 1 page, vector, extractable text")
 
 
+def check_raster_figures():
+    for rel_path in [*RASTER_FIGURES, *REFERENCE_FIGURES]:
+        path = ROOT / rel_path
+        if not path.is_file():
+            fail(f"missing PNG asset: {rel_path}")
+            continue
+        if path.stat().st_size < 1000:
+            fail(f"PNG asset too small: {rel_path}")
+            continue
+        try:
+            with Image.open(path) as im:
+                im.verify()
+            with Image.open(path) as im:
+                w, h = im.size
+                fmt = im.format
+        except Exception as exc:
+            fail(f"invalid PNG asset {rel_path}: {exc}")
+            continue
+        if fmt != "PNG":
+            fail(f"expected PNG format for {rel_path}, got {fmt}")
+        if w < 300 or h < 200:
+            fail(f"PNG asset resolution too low ({w}x{h}): {rel_path}")
+        kind = "embedded" if rel_path in RASTER_FIGURES else "reference"
+        notes.append(f"raster {path.name} ({kind}): PNG {w}x{h}")
+
+
 def check_pdf():
     if not PDF.is_file():
         fail("main PDF is missing")
@@ -149,6 +183,48 @@ def check_pdf():
                 fail(f"slide 4 missing required content: {token}")
         if "minimum required bandwidth" in kv_ttft.lower():
             fail("slide 4 must not claim an exact minimum required bandwidth threshold")
+        # TokenCake slide checks (Slides 5--12)
+        if len(pages) >= 12:
+            s5, s6, s7, s8, s9, s10, s11, s12 = pages[4:12]
+            for token in ["Code-Writer", "Deep-Research", "24", "27", "36", "4", "Open-source Workload"]:
+                if token not in s5:
+                    fail(f"slide 5 missing required content: {token}")
+            s5_links = [lnk.get("uri", "") for lnk in doc[4].get_links() if lnk.get("uri")]
+            expected_url = CFG.get("tokencake_references", {}).get("dataset_url", "")
+            if expected_url and expected_url not in s5_links:
+                fail(f"slide 5 missing clickable dataset hyperlink: {expected_url}")
+            for token in ["Tool-induced Idle Periods", "Agent Dependency and Contention", "Prompt Composition and Potential Prefix Sharing", "Frozen", "Continuation", "Conversation", "Conversation-tools"]:
+                if token not in s6:
+                    fail(f"slide 6 missing required content: {token}")
+            for token in ["Code-Writer", "Deep-Research", "11"]:
+                if token not in s7:
+                    fail(f"slide 7 missing required content: {token}")
+            s8_flat = s8.replace(",", "")
+            for token in ["Frozen", "Continuation", "Conversation", "Conversation-tools", "11300", "6464", "User input", "Role instructions", "Intermediate outputs", "Tool call", "Tool result"]:
+                if token not in s8 and token not in s8_flat:
+                    fail(f"slide 8 missing required content: {token}")
+            for token in ["ShareGPT", "AgentCode", "File System", "Git", "Database (SQLite)", "Web Search", "AI Generation", "100 ms", "50 ms", "500 ms"]:
+                if token not in s9:
+                    fail(f"slide 9 missing required content: {token}")
+            if doc[8].get_images():
+                fail("slide 9 must reconstruct Table 1 in native LaTeX, not embed a raster screenshot")
+            for token in ["GPU HBM", "CPU DRAM", "Predictive", "Offloading Conditions", "Optimization Objectives"]:
+                if token not in s10:
+                    fail(f"slide 10 missing required content: {token}")
+            for token in ["Agent Priority", "Dynamic Memory Partitioning", "Shared pool", "Reserved pool", "Optimization Objectives"]:
+                if token not in s11:
+                    fail(f"slide 11 missing required content: {token}")
+            for token in ["Temporal Scheduler", "Spatial Scheduler", "Shared Memory Pressure State", "Selective offloading", "Protect critical agents", "Conservative migration", "Avoid unnecessary transfers", "same heuristic framework"]:
+                if token not in s12:
+                    fail(f"slide 12 missing required content: {token}")
+            for p_idx in [5, 6, 7, 10, 11, 12]:
+                if not doc[p_idx - 1].get_images():
+                    fail(f"slide {p_idx} is missing expected embedded TokenCake PNG figure(s)")
+            for p_idx, p_text in enumerate(pages[4:12], start=5):
+                if re.search(r"\bObservation\b", p_text):
+                    fail(f"slide {p_idx} must not contain an Observation box")
+                if re.search(r"\bSource:", p_text):
+                    fail(f"slide {p_idx} must not contain a Source footer")
     doc.close()
     return pages
 
@@ -179,6 +255,8 @@ def check_sources():
         "398.03",
         "39.66%",
         "1,001.43",
+        "2510.18586v5",
+        "pku-lemonade/TokenCake",
     ]:
         if token not in evidence and token not in numbers:
             fail(f"evidence missing {token}")
@@ -212,10 +290,12 @@ def write_report():
     lines.append("")
     if status == "PASS":
         lines.extend([
-            "- Directory structure, vector figures, 16:9 pages, required values, and provenance checks passed.",
+            "- Directory structure, vector figures, raster PNG assets, 16:9 pages, required values, and provenance checks passed.",
             "- Slide 02 shows Rack 0 / Node 0 / Node 1 configurable analytical links.",
             "- Slide 03 validates KV transfer timing against configured bandwidth/latency and notes the prefill virtual rank limitation.",
             "- Slide 04 presents conceptual compute-transfer overlap timelines and matches CSV TTFT / overlap values.",
+            "- Slides 05--06 cover TokenCake original paper workloads, current open-source DAG workload stats/link, and KV cache implications.",
+            "- Slides 07--12 provide TokenCake appendix deep dives (workflow structure, prompt profiles, native Table 1, temporal/spatial/coordinated scheduling) with no QoR charts or Observation/Source footers.",
             "",
         ])
     (QA / "validation.md").write_text("\n".join(lines))
@@ -229,6 +309,7 @@ def write_report():
 def main():
     check_files()
     check_figures()
+    check_raster_figures()
     check_pdf()
     check_logs()
     check_sources()
