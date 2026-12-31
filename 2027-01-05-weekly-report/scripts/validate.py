@@ -195,7 +195,7 @@ def check_pdf():
         # TokenCake main & appendix checks (Slides 5--12)
         if len(pages) >= 12:
             s5, s6, s7, s8, s9, s10, s11, s12 = pages[4:12]
-            for token in ["EuroSys 2027", "Zhuohang Bian", "arXiv:2510.18586v5", "Fixed DAG Datasets", "Code-Writer", "Deep-Research", "High parallelism", "memory contention", "Deep dependencies", "critical-path sensitivity"]:
+            for token in ["EuroSys 2027", "Zhuohang Bian", "arXiv:2510.18586v5", "Fixed DAG Datasets", "Optimization Targets", "Code-Writer", "Deep-Research", "High parallelism", "memory contention", "Deep dependencies", "critical-path sensitivity"]:
                 if token not in s5:
                     fail(f"slide 5 missing required content: {token}")
             s5_uris = [lnk.get("uri", "") for lnk in doc[4].get_links() if lnk.get("uri")]
@@ -206,7 +206,7 @@ def check_pdf():
             ]:
                 if expected_uri not in s5_uris:
                     fail(f"slide 5 missing clickable URI hyperlink: {expected_uri}")
-            for token in ["Temporal Underutilization", "Spatial Contention", "Optimization Targets", "External tool waiting", "Criticality-aware memory reservation"]:
+            for token in ["Temporal Underutilization", "Spatial Contention", "External tool waiting", "Criticality-aware memory reservation"]:
                 if token not in s6:
                     fail(f"slide 6 missing required content: {token}")
             if "Conversation-tools" in s6:
@@ -238,7 +238,7 @@ def check_pdf():
                 if back_target not in gotos:
                     fail(f"page {p_idx0 + 1} missing working internal Back to Main link to page {back_target + 1}")
             notes.append("internal PDF navigation: Slide 5 -> A1/A2/A3, Slide 6 -> A4/A5/A6, A1..A6 -> Back to Main verified")
-            for token in ["Code-Writer", "Deep-Research", "11", "Current Open-source Workload", "24", "29", "27", "4", "Frozen", "Continuation", "Conversation", "Conversation-tools", "Open-source Workload"]:
+            for token in ["Code-Writer", "Deep-Research", "11", "Workload Construction:", "ShareGPT", "AgentCode", "Current Open-source Workload", "24", "29", "27", "4", "Frozen", "Continuation", "Conversation", "Conversation-tools", "Open-source Workload"]:
                 if token not in s7:
                     fail(f"slide 7 (A1) missing required content: {token}")
             a1_uris = [lnk.get("uri", "") for lnk in doc[6].get_links() if lnk.get("uri")]

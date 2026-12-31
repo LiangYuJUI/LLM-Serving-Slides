@@ -6,7 +6,7 @@
 \sub{Original EuroSys '27 paper applications vs.\ current open-source static DAG dataset}
 
 \begin{beamercolorbox}[wd=\textwidth,rounded=true,sep=.10cm]{tcpanel}
-{\footnotesize\bfseries\color{AccentBlue}Original Paper Workloads --- Structural Comparison}\enspace{\scriptsize\color{Muted}(EuroSys '27 evaluation applications)\par}
+{\noindent\hspace{.12cm}\footnotesize\bfseries\color{AccentBlue}Original Paper Workloads --- Structural Comparison}\enspace{\scriptsize\color{Muted}(EuroSys '27 evaluation applications)\par}
 \vspace{.07cm}
 \centering
 {\scriptsize\setlength{\tabcolsep}{7pt}\renewcommand{\arraystretch}{1.16}%
@@ -20,6 +20,8 @@ Dominant Tools & File Search/Write, Git, external checkers and test suites & Web
 Primary KV Stress & Concurrent HBM contention and join-point stragglers & Critical-path latency across sequential reflection rounds \\
 \bottomrule
 \end{tabular}\par}
+\vspace{.07cm}
+{\raggedright\scriptsize\color{Muted}\noindent\hspace{.12cm}\textbf{\color{Ink}Workload Construction:}\enspace Synthetic user requests derived from ShareGPT and AgentCode, executed through author-designed agent DAGs.\par}
 \end{beamercolorbox}
 
 \vspace{.14cm}
