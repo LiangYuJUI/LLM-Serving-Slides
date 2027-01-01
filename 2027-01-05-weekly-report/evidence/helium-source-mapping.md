@@ -9,8 +9,8 @@
 
 | Slide | Display # | Embedded Original Asset | Paper Evidence | Scientific Category & Interpretation Boundary |
 |---|---|---|---|---|
-| Main 07 | `7 / 8` | `Without-Caption/Helium_Fig02.png` | Fig. 2, Table 1, Sec. 7.1–7.2 | Overview of 5 primitive workflow patterns (7 benchmark configs) and composite Trading workflow (19 agents, 88 LLM operators); public task datasets with author-defined DAGs, not production inference traces. |
-| Main 08 | `8 / 8` | `Without-Caption/Helium_Fig05.png` | Fig. 5, Sec. 2, Sec. 7.1 | **Measured:** independently normalized latency per workload (not cross-workload absolute comparison). **Author explanation:** baseline-specific bottlenecks (OpWise, AgentScope, LangGraph, KVFlow) and Debate redundant prefill (Sec. 2). **Proposed gap:** per-workflow KV occupancy/eviction/tiering remains uncharacterized. |
+| Main 07 | `7 / 8` | `Without-Caption/Helium_Fig02.png` | Fig. 2, Sec. 7.1 | Five primitive agentic workflow patterns (W1–W5) paired with author-reported baseline-dependent serving explanations; W1/W2 (TAT-QA) reflects dataset-dependent prefix sharing rather than a separate pattern. |
+| Main 08 | `8 / 8` | Native TikZ conceptual workload construction diagram (no raster) | Sec. 1, Sec. 7.1–7.2, `helium_demo` | Optimization objective + conceptual reconstruction showing real-world task datasets and author-defined agentic DAGs as independent inputs to executable workloads and actual LLM inference (not pre-generated production traces). |
 | A6 | `A6 / A13` | `Without-Caption/Helium_Fig02.png` (cropped cleanly at W3–W4 gap into 2 enlarged rows) | Fig. 2, Sec. 7.1 | Preserves all five primitive workflows (`W1 Map-Reduce`, `W2 Debate`, `W3 Reflection`, `W4 Iterative Refinement`, `W5 Parallel Chains`) without altering edges or roles; clarifies Map-Reduce vs. Reflection initial dependencies and document-driven inputs in W4/W5. |
 | A7 | `A7 / A13` | Native LaTeX `booktabs` table (verified against `Helium_Table01.png`) | Table 1, Sec. 7.1 | Exact 7 primitive benchmark configs (`MapRed-MMLU`, `MapRed-TAT-QA`, `Debate-MMLU`, `Debate-TAT-QA`, `Reflect-TAT-QA`, `Iterative-Amazon`, `Parallel-Amazon`). Single-batch primitive benchmarks enable proactive KV caching and CAS only; same base LLM within each workflow. |
 | A8 | `A8 / A13` | `Without-Caption/Helium_Fig06.png` | Fig. 6, Sec. 7.2 | Composite Trading workflow (`19 agents`, `88 LLM operators`, `100 stocks`, Day 1 warm-up + Day 2 evaluation). Preserves original Prompt Cache vs. KV Cache legend. Consecutive-day input enables cross-batch reuse on static data and does **not** imply a real 24-hour runtime wait. |
@@ -24,20 +24,20 @@
 
 Both `Without-Caption/` (15 PNGs) and `With-Caption/` (15 PNGs) are archived in the repository following the TokenCake asset convention.
 
-### Embedded Assets (`Without-Caption/`, 9 files)
+### Embedded Assets (`Without-Caption/`, 8 files)
 
 - `Helium_Fig02.png` (`2800×290`, 400 DPI) — Main Slide 07 (full) & Appendix A6 (cleanly split into W1–W3 and W4–W5 rows)
 - `Helium_Fig03.png` (`1345×984`, 400 DPI) — Appendix A9
 - `Helium_Fig04.png` (`1351×945`, 400 DPI) — Appendix A10
-- `Helium_Fig05.png` (`2824×507`, 400 DPI) — Main Slide 08
 - `Helium_Fig06.png` (`2829×551`, 400 DPI) — Appendix A8
 - `Helium_Fig08b.png` (`714×483`, 400 DPI) — Appendix A11
 - `Helium_Fig08c.png` (`687×484`, 400 DPI) — Appendix A11
 - `Helium_Fig09b.png` (`646×502`, 400 DPI) — Appendix A12
 - `Helium_Fig10.png` (`1357×534`, 400 DPI) — Appendix A12
 
-### Reference-Only Assets (`Without-Caption/`, 6 files + `With-Caption/`, 15 files)
+### Reference-Only Assets (`Without-Caption/`, 7 files + `With-Caption/`, 15 files)
 
+- `Helium_Fig05.png` (`2824×507`) — Normalized end-to-end latency across primitive benchmarks (retained as reference-only after reorganizing Slide 08 around workload availability)
 - `Helium_Fig08.png` (`1362×929`) — Full 4-panel scalability fallback (A11 uses individual panels `Fig08b` & `Fig08c`)
 - `Helium_Fig09.png` (`1362×523`) — Combined model + capacity sensitivity reference (A12 uses `Fig09b`)
 - `Helium_Table01.png` (`1345×384`) — Verification reference for native LaTeX Table 1 on A7

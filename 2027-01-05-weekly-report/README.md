@@ -13,9 +13,9 @@
    - Explain why tool-induced idle periods and agent dependencies impact GPU KV cache management.
    - Summarize TokenCake's temporal offloading/reloading, spatial priority/partitioning, and coordinated pressure-aware scheduling framework without conflating paper workloads and open-source dataset artifacts.
 3. **Helium paper & workload discussion (Main Slides 7–8, Appendix A6–A13):**
-   - Introduce Helium's five primitive agentic workflow patterns (Fig. 2) and composite Trading workflow (Fig. 6) using original paper figures.
-   - Present author-reported workload-dependent serving observations (Fig. 5, Fig. 8b–c, Fig. 9b, Fig. 10, Tables 1, 3, 4, 7) and optimization methods (Fig. 3, Fig. 4).
-   - Clearly separate measured latency, author-provided explanations, and our proposed LLMServingSim replay and KV characterization extension (A13).
+   - Present Helium's five primitive agentic workflow patterns (Fig. 2) and author-reported serving characteristics (Slide 7).
+   - Explain Helium's optimization objective, executable workload construction pipeline, and open-source benchmark availability (Slide 8).
+   - Retain detailed datasets, Trading workflow, optimization methods, scheduling, scalability, cache sensitivity, and proposed LLMServingSim replay extension in Appendix A6–A13.
 
 ## Slides
 
@@ -27,8 +27,8 @@
 4. Impact of KV Cache Transfer on TTFT
 5. TokenCake: A KV-Cache-centric Serving Framework for LLM-based Multi-Agent Applications (links to A1–A2)
 6. Workload Characteristics and KV Cache Implications (links to A3–A5)
-7. Helium: Efficient LLM Serving for Agentic Workflows (links to A6–A8, A13)
-8. Workload-Dependent Serving Characteristics (links to A9–A12)
+7. Helium: Efficient LLM Serving for Agentic Workflows: A Data Systems Perspective (links to A6, A10–A12)
+8. Optimization Objective and Workload Availability (links to A7–A9, A13)
 
 ### Appendix slides (`A1 / A13` – `A13 / A13`, physical pages 9–21)
 
@@ -51,7 +51,7 @@
 - `2027-01-05-Weekly-Research-Report.tex` — Preamble, design system, Cover slide (Slide 1), and `\input` orchestration.
 - `frames-interconnect.tex` — Slides 2–4 (preserved interconnect & KV transfer timing validation).
 - `frames-tokencake.tex` — Slides 5–6 (TokenCake main discussion).
-- `frames-helium.tex` — Slides 7–8 (Helium main discussion with original Figs. 2 & 5).
+- `frames-helium.tex` — Slides 7–8 (Helium main discussion: Fig. 2 + workload characteristics table on Slide 7; optimization objective + conceptual workload construction diagram + open-source availability on Slide 8).
 - `frames-tokencake-appendix.tex` — Physical pages 9–13 (TokenCake appendix A1–A5).
 - `frames-helium-appendix.tex` — Physical pages 14–21 (Helium appendix A6–A13 with original Figs. 2, 3, 4, 6, 8b, 8c, 9b, 10 and native Tables 1 & 4).
 

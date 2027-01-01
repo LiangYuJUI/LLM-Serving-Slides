@@ -4,14 +4,14 @@ PDF: `output/pdf/2027-01-05-Weekly-Research-Report.pdf`
 Rendered pages: `output/qa/pages/slide-01.png` … `slide-21.png`  
 Montage: `output/qa/montage.png`  
 Build: `scripts/build.py` PASS, 21 physical pages (8 main `1/8`–`8/8` + 13 appendix `A1/A13`–`A13/A13`), zero overfull/underfull boxes  
-Validation: `scripts/validate.py` PASS (vector PDFs, all 16 embedded + 6 reference-only `Without-Caption` PNGs + 15 Helium `With-Caption` companions, separate footer numbering, stale-page absence, external URIs, and bidirectional internal PDF hyperlinks)  
+Validation: `scripts/validate.py` PASS (vector PDFs, all 15 embedded + 7 reference-only `Without-Caption` PNGs + 15 Helium `With-Caption` companions, separate footer numbering, stale-page absence, external URIs, and bidirectional internal PDF hyperlinks)  
 Pinned KV research commit: `dc72775fd82926256a1a70526083918eb40962d6`  
 TokenCake paper verified: `arXiv:2510.18586v5` (EuroSys 2027) & `pku-lemonade/TokenCake` `datasets/` JSONs + `README.md`  
 Helium paper verified: `arXiv:2603.16104v1` (Wadlom, Shen, Lu, NUS, March 2026) & `mlsys-io/helium_demo`
 
-## Preservation check (Non-Helium slides)
+## Preservation check (Unchanged slides)
 
-Pixel-by-pixel comparison (`PIL.ImageChops.difference`) against pre-edit renders confirms all 11 non-Helium pages (**Slides 1–6** and **Appendix A1–A5 / Pages 9–13**) are **100% identical** with zero unintended modifications.
+Pixel-by-pixel comparison (`PIL.ImageChops.difference`) against pre-edit renders confirms all 19 unchanged pages (**Slides 1–6** and **Appendix A1–A13 / Pages 9–21**) are **100% visually identical** (only Back to Main PDF link destinations updated on A7–A8, A10–A13).
 
 ## Hierarchy & navigation verification
 
@@ -20,10 +20,10 @@ Pixel-by-pixel comparison (`PIL.ImageChops.difference`) against pre-edit renders
 - **PDF links verified via PyMuPDF (`page.get_links()`):**
   - Page 5 → Paper (`arXiv:2510.18586v5`), Source Code (`GitHub — TokenCake`), Open-source Workload (`Fixed DAG Datasets`) + internal `app-a1` (p. 9), `app-a2` (p. 10).
   - Page 6 → internal `app-a3` (p. 11), `app-a4` (p. 12), `app-a5` (p. 13).
-  - Page 7 → Paper (`https://arxiv.org/abs/2603.16104v1`), Official Code (`https://github.com/mlsys-io/helium_demo`) + internal `helium-a6` (p. 14), `helium-a7` (p. 15), `helium-a8` (p. 16), `helium-a13` (p. 21).
-  - Page 8 → internal `helium-a9` (p. 17), `helium-a10` (p. 18), `helium-a11` (p. 19), `helium-a12` (p. 20).
+  - Page 7 → Paper (`https://arxiv.org/abs/2603.16104v1`), Official Code (`https://github.com/mlsys-io/helium_demo`) + internal `helium-a6` (p. 14), `helium-a10` (p. 18), `helium-a11` (p. 19), `helium-a12` (p. 20).
+  - Page 8 → Official Code (`https://github.com/mlsys-io/helium_demo`) + internal `helium-a7` (p. 15), `helium-a8` (p. 16), `helium-a9` (p. 17), `helium-a13` (p. 21).
   - Pages 9–10 (A1–A2) → Back to Main p. 5; Pages 11–13 (A3–A5) → Back to Main p. 6.
-  - Pages 14–16, 21 (A6–A8, A13) → Back to Main p. 7; Pages 17–20 (A9–A12) → Back to Main p. 8.
+  - Pages 14, 18–20 (A6, A10–A12) → Back to Main p. 7; Pages 15–17, 21 (A7–A9, A13) → Back to Main p. 8.
   - Page 15 (A7) → clickable dataset links (`MMLU`, `TAT-QA`, `Amazon Reviews 2023`); Pages 16 (A8) & 21 (A13) → clickable `helium_demo` repo link.
 
 ## Page-by-page inspection (Full resolution)
@@ -36,8 +36,8 @@ Pixel-by-pixel comparison (`PIL.ImageChops.difference`) against pre-edit renders
 | 4 | `4 / 8` | Main | Impact of KV Cache Transfer on TTFT | Pixel-identical to baseline (`kv-overlap-timeline.pdf`). |
 | 5 | `5 / 8` | Main | TokenCake: A KV-Cache-centric Serving Framework for LLM-based Multi-Agent Applications | Pixel-identical to baseline (`TokenCake_Fig01a/b.png`). |
 | 6 | `6 / 8` | Main | Workload Characteristics and KV Cache Implications | Pixel-identical to baseline (`TokenCake_Fig02a/03a.png`). |
-| 7 | `7 / 8` | Main | Helium: Efficient LLM Serving for Agentic Workflows | **Redesigned:** Dominant full-width `Helium_Fig02.png`, paper metadata & clickable arXiv/GitHub links, optimization objective, and two balanced summary cards (`Primitive Workloads` & `Composite Trading Workflow`); zero crowding or overlap. |
-| 8 | `8 / 8` | Main | Workload-Dependent Serving Characteristics | **Redesigned:** Dominant full-width `Helium_Fig05.png` with explicit per-workload normalized-latency caveat, concise 4-row native `booktabs` causal explanation table, and matched bottom cards (`Debate Observation (Sec. 2)` & `Research Gap`). |
+| 7 | `7 / 8` | Main | Helium: Efficient LLM Serving for Agentic Workflows: A Data Systems Perspective | **Reorganized:** Full paper title & metadata, dominant full-width `Helium_Fig02.png`, native 4-row `booktabs` Workflow Characteristics table with explicit W1–W5 identifiers, compact Sec. 7.1 scope note, and A6/A10/A11/A12 links. |
+| 8 | `8 / 8` | Main | Optimization Objective and Workload Availability | **Reorganized:** Relocated Optimization Objective box, native TikZ conceptual Workload Construction pipeline (`Real-world Task Datasets` + `Author-defined Agentic DAGs` → `Executable Agentic Workloads` → `Actual LLM Inference`), balanced `Workload Construction` and `Open-source Workload` cards (with `helium_demo` link), Figure 5 removed to reference-only, and A7/A8/A9/A13 links. |
 | 9 | `A1 / A13` | Appendix — WORKLOAD | Agentic Workflow Structure | Pixel-identical to baseline. |
 | 10 | `A2 / A13` | Appendix — WORKLOAD | Workload Generation and Tool Characteristics | Pixel-identical to baseline. |
 | 11 | `A3 / A13` | Appendix — OPTIMIZATION | Temporal KV Cache Management | Pixel-identical to baseline (`TokenCake_Fig07.png`). |
@@ -54,6 +54,6 @@ Pixel-by-pixel comparison (`PIL.ImageChops.difference`) against pre-edit renders
 
 ## Changes in this revision
 
-- Embedded 9 original Helium paper figures (`Without-Caption/Helium_Fig02, 03, 04, 05, 06, 08b, 08c, 09b, 10.png`) across Main Slides 7–8 and Appendix A6, A8–A12; archived 6 reference-only `Without-Caption` assets and all 15 `With-Caption` companion screenshots.
-- Replaced reconstructed TikZ diagrams on A6, A8, and A11 with original paper figures, retitled A10 to `Cache-Aware Scheduling` with `Helium_Fig04.png` + native `booktabs` Table 4, and kept A7 (Table 1) and A13 (proposed replay pipeline) native.
-- Polished rounded-box horizontal gutters on Slides 7, 8, A7, A11, A12, and A13 after full-resolution inspection to eliminate touching card borders and balance vertical whitespace.
+- Reorganized Helium Main Slides 07–08 around research-meeting priorities: Slide 07 pairs `Helium_Fig02.png` with the W1–W5 Workflow Characteristics table; Slide 08 (`Optimization Objective and Workload Availability`) presents the Optimization Objective, native TikZ conceptual Workload Construction pipeline, and `Workload Construction` / `Open-source Workload` availability cards.
+- Reclassified `Helium_Fig05.png` as a reference-only asset in `deck_manifest.json` (PNG files preserved in both `Without-Caption/` and `With-Caption/`).
+- Redistributed appendix navigation (`Slide 7 ↔ A6, A10–A12`; `Slide 8 ↔ A7–A9, A13`) and verified all 19 other slides remain visually identical.
