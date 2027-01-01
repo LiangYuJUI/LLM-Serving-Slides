@@ -16,7 +16,24 @@
     "figures/TokenCake-KVCacheCentric-MultiAgent-Serving-EuroSys2027/Without-Caption/TokenCake_Fig03a.png",
     "figures/TokenCake-KVCacheCentric-MultiAgent-Serving-EuroSys2027/Without-Caption/TokenCake_Fig06.png",
     "figures/TokenCake-KVCacheCentric-MultiAgent-Serving-EuroSys2027/Without-Caption/TokenCake_Fig07.png",
-    "figures/TokenCake-KVCacheCentric-MultiAgent-Serving-EuroSys2027/Without-Caption/TokenCake_Fig08.png"
+    "figures/TokenCake-KVCacheCentric-MultiAgent-Serving-EuroSys2027/Without-Caption/TokenCake_Fig08.png",
+    "figures/Helium-Agentic-Workflows-2026/Without-Caption/Helium_Fig02.png",
+    "figures/Helium-Agentic-Workflows-2026/Without-Caption/Helium_Fig03.png",
+    "figures/Helium-Agentic-Workflows-2026/Without-Caption/Helium_Fig04.png",
+    "figures/Helium-Agentic-Workflows-2026/Without-Caption/Helium_Fig05.png",
+    "figures/Helium-Agentic-Workflows-2026/Without-Caption/Helium_Fig06.png",
+    "figures/Helium-Agentic-Workflows-2026/Without-Caption/Helium_Fig08b.png",
+    "figures/Helium-Agentic-Workflows-2026/Without-Caption/Helium_Fig08c.png",
+    "figures/Helium-Agentic-Workflows-2026/Without-Caption/Helium_Fig09b.png",
+    "figures/Helium-Agentic-Workflows-2026/Without-Caption/Helium_Fig10.png"
+  ],
+  "reference_figures": [
+    "figures/Helium-Agentic-Workflows-2026/Without-Caption/Helium_Fig08.png",
+    "figures/Helium-Agentic-Workflows-2026/Without-Caption/Helium_Fig09.png",
+    "figures/Helium-Agentic-Workflows-2026/Without-Caption/Helium_Table01.png",
+    "figures/Helium-Agentic-Workflows-2026/Without-Caption/Helium_Table03.png",
+    "figures/Helium-Agentic-Workflows-2026/Without-Caption/Helium_Table04.png",
+    "figures/Helium-Agentic-Workflows-2026/Without-Caption/Helium_Table07.png"
   ],
   "qa_pages": "output/qa/pages",
   "montage": "output/qa/montage.png"
