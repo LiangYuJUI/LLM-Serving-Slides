@@ -48,7 +48,7 @@
 \begin{frame}[t,label=helium-a7]{Dataset Sources and Workload Construction}
 \sub{Author-defined workflow templates executed with public task inputs (Table 1)}
 {\footnotesize\renewcommand{\arraystretch}{1.18}\setlength{\tabcolsep}{5pt}
-\begin{tabular}{@{}p{3.25cm}p{4.75cm}p{5.7cm}@{}}
+\begin{tabular}{@{}p{3.15cm}p{4.65cm}p{5.65cm}@{}}
 \toprule
 \textbf{Benchmark} & \textbf{Task input} & \textbf{Workflow configuration}\\
 \midrule
@@ -70,7 +70,7 @@ Parallel-Amazon & 100 items, 60 reviews each & 7 experts, 6 chunks\\
 \textbf{\color{Accent}Construction:} Task data + prompt templates + DAG dependencies $\to$ actual LLM calls. Input items are not request counts.}
 \end{beamercolorbox}
 \vspace{.08cm}
-\attrib{Paper: Table 1 and Sec. 7.1. Dataset links refer to original task sources.}
+\attrib{Paper: Table 1 and Sec. 7.1. Single-batch tests enable proactive KV caching and CAS only.}
 \end{frame}
 
 \setappendixmeta{APPENDIX A8 --- HELIUM WORKLOAD}{helium-main-workload}{Back to Main}
@@ -136,10 +136,10 @@ Parallel-Amazon & 100 items, 60 reviews each & 7 experts, 6 chunks\\
 \textbf{Baseline} & \textbf{Affected workloads} & \textbf{Author explanation}\\
 \midrule
 OpWise & MapRed, Parallel & Operator-by-operator execution restricts cross-operator concurrency.\\
-LangGraph & MapRed, Iterative & Graph execution overhead or limitations with wide parallelism and long chains.\\
+LangGraph & MapRed, Iterative & Generic graph execution is limited with wide parallelism and long chains.\\
 AgentScope & Debate, Reflect, Iterative & Agent-level parallelism is limited when a small set of agents is repeatedly invoked.\\
-Parrot & MapRed-TAT-QA, Debate-TAT-QA, Reflect & Prefix-based routing can produce worker imbalance.\\
-KVFlow & MapRed-TAT-QA, Debate-TAT-QA & Global scheduling and caching exploit extensive shared prefixes.\\
+Parrot & MapRed, Debate-TAT-QA, Reflect & Prefix-based routing can produce worker imbalance.\\
+KVFlow & MapRed, Debate-TAT-QA & Global scheduling and caching exploit extensive shared prefixes.\\
 \bottomrule
 \end{tabular}\par}
 \vspace{.16cm}
@@ -173,8 +173,8 @@ KVFlow & MapRed-TAT-QA, Debate-TAT-QA & Global scheduling and caching exploit ex
 \vspace{.12cm}
 \centering
 \begin{tikzpicture}[n/.style={circle,draw=Accent,fill=SoftMint,inner sep=2.5pt},a/.style={draw=Muted}]
-\foreach \x in {0,1.2,2.4,3.6,4.8}{\node[n](u\x) at (\x,.65) {};\node[n](v\x) at (\x,-.65) {};}
-\foreach \x/\y in {0/1.2,1.2/2.4,2.4/3.6,3.6/4.8}{\draw[a](u\x)--(u\y);\draw[a](v\x)--(v\y);\draw[a](u\x)--(v\y);\draw[a](v\x)--(u\y);}
+\foreach \i in {0,...,4}{\node[n](u\i) at ({1.2*\i},.65) {};\node[n](v\i) at ({1.2*\i},-.65) {};}
+\foreach \i/\j in {0/1,1/2,2/3,3/4}{\draw[a](u\i)--(u\j);\draw[a](v\i)--(v\j);\draw[a](u\i)--(v\j);\draw[a](v\i)--(u\j);}
 \end{tikzpicture}\par
 {\footnotesize 2, 3, 4, 5 rounds\par}
 \vspace{.14cm}
