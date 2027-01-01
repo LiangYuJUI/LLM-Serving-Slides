@@ -134,6 +134,16 @@ def check_raster_figures():
             fail(f"PNG asset resolution too low ({w}x{h}): {rel_path}")
         kind = "embedded" if rel_path in RASTER_FIGURES else "reference"
         notes.append(f"raster {path.name} ({kind}): PNG {w}x{h}")
+    # Verify Helium With-Caption reference companions exist alongside Without-Caption assets.
+    helium_dir = ROOT / "figures" / "Helium-Agentic-Workflows-2026"
+    helium_without = sorted((helium_dir / "Without-Caption").glob("*.png")) if (helium_dir / "Without-Caption").is_dir() else []
+    helium_with = sorted((helium_dir / "With-Caption").glob("*.png")) if (helium_dir / "With-Caption").is_dir() else []
+    if len(helium_without) != 15:
+        fail(f"expected 15 Helium Without-Caption PNGs, found {len(helium_without)}")
+    if {p.name for p in helium_without} != {p.name for p in helium_with}:
+        fail("Helium With-Caption and Without-Caption PNG file sets do not match")
+    else:
+        notes.append(f"Helium figure bundle: {len(helium_without)} Without-Caption + {len(helium_with)} With-Caption PNGs verified")
 
 
 def check_pdf():
@@ -296,6 +306,38 @@ def check_pdf():
                 expected_uri = uri.replace("/pdf/", "/abs/")
                 if expected_uri not in {lnk.get("uri") for lnk in doc[6].get_links()}:
                     fail(f"Helium main page missing URI {expected_uri}")
+            # Embedded original Helium PNG checks: slides 7, 8, A6 (14), A8 (16), A9 (17), A10 (18), A11 (19), A12 (20).
+            for p_idx in [7, 8, 14, 16, 17, 18, 19, 20]:
+                if not doc[p_idx - 1].get_images():
+                    fail(f"Helium slide {p_idx} is missing expected embedded original PNG figure(s)")
+            # Native-only Helium appendix slides: A7 (15, native Table 1) and A13 (21, proposed TikZ pipeline).
+            if doc[14].get_images():
+                fail("Helium A7 (page 15) must use native LaTeX Table 1, not a raster table screenshot")
+            if doc[20].get_images():
+                fail("Helium A13 (page 21) must use a native TikZ conceptual diagram, not a raster image")
+            # External dataset and repository links on Helium appendix slides.
+            a7_uris = {lnk.get("uri") for lnk in doc[14].get_links() if lnk.get("uri")}
+            for ds_uri in [
+                "https://github.com/hendrycks/test",
+                "https://github.com/NExTplusplus/TAT-QA",
+                "https://amazon-reviews-2023.github.io/",
+            ]:
+                if ds_uri not in a7_uris:
+                    fail(f"Helium A7 (page 15) missing dataset URI: {ds_uri}")
+            for p_idx in [16, 21]:
+                if "https://github.com/mlsys-io/helium_demo" not in {lnk.get("uri") for lnk in doc[p_idx - 1].get_links()}:
+                    fail(f"Helium page {p_idx} missing official repo URI")
+            # Content accuracy checks on redesigned Helium slides.
+            if "23.35%" not in pages[16] or "17.66%" not in pages[16]:
+                fail("Helium A9 (page 17) missing exact Table 3 ablation deltas (23.35%, 17.66%)")
+            for tok in ["Cache-Aware Scheduling", "LSPF", "37.9%", "188.93 s", "56.5%", "149.76 s"]:
+                if tok not in pages[17]:
+                    fail(f"Helium A10 (page 18) missing required content: {tok}")
+            if "2.07" not in pages[19]:
+                fail("Helium A12 (page 20) missing maximum reported Debate speedup (2.07x)")
+            if "Proposed research extension" not in pages[20]:
+                fail("Helium A13 (page 21) must explicitly label the proposed research extension")
+            notes.append("Helium slides 7--8 & A6--A13: original figures, native tables, URLs, and bidirectional links verified")
     doc.close()
     return pages
 
@@ -367,7 +409,7 @@ def write_report():
             "- Slide 04 presents conceptual compute-transfer overlap timelines and matches CSV TTFT / overlap values.",
             "- Main slides use 1/8..8/8 numbering; appendix slides use A1/A13..A13/A13 numbering with distinct eyebrows and bidirectional PDF hyperlinks.",
             "- Slides 05--06 present concise TokenCake overviews (workloads, bottlenecks, optimization targets) linking to Appendix A1--A5.",
-            "- Helium main slides 07--08 link to A6--A13; all Helium appendices link back to the correct main page.",
+            "- Helium main slides 07--08 and appendix A6--A13 embed original paper figures (Fig. 2, 3, 4, 5, 6, 8b, 8c, 9b, 10) with native Table 1 & Table 4, bidirectional PDF links, and explicit scientific boundaries.",
             "- Appendix A1--A5 provide supplementary deep dives (workflow structure, native Table 1, temporal/spatial/coordinated scheduling) with Back to Main links and no QoR charts or Observation/Source footers.",
             "",
         ])

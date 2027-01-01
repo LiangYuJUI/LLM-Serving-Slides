@@ -133,6 +133,7 @@ def write_summary(pdf):
         "pdf": str(PDF_OUT.relative_to(ROOT)),
         "figures": [f"figures/{name}.pdf" for name in FIGURES],
         "raster_figures": RASTER_FIGURES,
+        "reference_figures": CFG.get("reference_figures", []),
         "qa_pages": "output/qa/pages",
         "montage": "output/qa/montage.png",
     }

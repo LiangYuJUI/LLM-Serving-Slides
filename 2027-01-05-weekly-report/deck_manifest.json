@@ -33,7 +33,7 @@
       "Dataset Sources and Workload Construction",
       "Trading: Composite Agentic Workflow",
       "Helium Optimization Methods",
-      "Workload-Dependent Scheduling Performance",
+      "Cache-Aware Scheduling",
       "Impact of Parallelism and Dependency Depth",
       "Prefix Sharing and KV Cache Capacity",
       "Workload Availability and Simulator Integration"
@@ -50,9 +50,25 @@
       "figures/TokenCake-KVCacheCentric-MultiAgent-Serving-EuroSys2027/Without-Caption/TokenCake_Fig03a.png",
       "figures/TokenCake-KVCacheCentric-MultiAgent-Serving-EuroSys2027/Without-Caption/TokenCake_Fig06.png",
       "figures/TokenCake-KVCacheCentric-MultiAgent-Serving-EuroSys2027/Without-Caption/TokenCake_Fig07.png",
-      "figures/TokenCake-KVCacheCentric-MultiAgent-Serving-EuroSys2027/Without-Caption/TokenCake_Fig08.png"
+      "figures/TokenCake-KVCacheCentric-MultiAgent-Serving-EuroSys2027/Without-Caption/TokenCake_Fig08.png",
+      "figures/Helium-Agentic-Workflows-2026/Without-Caption/Helium_Fig02.png",
+      "figures/Helium-Agentic-Workflows-2026/Without-Caption/Helium_Fig03.png",
+      "figures/Helium-Agentic-Workflows-2026/Without-Caption/Helium_Fig04.png",
+      "figures/Helium-Agentic-Workflows-2026/Without-Caption/Helium_Fig05.png",
+      "figures/Helium-Agentic-Workflows-2026/Without-Caption/Helium_Fig06.png",
+      "figures/Helium-Agentic-Workflows-2026/Without-Caption/Helium_Fig08b.png",
+      "figures/Helium-Agentic-Workflows-2026/Without-Caption/Helium_Fig08c.png",
+      "figures/Helium-Agentic-Workflows-2026/Without-Caption/Helium_Fig09b.png",
+      "figures/Helium-Agentic-Workflows-2026/Without-Caption/Helium_Fig10.png"
     ],
-    "reference_figures": [],
+    "reference_figures": [
+      "figures/Helium-Agentic-Workflows-2026/Without-Caption/Helium_Fig08.png",
+      "figures/Helium-Agentic-Workflows-2026/Without-Caption/Helium_Fig09.png",
+      "figures/Helium-Agentic-Workflows-2026/Without-Caption/Helium_Table01.png",
+      "figures/Helium-Agentic-Workflows-2026/Without-Caption/Helium_Table03.png",
+      "figures/Helium-Agentic-Workflows-2026/Without-Caption/Helium_Table04.png",
+      "figures/Helium-Agentic-Workflows-2026/Without-Caption/Helium_Table07.png"
+    ],
     "required_text": [
       "WEEKLY RESEARCH REPORT",
       "January 5, 2027",
@@ -117,6 +133,16 @@
       "MapRed-TAT-QA",
       "Proactive KV Caching",
       "Cache-Aware Scheduling",
+      "19 agents",
+      "88 LLM operators",
+      "23.35%",
+      "17.66%",
+      "37.9%",
+      "56.5%",
+      "188.93 s",
+      "149.76 s",
+      "2.07",
+      "Proposed research extension",
       "APPENDIX A13"
     ],
     "helium_references": {
