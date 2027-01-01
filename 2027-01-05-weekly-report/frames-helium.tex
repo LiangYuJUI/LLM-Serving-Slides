@@ -1,5 +1,5 @@
 % Helium main discussion, slides 7--8. Source: arXiv:2603.16104v1.
-\setfootnav{{\color{Muted}\fontsize{6.6}{7.8}\selectfont Appendix:}\enspace\tcnavlink{helium-a6}{A6: Structures}\enspace·\enspace\tcnavlink{helium-a7}{A7: Datasets}\enspace·\enspace\tcnavlink{helium-a8}{A8: Trading}\enspace·\enspace\tcnavlink{helium-a13}{A13: Replay}}
+\setfootnav{{\color{Muted}\fontsize{6.6}{7.8}\selectfont Appendix:}\enspace\tcnavlink{helium-a6}{A6: Structures}\enspace·\enspace\tcnavlink{helium-a10}{A10: Scheduling}\enspace·\enspace\tcnavlink{helium-a11}{A11: Scalability}\enspace·\enspace\tcnavlink{helium-a12}{A12: Cache Sensitivity}}
 \begin{frame}[t,label=helium-main-workload]{{\normalsize Helium: Efficient LLM Serving for Agentic Workflows: A Data Systems Perspective}}
 \vspace{-.08cm}
 {\scriptsize\setlength{\baselineskip}{10pt}\color{Muted}\noindent
@@ -9,76 +9,86 @@
 \textbf{\color{Ink}Official Code \& Benchmarks:} \href{https://github.com/mlsys-io/helium_demo}{\textcolor{AccentBlue}{\underline{github.com/mlsys-io/helium\_demo}}}\par}
 \vspace{.10cm}
 
-\begin{beamercolorbox}[wd=\textwidth,rounded=true,sep=.09cm]{bluebox}
-{\footnotesize\noindent\textbf{\color{Accent}Optimization Objective:}\enspace Reduce end-to-end batch latency by eliminating redundant computation and maximizing KV cache reuse.\par}
-\end{beamercolorbox}
-\vspace{.14cm}
-
-\begin{beamercolorbox}[wd=\textwidth,rounded=true,sep=.10cm]{tcpanel}
+\begin{beamercolorbox}[wd=\textwidth,rounded=true,sep=.09cm]{tcpanel}
 {\scriptsize\bfseries\color{AccentBlue}Original Paper Primitive Agentic Workflow Patterns (Fig.\ 2)\par}
-\vspace{.08cm}
+\vspace{.06cm}
 \centering
 \includegraphics[width=\linewidth]{figures/Helium-Agentic-Workflows-2026/Without-Caption/Helium_Fig02.png}\par
-\vspace{.06cm}
-{\scriptsize\color{Muted}Five structured workflow templates executed with public task datasets (not captured production traces); detailed configurations in A6--A7.\par}
-\end{beamercolorbox}
-\vspace{.16cm}
-
-\begin{columns}[T,onlytextwidth]
-\begin{column}{.484\textwidth}
-\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.11cm]{mintbox}
-{\small\bfseries\color{Accent}Primitive Workloads\par}
-\vspace{.05cm}
-\tcitem{Accent}{\textbf{Scope:} 5 workflow patterns across 7 benchmark configurations.}
-\tcitem{Accent}{\textbf{Datasets:} MMLU, TAT-QA, and Amazon Reviews.}
-\tcitem{Accent}{\textbf{Execution:} Author-defined DAGs using the same base LLM within each workflow.}
-\end{beamercolorbox}
-\end{column}
-\begin{column}{.484\textwidth}
-\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.11cm]{lilacbox}
-{\small\bfseries\color{ReasonPurple}Composite Trading Workflow\par}
-\vspace{.05cm}
-\tcitem{ReasonPurple}{\textbf{Scale:} 19 agents and 88 LLM operators per workflow.}
-\tcitem{ReasonPurple}{\textbf{Structure:} Combines Parallel, Debate, and Map-Reduce patterns.}
-\tcitem{ReasonPurple}{\textbf{Evaluation:} 100 stocks over two consecutive days of financial input (details in A8).}
-\end{beamercolorbox}
-\end{column}
-\end{columns}
-\end{frame}
-
-\setfootnav{{\color{Muted}\fontsize{6.6}{7.8}\selectfont Appendix:}\enspace\tcnavlink{helium-a9}{A9: Methods}\enspace·\enspace\tcnavlink{helium-a10}{A10: Scheduling}\enspace·\enspace\tcnavlink{helium-a11}{A11: Scalability}\enspace·\enspace\tcnavlink{helium-a12}{A12: Cache Sensitivity}}
-\begin{frame}[t,label=helium-main-impact]{Workload-Dependent Serving Characteristics}
-\vspace{-.08cm}
-\begin{beamercolorbox}[wd=\textwidth,rounded=true,sep=.08cm]{tcpanel}
-\centering
-\includegraphics[width=\linewidth,height=2.66cm,keepaspectratio]{figures/Helium-Agentic-Workflows-2026/Without-Caption/Helium_Fig05.png}\par
-\vspace{.03cm}
-{\scriptsize\color{Muted}\textbf{\color{Ink}Measured Latency (Fig.\ 5):}\enspace Independently normalized within each workload --- not a direct comparison of absolute latency across workflow types.\par}
 \end{beamercolorbox}
 \vspace{.10cm}
 
-{\scriptsize\renewcommand{\arraystretch}{1.14}\setlength{\tabcolsep}{5pt}
-\begin{tabular}{@{}p{3.10cm}p{3.45cm}p{7.65cm}@{}}
+{\footnotesize\renewcommand{\arraystretch}{1.10}\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.95cm}>{\raggedright\arraybackslash}p{2.95cm}>{\raggedright\arraybackslash}p{6.40cm}@{}}
 \toprule
-\textbf{Workflow} & \textbf{Characteristic} & \textbf{Serving impact (author-reported explanation)}\\
+\textbf{Workflow} & \textbf{Characteristic} & \textbf{Serving Impact (Author-reported Explanation)}\\
 \midrule
-Map-Reduce / Parallel & High operator parallelism & Operator-wise execution restricts concurrency across independent operators.\\
-Debate / Reflection & Repeated agent invocations & Agent-level parallelism becomes less effective when few agents repeat.\\
-Iterative & Long dependency chains & Generic graph execution becomes less efficient along sequential chains.\\
-MapRed / Debate (TAT-QA) & High prefix sharing & Greater opportunities for cache-aware scheduling and proactive KV caching.\\
+W1 / W5 --- Map-Reduce / Parallel Chains & High operator parallelism & Operator-wise execution restricts concurrency across independent operators.\\
+\addlinespace[1.5pt]
+W2 / W3 --- Debate / Reflection & Repeated agent invocations & Agent-level parallelism becomes less effective when few agents repeat.\\
+\addlinespace[1.5pt]
+W4 --- Iterative Refinement & Long dependency chains & Generic graph execution becomes less efficient along sequential chains.\\
+\addlinespace[1.5pt]
+W1 / W2 --- MapRed / Debate (TAT-QA) & High prefix sharing & Greater opportunities for cache-aware scheduling and proactive KV caching.\\
 \bottomrule
 \end{tabular}\par}
-\vspace{.16cm}
+\vspace{.09cm}
+{\scriptsize\color{Muted}\textbf{\color{Ink}Scope (Sec.\ 7.1):}\enspace Author-reported explanations of baseline-dependent latency differences; W1 / W2 (TAT-QA) reflects dataset-dependent prefix sharing rather than a separate workflow pattern.\par}
+\end{frame}
+
+\setfootnav{{\color{Muted}\fontsize{6.6}{7.8}\selectfont Appendix:}\enspace\tcnavlink{helium-a7}{A7: Datasets}\enspace·\enspace\tcnavlink{helium-a8}{A8: Trading}\enspace·\enspace\tcnavlink{helium-a9}{A9: Methods}\enspace·\enspace\tcnavlink{helium-a13}{A13: Replay}}
+\begin{frame}[t,label=helium-main-impact]{Optimization Objective and Workload Availability}
+\vspace{-.06cm}
+
+\begin{beamercolorbox}[wd=\textwidth,rounded=true,sep=.09cm]{bluebox}
+{\footnotesize\noindent\textbf{\color{Accent}Optimization Objective:}\enspace Reduce end-to-end batch latency by eliminating redundant computation and maximizing KV cache reuse.\par}
+\end{beamercolorbox}
+\vspace{.12cm}
+
+\begin{beamercolorbox}[wd=\textwidth,rounded=true,sep=.09cm]{tcpanel}
+{\scriptsize\bfseries\color{AccentBlue}Conceptual Workload Construction Pipeline}\enspace{\scriptsize\color{Muted}(conceptual reconstruction --- not an original paper figure)\par}
+\vspace{.08cm}
+\centering
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  innode/.style={rectangle, rounded corners=3pt, line width=.75pt, text width=5.9cm, minimum height=.82cm, align=center, font=\scriptsize, text=Ink},
+  midnode/.style={rectangle, rounded corners=3pt, line width=.75pt, text width=6.0cm, minimum height=.54cm, align=center, font=\scriptsize\bfseries, text=Ink},
+  arr/.style={-{Stealth[length=4.5pt]}, line width=.95pt, color=Accent}
+]
+  \node[innode, draw=AccentBlue, fill=AccentBlue!10] (ds) at (-3.45, 0)
+    {\textbf{\color{AccentBlue}Real-world Task Datasets}\\MMLU · TAT-QA · Amazon Reviews · Financial Data};
+  \node[innode, draw=Accent, fill=Accent!10] (dag) at (3.45, 0)
+    {\textbf{\color{Accent}Author-defined Agentic DAGs}\\Agent roles · Prompt templates · Operator dependencies};
+  \coordinate (mleft)  at (-3.45, -0.72);
+  \coordinate (mright) at (3.45, -0.72);
+  \coordinate (mmid)   at (0, -0.72);
+  \node[midnode, draw=AccentBlue, fill=HeatOther] (exec) at (0, -1.32)
+    {Executable Agentic Workloads};
+  \node[midnode, draw=ReasonPurple, fill=ReasonPurple!12] (inf) at (0, -2.18)
+    {Actual LLM Inference};
+  \draw[line width=.95pt, color=Accent] (ds.south) -- (mleft) -- (mright) -- (dag.south);
+  \draw[arr] (mmid) -- (exec.north);
+  \draw[arr] (exec.south) -- (inf.north);
+\end{tikzpicture}\par
+\end{beamercolorbox}
+\vspace{.14cm}
 
 \begin{columns}[T,onlytextwidth]
 \begin{column}{.484\textwidth}
-\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.09cm]{bluebox}
-{\scriptsize\textbf{\color{AccentBlue}Debate Observation (Sec.\ 2):}\enspace Shared conversation history across rounds causes redundant prefill when KV states are not effectively reused.\par}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.10cm]{mintbox}
+{\small\bfseries\color{Accent}Workload Construction\par}
+\vspace{.05cm}
+\tcitem{Accent}{Real-world task datasets as workload inputs.}
+\tcitem{Accent}{Author-defined agentic workflow DAGs and prompt templates.}
+\tcitem{Accent}{Actual LLM inference rather than production trace replay.}
 \end{beamercolorbox}
 \end{column}
 \begin{column}{.484\textwidth}
-\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.09cm]{lilacbox}
-{\scriptsize\textbf{\color{ReasonPurple}Research Gap (Proposed Focus):}\enspace Per-workflow KV occupancy, reuse intervals, eviction behavior, and multi-tier memory remain uncharacterized.\par}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.10cm]{lilacbox}
+{\small\bfseries\color{ReasonPurple}Open-source Workload}\hfill{\scriptsize\href{https://github.com/mlsys-io/helium_demo}{\textcolor{AccentBlue}{\underline{mlsys-io/helium\_demo}}}}\par
+\vspace{.05cm}
+\tcitem{ReasonPurple}{Public workflow implementations and benchmark configurations.}
+\tcitem{ReasonPurple}{Configurable agent parallelism and dependency depth.}
+\tcitem{ReasonPurple}{Request-level traces require execution and collection.}
 \end{beamercolorbox}
 \end{column}
 \end{columns}
