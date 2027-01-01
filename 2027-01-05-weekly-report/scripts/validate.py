@@ -26,6 +26,8 @@ REQUIRED_FILES = [
     "frames-interconnect.tex",
     "frames-tokencake.tex",
     "frames-tokencake-appendix.tex",
+    "frames-helium.tex",
+    "frames-helium-appendix.tex",
     "README.md",
     "deck_manifest.json",
     "evidence/source-mapping.md",
@@ -200,8 +202,9 @@ def check_pdf():
         if "minimum required bandwidth" in kv_ttft.lower():
             fail("slide 4 must not claim an exact minimum required bandwidth threshold")
         # TokenCake main & appendix checks (Slides 5--11: 2 main + 5 appendix A1--A5)
-        if len(pages) >= 11:
-            s5, s6, s7, s8, s9, s10, s11 = pages[4:11]
+        if len(pages) >= 13:
+            s5, s6 = pages[4:6]
+            s7, s8, s9, s10, s11 = pages[8:13]
             if "Prompt Composition and Prefix Sharing" in joined:
                 fail("deleted appendix 'Prompt Composition and Prefix Sharing' must not appear in PDF")
             for token in ["EuroSys 2027", "Zhuohang Bian", "arXiv:2510.18586v5", "Fixed DAG Datasets", "Optimization Targets", "Code-Writer", "Deep-Research", "High parallelism", "memory contention", "Deep dependencies", "critical-path sensitivity"]:
@@ -223,17 +226,17 @@ def check_pdf():
             # Internal PDF navigation checks (LINK_GOTO / resolved LINK_NAMED target pages are 0-indexed)
             internal_kinds = (fitz.LINK_GOTO, fitz.LINK_NAMED)
             s5_gotos = {lnk.get("page") for lnk in doc[4].get_links() if lnk.get("kind") in internal_kinds}
-            if s5_gotos != {6, 7}:
-                fail(f"slide 5 internal PDF links should target A1 (page 7) and A2 (page 8), got {sorted(p + 1 for p in s5_gotos)}")
+            if s5_gotos != {8, 9}:
+                fail(f"slide 5 internal PDF links should target A1 (page 9) and A2 (page 10), got {sorted(p + 1 for p in s5_gotos)}")
             s6_gotos = {lnk.get("page") for lnk in doc[5].get_links() if lnk.get("kind") in internal_kinds}
-            if s6_gotos != {8, 9, 10}:
-                fail(f"slide 6 internal PDF links should target A3 (page 9), A4 (page 10), and A5 (page 11), got {sorted(p + 1 for p in s6_gotos)}")
+            if s6_gotos != {10, 11, 12}:
+                fail(f"slide 6 internal PDF links should target A3 (page 11), A4 (page 12), and A5 (page 13), got {sorted(p + 1 for p in s6_gotos)}")
             eyebrows = [
-                (6, "APPENDIX A1", "WORKLOAD", 4),
-                (7, "APPENDIX A2", "WORKLOAD", 4),
-                (8, "APPENDIX A3", "OPTIMIZATION", 5),
-                (9, "APPENDIX A4", "OPTIMIZATION", 5),
-                (10, "APPENDIX A5", "OPTIMIZATION", 5),
+                (8, "APPENDIX A1", "WORKLOAD", 4),
+                (9, "APPENDIX A2", "WORKLOAD", 4),
+                (10, "APPENDIX A3", "OPTIMIZATION", 5),
+                (11, "APPENDIX A4", "OPTIMIZATION", 5),
+                (12, "APPENDIX A5", "OPTIMIZATION", 5),
             ]
             for p_idx0, tag, cat, back_target in eyebrows:
                 if tag not in pages[p_idx0] or cat not in pages[p_idx0]:
@@ -247,14 +250,14 @@ def check_pdf():
             for token in ["Code-Writer", "Deep-Research", "11", "Workload Construction:", "ShareGPT", "AgentCode", "Current Open-source Workload", "24", "29", "27", "4", "Frozen", "Continuation", "Conversation", "Conversation-tools", "Open-source Workload"]:
                 if token not in s7:
                     fail(f"slide 7 (A1) missing required content: {token}")
-            a1_uris = [lnk.get("uri", "") for lnk in doc[6].get_links() if lnk.get("uri")]
+            a1_uris = [lnk.get("uri", "") for lnk in doc[8].get_links() if lnk.get("uri")]
             expected_url = CFG.get("tokencake_references", {}).get("dataset_url", "")
             if expected_url and expected_url not in a1_uris:
                 fail(f"slide 7 (A1) missing clickable dataset hyperlink: {expected_url}")
             for token in ["ShareGPT", "AgentCode", "File System", "Git", "Database (SQLite)", "Web Search", "AI Generation", "100 ms", "50 ms", "500 ms"]:
                 if token not in s8:
                     fail(f"slide 8 (A2) missing required content: {token}")
-            if doc[7].get_images():
+            if doc[9].get_images():
                 fail("slide 8 (A2) must reconstruct Table 1 in native LaTeX, not embed a raster screenshot")
             for token in ["HBM", "DRAM", "Predictive", "Offloading Conditions", "Optimization Objectives"]:
                 if token not in s9:
@@ -265,14 +268,33 @@ def check_pdf():
             for token in ["Temporal Scheduler", "Spatial Scheduler", "Shared Pressure Snapshot", "Selective offloading", "Protect critical agents", "Conservative migration", "Avoid unnecessary transfers", "one fixed scheduler configuration"]:
                 if token not in s11:
                     fail(f"slide 11 (A5) missing required content: {token}")
-            for p_idx in [5, 6, 9, 10, 11]:
+            for p_idx in [5, 6, 11, 12, 13]:
                 if not doc[p_idx - 1].get_images():
                     fail(f"slide {p_idx} is missing expected embedded TokenCake PNG figure(s)")
-            for p_idx, p_text in enumerate(pages[4:11], start=5):
+            for p_idx, p_text in [(k+1, pages[k]) for k in [4, 5, 8, 9, 10, 11, 12]]:
                 if re.search(r"\bObservation\b", p_text):
                     fail(f"slide {p_idx} must not contain an Observation box")
                 if re.search(r"\bSource:", p_text):
                     fail(f"slide {p_idx} must not contain a Source footer")
+        # Helium main pages 7--8 and appendix physical pages 14--21.
+        if len(pages) >= 21:
+            internal_kinds = (fitz.LINK_GOTO, fitz.LINK_NAMED)
+            for main_idx, expected in [(6, {13, 14, 15, 20}), (7, {16, 17, 18, 19})]:
+                gotos = {lnk.get("page") for lnk in doc[main_idx].get_links() if lnk.get("kind") in internal_kinds}
+                if gotos != expected:
+                    fail(f"Helium main page {main_idx+1}: incorrect appendix links {gotos}")
+            for idx in range(13, 21):
+                back = 6 if idx in (13, 14, 15, 20) else 7
+                gotos = {lnk.get("page") for lnk in doc[idx].get_links() if lnk.get("kind") in internal_kinds}
+                if back not in gotos or "Back to Main" not in pages[idx]:
+                    fail(f"Helium appendix page {idx+1}: missing return link")
+                if f"APPENDIX A{idx-7}" not in pages[idx]:
+                    fail(f"Helium appendix page {idx+1}: missing appendix eyebrow")
+            for uri in CFG["helium_references"].values():
+                # The main slide uses an abstract URL, not the PDF URL.
+                expected_uri = uri.replace("/pdf/", "/abs/")
+                if expected_uri not in {lnk.get("uri") for lnk in doc[6].get_links()}:
+                    fail(f"Helium main page missing URI {expected_uri}")
     doc.close()
     return pages
 
