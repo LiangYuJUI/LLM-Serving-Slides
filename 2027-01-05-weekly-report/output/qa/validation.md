@@ -22,8 +22,6 @@
 - raster TokenCake_Fig06.png (embedded): PNG 1464x576
 - raster TokenCake_Fig07.png (embedded): PNG 1472x736
 - raster TokenCake_Fig08.png (embedded): PNG 1448x864
-- raster TokenCake_Fig04.png (reference): PNG 1468x864
-- raster TokenCake_Table01.png (reference): PNG 1308x496
 - slide 1 (1/8): 16:9, non-blank, footer present
 - slide 2 (2/8): 16:9, non-blank, footer present
 - slide 3 (3/8): 16:9, non-blank, footer present

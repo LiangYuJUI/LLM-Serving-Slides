@@ -5,11 +5,3 @@ figures/*.pdf
 !figures/rack-interconnect.pdf
 !figures/kv-pd-setup.pdf
 !figures/kv-overlap-timeline.pdf
-!figures/intra-node-bandwidth.pdf
-!figures/intra-node-latency.pdf
-!figures/inter-node-mapping.pdf
-!figures/inter-node-bandwidth.pdf
-!figures/placement-sensitivity.pdf
-!figures/kv-transfer-paths.pdf
-!figures/topology-comparison.pdf
-!figures/network-energy.pdf

@@ -40,7 +40,7 @@
 - Dataset README: https://github.com/pku-lemonade/TokenCake/blob/main/tools/tokencake_experiments/datasets/README.md
 - Local figure directory: `2027-01-05-weekly-report/figures/TokenCake-KVCacheCentric-MultiAgent-Serving-EuroSys2027/Without-Caption/`
   - Embedded in slides: `TokenCake_Fig01a.png`, `TokenCake_Fig01b.png`, `TokenCake_Fig02a.png`, `TokenCake_Fig03a.png`, `TokenCake_Fig06.png`, `TokenCake_Fig07.png`, `TokenCake_Fig08.png`.
-  - Local reference only (not embedded as raster): `TokenCake_Table01.png` (reconstructed as native LaTeX `booktabs` on Slide 8 / A2) and `TokenCake_Fig04.png` (system overview; Slide 11 / A5 uses `TokenCake_Fig06.png`).
+  - Pruned unused local files: `With-Caption/*`, `Without-Caption/TokenCake_Fig04.png`, and `Without-Caption/TokenCake_Table01.png` (Table 1 was verified and reconstructed in native LaTeX `booktabs` on Appendix A2; Appendix A5 embeds `TokenCake_Fig06.png`).
 
 ### Verified workload distinctions & dataset statistics
 

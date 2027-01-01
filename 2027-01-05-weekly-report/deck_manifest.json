@@ -52,10 +52,7 @@
       "figures/TokenCake-KVCacheCentric-MultiAgent-Serving-EuroSys2027/Without-Caption/TokenCake_Fig07.png",
       "figures/TokenCake-KVCacheCentric-MultiAgent-Serving-EuroSys2027/Without-Caption/TokenCake_Fig08.png"
     ],
-    "reference_figures": [
-      "figures/TokenCake-KVCacheCentric-MultiAgent-Serving-EuroSys2027/Without-Caption/TokenCake_Fig04.png",
-      "figures/TokenCake-KVCacheCentric-MultiAgent-Serving-EuroSys2027/Without-Caption/TokenCake_Table01.png"
-    ],
+    "reference_figures": [],
     "required_text": [
       "WEEKLY RESEARCH REPORT",
       "January 5, 2027",
