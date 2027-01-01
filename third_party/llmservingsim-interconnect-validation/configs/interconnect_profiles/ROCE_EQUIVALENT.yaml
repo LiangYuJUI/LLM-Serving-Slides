@@ -1,0 +1,14 @@
+profile_id: ROCE_EQUIVALENT
+physical_interconnect: Ethernet + RoCE-equivalent
+intended_transport_protocol: RoCE v2
+simulated_protocol: none
+backend: ASTRA-Sim Analytical congestion-unaware
+congestion_model: unaware
+topology: FullyConnected
+collective_algorithm: Ring
+modeling_fidelity: Analytical Equivalent Modeling
+bandwidth_gib_s: 46.566129
+latency_ns: 5000
+parameter_provenance: synthetic_assumption
+scope: Inter-Node
+notes: No RoCE congestion control, PFC, or DCQCN is simulated.

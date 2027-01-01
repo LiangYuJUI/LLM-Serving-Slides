@@ -1,0 +1,74 @@
+% Standalone TikZ figure: Verified LLMServingSim 2.0 embodied carbon integration architecture (Slide 06).
+% Grounded in llmservingsim-research commit d537a37 (merged in research-main f5bfe73).
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+
+\definecolor{Ink}{HTML}{243748}
+\definecolor{Muted}{HTML}{667B8B}
+\definecolor{Accent}{HTML}{347E74}
+\definecolor{AccentBlue}{HTML}{507DAD}
+\definecolor{SoftMint}{HTML}{E6F4EE}
+\definecolor{SoftLilac}{HTML}{F1EEF8}
+\definecolor{Paper}{HTML}{FBFCFE}
+\definecolor{SoftGray}{HTML}{E4EAED}
+\definecolor{HeatOther}{HTML}{E4EEF6}
+\definecolor{MissTone}{HTML}{B07A4E}
+\definecolor{SoftMiss}{HTML}{F6EBE3}
+
+\begin{document}
+\begin{tikzpicture}[
+  font=\sffamily\footnotesize,
+  implbox/.style={draw=Accent, fill=SoftMint, rounded corners=3pt, line width=0.9pt,
+    minimum width=8.6cm, align=left, text width=8.2cm, inner sep=4.5pt},
+  clockbox/.style={draw=AccentBlue, fill=HeatOther, rounded corners=3pt, line width=0.9pt,
+    minimum width=8.6cm, align=left, text width=8.2cm, inner sep=4.5pt},
+  futurebox/.style={draw=MissTone, fill=SoftMiss, dashed, rounded corners=3pt, line width=0.95pt,
+    minimum width=8.6cm, align=left, text width=8.2cm, inner sep=4.5pt},
+  pill/.style={rounded corners=1.8pt, inner xsep=4pt, inner ysep=1.5pt,
+    font=\sffamily\tiny\bfseries, text=Paper, anchor=north east},
+  arr/.style={-{Stealth[length=2.1mm]}, Accent, line width=1.0pt},
+  darr/.style={-{Stealth[length=2.1mm]}, MissTone, dashed, line width=0.95pt}
+]
+
+  \node[implbox] (cfg) at (0, 0) {%
+    {\bfseries\color{Ink}1. Resource \& Profile Config}\\[2pt]
+    {\scriptsize\color{Ink}\texttt{config\_builder.py} $\cdot$ \texttt{configs/carbon/\{ecoserve,greencache\}.json}}\\
+    {\scriptsize\color{Muted}Per-node \texttt{dram\_quota\_gib}, \texttt{ssd\_quota\_gb}, physical bounds}
+  };
+  \node[pill, fill=Accent] at ([xshift=-4pt,yshift=-4pt]cfg.north east) {Implemented \& Validated};
+
+  \node[clockbox, below=0.24cm of cfg] (clk) {%
+    {\bfseries\color{Ink}2. Simulation Clock}\\[2pt]
+    {\scriptsize\color{Ink}\texttt{serving/\_\_main\_\_.py}: captures \texttt{duration\_ns = current} on verified exit}
+  };
+  \node[pill, fill=AccentBlue] at ([xshift=-4pt,yshift=-4pt]clk.north east) {Implemented \& Validated};
+
+  \node[implbox, below=0.24cm of clk] (acct) {%
+    {\bfseries\color{Ink}3. Embodied Carbon Accounting}\\[2pt]
+    {\scriptsize\color{Ink}\texttt{serving/core/embodied\_carbon\_model.py} (\texttt{EmbodiedCarbonModel})}\\
+    {\scriptsize\color{Muted}GiB$\to$GB ($2^{30}/10^9$) $\cdot$ EcoServe coeffs $\cdot$ GreenCache quota-time}
+  };
+  \node[pill, fill=Accent] at ([xshift=-4pt,yshift=-4pt]acct.north east) {Implemented \& Validated};
+
+  \node[implbox, below=0.24cm of acct] (ledger) {%
+    {\bfseries\color{Ink}4. Per-Node \& Cluster Ledger}\\[2pt]
+    {\scriptsize\color{Ink}\texttt{--embodied-carbon-output} JSON + console summary (gCO$_2$e)}
+  };
+  \node[pill, fill=Accent] at ([xshift=-4pt,yshift=-4pt]ledger.north east) {Implemented \& Validated};
+
+  \node[futurebox, below=0.28cm of ledger] (ext) {%
+    {\bfseries\color{Ink}5. Rack-Branch Port \& Extensions}\\[2pt]
+    {\scriptsize\color{Ink}Port to \texttt{feature/rack-hetero-memory} (currently absent in \texttt{652196a})}\\
+    {\scriptsize\color{Muted}Quota enforcement $\cdot$ SSD KV tier $\cdot$ dynamic $\Delta t_k$ $\cdot$ rack co-opt.}
+  };
+  \node[pill, fill=MissTone] at ([xshift=-4pt,yshift=-4pt]ext.north east) {Proposed / Not Merged};
+
+  \draw[arr] (cfg.south) -- (clk.north);
+  \draw[arr] (clk.south) -- (acct.north);
+  \draw[arr] (acct.south) -- (ledger.north);
+  \draw[darr] (ledger.south) -- (ext.north);
+\end{tikzpicture}
+\end{document}

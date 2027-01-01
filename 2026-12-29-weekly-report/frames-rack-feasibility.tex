@@ -1,0 +1,81 @@
+% Slides 02--04: available performance profiles, target rack architecture, and simulator execution.
+\begin{frame}[t]{Available GPU $\times$ LLM Performance Profiles}
+\sub{Official LLMServingSim bundled profiles currently available for simulation}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.32\textwidth}
+\metriccard{mintbox}{13}{GPU--LLM--Precision--TP combinations.}
+\end{column}
+\begin{column}{.32\textwidth}
+\metriccard{mintbox}{2}{GPU models.}
+\end{column}
+\begin{column}{.32\textwidth}
+\metriccard{lilacbox}{8}{Different models.}
+\end{column}
+\end{columns}
+\vspace{.08cm}
+\centering
+{\footnotesize\setlength{\tabcolsep}{9pt}\renewcommand{\arraystretch}{1.08}%
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{GPU} & \textbf{LLM} & \textbf{Precision} & \textbf{TP}\\
+\midrule
+\rowcolor{SoftMint}
+RTX4090 & Llama-3.1-8B & BF16 & 1\\
+RTXPRO6000 & Llama-3.1-8B & BF16 & 1, 2\\
+RTXPRO6000 & Qwen3-32B & BF16 & 1, 2\\
+RTXPRO6000 & Qwen3-30B-A3B-Instruct-2507 & BF16 & 1, 2\\
+RTXPRO6000 & Qwen3.8-27B & BF16 & 1, 2\\
+RTXPRO6000 & DeepSeek-V3.2-Exp & FP8 & 1\\
+RTXPRO6000 & DeepSeek-V3.2-Exp-16L64E & FP8 & 1\\
+RTXPRO6000 & MiniMax-M3 & BF16 & 1\\
+RTXPRO6000 & GLM-5 & BF16 & 1\\
+\bottomrule
+\end{tabular}\par}
+\pinbottom
+{\small\bfseries\color{ReasonPurple}Note}\enspace{\small\color{Muted}The default serving mechanism is Round Robin.\par}
+\end{frame}
+
+\begin{frame}[t]{Single-Rack Multi-Node GPU Architecture}
+\sub{Four nodes, three independent GPUs per node, heterogeneous CPU DRAM}
+\concept{Llama-3.1-8B \enspace·\enspace TP1}
+\vspace{.02cm}
+\centering
+\includegraphics[width=\textwidth,height=5.80cm,keepaspectratio]{figures/rack-architecture.pdf}\par
+\pinbottom
+{\small\bfseries\color{ReasonPurple}Note}\enspace{\small\color{Muted}LLMServingSim 2.0 does not support SSD KV Cache management.\par}
+\end{frame}
+
+\begin{frame}[t]{LLMServingSim Configuration and Execution}
+\sub{Official RTX4090 profiles \enspace·\enspace Llama-3.1-8B \enspace·\enspace Tensor Parallelism = 1}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.54\textwidth}
+{\small\bfseries\color{Accent}Cluster configuration\par}
+\vspace{.06cm}
+{\small\setlength{\tabcolsep}{8pt}\renewcommand{\arraystretch}{1.28}%
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Component} & \textbf{Configuration}\\
+\midrule
+Nodes & 4\\
+GPU instances / node & 3\\
+Total GPU instances & 12\\
+GPU & RTX4090\\
+GPU VRAM & 24 GiB GDDR6X\\
+Model & Llama-3.1-8B\\
+TP & 1\\
+CPU DRAM / node & 4 / 8 / 9 / 16 GiB\\
+Routing & Global RR\\
+\bottomrule
+\end{tabular}\par}
+\vspace{.10cm}
+{\footnotesize 2,588 KV blocks · 5.05 GiB effective KV cache per GPU.\par}
+\end{column}
+\begin{column}{.43\textwidth}
+\metriccard{mintbox}{12 / 12}{Successfully initialized GPU instances.}
+\vspace{.08cm}
+\metriccard{mintbox}{24 / 24}{Completed synthetic requests.}
+\vspace{.08cm}
+\metriccard{lilacbox}{41,408}{GPU KV Cache tokens per instance.}
+\end{column}
+\end{columns}
+\end{frame}

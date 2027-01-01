@@ -1,0 +1,305 @@
+% TokenCake appendix slides (Appendix A1--A5, physical PDF pages 7--11).
+
+% --- A1 ---
+\setappendixmeta{APPENDIX A1 --- WORKLOAD}{main-workloads}{Back to Main}
+\begin{frame}[t,label=app-a1]{Agentic Workflow Structure}
+\vspace{.01cm}
+
+\begin{beamercolorbox}[wd=\textwidth,rounded=true,sep=.09cm]{tcpanel}
+{\noindent\hspace{.06cm}\small\bfseries\color{AccentBlue}Original Paper Workloads --- Structural Comparison}\enspace{\footnotesize\color{Muted}(EuroSys '27 evaluation applications)\par}
+\vspace{.06cm}
+\centering
+{\footnotesize\setlength{\tabcolsep}{6pt}\renewcommand{\arraystretch}{1.10}%
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.75cm}>{\raggedright\arraybackslash}p{5.55cm}>{\raggedright\arraybackslash}p{5.55cm}@{}}
+\toprule
+\textbf{Dimension} & \textbf{Code-Writer} & \textbf{Deep-Research} \\
+\midrule
+Agent Scale \& Depth & 11 agent types; high parallelism with wide fork--join stages & Fewer agent types; deeper multi-round dependency chains \\
+Workflow Pattern & Plan $\rightarrow$ judge $\rightarrow$ parallel coding $\rightarrow$ check/review $\rightarrow$ revise & Plan $\rightarrow$ parallel search/summary $\rightarrow$ reflect $\rightarrow$ text/image \\
+Dominant Tools & File Search/Write, Git, external checkers and test suites & Web Search, Data Analysis, GPU-backed Image Generation \\
+Primary KV Stress & Concurrent HBM contention and join-point stragglers & Critical-path latency across sequential reflection rounds \\
+\bottomrule
+\end{tabular}\par}
+\vspace{.06cm}
+{\raggedright\footnotesize\color{Muted}\noindent\hspace{.06cm}\textbf{\color{Ink}Workload Construction:}\enspace Synthetic user requests derived from ShareGPT and AgentCode, executed through author-designed agent DAGs.\par}
+\end{beamercolorbox}
+
+\vspace{.08cm}
+{\color{SoftGray}\rule{\textwidth}{0.7pt}\par}
+\vspace{.07cm}
+
+\noindent{\small\bfseries\color{Accent}Current Open-source Workload}\enspace{\footnotesize\color{Muted}(public static coding DAG --- separate from paper workloads above)}\hfill{\footnotesize\href{https://github.com/pku-lemonade/TokenCake/tree/main/tools/tokencake_experiments/datasets}{\textcolor{AccentBlue}{\underline{Open-source Workload}}}}\par
+\vspace{.06cm}
+
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.232\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.08cm]{bluebox}
+\centering
+{\fontsize{15.5}{17.5}\selectfont\bfseries\color{Accent}24\par}\vspace{.02cm}%
+{\footnotesize\color{Ink}Applications\par}
+\end{beamercolorbox}
+\end{column}
+\begin{column}{.232\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.08cm]{bluebox}
+\centering
+{\fontsize{15.5}{17.5}\selectfont\bfseries\color{Accent}29\par}\vspace{.02cm}%
+{\footnotesize\color{Ink}DAG Nodes\par}
+\end{beamercolorbox}
+\end{column}
+\begin{column}{.232\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.08cm]{bluebox}
+\centering
+{\fontsize{15.5}{17.5}\selectfont\bfseries\color{Accent}27\par}\vspace{.02cm}%
+{\footnotesize\color{Ink}LLM Calls per DAG\par}
+\end{beamercolorbox}
+\end{column}
+\begin{column}{.232\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.08cm]{bluebox}
+\centering
+{\fontsize{15.5}{17.5}\selectfont\bfseries\color{Accent}4\par}\vspace{.02cm}%
+{\footnotesize\color{Ink}Prompt Profiles\par}
+\end{beamercolorbox}
+\end{column}
+\end{columns}
+
+\vspace{.06cm}
+{\centering\footnotesize\color{Muted}\textbf{\color{Ink}Profiles:}\enspace Frozen \enspace/\enspace Continuation \enspace/\enspace Conversation \enspace/\enspace Conversation-tools\par}
+\end{frame}
+
+% --- A2 ---
+\setappendixmeta{APPENDIX A2 --- WORKLOAD}{main-workloads}{Back to Main}
+\begin{frame}[t,label=app-a2]{Workload Generation and Tool Characteristics}
+\sub{Two-phase trace replay methodology and MCP tool latency profiles (original paper)}
+
+\begin{beamercolorbox}[wd=\textwidth,rounded=true,sep=.09cm]{tcpanel}
+{\footnotesize\bfseries\color{AccentBlue}Original Paper Workload Generation Pipeline\par}
+\vspace{.06cm}
+\centering
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  pbox/.style={rectangle, rounded corners=3pt, line width=.75pt, text width=2.95cm, minimum height=0.88cm, align=center, font=\scriptsize\bfseries, text=Ink},
+  parr/.style={-{Stealth[length=5pt]}, line width=1pt, color=Accent}
+]
+  \node[pbox, draw=AccentBlue, fill=AccentBlue!10] (s1) at (0,0) {ShareGPT /\\AgentCode};
+  \node[pbox, draw=AccentBlue, fill=AccentBlue!10] (s2) at (3.75,0) {Synthetic User\\Requests};
+  \node[pbox, draw=Accent, fill=Accent!10]         (s3) at (7.50,0) {Application DAG +\\Poisson Arrivals};
+  \node[pbox, draw=ReasonPurple, fill=ReasonPurple!10] (s4) at (11.25,0) {LLM Inference +\\Recorded Tool Replay};
+  \draw[parr] (s1.east) -- (s2.west);
+  \draw[parr] (s2.east) -- (s3.west);
+  \draw[parr] (s3.east) -- (s4.west);
+\end{tikzpicture}\par
+\vspace{.06cm}
+{\raggedright\scriptsize\color{Ink}\noindent\textbf{\color{AccentBlue}Two-Phase Replay:}\enspace Applications first run against live tool endpoints to record outputs and latency distributions, then replay recorded outputs with sampled wait durations during evaluation.\par}
+\end{beamercolorbox}
+
+\vspace{.14cm}
+
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.63\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.10cm]{tcpanel}
+{\footnotesize\bfseries\color{Accent}Tool Latency Characteristics in MCP Ecosystem\par}
+\vspace{.06cm}
+\centering
+{\footnotesize\setlength{\tabcolsep}{8pt}\renewcommand{\arraystretch}{1.14}%
+\begin{tabular}{@{}llcc@{}}
+\toprule
+\textbf{Tool} &
+\textbf{Device} &
+\textbf{Latency} &
+\textbf{Variability} \\
+\midrule
+File System       & CPU & 100 ms       & 50 ms \\
+Git               & CPU & 100 ms       & 100 ms--1 s \\
+Database (SQLite) & CPU & 100--1000 ms & 500 ms \\
+Web Search        & CPU & 1--5 s       & 1--10 s \\
+AI Generation     & GPU & 5--30 s      & 10--60 s \\
+\bottomrule
+\end{tabular}\par}
+\end{beamercolorbox}
+\end{column}
+\begin{column}{.35\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.10cm]{graybox}
+{\footnotesize\bfseries\color{Ink}Serving Implications\par}
+\vspace{.06cm}
+\tcitem{AccentBlue}{Stalls span 100 ms local I/O to 30+ s GPU generation.}
+\tcitem{ReasonPurple}{High variability prevents reliable fixed-timer prefetching.}
+\tcitem{Accent}{Long stalls justify offloading; short stalls favor keeping KV resident.}
+\end{beamercolorbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+% --- A3 ---
+\setappendixmeta{APPENDIX A3 --- OPTIMIZATION}{main-implications}{Back to Main}
+\begin{frame}[t,label=app-a3]{Temporal KV Cache Management}
+\sub{Event-driven proactive offloading and predictive reloading across tool stalls}
+
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.54\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.08cm]{tcpanel}
+\centering
+\includegraphics[width=\linewidth,height=3.45cm,keepaspectratio]{figures/TokenCake-KVCacheCentric-MultiAgent-Serving-EuroSys2027/Without-Caption/TokenCake_Fig07.png}
+\end{beamercolorbox}
+\end{column}
+\begin{column}{.44\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.10cm]{bluebox}
+{\footnotesize\bfseries\color{AccentBlue}Event-Driven Lifecycle\par}
+\vspace{.05cm}
+\tcitem{AccentBlue}{Triggered on tool start (\texttt{/call\_start}) for proactive HBM $\rightarrow$ DRAM offloading.}
+\tcitem{AccentBlue}{Reclaimed HBM blocks immediately serve other waiting agents.}
+\tcitem{AccentBlue}{Predictive reloading stages blocks back before expected tool completion.}
+\tcitem{AccentBlue}{Tool duration forecasted from developer hints and runtime history.}
+\end{beamercolorbox}
+\end{column}
+\end{columns}
+
+\vspace{.14cm}
+
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.54\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.10cm]{tcpanel}
+{\footnotesize\bfseries\color{Ink}Essential Offloading Conditions\par}
+\vspace{.04cm}
+\tcitem{Accent}{Predicted tool wait exceeds migration overhead.}
+\tcitem{Accent}{Active GPU memory pressure justifies reclamation.}
+\tcitem{Accent}{Sufficient CPU DRAM capacity for offloaded blocks.}
+\tcitem{Accent}{Eligible waiting requests can use reclaimed HBM blocks.}
+\tcitem{Accent}{Safe reload budget without displacing critical work.}
+\end{beamercolorbox}
+\end{column}
+\begin{column}{.44\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.10cm]{lilacbox}
+{\footnotesize\bfseries\color{ReasonPurple}Optimization Objectives\par}
+\vspace{.04cm}
+\tcitem{ReasonPurple}{Reduce idle HBM occupancy during tool stalls.}
+\tcitem{ReasonPurple}{Improve effective GPU KV cache utilization.}
+\tcitem{ReasonPurple}{Avoid costly context recomputation on resume.}
+\tcitem{ReasonPurple}{Reduce end-to-end application latency.}
+\end{beamercolorbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+% --- A4 ---
+\setappendixmeta{APPENDIX A4 --- OPTIMIZATION}{main-implications}{Back to Main}
+\begin{frame}[t,label=app-a4]{Spatial KV Cache Management}
+\sub{Agent-aware priority scheduling and dynamic GPU memory partitioning}
+
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.52\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.08cm]{tcpanel}
+\centering
+\includegraphics[width=\linewidth,height=4.20cm,keepaspectratio]{figures/TokenCake-KVCacheCentric-MultiAgent-Serving-EuroSys2027/Without-Caption/TokenCake_Fig08.png}
+\end{beamercolorbox}
+
+\vspace{.12cm}
+
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.09cm]{lilacbox}
+{\footnotesize\bfseries\color{ReasonPurple}Optimization Objectives\par}
+\vspace{.03cm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.49\textwidth}
+\tcitem{ReasonPurple}{Reduce critical inversion.}
+\tcitem{ReasonPurple}{Reduce critical-agent preemption.}
+\end{column}
+\begin{column}{.49\textwidth}
+\tcitem{ReasonPurple}{Avoid unnecessary recomputation.}
+\tcitem{ReasonPurple}{Reduce application E2E latency.}
+\end{column}
+\end{columns}
+\end{beamercolorbox}
+\end{column}
+\begin{column}{.46\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.09cm]{tcpanel}
+{\footnotesize\bfseries\color{AccentBlue}Per-Request Priority (Scheduling Order)\par}
+\vspace{.04cm}
+\tcitem{AccentBlue}{\textbf{Structural importance:} downstream DAG work unlocked by the request.}
+\tcitem{AccentBlue}{\textbf{Synchronization pressure:} boosts lagging branches at fork--join points.}
+\tcitem{AccentBlue}{\textbf{Temporal aging:} accounts for remaining graph work and queue wait time.}
+\end{beamercolorbox}
+
+\vspace{.12cm}
+
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.09cm]{bluebox}
+{\footnotesize\bfseries\color{Accent}Dynamic Memory Partitioning (Per-Agent-Type)\par}
+\vspace{.04cm}
+\tcitem{Accent}{\textbf{Critical-type selection:} aggregates static priority, runtime urgency (waits/preemptions), recomputation cost, and graph position.}
+\tcitem{Accent}{\textbf{Shared vs.\ reserved pool:} shared pool serves all agents; reserved pool shields critical agent types.}
+\tcitem{Accent}{\textbf{Pressure adaptation:} expands reserved capacity under high HBM pressure and releases it under low pressure.}
+\end{beamercolorbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+% --- A5 ---
+\setappendixmeta{APPENDIX A5 --- OPTIMIZATION}{main-implications}{Back to Main}
+\begin{frame}[t,label=app-a5]{Coordinated Optimization}
+\sub{Joint temporal migration and spatial protection via shared memory pressure state}
+
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.59\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.08cm]{tcpanel}
+{\scriptsize\bfseries\color{AccentBlue}Step-Level Scheduler Coordination\par}
+\vspace{.05cm}
+\centering
+\includegraphics[width=\linewidth,height=2.30cm,keepaspectratio]{figures/TokenCake-KVCacheCentric-MultiAgent-Serving-EuroSys2027/Without-Caption/TokenCake_Fig06.png}
+\end{beamercolorbox}
+\end{column}
+\begin{column}{.39\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.08cm]{tcpanel}
+{\scriptsize\bfseries\color{Accent}Coordination Roles \& Shared State\par}
+\vspace{.03cm}
+\tcitem{Accent}{\textbf{Temporal Scheduler:} decides when to offload and reload KV cache blocks.}
+\tcitem{ReasonPurple}{\textbf{Spatial Scheduler:} decides which critical agents receive protected HBM.}
+\tcitem{MissTone}{\textbf{Shared Pressure Snapshot:} tracks available memory, reserved capacity, waiting demand, and pending reload demand.}
+\end{beamercolorbox}
+\end{column}
+\end{columns}
+
+\vspace{.06cm}
+
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.55\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.07cm]{tcpanel}
+{\scriptsize\bfseries\color{Ink}Runtime Coordination Policy\par}
+\vspace{.03cm}
+\centering
+{\scriptsize\setlength{\tabcolsep}{6pt}\renewcommand{\arraystretch}{1.10}%
+\begin{tabular}{@{}p{4.35cm}p{3.05cm}@{}}
+\toprule
+\textbf{Runtime Condition} & \textbf{Optimization Decision} \\
+\midrule
+Long tool waiting with useful waiting work & Selective offloading \\
+High memory contention & Protect critical agents \\
+Uncertain tool duration & Conservative migration \\
+Low memory pressure & Avoid unnecessary transfers \\
+\bottomrule
+\end{tabular}\par}
+\end{beamercolorbox}
+\end{column}
+\begin{column}{.43\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.08cm]{bluebox}
+{\scriptsize\bfseries\color{AccentBlue}Optimization Targets\par}
+\vspace{.02cm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.49\textwidth}
+\tcitem{AccentBlue}{Application E2E latency}
+\tcitem{AccentBlue}{GPU KV cache utilization}
+\end{column}
+\begin{column}{.49\textwidth}
+\tcitem{AccentBlue}{Serving throughput}
+\tcitem{AccentBlue}{Unnecessary KV migrations}
+\end{column}
+\end{columns}
+\end{beamercolorbox}
+
+\vspace{.05cm}
+
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.07cm]{graybox}
+{\scriptsize\bfseries\color{Accent}Fixed Configuration Across Workloads\par}
+\vspace{.03cm}
+{\fontsize{7.0}{8.6}\selectfont\setlength{\rightskip}{.04cm plus 1fil}\noindent The original paper applies one fixed scheduler configuration across both workloads (Code-Writer and Deep-Research), relying on workload-dependent runtime decisions without per-application tuning.\par}
+\end{beamercolorbox}
+\end{column}
+\end{columns}
+\end{frame}

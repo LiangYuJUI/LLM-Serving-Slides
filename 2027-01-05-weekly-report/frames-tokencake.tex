@@ -1,0 +1,76 @@
+% TokenCake main slides (Slides 05--06).
+% Designed as concise presentation-first overview slides linked to Appendix A1--A5.
+
+\setfootnav{{\color{Muted}\fontsize{6.6}{7.8}\selectfont Appendix:}\enspace\tcnavlink{app-a1}{A1: Comparison \& Open-source Dataset}\enspace·\enspace\tcnavlink{app-a2}{A2: Workload Generation}}
+\begin{frame}[t,label=main-workloads]{{\normalsize TokenCake: A KV-Cache-centric Serving Framework for LLM-based Multi-Agent Applications}}
+\vspace{-.08cm}
+{\scriptsize\setlength{\baselineskip}{10pt}\color{Muted}\noindent
+\textbf{\color{Ink}Conference:} EuroSys 2027\enspace·\enspace
+\textbf{\color{Ink}Authors:} Zhuohang Bian, Feiyang Wu, Zhuoran Li, Teng Ma, Youwei Zhuo\par
+\noindent
+\textbf{\color{Ink}Paper:} \href{https://arxiv.org/abs/2510.18586v5}{\textcolor{AccentBlue}{\underline{arXiv:2510.18586v5}}}\enspace·\enspace
+\textbf{\color{Ink}Source Code:} \href{https://github.com/pku-lemonade/TokenCake}{\textcolor{AccentBlue}{\underline{GitHub --- TokenCake}}}\enspace·\enspace
+\textbf{\color{Ink}Open-source Workload:} \href{https://github.com/pku-lemonade/TokenCake/tree/main/tools/tokencake_experiments/datasets}{\textcolor{AccentBlue}{\underline{Fixed DAG Datasets}}}\par}
+\vspace{.08cm}
+
+\begin{beamercolorbox}[wd=\textwidth,rounded=true,sep=.08cm]{bluebox}
+{\scriptsize\noindent\textbf{\color{Accent}Optimization Targets:}\hspace{.25cm}%
+\textcolor{Accent}{\textbullet}\hspace{.08cm}Reduce application E2E latency\hspace{.40cm}%
+\textcolor{Accent}{\textbullet}\hspace{.08cm}Improve GPU KV cache utilization\hspace{.40cm}%
+\textcolor{Accent}{\textbullet}\hspace{.08cm}Avoid unnecessary recomputation\par}
+\end{beamercolorbox}
+\vspace{.10cm}
+
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.488\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.09cm]{tcpanel}
+\centering
+\includegraphics[width=\linewidth,height=4.32cm,keepaspectratio]{figures/TokenCake-KVCacheCentric-MultiAgent-Serving-EuroSys2027/Without-Caption/TokenCake_Fig01a.png}\par
+\vspace{.10cm}
+{\small\bfseries\color{AccentBlue}Code-Writer}\enspace{\footnotesize\color{Muted}---}\enspace{\footnotesize\color{Ink}High parallelism; memory contention.\par}
+\end{beamercolorbox}
+\end{column}
+\begin{column}{.488\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.09cm]{tcpanel}
+\centering
+\includegraphics[width=\linewidth,height=4.32cm,keepaspectratio]{figures/TokenCake-KVCacheCentric-MultiAgent-Serving-EuroSys2027/Without-Caption/TokenCake_Fig01b.png}\par
+\vspace{.10cm}
+{\small\bfseries\color{Accent}Deep-Research}\enspace{\footnotesize\color{Muted}---}\enspace{\footnotesize\color{Ink}Deep dependencies; critical-path sensitivity.\par}
+\end{beamercolorbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+\setfootnav{{\color{Muted}\fontsize{6.6}{7.8}\selectfont Appendix:}\enspace\tcnavlink{app-a3}{A3: Temporal Management}\enspace·\enspace\tcnavlink{app-a4}{A4: Spatial Management}\enspace·\enspace\tcnavlink{app-a5}{A5: Coordinated Optimization}}
+\begin{frame}[t,label=main-implications]{Workload Characteristics and KV Cache Implications}
+\sub{Two GPU memory bottlenecks in multi-agent serving and TokenCake's optimization approach}
+
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.488\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.10cm]{tcpanel}
+{\small\bfseries\color{ReasonPurple}Spatial Contention\par}
+\vspace{.06cm}
+\centering
+\includegraphics[width=\linewidth,height=4.18cm,keepaspectratio]{figures/TokenCake-KVCacheCentric-MultiAgent-Serving-EuroSys2027/Without-Caption/TokenCake_Fig03a.png}\par
+\vspace{.10cm}
+\raggedright
+\tcitem{ReasonPurple}{\textbf{Workload:} Agent concurrency and dependencies.}
+\tcitem{ReasonPurple}{\textbf{Problem:} Non-critical agents may displace critical-path KV caches.}
+\tcitem{ReasonPurple}{\textbf{Method:} Criticality-aware memory reservation.}
+\end{beamercolorbox}
+\end{column}
+\begin{column}{.488\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.10cm]{tcpanel}
+{\small\bfseries\color{AccentBlue}Temporal Underutilization\par}
+\vspace{.06cm}
+\centering
+\includegraphics[width=\linewidth,height=4.18cm,keepaspectratio]{figures/TokenCake-KVCacheCentric-MultiAgent-Serving-EuroSys2027/Without-Caption/TokenCake_Fig02a.png}\par
+\vspace{.10cm}
+\raggedright
+\tcitem{AccentBlue}{\textbf{Workload:} External tool waiting.}
+\tcitem{AccentBlue}{\textbf{Problem:} Idle KV cache occupies GPU HBM.}
+\tcitem{AccentBlue}{\textbf{Method:} Selective offloading and predictive reloading between HBM and DRAM.}
+\end{beamercolorbox}
+\end{column}
+\end{columns}
+\end{frame}

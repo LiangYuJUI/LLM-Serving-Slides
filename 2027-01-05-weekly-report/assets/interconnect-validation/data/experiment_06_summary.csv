@@ -1,0 +1,6 @@
+experiment_id,case_id,execution_scope,backend,topology,operation,message_bytes,src,dst,status,cycles,exposed_communication_cycles,wall_clock_runtime_s
+E06,E06-B-3D-AllReduce-unaware,ASTRA_SIM_STANDALONE,congestion_unaware,FullyConnectedx3,AllReduce,1048576,,,Passed,106225,106225,0.016
+E06,E06-B-3D-P2P-dim0,ASTRA_SIM_STANDALONE,congestion_unaware,FullyConnectedx3,P2P,1048576,0,1,Passed,8129,8128,0.016
+E06,E06-B-3D-P2P-dim1,ASTRA_SIM_STANDALONE,congestion_unaware,FullyConnectedx3,P2P,1048576,0,2,Passed,35517,35516,0.014
+E06,E06-B-3D-P2P-dim2,ASTRA_SIM_STANDALONE,congestion_unaware,FullyConnectedx3,P2P,1048576,0,4,Passed,142070,142069,0.013
+E06,E06-B-3D-P2P-cross_dim,ASTRA_SIM_STANDALONE,congestion_unaware,FullyConnectedx3,P2P,1048576,0,7,Passed,8129,8129,0.009

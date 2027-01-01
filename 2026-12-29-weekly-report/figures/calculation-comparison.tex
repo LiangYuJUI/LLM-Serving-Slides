@@ -1,0 +1,64 @@
+% Standalone TikZ figure: Horizontal stacked bar chart for Slide 05 numerical example.
+% Illustrative calculation (256 GB DRAM, 1,000 GB SSD, 5 yr = 43,800 h, 1 h).
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+
+\definecolor{Ink}{HTML}{243748}
+\definecolor{Muted}{HTML}{667B8B}
+\definecolor{Accent}{HTML}{347E74}
+\definecolor{AccentBlue}{HTML}{507DAD}
+\definecolor{SoftMint}{HTML}{E6F4EE}
+\definecolor{SoftLilac}{HTML}{F1EEF8}
+\definecolor{Paper}{HTML}{FBFCFE}
+\definecolor{SoftGray}{HTML}{E4EAED}
+\definecolor{HeatOther}{HTML}{E4EEF6}
+
+\begin{document}
+\begin{tikzpicture}[font=\sffamily\footnotesize, x=1.22cm, y=1.0cm]
+  % Subtle grid
+  \foreach \x in {0,1,2,3,4,5} {
+    \draw[SoftGray, line width=0.5pt] (\x,0.35) -- (\x,2.85);
+    \node[anchor=north, font=\sffamily\scriptsize, text=Muted] at (\x,0.28) {\x};
+  }
+
+  % Axis
+  \draw[Ink, line width=0.75pt] (0,0.35) -- (5.15,0.35);
+  \draw[Ink, line width=0.75pt] (0,0.35) -- (0,2.85);
+  \node[anchor=north, font=\sffamily\scriptsize\bfseries, text=Ink] at (2.55,-0.12)
+    {Attributed Embodied Carbon per Hour (gCO$_2$e)};
+
+  % Bar 1: GreenCache (top, y=1.88..2.52)
+  % DRAM = 0.350685, SSD = 0.684932, Total = 1.035616
+  \fill[AccentBlue] (0,1.88) rectangle (0.3507,2.52);
+  \fill[Accent] (0.3507,1.88) rectangle (1.0356,2.52);
+  \node[anchor=east, align=right, font=\sffamily\scriptsize\bfseries, text=Ink] at (-0.12,2.20)
+    {GreenCache\\{\tiny\normalfont\color{Muted}(ACT 2022)}};
+  \node[anchor=west, font=\sffamily\scriptsize\bfseries, text=Ink] at (1.12,2.20)
+    {1.036\,g \normalfont\color{Muted}(0.351 + 0.685)};
+
+  % Bar 2: EcoServe (bottom, y=0.78..1.42)
+  % DRAM = 1.694977, SSD = 2.511416, Total = 4.206393
+  \fill[AccentBlue] (0,0.78) rectangle (1.6950,1.42);
+  \fill[Accent] (1.6950,0.78) rectangle (4.2064,1.42);
+  \node[anchor=east, align=right, font=\sffamily\scriptsize\bfseries, text=Accent] at (-0.12,1.10)
+    {EcoServe\\{\tiny\normalfont\color{Muted}(Selected)}};
+  \node[font=\sffamily\scriptsize\bfseries, text=Paper] at (0.847,1.10) {1.695\,g};
+  \node[font=\sffamily\scriptsize\bfseries, text=Paper] at (2.950,1.10) {2.511\,g};
+  \node[anchor=west, font=\sffamily\scriptsize\bfseries, text=Accent] at (4.28,1.10) {4.206\,g};
+
+  % Ratio annotation
+  \draw[{Stealth[length=1.7mm]}-{Stealth[length=1.7mm]}, AccentBlue, line width=0.75pt]
+    (1.0356,1.65) -- (4.2064,1.65)
+    node[midway, fill=Paper, inner sep=2pt, font=\sffamily\scriptsize\bfseries, text=AccentBlue]
+    {4.06$\times$ attributed estimate};
+
+  % Legend at top
+  \fill[AccentBlue] (0.10,3.02) rectangle (0.36,3.22);
+  \node[anchor=west, font=\sffamily\scriptsize, text=Ink] at (0.42,3.12) {DRAM (256 GB)};
+  \fill[Accent] (2.25,3.02) rectangle (2.51,3.22);
+  \node[anchor=west, font=\sffamily\scriptsize, text=Ink] at (2.57,3.12) {SSD (1,000 GB)};
+\end{tikzpicture}
+\end{document}

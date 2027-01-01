@@ -1,0 +1,82 @@
+% Core research slides.
+
+\begin{frame}[t]{Intra-Rack Interconnect Architecture}
+\sub{Configurable Analytical Links for GPU Communication}
+\vfill
+\centering
+\includegraphics[width=.80\textwidth,height=5.00cm,keepaspectratio]{figures/rack-interconnect.pdf}\par
+\pinbottom
+\begin{beamercolorbox}[wd=\textwidth,rounded=true,sep=.13cm]{mintbox}%
+{\fontsize{9.5}{12.5}\selectfont\bfseries\color{Accent}Note}\hspace{.25cm}%
+{\fontsize{9.5}{12.5}\selectfont\setlength{\rightskip}{.12cm plus 1fil}Analytical modeling does not assume any specific interconnect hardware or protocol; users must configure the transfer bandwidth and latency between hardware instances.\par}%
+\end{beamercolorbox}
+\end{frame}
+
+\begin{frame}[t]{KV Cache Transfer Validation}
+\sub{Bandwidth and latency sensitivity}
+\centering
+\includegraphics[width=.68\textwidth,height=1.78cm,keepaspectratio]{figures/kv-pd-setup.pdf}\par
+\vspace{.12cm}
+\begin{beamercolorbox}[wd=\textwidth,rounded=true,sep=.08cm]{graybox}%
+\centering
+{\scriptsize
+\begin{tabular}{@{}llll@{}}
+\textbf{\color{Muted}Model:} Llama-3.1-8B &
+\hspace{.35cm}\textbf{\color{Muted}GPU Profile:} RTX PRO 6000 &
+\hspace{.35cm}\textbf{\color{Muted}Input / Output Tokens:} 8,192 / 32 &
+\hspace{.35cm}\textbf{\color{Muted}KV Transfer:} 128 $\times$ 8 MiB
+\end{tabular}\par}
+\end{beamercolorbox}
+\vspace{.16cm}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.56\textwidth}
+\centering
+{\footnotesize\setlength{\tabcolsep}{7.5pt}\renewcommand{\arraystretch}{1.14}%
+\begin{tabular}{@{}rrr@{}}
+\toprule
+\textbf{Bandwidth} & \textbf{Link Latency} & \textbf{Transfer Time / Event}\\
+\midrule
+128 GiB/s & 500 ns & 61.535 $\mu$s\\
+16 GiB/s & 500 ns & 488.781 $\mu$s\\
+128 GiB/s & 20,000 ns & 81.035 $\mu$s\\
+16 GiB/s & 20,000 ns & 508.281 $\mu$s\\
+\bottomrule
+\end{tabular}\par}
+\end{column}
+\begin{column}{.41\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.12cm]{bluebox}%
+\centering
+{\small
+\[
+T_{\mathrm{transfer}} = \frac{\mathrm{Data\ Size}}{\mathrm{Bandwidth}} + \mathrm{Link\ Latency}
+\]}%
+\vspace{-.14cm}
+{\scriptsize\bfseries\color{AccentBlue}Single-hop analytical model\par}
+\end{beamercolorbox}
+\end{column}
+\end{columns}
+\vspace{.14cm}
+{\raggedright\scriptsize\textcolor{MissTone}{\bfseries Note:}\enspace KV SEND targets a prefill virtual rank rather than the physical decode GPU.\par}
+\observe{Simulated KV transfer time follows the configured bandwidth and latency.}
+\end{frame}
+
+\begin{frame}[t]{Impact of KV Cache Transfer on TTFT}
+\sub{Overlapping communication with prefill computation}
+\centering
+\includegraphics[width=.96\textwidth,height=2.92cm,keepaspectratio]{figures/kv-overlap-timeline.pdf}\par
+\vspace{.08cm}
+{\footnotesize\setlength{\tabcolsep}{10pt}\renewcommand{\arraystretch}{1.06}%
+\begin{tabular}{rrrr}
+\toprule
+\textbf{Bandwidth} & \textbf{Transfer Active Time} & \textbf{Overlap} & \textbf{TTFT}\\
+\midrule
+128 GiB/s & 7.88 ms & 100\% & 398.03 ms\\
+16 GiB/s & 62.56 ms & 100\% & 398.03 ms\\
+4 GiB/s & 250.06 ms & 100\% & 398.03 ms\\
+\rowcolor{SoftMiss}\textbf{1 GiB/s} & \textbf{1,000.06 ms} & \textbf{39.66\%} & \textbf{1,001.43 ms}\\
+\bottomrule
+\end{tabular}\par}
+\vspace{.05cm}
+{\scriptsize\color{Muted}Fixed link latency: 500 ns\par}
+\observe{In this experiment, lower transfer bandwidth does not increase TTFT while KV transfers remain fully overlapped with prefill computation.}
+\end{frame}

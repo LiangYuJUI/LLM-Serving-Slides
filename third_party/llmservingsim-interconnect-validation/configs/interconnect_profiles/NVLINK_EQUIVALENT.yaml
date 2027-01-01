@@ -1,0 +1,14 @@
+profile_id: NVLINK_EQUIVALENT
+physical_interconnect: NVLink-equivalent
+intended_transport_protocol: NVLink
+simulated_protocol: none
+backend: ASTRA-Sim Analytical congestion-unaware
+congestion_model: unaware
+topology: FullyConnected
+collective_algorithm: Ring
+modeling_fidelity: Analytical Equivalent Modeling
+bandwidth_gib_s: 838.190317
+latency_ns: 500
+parameter_provenance: vendor_specification
+scope: Intra-Node
+notes: Counterfactual on RTX PRO 6000. NVLink 5 is 1.8 TB/s bidirectional per GPU, used here as 900 GB/s unidirectional.

@@ -1,0 +1,14 @@
+profile_id: NVSWITCH_EQUIVALENT
+physical_interconnect: NVSwitch-equivalent
+intended_transport_protocol: NVLink via NVSwitch
+simulated_protocol: none
+backend: ASTRA-Sim Analytical congestion-unaware
+congestion_model: unaware
+topology: FullyConnected
+collective_algorithm: Ring
+modeling_fidelity: Analytical Equivalent Modeling
+bandwidth_gib_s: 838.190317
+latency_ns: 700
+parameter_provenance: synthetic_assumption
+scope: Intra-Node
+notes: Frontend cannot emit Switch topology. Extra 200 ns is a synthetic hop tax. Switch buffering is not modeled.

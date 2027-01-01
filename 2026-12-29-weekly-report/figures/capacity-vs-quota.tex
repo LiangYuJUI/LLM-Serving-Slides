@@ -1,0 +1,51 @@
+% Standalone TikZ figure: Physical Capacity vs Logical Quota vs Cache Occupancy (Backup Slide B02).
+% Conceptual illustration only.
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing}
+
+\definecolor{Ink}{HTML}{243748}
+\definecolor{Muted}{HTML}{667B8B}
+\definecolor{Accent}{HTML}{347E74}
+\definecolor{AccentBlue}{HTML}{507DAD}
+\definecolor{SoftMint}{HTML}{E6F4EE}
+\definecolor{SoftLilac}{HTML}{F1EEF8}
+\definecolor{Paper}{HTML}{FBFCFE}
+\definecolor{SoftGray}{HTML}{E4EAED}
+\definecolor{HeatOther}{HTML}{E4EEF6}
+
+\begin{document}
+\begin{tikzpicture}[font=\sffamily\footnotesize]
+  % Outer physical capacity bar (wide 12.2 cm x 0.88 cm for strong horizontal readability)
+  \draw[Ink, fill=SoftGray!65, rounded corners=3pt, line width=0.95pt]
+    (0,0) rectangle (12.2,0.88);
+  % Logical quota region
+  \draw[Accent, fill=SoftMint, rounded corners=2.5pt, line width=1.15pt]
+    (0.06,0.06) rectangle (7.40,0.82);
+  % Instantaneous KV cache occupancy
+  \fill[AccentBlue!82, rounded corners=2pt]
+    (0.14,0.13) rectangle (4.55,0.75);
+
+  % Inside labels
+  \node[font=\sffamily\scriptsize\bfseries, text=Paper, align=center] at (2.34,0.44)
+    {KV Cache Occupancy\\[-1.5pt]{\tiny Instantaneous fill (fluctuates)}};
+  \node[font=\sffamily\scriptsize\bfseries, text=Accent, align=center] at (5.97,0.44)
+    {Reserved Headroom\\[-1.5pt]{\tiny Within logical quota}};
+  \node[font=\sffamily\scriptsize\bfseries, text=Muted, align=center] at (9.80,0.44)
+    {Unallocated Capacity\\[-1.5pt]{\tiny Available to other services}};
+
+  % Top brace: Physical Capacity
+  \draw[decorate, decoration={brace, amplitude=4.5pt, raise=2.5pt}, Ink, line width=0.8pt]
+    (0,0.91) -- (12.2,0.91)
+    node[midway, yshift=11.5pt, font=\sffamily\scriptsize\bfseries, text=Ink]
+    {Physical Hardware Capacity (fixed manufacturing footprint of installed server)};
+
+  % Bottom brace: Logical Quota
+  \draw[decorate, decoration={brace, amplitude=4.5pt, mirror, raise=2.5pt}, Accent, line width=0.85pt]
+    (0.06,-0.03) -- (7.40,-0.03)
+    node[midway, yshift=-12.5pt, font=\sffamily\scriptsize\bfseries, text=Accent]
+    {Logical Quota $S_{\mathrm{alloc}}$ (determines attributed embodied carbon)};
+\end{tikzpicture}
+\end{document}

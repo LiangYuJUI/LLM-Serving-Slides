@@ -1,0 +1,74 @@
+% Appendix slides. Energy coefficients are synthetic. Counts follow the manifest and standalone CSVs.
+
+\begin{frame}[t]{Appendix A: Network Energy Modeling}
+\sub{Aggregated link energy and NIC idle energy. All coefficients are synthetic.}
+\observed{E07 uses the existing power model. No native NVLink, InfiniBand, or switch power was measured.}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.62\textwidth}
+\centering
+\includegraphics[width=\linewidth,height=4.55cm,keepaspectratio]{figures/network-energy.pdf}\par
+\end{column}
+\begin{column}{.35\textwidth}
+\infocard{mintbox}{TP2 default}{Duration 0.433 s. Link 2.19 J. NIC 8.66 J.}
+\vspace{.07cm}
+\infocard{bluebox}{Energy per bit 4 $\rightarrow$ 16}{Link energy rises to 2.26 J. NIC energy stays 8.66 J.}
+\vspace{.07cm}
+\infocard{lilacbox}{Higher idle power}{Link 8.69 J. NIC 17.33 J. Idle terms dominate.}
+\vspace{.07cm}
+\infocard{missbox}{Model limits}{No NIC dynamic energy, no switch power, and no intra / inter split.}
+\end{column}
+\end{columns}
+\vspace{.04cm}
+{\scriptsize\color{Muted}Source: E07, network\_energy\_summary.csv, commit f487ea2. Axis labels: BASE=BASE-POWER, MOE=MOE-DUAL, MOE-EP=MOE-EPB16, TP2=TP2-DEFAULT, TP2-EP=TP2-EPB16.\par}
+\observe{The current network energy model is an aggregated analytical estimate with synthetic coefficients, not a hardware power measurement.}
+\end{frame}
+
+\begin{frame}[t]{Appendix B: Experimental Validation Summary}
+\sub{Serving-run counts and standalone records are separate populations}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.32\textwidth}
+\metriccard{mintbox}{77}{Serving runs in the experiment manifest.}
+\end{column}
+\begin{column}{.32\textwidth}
+\metriccard{mintbox}{76 / 1}{Passed / failed serving runs. The failed case is RTX4090 TP2.}
+\end{column}
+\begin{column}{.32\textwidth}
+\metriccard{lilacbox}{6}{Successful official baseline cases matched recorded clocks.}
+\end{column}
+\end{columns}
+\vspace{.12cm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}
+\infocard{bluebox}{Standalone topology records}{53 ASTRA-Sim standalone records: 48 E05 topology / collective cases and 5 E06 3-D cases.}
+\vspace{.08cm}
+\infocard{bluebox}{Congestion microbenchmarks}{4 standalone congestion records. These are not included in the 77 serving runs.}
+\end{column}
+\begin{column}{.48\textwidth}
+\infocard{graybox}{Baseline clocks}{single, dual\_node\_multi, dual\_prefix\_cpu\_pool, dual\_node\_moe\_dp\_ep, pd, and moe\_dp\_ep matched recorded clocks.}
+\vspace{.08cm}
+\infocard{missbox}{Do not add populations}{77 serving runs, 53 standalone records, and 4 congestion records are distinct sets.}
+\end{column}
+\end{columns}
+\vspace{.10cm}
+{\scriptsize\color{Muted}Source: analysis\_stamp.json, experiment\_manifest.csv, baseline\_validation\_summary.csv, standalone\_astra.csv, congestion\_standalone.csv.\par}
+\observe{The serving campaign completed 76 of 77 runs, and official baseline clocks were reproduced except for the missing RTX4090 TP2 profile.}
+\end{frame}
+
+\begin{frame}[t]{Appendix C: Unsupported Cases}
+\sub{Blocked or failed cases recorded by the validation campaign}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}
+\infocard{missbox}{RTX4090 TP2 profile missing}{Baseline RTX4090 Llama-3.1-8B TP2 failed at profile load. No TP2 profile exists in this checkout.}
+\vspace{.10cm}
+\infocard{missbox}{Cross-node TP unsupported}{Configuration is not expressible: each instance is allocated contiguous NPUs inside one node.}
+\end{column}
+\begin{column}{.48\textwidth}
+\infocard{missbox}{ns-3 binary unavailable}{The ns-3 backend is not built. Serving integration is marked WIP and hardcodes an 8-NPU logical topology.}
+\vspace{.10cm}
+\infocard{missbox}{Native multi-rack serving unsupported}{No rack hierarchy exists. A 3-D standalone network is not multi-rack serving.}
+\end{column}
+\end{columns}
+\vspace{.16cm}
+{\scriptsize\color{Muted}Source: failed\_or\_unsupported\_cases.csv, commit f487ea2.\par}
+\observe{These cases remain unsupported or blocked; they are not silent successes and were not converted into zero-valued results.}
+\end{frame}

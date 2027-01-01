@@ -1,0 +1,49 @@
+% Compact P/D disaggregation experimental setup diagram for Slide 3.
+% Dashed arrow indicates logical P/D handoff only (not physical ASTRA-Sim SEND routing).
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+
+\definecolor{Ink}{HTML}{243748}
+\definecolor{Muted}{HTML}{667B8B}
+\definecolor{Accent}{HTML}{347E74}
+\definecolor{AccentBlue}{HTML}{507DAD}
+\definecolor{Paper}{HTML}{FBFCFE}
+\definecolor{SoftGray}{HTML}{E4EAED}
+\definecolor{HeatOther}{HTML}{E4EEF6}
+\definecolor{SoftMint}{HTML}{E6F4EE}
+
+\begin{document}
+\begin{tikzpicture}[
+  font=\sffamily,
+  prefill/.style={draw=AccentBlue, fill=HeatOther, rounded corners=3pt,
+    line width=0.9pt, minimum width=3.10cm, minimum height=0.92cm,
+    align=center, text=Ink},
+  decode/.style={draw=Accent, fill=SoftMint, rounded corners=3pt,
+    line width=0.9pt, minimum width=3.10cm, minimum height=0.92cm,
+    align=center, text=Ink},
+  handoff/.style={-{Stealth[length=2.6mm]}, Accent, line width=1.45pt, dashed}
+]
+
+% Single Node container
+\draw[Ink, line width=0.95pt, rounded corners=4pt, fill=Paper]
+  (-5.85,-0.92) rectangle (5.85,1.18);
+\node[anchor=north, font=\sffamily\bfseries\small, text=Ink] at (0,1.08) {Single Node};
+
+% GPU 0 (Prefill) and GPU 1 (Decode)
+\node[prefill] (g0) at (-3.75,-0.12)
+  {{\small\bfseries GPU 0}\\[-1pt]{\footnotesize\color{AccentBlue}Prefill}};
+\node[decode] (g1) at (3.75,-0.12)
+  {{\small\bfseries GPU 1}\\[-1pt]{\footnotesize\color{Accent}Decode}};
+
+% One-way dashed logical handoff arrow
+\draw[handoff] (g0.east) -- (g1.west)
+  node[midway, above=4pt, font=\sffamily\bfseries\small, text=Accent]
+    {KV Cache --- 1 GiB}
+  node[midway, below=4pt, font=\sffamily\footnotesize, text=Muted]
+    {Logical P/D Handoff};
+
+\end{tikzpicture}
+\end{document}

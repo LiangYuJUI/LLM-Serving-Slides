@@ -1,0 +1,14 @@
+profile_id: PCIE_BASELINE
+physical_interconnect: PCIe Gen5 x16
+intended_transport_protocol: PCIe
+simulated_protocol: none
+backend: ASTRA-Sim Analytical congestion-unaware
+congestion_model: unaware
+topology: FullyConnected
+collective_algorithm: Ring
+modeling_fidelity: Analytical Equivalent Modeling
+bandwidth_gib_s: 28.106743
+latency_ns: 6600
+parameter_provenance: measured
+scope: Intra-Node
+notes: Measured 2-GPU NCCL fit on RTX PRO 6000. Not a native PCIe protocol model.

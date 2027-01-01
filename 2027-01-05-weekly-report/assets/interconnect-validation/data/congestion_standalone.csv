@@ -1,0 +1,5 @@
+experiment_id,case_id,execution_scope,backend,topology,operation,message_bytes,status,cycles,exposed_communication_cycles,wall_clock_runtime_s,error
+E05,E05C-Switch-sequential-congestion_unaware,ASTRA_SIM_STANDALONE,congestion_unaware,Switch,P2P_sequential,67108864,Passed,2502000,2501999,0.015,
+E05,E05C-Switch-sequential-congestion_aware,ASTRA_SIM_STANDALONE,congestion_aware,Switch,P2P_sequential,67108864,Passed,5002000,5001999,0.013,
+E05,E05C-Switch-concurrent-congestion_unaware,ASTRA_SIM_STANDALONE,congestion_unaware,Switch,P2P_concurrent,67108864,Passed,1251000,1251000,0.009,
+E05,E05C-Switch-concurrent-congestion_aware,ASTRA_SIM_STANDALONE,congestion_aware,Switch,P2P_concurrent,67108864,Passed,2501000,2501000,0.01,

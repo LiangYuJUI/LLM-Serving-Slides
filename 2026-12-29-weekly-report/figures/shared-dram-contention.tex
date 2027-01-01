@@ -1,0 +1,93 @@
+% Figure 4 — Phase 1E shared node-local CPU DRAM capacity contention.
+% Observed simulator results. Target eviction is inferred from saturation and a later miss.
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+\definecolor{Ink}{HTML}{243748}
+\definecolor{Muted}{HTML}{667B8B}
+\definecolor{Accent}{HTML}{347E74}
+\definecolor{AccentBlue}{HTML}{507DAD}
+\definecolor{SoftMint}{HTML}{E6F4EE}
+\definecolor{SoftLilac}{HTML}{F1EEF8}
+\definecolor{Paper}{HTML}{FBFCFE}
+\definecolor{SoftGray}{HTML}{E4EAED}
+\definecolor{HeatOther}{HTML}{E4EEF6}
+\definecolor{MissTone}{HTML}{B07A4E}
+\definecolor{SoftMiss}{HTML}{F6EBE3}
+
+\begin{document}
+\begin{tikzpicture}[
+  font=\sffamily\footnotesize,
+  pool/.style={draw=AccentBlue, fill=HeatOther, rounded corners=2.5pt,
+    minimum width=6.15cm, minimum height=0.46cm, align=center, text=Ink},
+  hitbox/.style={draw=Accent, fill=SoftMint, rounded corners=2.5pt,
+    minimum width=6.15cm, minimum height=0.46cm, align=center, text=Ink},
+  missbox/.style={draw=MissTone, fill=SoftMiss, rounded corners=2.5pt,
+    minimum width=6.15cm, minimum height=0.46cm, align=center, text=Ink},
+  ebox/.style={draw=Accent, fill=SoftMint, rounded corners=2.5pt,
+    minimum width=4.35cm, minimum height=1.08cm, align=center, text=Ink}
+]
+
+% Prefix-size annotation
+\draw[AccentBlue, fill=HeatOther, rounded corners=3pt] (-7.55,3.48) rectangle (7.55,4.38);
+\node[font=\sffamily\bfseries\scriptsize, text=Ink] at (0,4.14)
+  {KV Cache Size per Prefix: 4,096 tokens = 512 MiB (BF16 KV Cache)};
+\node[font=\sffamily\scriptsize, text=Muted] at (0,3.74)
+  {Llama-3.1-8B · TP1 · 128 KiB/token};
+
+% Left panel: within capacity
+\draw[Accent, line width=0.95pt, rounded corners=3.5pt] (-7.55,0.12) rectangle (-0.18,3.34);
+\node[font=\sffamily\bfseries\small, text=Accent] at (-3.865,3.04)
+  {Working Set Within Capacity};
+
+\node[pool] at (-3.865,2.48) {CPU Pool: 4096 MiB};
+\fill[Accent] (-6.95,1.82) rectangle (-0.78,2.14);
+\draw[AccentBlue, line width=0.8pt] (-6.95,1.76) rectangle (-0.78,2.20);
+\node[font=\sffamily\scriptsize, text=Paper] at (-3.865,1.98) {8 prefixes · 4096 MiB};
+\node[font=\sffamily\scriptsize, text=Ink] at (-3.865,1.46)
+  {8 Prefixes $\times$ 512 MiB = 4096 MiB};
+
+\node[hitbox] at (-3.865,0.96) {Target prefix retained};
+\node[font=\sffamily\scriptsize, text=Ink] at (-3.865,0.46)
+  {HIT · \textbf{\textcolor{Accent}{4095}} CPU hit tokens · TTFT \textbf{20.06 ms}};
+
+% Right panel: exceeds capacity
+\draw[MissTone, line width=0.95pt, rounded corners=3.5pt] (0.18,0.12) rectangle (7.55,3.34);
+\node[font=\sffamily\bfseries\small, text=MissTone] at (3.865,3.04)
+  {Working Set Exceeds Capacity};
+
+\node[pool] at (3.865,2.48) {CPU Pool: 4096 MiB};
+\fill[MissTone] (0.78,1.82) rectangle (6.95,2.14);
+\draw[MissTone, line width=0.8pt] (0.78,1.76) rectangle (6.95,2.20);
+\node[font=\sffamily\scriptsize, text=Paper] at (3.865,1.98) {9 prefixes · 4608 MiB};
+\node[font=\sffamily\scriptsize, text=Ink] at (3.865,1.46)
+  {9 Prefixes $\times$ 512 MiB = 4608 MiB};
+
+\node[missbox] at (3.865,0.96) {Target prefix no longer reusable};
+\node[font=\sffamily\scriptsize, text=Ink] at (3.865,0.46)
+  {MISS · \textbf{0} CPU hit tokens · TTFT \textbf{401.85 ms}};
+
+% Control experiment
+\draw[AccentBlue, line width=0.9pt, rounded corners=3.5pt] (-7.55,-2.42) rectangle (7.55,-0.04);
+\node[font=\sffamily\bfseries\small, text=AccentBlue] at (0,-0.32)
+  {Control Experiment — Fixed Working Set};
+\node[font=\sffamily\scriptsize, text=Ink] at (0,-0.66)
+  {Node 0 | CPU Pool: 4096 MiB | Unique KV Working Set: 3584 MiB};
+\node[font=\sffamily\scriptsize, text=Muted] at (0,-0.94)
+  {7 unique prefixes $\times$ 512 MiB = 3584 MiB · same prefixes and write order};
+
+\node[ebox] at (-4.85,-1.68) {{\scriptsize\bfseries E0 · 1 writer}\\[1.4pt]
+  {\scriptsize 4095 CPU hit tokens}\\[1.4pt]
+  {\scriptsize 19.33 ms · \textbf{\textcolor{Accent}{HIT}}}};
+\node[ebox] at (0,-1.68) {{\scriptsize\bfseries E1 · 2 writers}\\[1.4pt]
+  {\scriptsize 4095 CPU hit tokens}\\[1.4pt]
+  {\scriptsize 19.37 ms · \textbf{\textcolor{Accent}{HIT}}}};
+\node[ebox] at (4.85,-1.68) {{\scriptsize\bfseries E2 · 3 writers}\\[1.4pt]
+  {\scriptsize 4095 CPU hit tokens}\\[1.4pt]
+  {\scriptsize 19.89 ms · \textbf{\textcolor{Accent}{HIT}}}};
+
+\end{tikzpicture}
+\end{document}

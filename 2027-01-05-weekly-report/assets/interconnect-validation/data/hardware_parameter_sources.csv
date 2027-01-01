@@ -1,0 +1,9 @@
+parameter,value,unit,directionality,provenance,source,hardware_generation,notes
+RTXPRO6000 measured link_bw,28.106743,GiB/s,effective unidirectional fit,measured,profiler/perf/RTXPRO6000/hardware.yaml defaults.link_bw,"2x RTX PRO 6000 Blackwell Server Edition, NCCL 2-GPU",Joint AllReduce/AllGather/ReduceScatter fit; not a protocol peak
+RTXPRO6000 measured link_latency,6600,ns,per-hop analytical,measured,profiler/perf/RTXPRO6000/hardware.yaml defaults.link_latency,same 2-GPU pair,Calibration retained a previous common latency while refreshing bandwidth
+PCIe Gen5 x16 theoretical unidirectional,63.015,GB/s,unidirectional,vendor_specification,PCI-SIG Gen5 32 GT/s x16 with 128b/130b; NVIDIA lists PCIe Gen5 on RTX PRO 6000 Blackwell Server Edition,PCIe Gen5,64 GB/s is the commonly quoted raw payload before encoding; 63.015 GB/s = 58.69 GiB/s
+NVLink 5 per-GPU bidirectional,1800,GB/s,bidirectional,vendor_specification,"NVIDIA NVLink 5 public specification, 1.8 TB/s bidirectional per GPU",Blackwell NVLink 5,Used as 900 GB/s unidirectional equivalent. Not present on RTX PRO 6000.
+InfiniBand NDR unidirectional,400,Gb/s,unidirectional line rate,vendor_specification,InfiniBand Trade Association NDR 400 Gb/s,NDR,50 GB/s = 46.566 GiB/s. Effective NCCL bandwidth is lower and was not measured here.
+400 GbE unidirectional,400,Gb/s,unidirectional line rate,vendor_specification,IEEE 802.3 400 Gb/s Ethernet,400GbE,Used only as an equivalent bandwidth; Ethernet/RoCE protocol is not simulated.
+simulator link_bw unit,2^30,bytes per GiB,n/a,existing_repository_config,astra-sim/extern/network_backend/analytical/common/NetworkFunction.cpp bw_GBps_to_Bpns,n/a,"Backend comment says GB/s but multiplies by 1<<30, matching repository docs that link_bw is GiB/s."
+simulator link_latency unit,1,ns per hop,n/a,existing_repository_config,BasicTopology::compute_communication_delay; docs/docs/reference/cluster-config.md,n/a,"Charged per hop, not once per collective."

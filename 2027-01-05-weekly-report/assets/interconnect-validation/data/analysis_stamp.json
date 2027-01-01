@@ -1,0 +1,8 @@
+{
+  "commit_sha": "f487ea2f11c01ccd422d248e01336ffd527fc88b",
+  "astra_sim_sha": "df1bdba4d4a09deb3f1dd6738d17a9ab86ae9ba6",
+  "analytical_backend_sha": "5dc02322f04ac42fcfbb5304d5f7f2fa20d25e3e",
+  "n_runs": 77,
+  "n_passed": 76,
+  "n_failed": 1
+}

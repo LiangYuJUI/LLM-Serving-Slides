@@ -1,0 +1,38 @@
+% Slides 06--07: Phase 1E capacity contention and updated feasibility conclusion.
+\newcommand{\scopeitem}[3]{%
+  \par\vspace{.22cm}%
+  {\small\bfseries\color{#1}#2\par}%
+  \vspace{.04cm}%
+  {\footnotesize\color{Ink}#3\par}}
+
+\begin{frame}[t]{Shared DRAM Capacity Contention Across GPU Instances}
+\sub{Multiple instances share one finite node-local CPU prefix pool}
+\observed{Node 0 · 4 GiB shared CPU pool · Llama-3.1-8B · TP1 · BF16. Controlled synthetic sequence.}
+\vspace{.01cm}
+\centering
+\includegraphics[width=\textwidth,height=6.15cm,keepaspectratio]{figures/shared-dram-contention.pdf}\par
+\end{frame}
+
+\begin{frame}[t]{Validated Capabilities and Remaining Scope}
+\sub{LLMServingSim feasibility for multi-node, multi-GPU serving}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}
+{\small\bfseries\color{Accent}Validated\par}
+\vspace{.08cm}
+{\color{Accent}\rule{\linewidth}{0.7pt}\par}
+\scopeitem{Accent}{01 — Multi-Node / Multi-GPU}{4 nodes $\times$ 3 RTX4090 instances.}
+\scopeitem{Accent}{02 — Successful Request Execution}{12/12 instances, 24/24 requests.}
+\scopeitem{Accent}{03 — Node-Local KV Sharing}{Shared CPU pool and cross-node isolation.}
+\scopeitem{Accent}{04 — DRAM Capacity \& Retention}{Capacity contention and heterogeneous DRAM effects.}
+\end{column}
+\begin{column}{.48\textwidth}
+{\small\bfseries\color{ReasonPurple}Remaining Scope\par}
+\vspace{.08cm}
+{\color{ReasonPurple}\rule{\linewidth}{0.7pt}\par}
+\scopeitem{ReasonPurple}{01 — Physical Hardware Modeling}{Real GPU execution and interconnect.}
+\scopeitem{ReasonPurple}{02 — Memory Performance \& Multi-Tier}{DRAM bandwidth, transfer overhead, SSD.}
+\scopeitem{ReasonPurple}{03 — Multi-Model Serving}{Different LLMs and KV cache compatibility.}
+\scopeitem{ReasonPurple}{04 — Energy / Carbon Optimization}{Cache-aware scheduling and Digital Twin.}
+\end{column}
+\end{columns}
+\end{frame}

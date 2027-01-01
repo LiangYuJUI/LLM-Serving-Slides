@@ -1,0 +1,14 @@
+profile_id: CROSS_RACK_EQUIVALENT
+physical_interconnect: rack-to-rack fabric-equivalent
+intended_transport_protocol: none
+simulated_protocol: none
+backend: ASTRA-Sim Analytical standalone
+congestion_model: unaware
+topology: FullyConnected per dimension
+collective_algorithm: Ring
+modeling_fidelity: Analytical Equivalent Modeling
+bandwidth_gib_s: 8
+latency_ns: 20000
+parameter_provenance: synthetic_assumption
+scope: Inter-Rack
+notes: No rack_id exists. A 3-D standalone candidate is not native multi-rack serving.

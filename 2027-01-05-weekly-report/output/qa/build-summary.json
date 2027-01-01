@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "pages": 11,
+  "main_slides": 6,
+  "backup_slides": 5,
+  "pdf": "output/pdf/2027-01-05-Weekly-Research-Report.pdf",
+  "figures": [
+    "figures/rack-interconnect.pdf",
+    "figures/kv-pd-setup.pdf",
+    "figures/kv-overlap-timeline.pdf"
+  ],
+  "raster_figures": [
+    "figures/TokenCake-KVCacheCentric-MultiAgent-Serving-EuroSys2027/Without-Caption/TokenCake_Fig01a.png",
+    "figures/TokenCake-KVCacheCentric-MultiAgent-Serving-EuroSys2027/Without-Caption/TokenCake_Fig01b.png",
+    "figures/TokenCake-KVCacheCentric-MultiAgent-Serving-EuroSys2027/Without-Caption/TokenCake_Fig02a.png",
+    "figures/TokenCake-KVCacheCentric-MultiAgent-Serving-EuroSys2027/Without-Caption/TokenCake_Fig03a.png",
+    "figures/TokenCake-KVCacheCentric-MultiAgent-Serving-EuroSys2027/Without-Caption/TokenCake_Fig06.png",
+    "figures/TokenCake-KVCacheCentric-MultiAgent-Serving-EuroSys2027/Without-Caption/TokenCake_Fig07.png",
+    "figures/TokenCake-KVCacheCentric-MultiAgent-Serving-EuroSys2027/Without-Caption/TokenCake_Fig08.png"
+  ],
+  "qa_pages": "output/qa/pages",
+  "montage": "output/qa/montage.png"
+}

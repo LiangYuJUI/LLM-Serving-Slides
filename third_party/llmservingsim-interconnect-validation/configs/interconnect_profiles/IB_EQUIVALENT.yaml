@@ -1,0 +1,14 @@
+profile_id: IB_EQUIVALENT
+physical_interconnect: InfiniBand
+intended_transport_protocol: RDMA over InfiniBand
+simulated_protocol: none
+backend: ASTRA-Sim Analytical congestion-unaware
+congestion_model: unaware
+topology: FullyConnected
+collective_algorithm: Ring
+modeling_fidelity: Analytical Equivalent Modeling
+bandwidth_gib_s: 46.566129
+latency_ns: 2000
+parameter_provenance: vendor_specification
+scope: Inter-Node
+notes: 400 Gb/s NDR line rate converted to GiB/s. Latency is synthetic. No RDMA verbs are simulated.

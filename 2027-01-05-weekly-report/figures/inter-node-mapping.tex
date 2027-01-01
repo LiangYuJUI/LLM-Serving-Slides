@@ -1,0 +1,41 @@
+% Dual-node TP2/DP2/EP4 rank mapping. Dimension 0 is intra-node TP; dimension 1 is inter-node logical links.
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+
+\definecolor{Ink}{HTML}{243748}
+\definecolor{Muted}{HTML}{667B8B}
+\definecolor{Accent}{HTML}{347E74}
+\definecolor{AccentBlue}{HTML}{507DAD}
+\definecolor{HeatOther}{HTML}{E4EEF6}
+
+\begin{document}
+\begin{tikzpicture}[
+  font=\sffamily\footnotesize,
+  gpu/.style={draw=AccentBlue, fill=HeatOther, rounded corners=2pt,
+    minimum width=2.15cm, minimum height=0.92cm, align=center, text=Ink},
+  arr/.style={-{Stealth[length=1.9mm]}, AccentBlue, line width=0.9pt},
+  cross/.style={{Stealth[length=1.9mm]}-{Stealth[length=1.9mm]}, Accent, line width=0.95pt}
+]
+\draw[Accent, rounded corners=3pt, line width=0.95pt] (-6.35,-1.55) rectangle (-0.55,1.85);
+\node[font=\sffamily\bfseries\small, text=Accent] at (-3.45,1.52) {Node 0};
+\node[gpu] (g0) at (-4.85,0.35) {{\bfseries GPU 0}\\[-1pt]{\scriptsize rank 0}};
+\node[gpu] (g1) at (-2.05,0.35) {{\bfseries GPU 1}\\[-1pt]{\scriptsize rank 1}};
+\draw[arr] (g0.east) -- (g1.west);
+\node[font=\sffamily\scriptsize, text=AccentBlue] at (-3.45,-0.85) {TP2 · dimension 0};
+
+\draw[Accent, rounded corners=3pt, line width=0.95pt] (0.55,-1.55) rectangle (6.35,1.85);
+\node[font=\sffamily\bfseries\small, text=Accent] at (3.45,1.52) {Node 1};
+\node[gpu] (g2) at (2.05,0.35) {{\bfseries GPU 2}\\[-1pt]{\scriptsize rank 2}};
+\node[gpu] (g3) at (4.85,0.35) {{\bfseries GPU 3}\\[-1pt]{\scriptsize rank 3}};
+\draw[arr] (g2.east) -- (g3.west);
+\node[font=\sffamily\scriptsize, text=AccentBlue] at (3.45,-0.85) {TP2 · dimension 0};
+
+\draw[cross] (-0.55,0.55) -- (0.55,0.55);
+\draw[cross] (-0.55,0.15) -- (0.55,0.15);
+\node[font=\sffamily\scriptsize, text=Accent] at (0,-2.05)
+  {Cross-node logical links · dimension 1: rank 0$\leftrightarrow$2 and rank 1$\leftrightarrow$3};
+\end{tikzpicture}
+\end{document}

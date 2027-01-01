@@ -1,0 +1,7 @@
+experiment_id,run_id,case_id,link_energy_j,nic_energy_j,total_energy_kj,simulation_duration_s,status,notes
+E07,iv_E07-BASE-POWER,E07-BASE-POWER,0.97,3.89,0.17,0.194298244,Passed,Link and NIC totals include idle power times duration. Dynamic link energy is bytes*8*energy_per_bit. Coefficients in these runs are synthetic.
+E07,iv_E07-MOE-DUAL,E07-MOE-DUAL,1.15,4.56,0.34,0.114055756,Passed,Link and NIC totals include idle power times duration. Dynamic link energy is bytes*8*energy_per_bit. Coefficients in these runs are synthetic.
+E07,iv_E07-MOE-EPB16,E07-MOE-EPB16,1.2,4.56,0.34,0.114055756,Passed,Link and NIC totals include idle power times duration. Dynamic link energy is bytes*8*energy_per_bit. Coefficients in these runs are synthetic.
+E07,iv_E07-TP2-DEFAULT,E07-TP2-DEFAULT,2.19,8.66,0.63,0.433154821,Passed,Link and NIC totals include idle power times duration. Dynamic link energy is bytes*8*energy_per_bit. Coefficients in these runs are synthetic.
+E07,iv_E07-TP2-EPB16,E07-TP2-EPB16,2.26,8.66,0.63,0.433154821,Passed,Link and NIC totals include idle power times duration. Dynamic link energy is bytes*8*energy_per_bit. Coefficients in these runs are synthetic.
+E07,iv_E07-TP2-IDLE,E07-TP2-IDLE,8.69,17.33,0.64,0.433154821,Passed,Link and NIC totals include idle power times duration. Dynamic link energy is bytes*8*energy_per_bit. Coefficients in these runs are synthetic.
