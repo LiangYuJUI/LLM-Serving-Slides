@@ -57,6 +57,13 @@ def check_files():
             fail(f"missing file: {path}")
         elif (ROOT / path).stat().st_size == 0:
             fail(f"empty file: {path}")
+    page_dir = QA / "pages"
+    if page_dir.is_dir():
+        expected_pages = {f"slide-{index:02}.png" for index in range(1, EXPECTED + 1)}
+        actual_pages = {p.name for p in page_dir.glob("slide-*.png")}
+        stale = sorted(actual_pages - expected_pages)
+        if stale:
+            fail(f"stale QA page image(s) remain: {', '.join(stale)}")
 
 
 def is_vector_pdf(path, page):
@@ -192,9 +199,11 @@ def check_pdf():
                 fail(f"slide 4 missing required content: {token}")
         if "minimum required bandwidth" in kv_ttft.lower():
             fail("slide 4 must not claim an exact minimum required bandwidth threshold")
-        # TokenCake main & appendix checks (Slides 5--12)
-        if len(pages) >= 12:
-            s5, s6, s7, s8, s9, s10, s11, s12 = pages[4:12]
+        # TokenCake main & appendix checks (Slides 5--11: 2 main + 5 appendix A1--A5)
+        if len(pages) >= 11:
+            s5, s6, s7, s8, s9, s10, s11 = pages[4:11]
+            if "Prompt Composition and Prefix Sharing" in joined:
+                fail("deleted appendix 'Prompt Composition and Prefix Sharing' must not appear in PDF")
             for token in ["EuroSys 2027", "Zhuohang Bian", "arXiv:2510.18586v5", "Fixed DAG Datasets", "Optimization Targets", "Code-Writer", "Deep-Research", "High parallelism", "memory contention", "Deep dependencies", "critical-path sensitivity"]:
                 if token not in s5:
                     fail(f"slide 5 missing required content: {token}")
@@ -210,24 +219,21 @@ def check_pdf():
                 if token not in s6:
                     fail(f"slide 6 missing required content: {token}")
             if "Conversation-tools" in s6:
-                fail("slide 6 must not include the detailed four-profile prompt diagram (belongs in A2)")
+                fail("slide 6 must not include prompt-profile details")
             # Internal PDF navigation checks (LINK_GOTO / resolved LINK_NAMED target pages are 0-indexed)
             internal_kinds = (fitz.LINK_GOTO, fitz.LINK_NAMED)
             s5_gotos = {lnk.get("page") for lnk in doc[4].get_links() if lnk.get("kind") in internal_kinds}
-            for target_page, label in [(6, "A1"), (7, "A2"), (8, "A3")]:
-                if target_page not in s5_gotos:
-                    fail(f"slide 5 missing working internal PDF link to {label} (page {target_page + 1})")
+            if s5_gotos != {6, 7}:
+                fail(f"slide 5 internal PDF links should target A1 (page 7) and A2 (page 8), got {sorted(p + 1 for p in s5_gotos)}")
             s6_gotos = {lnk.get("page") for lnk in doc[5].get_links() if lnk.get("kind") in internal_kinds}
-            for target_page, label in [(9, "A4"), (10, "A5"), (11, "A6")]:
-                if target_page not in s6_gotos:
-                    fail(f"slide 6 missing working internal PDF link to {label} (page {target_page + 1})")
+            if s6_gotos != {8, 9, 10}:
+                fail(f"slide 6 internal PDF links should target A3 (page 9), A4 (page 10), and A5 (page 11), got {sorted(p + 1 for p in s6_gotos)}")
             eyebrows = [
                 (6, "APPENDIX A1", "WORKLOAD", 4),
                 (7, "APPENDIX A2", "WORKLOAD", 4),
-                (8, "APPENDIX A3", "WORKLOAD", 4),
+                (8, "APPENDIX A3", "OPTIMIZATION", 5),
                 (9, "APPENDIX A4", "OPTIMIZATION", 5),
                 (10, "APPENDIX A5", "OPTIMIZATION", 5),
-                (11, "APPENDIX A6", "OPTIMIZATION", 5),
             ]
             for p_idx0, tag, cat, back_target in eyebrows:
                 if tag not in pages[p_idx0] or cat not in pages[p_idx0]:
@@ -237,7 +243,7 @@ def check_pdf():
                 gotos = {lnk.get("page") for lnk in doc[p_idx0].get_links() if lnk.get("kind") in internal_kinds}
                 if back_target not in gotos:
                     fail(f"page {p_idx0 + 1} missing working internal Back to Main link to page {back_target + 1}")
-            notes.append("internal PDF navigation: Slide 5 -> A1/A2/A3, Slide 6 -> A4/A5/A6, A1..A6 -> Back to Main verified")
+            notes.append("internal PDF navigation: Slide 5 -> A1/A2, Slide 6 -> A3/A4/A5, A1..A5 -> Back to Main verified")
             for token in ["Code-Writer", "Deep-Research", "11", "Workload Construction:", "ShareGPT", "AgentCode", "Current Open-source Workload", "24", "29", "27", "4", "Frozen", "Continuation", "Conversation", "Conversation-tools", "Open-source Workload"]:
                 if token not in s7:
                     fail(f"slide 7 (A1) missing required content: {token}")
@@ -245,28 +251,24 @@ def check_pdf():
             expected_url = CFG.get("tokencake_references", {}).get("dataset_url", "")
             if expected_url and expected_url not in a1_uris:
                 fail(f"slide 7 (A1) missing clickable dataset hyperlink: {expected_url}")
-            s8_flat = s8.replace(",", "")
-            for token in ["Frozen", "Continuation", "Conversation", "Conversation-tools", "11300", "6464", "User input", "Solid = prompt input", "Dashed = newly generated", "27 DAG model-call nodes", "2 local nodes", "18 model calls"]:
-                if token not in s8 and token not in s8_flat:
-                    fail(f"slide 8 (A2) missing required content: {token}")
             for token in ["ShareGPT", "AgentCode", "File System", "Git", "Database (SQLite)", "Web Search", "AI Generation", "100 ms", "50 ms", "500 ms"]:
+                if token not in s8:
+                    fail(f"slide 8 (A2) missing required content: {token}")
+            if doc[7].get_images():
+                fail("slide 8 (A2) must reconstruct Table 1 in native LaTeX, not embed a raster screenshot")
+            for token in ["HBM", "DRAM", "Predictive", "Offloading Conditions", "Optimization Objectives"]:
                 if token not in s9:
                     fail(f"slide 9 (A3) missing required content: {token}")
-            if doc[8].get_images():
-                fail("slide 9 (A3) must reconstruct Table 1 in native LaTeX, not embed a raster screenshot")
-            for token in ["HBM", "DRAM", "Predictive", "Offloading Conditions", "Optimization Objectives"]:
+            for token in ["Per-Request Priority", "Per-Agent-Type", "Shared vs. reserved pool", "Optimization Objectives"]:
                 if token not in s10:
                     fail(f"slide 10 (A4) missing required content: {token}")
-            for token in ["Per-Request Priority", "Per-Agent-Type", "Shared vs. reserved pool", "Optimization Objectives"]:
+            for token in ["Temporal Scheduler", "Spatial Scheduler", "Shared Pressure Snapshot", "Selective offloading", "Protect critical agents", "Conservative migration", "Avoid unnecessary transfers", "one fixed scheduler configuration"]:
                 if token not in s11:
                     fail(f"slide 11 (A5) missing required content: {token}")
-            for token in ["Temporal Scheduler", "Spatial Scheduler", "Shared Pressure Snapshot", "Selective offloading", "Protect critical agents", "Conservative migration", "Avoid unnecessary transfers", "one fixed scheduler configuration"]:
-                if token not in s12:
-                    fail(f"slide 12 (A6) missing required content: {token}")
-            for p_idx in [5, 6, 10, 11, 12]:
+            for p_idx in [5, 6, 9, 10, 11]:
                 if not doc[p_idx - 1].get_images():
                     fail(f"slide {p_idx} is missing expected embedded TokenCake PNG figure(s)")
-            for p_idx, p_text in enumerate(pages[4:12], start=5):
+            for p_idx, p_text in enumerate(pages[4:11], start=5):
                 if re.search(r"\bObservation\b", p_text):
                     fail(f"slide {p_idx} must not contain an Observation box")
                 if re.search(r"\bSource:", p_text):
@@ -340,9 +342,9 @@ def write_report():
             "- Slide 02 shows Rack 0 / Node 0 / Node 1 configurable analytical links.",
             "- Slide 03 validates KV transfer timing against configured bandwidth/latency and notes the prefill virtual rank limitation.",
             "- Slide 04 presents conceptual compute-transfer overlap timelines and matches CSV TTFT / overlap values.",
-            "- Main slides use 1/6..6/6 numbering; appendix slides use A1/A6..A6/A6 numbering with distinct eyebrows and bidirectional PDF hyperlinks.",
-            "- Slides 05--06 present concise TokenCake overviews (workloads, bottlenecks, optimization targets) linking to Appendix A1--A6.",
-            "- Appendix A1--A6 provide supplementary deep dives (workflow structure, prompt profiles, native Table 1, temporal/spatial/coordinated scheduling) with Back to Main links and no QoR charts or Observation/Source footers.",
+            "- Main slides use 1/6..6/6 numbering; appendix slides use A1/A5..A5/A5 numbering with distinct eyebrows and bidirectional PDF hyperlinks.",
+            "- Slides 05--06 present concise TokenCake overviews (workloads, bottlenecks, optimization targets) linking to Appendix A1--A5.",
+            "- Appendix A1--A5 provide supplementary deep dives (workflow structure, native Table 1, temporal/spatial/coordinated scheduling) with Back to Main links and no QoR charts or Observation/Source footers.",
             "",
         ])
     (QA / "validation.md").write_text("\n".join(lines))

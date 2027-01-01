@@ -1,6 +1,6 @@
 # 2027-01-05 Weekly Research Report
 
-12-slide English Beamer deck (6 main slides + 6 appendix slides) covering LLMServingSim analytical GPU interconnect modeling / KV cache transfer timing validation and a structured paper discussion of **TokenCake** (EuroSys 2027).
+11-slide English Beamer deck (6 main slides + 5 appendix slides) covering LLMServingSim analytical GPU interconnect modeling / KV cache transfer timing validation and a structured paper discussion of **TokenCake** (EuroSys 2027).
 
 ## Research objectives
 
@@ -8,9 +8,9 @@
    - Show how LLMServingSim models intra-node and inter-node GPU communication using configurable analytical links.
    - Verify whether configured bandwidth and latency directly govern simulated KV cache transfer time.
    - Illustrate how compute–communication overlap determines when KV cache transfer cost impacts TTFT.
-2. **TokenCake paper & workload discussion (Slides 5–12):**
+2. **TokenCake paper & workload discussion (Slides 5–11):**
    - Contrast TokenCake's original EuroSys '27 workloads (`Code-Writer`, `Deep-Research`) with the current public static coding-oriented DAG workload.
-   - Explain why tool-induced idle periods, agent dependencies, and prompt-composition structure impact GPU KV cache management.
+   - Explain why tool-induced idle periods and agent dependencies impact GPU KV cache management.
    - Summarize TokenCake's temporal offloading/reloading, spatial priority/partitioning, and coordinated pressure-aware scheduling framework without conflating paper workloads and open-source dataset artifacts.
 
 ## Slides
@@ -21,24 +21,23 @@
 2. Intra-Rack Interconnect Architecture
 3. KV Cache Transfer Validation
 4. Impact of KV Cache Transfer on TTFT
-5. TokenCake: A KV-Cache-centric Serving Framework for LLM-based Multi-Agent Applications (links to A1–A3)
-6. Workload Characteristics and KV Cache Implications (links to A4–A6)
+5. TokenCake: A KV-Cache-centric Serving Framework for LLM-based Multi-Agent Applications (links to A1–A2)
+6. Workload Characteristics and KV Cache Implications (links to A3–A5)
 
-### Appendix slides (`A1 / A6` – `A6 / A6`, physical pages 7–12)
+### Appendix slides (`A1 / A5` – `A5 / A5`, physical pages 7–11)
 
 - **A1 (WORKLOAD):** Agentic Workflow Structure
-- **A2 (WORKLOAD):** Prompt Composition and Prefix Sharing
-- **A3 (WORKLOAD):** Workload Generation and Tool Characteristics
-- **A4 (OPTIMIZATION):** Temporal KV Cache Management
-- **A5 (OPTIMIZATION):** Spatial KV Cache Management
-- **A6 (OPTIMIZATION):** Coordinated Optimization
+- **A2 (WORKLOAD):** Workload Generation and Tool Characteristics
+- **A3 (OPTIMIZATION):** Temporal KV Cache Management
+- **A4 (OPTIMIZATION):** Spatial KV Cache Management
+- **A5 (OPTIMIZATION):** Coordinated Optimization
 
 ## LaTeX module structure
 
 - `2027-01-05-Weekly-Research-Report.tex` — Preamble, design system, Cover slide (Slide 1), and `\input` orchestration.
 - `frames-interconnect.tex` — Slides 2–4 (preserved interconnect & KV transfer timing validation).
 - `frames-tokencake.tex` — Slides 5–6 (TokenCake main discussion).
-- `frames-tokencake-appendix.tex` — Slides 7–12 (TokenCake appendix deep dives).
+- `frames-tokencake-appendix.tex` — Slides 7–11 (TokenCake appendix A1–A5).
 
 ## Provenance
 
@@ -53,7 +52,7 @@
 - Third-party KV timing assets: `../third_party/llmservingsim-kv-transfer-timing-validation/`
 - Third-party interconnect audit assets (archived): `../third_party/llmservingsim-interconnect-validation/`
 
-### TokenCake paper & open-source workload (Slides 5–12)
+### TokenCake paper & open-source workload (Slides 5–11)
 
 - Paper: **TokenCake: A KV-Cache-centric Serving Framework for LLM-based Multi-Agent Applications**, EuroSys 2027 — https://arxiv.org/pdf/2510.18586v5
 - Official implementation: https://github.com/pku-lemonade/TokenCake
@@ -77,7 +76,7 @@ The build script compiles the vector figures, checks required PNG assets, runs `
 ## Outputs
 
 - PDF: `output/pdf/2027-01-05-Weekly-Research-Report.pdf`
-- QA pages: `output/qa/pages/slide-01.png` … `slide-12.png`
+- QA pages: `output/qa/pages/slide-01.png` … `slide-11.png`
 - Montage: `output/qa/montage.png`
 - Validation: `output/qa/validation.md`
 - Visual QA: `evidence/visual-qa.md`

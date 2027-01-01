@@ -2,7 +2,7 @@
 
 **Result: PASS**
 
-- Pages expected: 12 (6 main + 6 appendix)
+- Pages expected: 11 (6 main + 5 appendix)
 - Experiment commit: `dc72775fd82926256a1a70526083918eb40962d6`
 - Validation commit: `bcb761ab706e6623ae3d8ff74aa847e95f9b9cd6`
 - Pinned merge commit: `df05036fbcd522b4853a2879a07e057fa252ebe6`
@@ -30,18 +30,17 @@
 - slide 4 (4/6): 16:9, non-blank, footer present
 - slide 5 (5/6): 16:9, non-blank, footer present
 - slide 6 (6/6): 16:9, non-blank, footer present
-- slide 7 (A1/A6): 16:9, non-blank, footer present
-- slide 8 (A2/A6): 16:9, non-blank, footer present
-- slide 9 (A3/A6): 16:9, non-blank, footer present
-- slide 10 (A4/A6): 16:9, non-blank, footer present
-- slide 11 (A5/A6): 16:9, non-blank, footer present
-- slide 12 (A6/A6): 16:9, non-blank, footer present
-- internal PDF navigation: Slide 5 -> A1/A2/A3, Slide 6 -> A4/A5/A6, A1..A6 -> Back to Main verified
+- slide 7 (A1/A5): 16:9, non-blank, footer present
+- slide 8 (A2/A5): 16:9, non-blank, footer present
+- slide 9 (A3/A5): 16:9, non-blank, footer present
+- slide 10 (A4/A5): 16:9, non-blank, footer present
+- slide 11 (A5/A5): 16:9, non-blank, footer present
+- internal PDF navigation: Slide 5 -> A1/A2, Slide 6 -> A3/A4/A5, A1..A5 -> Back to Main verified
 
 - Directory structure, vector figures, raster PNG assets, 16:9 pages, required values, and provenance checks passed.
 - Slide 02 shows Rack 0 / Node 0 / Node 1 configurable analytical links.
 - Slide 03 validates KV transfer timing against configured bandwidth/latency and notes the prefill virtual rank limitation.
 - Slide 04 presents conceptual compute-transfer overlap timelines and matches CSV TTFT / overlap values.
-- Main slides use 1/6..6/6 numbering; appendix slides use A1/A6..A6/A6 numbering with distinct eyebrows and bidirectional PDF hyperlinks.
-- Slides 05--06 present concise TokenCake overviews (workloads, bottlenecks, optimization targets) linking to Appendix A1--A6.
-- Appendix A1--A6 provide supplementary deep dives (workflow structure, prompt profiles, native Table 1, temporal/spatial/coordinated scheduling) with Back to Main links and no QoR charts or Observation/Source footers.
+- Main slides use 1/6..6/6 numbering; appendix slides use A1/A5..A5/A5 numbering with distinct eyebrows and bidirectional PDF hyperlinks.
+- Slides 05--06 present concise TokenCake overviews (workloads, bottlenecks, optimization targets) linking to Appendix A1--A5.
+- Appendix A1--A5 provide supplementary deep dives (workflow structure, native Table 1, temporal/spatial/coordinated scheduling) with Back to Main links and no QoR charts or Observation/Source footers.

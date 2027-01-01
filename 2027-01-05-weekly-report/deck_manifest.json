@@ -1,7 +1,7 @@
 {
   "2027-01-05-Weekly-Research-Report": {
     "main_slides": 6,
-    "backup_slides": 6,
+    "backup_slides": 5,
     "cover_title": "LLMServingSim: Intra-Rack and Inter-Node Interconnect Modeling",
     "source_filename": "2027-01-05-Weekly-Research-Report.tex",
     "pdf_filename": "2027-01-05-Weekly-Research-Report.pdf",
@@ -23,7 +23,6 @@
       "TokenCake: A KV-Cache-centric Serving Framework for LLM-based Multi-Agent Applications",
       "Workload Characteristics and KV Cache Implications",
       "Agentic Workflow Structure",
-      "Prompt Composition and Prefix Sharing",
       "Workload Generation and Tool Characteristics",
       "Temporal KV Cache Management",
       "Spatial KV Cache Management",
@@ -92,11 +91,7 @@
       "APPENDIX A3",
       "APPENDIX A4",
       "APPENDIX A5",
-      "APPENDIX A6",
       "Agentic Workflow Structure",
-      "Prompt Composition and Prefix Sharing",
-      "11300",
-      "6464",
       "Workload Generation and Tool Characteristics",
       "ShareGPT",
       "AgentCode",

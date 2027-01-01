@@ -8,12 +8,11 @@
 | 4 | Main | How does compute–communication overlap affect the impact of KV transfer bandwidth on TTFT? | `experiment_summary.csv`, `overlap_summary.csv`, `EXPERIMENT_RESULTS.md` (`dc72775`) | `figures/kv-overlap-timeline.pdf` |
 | 5 (`5/6`) | Main | TokenCake: A KV-Cache-centric Serving Framework for LLM-based Multi-Agent Applications (paper metadata & enlarged Code-Writer / Deep-Research DAGs) | TokenCake arXiv `2510.18586v5` (§1, §7.1, Fig. 1) | `Without-Caption/TokenCake_Fig01a.png`, `TokenCake_Fig01b.png` |
 | 6 (`6/6`) | Main | Workload Characteristics and KV Cache Implications (Temporal Underutilization & Spatial Contention) | TokenCake arXiv `2510.18586v5` (§2, Figs. 2a & 3a) | `Without-Caption/TokenCake_Fig02a.png`, `TokenCake_Fig03a.png` |
-| 7 (`A1/A6`) | Appendix (WORKLOAD) | Agentic Workflow Structure (paper structural comparison vs. current open-source static DAG dataset) | TokenCake arXiv `2510.18586v5` (§1, §2, §7.1, Fig. 1); `pku-lemonade/TokenCake` `datasets/README.md` & JSONs | Native LaTeX comparison table & open-source dataset metrics |
-| 8 (`A2/A6`) | Appendix (WORKLOAD) | Prompt Composition and Prefix Sharing (4 open-source DAG profiles & token budgets) | `pku-lemonade/TokenCake` `datasets/README.md`, `frozen.json`, `continuation.json`, `conversation.json`, `conversation-tools.json` | Native TikZ token-block diagrams & native LaTeX table |
-| 9 (`A3/A6`) | Appendix (WORKLOAD) | Workload Generation and Tool Characteristics (two-phase replay & MCP Table 1) | TokenCake arXiv `2510.18586v5` (§2.3 Table 1, §7.1); verified against `TokenCake_Table01.png` | Native TikZ pipeline & native LaTeX `booktabs` Table 1 |
-| 10 (`A4/A6`) | Appendix (OPTIMIZATION) | Temporal KV Cache Management (event-driven offload & predictive reload) | TokenCake arXiv `2510.18586v5` (§4, Fig. 7) | `Without-Caption/TokenCake_Fig07.png` |
-| 11 (`A5/A6`) | Appendix (OPTIMIZATION) | Spatial KV Cache Management (per-request priority & per-agent-type dynamic partitioning) | TokenCake arXiv `2510.18586v5` (§5, Fig. 8) | `Without-Caption/TokenCake_Fig08.png` |
-| 12 (`A6/A6`) | Appendix (OPTIMIZATION) | Coordinated Optimization (shared pressure snapshot, runtime policy & fixed configuration) | TokenCake arXiv `2510.18586v5` (§3.2, Fig. 6, Table 4) | `Without-Caption/TokenCake_Fig06.png`, native LaTeX table |
+| 7 (`A1/A5`) | Appendix (WORKLOAD) | Agentic Workflow Structure (paper structural comparison vs. current open-source static DAG dataset) | TokenCake arXiv `2510.18586v5` (§1, §2, §7.1, Fig. 1); `pku-lemonade/TokenCake` `datasets/README.md` & JSONs | Native LaTeX comparison table & open-source dataset metrics |
+| 8 (`A2/A5`) | Appendix (WORKLOAD) | Workload Generation and Tool Characteristics (two-phase replay & MCP Table 1) | TokenCake arXiv `2510.18586v5` (§2.3 Table 1, §7.1); verified against `TokenCake_Table01.png` | Native TikZ pipeline & native LaTeX `booktabs` Table 1 |
+| 9 (`A3/A5`) | Appendix (OPTIMIZATION) | Temporal KV Cache Management (event-driven offload & predictive reload) | TokenCake arXiv `2510.18586v5` (§4, Fig. 7) | `Without-Caption/TokenCake_Fig07.png` |
+| 10 (`A4/A5`) | Appendix (OPTIMIZATION) | Spatial KV Cache Management (per-request priority & per-agent-type dynamic partitioning) | TokenCake arXiv `2510.18586v5` (§5, Fig. 8) | `Without-Caption/TokenCake_Fig08.png` |
+| 11 (`A5/A5`) | Appendix (OPTIMIZATION) | Coordinated Optimization (shared pressure snapshot, runtime policy & fixed configuration) | TokenCake arXiv `2510.18586v5` (§3.2, Fig. 6, Table 4) | `Without-Caption/TokenCake_Fig06.png`, native LaTeX table |
 
 ## Full provenance
 
@@ -32,7 +31,7 @@
   - `third_party/llmservingsim-interconnect-validation/`
 - Vector figure scripts: `2027-01-05-weekly-report/figures/rack-interconnect.tex`, `kv-pd-setup.tex`, `kv-overlap-timeline.tex`
 
-### TokenCake paper & open-source dataset (Slides 5–12)
+### TokenCake paper & open-source dataset (Slides 5–11)
 
 - Paper: Zhuohang Bian, Feiyang Wu, Zhuoran Li, Teng Ma, and Youwei Zhuo, *TokenCake: A KV-Cache-centric Serving Framework for LLM-based Multi-Agent Applications*, EuroSys 2027.
 - Preprint version verified: https://arxiv.org/pdf/2510.18586v5
@@ -41,7 +40,7 @@
 - Dataset README: https://github.com/pku-lemonade/TokenCake/blob/main/tools/tokencake_experiments/datasets/README.md
 - Local figure directory: `2027-01-05-weekly-report/figures/TokenCake-KVCacheCentric-MultiAgent-Serving-EuroSys2027/Without-Caption/`
   - Embedded in slides: `TokenCake_Fig01a.png`, `TokenCake_Fig01b.png`, `TokenCake_Fig02a.png`, `TokenCake_Fig03a.png`, `TokenCake_Fig06.png`, `TokenCake_Fig07.png`, `TokenCake_Fig08.png`.
-  - Local reference only (not embedded as raster): `TokenCake_Table01.png` (reconstructed as native LaTeX `booktabs` on Slide 9) and `TokenCake_Fig04.png` (system overview; Slide 12 uses `TokenCake_Fig06.png` plus a native TikZ coordination diagram).
+  - Local reference only (not embedded as raster): `TokenCake_Table01.png` (reconstructed as native LaTeX `booktabs` on Slide 8 / A2) and `TokenCake_Fig04.png` (system overview; Slide 11 / A5 uses `TokenCake_Fig06.png`).
 
 ### Verified workload distinctions & dataset statistics
 
