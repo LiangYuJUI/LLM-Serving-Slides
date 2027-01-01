@@ -1,7 +1,7 @@
 {
   "2027-01-05-Weekly-Research-Report": {
-    "main_slides": 6,
-    "backup_slides": 5,
+    "main_slides": 8,
+    "backup_slides": 13,
     "cover_title": "LLMServingSim: Intra-Rack and Inter-Node Interconnect Modeling",
     "source_filename": "2027-01-05-Weekly-Research-Report.tex",
     "pdf_filename": "2027-01-05-Weekly-Research-Report.pdf",
@@ -22,11 +22,21 @@
       "Impact of KV Cache Transfer on TTFT",
       "TokenCake: A KV-Cache-centric Serving Framework for LLM-based Multi-Agent Applications",
       "Workload Characteristics and KV Cache Implications",
+      "Helium: Efficient LLM Serving for Agentic Workflows",
+      "Workload-Dependent Serving Characteristics",
       "Agentic Workflow Structure",
       "Workload Generation and Tool Characteristics",
       "Temporal KV Cache Management",
       "Spatial KV Cache Management",
-      "Coordinated Optimization"
+      "Coordinated Optimization",
+      "Primitive Agentic Workflow Architectures",
+      "Dataset Sources and Workload Construction",
+      "Trading: Composite Agentic Workflow",
+      "Helium Optimization Methods",
+      "Workload-Dependent Scheduling Performance",
+      "Impact of Parallelism and Dependency Depth",
+      "Prefix Sharing and KV Cache Capacity",
+      "Workload Availability and Simulator Integration"
     ],
     "figures": [
       "figures/rack-interconnect.pdf",
@@ -105,7 +115,16 @@
       "Selective offloading",
       "Protect critical agents",
       "Conservative migration",
-      "Avoid unnecessary transfers"
-    ]
+      "Avoid unnecessary transfers",
+      "arXiv:2603.16104v1",
+      "MapRed-TAT-QA",
+      "Proactive KV Caching",
+      "Cache-Aware Scheduling",
+      "APPENDIX A13"
+    ],
+    "helium_references": {
+      "paper_url": "https://arxiv.org/pdf/2603.16104v1",
+      "repo_url": "https://github.com/mlsys-io/helium_demo"
+    }
   }
 }
