@@ -1,6 +1,6 @@
 # 2027-01-05 Weekly Research Report
 
-11-slide English Beamer deck (6 main slides + 5 appendix slides) covering LLMServingSim analytical GPU interconnect modeling / KV cache transfer timing validation and a structured paper discussion of **TokenCake** (EuroSys 2027).
+21-slide English Beamer source (8 main slides + 13 appendix slides; PDF rebuild pending) covering LLMServingSim analytical GPU interconnect modeling / KV cache transfer timing validation and structured paper discussions of **TokenCake** (EuroSys 2027) and **Helium** (arXiv:2603.16104v1).
 
 ## Research objectives
 
@@ -15,7 +15,7 @@
 
 ## Slides
 
-### Main slides (`1 / 6` – `6 / 6`)
+### Main slides (`1 / 8` – `8 / 8`)
 
 1. Cover — LLMServingSim: Intra-Rack and Inter-Node Interconnect Modeling
 2. Intra-Rack Interconnect Architecture
@@ -24,7 +24,10 @@
 5. TokenCake: A KV-Cache-centric Serving Framework for LLM-based Multi-Agent Applications (links to A1–A2)
 6. Workload Characteristics and KV Cache Implications (links to A3–A5)
 
-### Appendix slides (`A1 / A5` – `A5 / A5`, physical pages 7–11)
+7. Helium: Efficient LLM Serving for Agentic Workflows (links to A6–A8, A13)
+8. Workload-Dependent Serving Characteristics (links to A9–A12)
+
+### Appendix slides (`A1 / A13` – `A13 / A13`, physical pages 9–21)
 
 - **A1 (WORKLOAD):** Agentic Workflow Structure
 - **A2 (WORKLOAD):** Workload Generation and Tool Characteristics
@@ -32,12 +35,23 @@
 - **A4 (OPTIMIZATION):** Spatial KV Cache Management
 - **A5 (OPTIMIZATION):** Coordinated Optimization
 
+- **A6:** Primitive Agentic Workflow Architectures
+- **A7:** Dataset Sources and Workload Construction
+- **A8:** Trading: Composite Agentic Workflow
+- **A9:** Helium Optimization Methods
+- **A10:** Workload-Dependent Scheduling Performance
+- **A11:** Impact of Parallelism and Dependency Depth
+- **A12:** Prefix Sharing and KV Cache Capacity
+- **A13:** Workload Availability and Simulator Integration
+
 ## LaTeX module structure
 
 - `2027-01-05-Weekly-Research-Report.tex` — Preamble, design system, Cover slide (Slide 1), and `\input` orchestration.
 - `frames-interconnect.tex` — Slides 2–4 (preserved interconnect & KV transfer timing validation).
 - `frames-tokencake.tex` — Slides 5–6 (TokenCake main discussion).
-- `frames-tokencake-appendix.tex` — Slides 7–11 (TokenCake appendix A1–A5).
+- `frames-tokencake-appendix.tex` — Slides 9–13 (TokenCake appendix A1–A5).
+- `frames-helium.tex` — Slides 7–8.
+- `frames-helium-appendix.tex` — Slides 14–21 (A6–A13).
 
 ## Provenance
 
@@ -62,6 +76,13 @@
 - Source mapping: `evidence/source-mapping.md`
 - Numerical checks: `evidence/numerical-validation.md`
 
+### Helium paper and benchmark
+
+- Paper: https://arxiv.org/pdf/2603.16104v1
+- Implementation: https://github.com/mlsys-io/helium_demo
+- Evidence: `evidence/helium-source-mapping.md`
+- Status: source draft integrated; checked-in PDF and QA assets still reflect the previous build until rebuild and validation.
+
 ## Build
 
 From the repository root, with the existing virtualenv (PyMuPDF and Pillow):
@@ -76,7 +97,7 @@ The build script compiles the vector figures, checks required PNG assets, runs `
 ## Outputs
 
 - PDF: `output/pdf/2027-01-05-Weekly-Research-Report.pdf`
-- QA pages: `output/qa/pages/slide-01.png` … `slide-11.png`
+- QA pages: `output/qa/pages/slide-01.png` … `slide-21.png`
 - Montage: `output/qa/montage.png`
 - Validation: `output/qa/validation.md`
 - Visual QA: `evidence/visual-qa.md`
