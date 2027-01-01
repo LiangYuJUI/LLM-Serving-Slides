@@ -1,0 +1,251 @@
+% Helium backup slides A6--A13. Source: arXiv:2603.16104v1.
+\setappendixmeta{APPENDIX A6 --- HELIUM WORKLOAD}{helium-main-workload}{Back to Main}
+\begin{frame}[t,label=helium-a6]{Primitive Agentic Workflow Architectures}
+\sub{Conceptual dependency diagrams; inputs and intermediate outputs are shown explicitly}
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm, n/.style={draw=AccentBlue,fill=HeatOther,rounded corners=2pt,minimum height=.43cm,minimum width=1.1cm,font=\scriptsize,align=center}, a/.style={-{Stealth[length=3pt]},draw=Muted}, l/.style={font=\footnotesize\bfseries,text=Accent,anchor=west}]
+\node[l] at (0,0) {W1 Map-Reduce};
+\node[n] (i) at (1.3,-.65) {Input};
+\node[n] (e1) at (3.2,-.30) {Expert 1};
+\node[n] (e2) at (3.2,-1.0) {Expert 2};
+\node[n] (s) at (5.1,-.65) {Summary};
+\draw[a](i)--(e1);\draw[a](i)--(e2);\draw[a](e1)--(s);\draw[a](e2)--(s);
+\node[l] at (7.2,0) {W2 Debate};
+\node[n] (q) at (7.8,-.65) {Input};
+\node[n] (r1) at (9.5,-.30) {Agent A};
+\node[n] (r2) at (9.5,-1.0) {Agent B};
+\node[n] (r3) at (11.4,-.30) {Round 2 A};
+\node[n] (r4) at (11.4,-1.0) {Round 2 B};
+\draw[a](q)--(r1);\draw[a](q)--(r2);\draw[a](r1)--(r3);\draw[a](r2)--(r4);\draw[a](r1)--(r4);\draw[a](r2)--(r3);
+\node[l] at (0,-1.65) {W3 Reflection};
+\node[n] (d) at (1.3,-2.30) {Input};
+\node[n] (dr) at (2.9,-2.30) {Draft};
+\node[n] (c1) at (4.55,-1.95) {Critic 1};
+\node[n] (c2) at (4.55,-2.65) {Critic 2};
+\node[n] (f) at (6.1,-2.30) {Refine};
+\draw[a](d)--(dr);\draw[a](dr)--(c1);\draw[a](dr)--(c2);\draw[a](c1)--(f);\draw[a](c2)--(f);
+\node[l] at (7.2,-1.65) {W4 Iterative Refinement};
+\foreach \j/\x in {1/7.9,2/9.6,3/11.3} {
+\node[n] (ch\j) at (\x,-2.10) {Chunk \j};
+\node[n] (su\j) at (\x,-2.78) {Summary \j};
+\draw[a](ch\j)--(su\j);}
+\draw[a](su1)--(su2);\draw[a](su2)--(su3);
+\node[l] at (0,-3.35) {W5 Parallel Chains};
+\node[n] (pi) at (1.3,-4.05) {Reviews};
+\node[n] (p1) at (3.2,-3.75) {Extract A};
+\node[n] (p2) at (3.2,-4.45) {Extract B};
+\node[n] (p3) at (5.1,-3.75) {Summary A};
+\node[n] (p4) at (5.1,-4.45) {Summary B};
+\node[n] (pw) at (7.1,-4.05) {Writer};
+\draw[a](pi)--(p1);\draw[a](pi)--(p2);\draw[a](p1)--(p3);\draw[a](p2)--(p4);\draw[a](p3)--(pw);\draw[a](p4)--(pw);
+\node[font=\scriptsize,text=Muted,text width=4.7cm,align=left] at (10.6,-4.05) {W1 experts are initially independent; W3 critics depend on the draft. W4 and W5 receive document chunks, not necessarily a question.};
+\end{tikzpicture}\par
+\vspace{.12cm}
+\attrib{Conceptual reconstruction of Fig. 2 and Sec. 7.1; not an exact operator graph.}
+\end{frame}
+
+\setappendixmeta{APPENDIX A7 --- HELIUM WORKLOAD}{helium-main-workload}{Back to Main}
+\begin{frame}[t,label=helium-a7]{Dataset Sources and Workload Construction}
+\sub{Author-defined workflow templates executed with public task inputs (Table 1)}
+{\footnotesize\renewcommand{\arraystretch}{1.18}\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}p{3.25cm}p{4.75cm}p{5.7cm}@{}}
+\toprule
+\textbf{Benchmark} & \textbf{Task input} & \textbf{Workflow configuration}\\
+\midrule
+MapRed-MMLU & 200 questions & 14 experts\\
+MapRed-TAT-QA & 100 contexts, 6 questions each & 7 experts\\
+Debate-MMLU & 200 questions & 3 agents, 2 rounds\\
+Debate-TAT-QA & 100 contexts, 6 questions each & 3 agents, 2 rounds\\
+Reflect-TAT-QA & 200 contexts, 6 questions each & 1 expert, 2 critics\\
+Iterative-Amazon & 200 items, 60 reviews each & 6 chunks\\
+Parallel-Amazon & 100 items, 60 reviews each & 7 experts, 6 chunks\\
+\bottomrule
+\end{tabular}\par}
+\vspace{.14cm}
+\begin{beamercolorbox}[wd=\textwidth,rounded=true,sep=.10cm]{tcpanel}
+{\footnotesize\textbf{\color{Accent}Dataset sources:}\enspace
+\href{https://github.com/hendrycks/test}{MMLU}\enspace·\enspace
+\href{https://github.com/NExTplusplus/TAT-QA}{TAT-QA}\enspace·\enspace
+\href{https://amazon-reviews-2023.github.io/}{Amazon Reviews 2023}\par
+\textbf{\color{Accent}Construction:} Task data + prompt templates + DAG dependencies $\to$ actual LLM calls. Input items are not request counts.}
+\end{beamercolorbox}
+\vspace{.08cm}
+\attrib{Paper: Table 1 and Sec. 7.1. Dataset links refer to original task sources.}
+\end{frame}
+
+\setappendixmeta{APPENDIX A8 --- HELIUM WORKLOAD}{helium-main-workload}{Back to Main}
+\begin{frame}[t,label=helium-a8]{Trading: Composite Agentic Workflow}
+\sub{Multiple primitive patterns combined in a financial analysis workload}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.55\textwidth}
+\centering
+\begin{tikzpicture}[n/.style={draw=AccentBlue,fill=HeatOther,rounded corners=3pt,text width=6.1cm,minimum height=.77cm,align=center,font=\footnotesize},a/.style={-{Stealth[length=4pt]},draw=Muted}]
+\node[n] (s1) at (0,0) {Stage 1: Parallel data analysis\\Market, social, news, fundamentals};
+\node[n] (s2) at (0,-1.2) {Stage 2: Research debate\\Bullish / bearish analysis};
+\node[n] (s3) at (0,-2.4) {Stage 3: Multiple decision branches\\Trading decisions + nested risk debate};
+\node[n,fill=SoftMint,draw=Accent] (s4) at (0,-3.6) {Fund manager / final recommendation};
+\draw[a](s1)--(s2);\draw[a](s2)--(s3);\draw[a](s3)--(s4);
+\end{tikzpicture}\par
+\concept{Stage-level reconstruction of Fig. 6.}
+\end{column}
+\begin{column}{.43\textwidth}
+\metriccard{bluebox}{19 agents / 88 operators}{Nominal operator count per workflow}
+\vspace{.10cm}
+\infocard{mintbox}{Input and execution}{100 stocks; two consecutive days of input data; day 1 warm-up, day 2 evaluation.}
+\vspace{.10cm}
+\infocard{lilacbox}{Cross-batch reuse}{Unchanged data and static prompt prefixes create opportunities for reuse across batches.}
+\vspace{.10cm}
+{\scriptsize\href{https://github.com/mlsys-io/helium_demo}{Official implementation / financial data link in README}.}
+\end{column}
+\end{columns}
+\vspace{.10cm}
+\attrib{Paper: Fig. 6, Sec. 7.2. No claim of a real 24-hour idle period.}
+\end{frame}
+
+\setappendixmeta{APPENDIX A9 --- HELIUM METHODS}{helium-main-impact}{Back to Main}
+\begin{frame}[t,label=helium-a9]{Helium Optimization Methods}
+\sub{Workflow-level optimization before and during inference}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.49\textwidth}
+\infocard{bluebox}{1. Plan Pruning}{Eliminate unused or identical deterministic subgraphs; reduce the number of redundant operators.}
+\vspace{.13cm}
+\infocard{mintbox}{2. Prompt Cache}{Cache complete deterministic operator outputs. A hit can bypass both prefill and decode.}
+\end{column}
+\begin{column}{.49\textwidth}
+\infocard{bluebox}{3. Proactive KV Caching}{Precompute known static prompt prefixes; reuse their KV states in later requests or batches.}
+\vspace{.13cm}
+\infocard{mintbox}{4. Cache-Aware Scheduling}{Use a templated radix tree and dependencies to group related operators and retain continuous batching.}
+\end{column}
+\end{columns}
+\vspace{.18cm}
+\begin{beamercolorbox}[wd=\textwidth,rounded=true,sep=.13cm]{tcpanel}
+{\footnotesize\textbf{\color{Accent}Decision method:} Analytical token-step cost model and greedy scheduling; MILP is a small-scale reference solution, not the runtime scheduler.\par
+\vspace{.08cm}
+\textbf{\color{Accent}Ablation (Trading, Table 3):} Removing plan pruning causes a 23.35\% latency increase; removing CAS causes 17.66\%. These are separate experiments, not additive gains.}
+\end{beamercolorbox}
+\vspace{.12cm}
+\attrib{Paper: Sec. 3--6, Algorithm 1, Tables 3 and 5. No multi-tier placement or energy model.}
+\end{frame}
+
+\setappendixmeta{APPENDIX A10 --- HELIUM EVIDENCE}{helium-main-impact}{Back to Main}
+\begin{frame}[t,label=helium-a10]{Workload-Dependent Scheduling Performance}
+\sub{Figure 5 and Section 7.1: explanations for baseline-specific latency differences}
+{\footnotesize\renewcommand{\arraystretch}{1.30}\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}p{2.4cm}p{4.6cm}p{6.8cm}@{}}
+\toprule
+\textbf{Baseline} & \textbf{Affected workloads} & \textbf{Author explanation}\\
+\midrule
+OpWise & MapRed, Parallel & Operator-by-operator execution restricts cross-operator concurrency.\\
+LangGraph & MapRed, Iterative & Graph execution overhead or limitations with wide parallelism and long chains.\\
+AgentScope & Debate, Reflect, Iterative & Agent-level parallelism is limited when a small set of agents is repeatedly invoked.\\
+Parrot & MapRed-TAT-QA, Debate-TAT-QA, Reflect & Prefix-based routing can produce worker imbalance.\\
+KVFlow & MapRed-TAT-QA, Debate-TAT-QA & Global scheduling and caching exploit extensive shared prefixes.\\
+\bottomrule
+\end{tabular}\par}
+\vspace{.16cm}
+\infocard{lilacbox}{Interpretation boundary}{Figure 5 compares normalized end-to-end latency within each benchmark. It does not isolate topology from dataset, prompts, request count or token lengths.}
+\vspace{.10cm}
+\attrib{Paper: Sec. 7.1, Fig. 5. Qualitative summary; no estimated bar heights.}
+\end{frame}
+
+\setappendixmeta{APPENDIX A11 --- HELIUM EVIDENCE}{helium-main-impact}{Back to Main}
+\begin{frame}[t,label=helium-a11]{Impact of Parallelism and Dependency Depth}
+\sub{Trading sensitivity experiments vary structural dimensions (Figure 8)}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.49\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.12cm]{tcpanel}
+{\small\bfseries\color{AccentBlue}Parallel Branches\par}
+\vspace{.12cm}
+\centering
+\begin{tikzpicture}[n/.style={circle,draw=AccentBlue,fill=HeatOther,inner sep=2.5pt},a/.style={draw=Muted}]
+\node[n](s) at (0,0) {};
+\node[n](t) at (4.9,0) {};
+\foreach \y in {-1,-.5,.5,1}{\node[n](m) at (2.45,\y) {};\draw[a](s)--(m)--(t);}
+\end{tikzpicture}\par
+{\footnotesize 4, 8, 12, 16 decision branches\par}
+\vspace{.14cm}
+\raggedright\footnotesize More branches increase computation. Scheduling and load balance determine how effectively concurrency is exploited.
+\end{beamercolorbox}
+\end{column}
+\begin{column}{.49\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.12cm]{tcpanel}
+{\small\bfseries\color{Accent}Debate Rounds\par}
+\vspace{.12cm}
+\centering
+\begin{tikzpicture}[n/.style={circle,draw=Accent,fill=SoftMint,inner sep=2.5pt},a/.style={draw=Muted}]
+\foreach \x in {0,1.2,2.4,3.6,4.8}{\node[n](u\x) at (\x,.65) {};\node[n](v\x) at (\x,-.65) {};}
+\foreach \x/\y in {0/1.2,1.2/2.4,2.4/3.6,3.6/4.8}{\draw[a](u\x)--(u\y);\draw[a](v\x)--(v\y);\draw[a](u\x)--(v\y);\draw[a](v\x)--(u\y);}
+\end{tikzpicture}\par
+{\footnotesize 2, 3, 4, 5 rounds\par}
+\vspace{.14cm}
+\raggedright\footnotesize More rounds deepen dependencies and increase execution cost. Workflow-aware scheduling retains a latency advantage.
+\end{beamercolorbox}
+\end{column}
+\end{columns}
+\vspace{.16cm}
+\infocard{lilacbox}{Proposed research extension}{Control width and depth independently; measure peak live KV blocks, reuse intervals, evictions and tier transfers. These are not reported in Fig. 8.}
+\vspace{.08cm}
+\attrib{Paper: Sec. 7.4, Fig. 8(b)--(c). Diagrams are conceptual, not measurements.}
+\end{frame}
+
+\setappendixmeta{APPENDIX A12 --- HELIUM EVIDENCE}{helium-main-impact}{Back to Main}
+\begin{frame}[t,label=helium-a12]{Prefix Sharing and KV Cache Capacity}
+\sub{Synthetic prompt profiles and capacity sensitivity}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.55\textwidth}
+{\footnotesize\bfseries\color{AccentBlue}Prompt-length configurations (tokens)\par}
+\vspace{.08cm}
+{\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& System & Context & Question & Output\\
+\midrule
+P1 & 1024 & 128 & 128 & 64\\
+P2 & 1024 & 512 & 512 & 256\\
+P3 & 1024 & 1024 & 1024 & 512\\
+P4 & 2048 & 256 & 256 & 128\\
+P5 & 2048 & 1024 & 1024 & 512\\
+P6 & 2048 & 2048 & 2048 & 1024\\
+\bottomrule
+\end{tabular}\par}
+\vspace{.10cm}
+\infocard{mintbox}{Fig. 10}{Prefill-dominated, high-sharing P1/P4 profiles show stronger gains; Debate reaches up to 2.07$\times$ speedup.}
+\end{column}
+\begin{column}{.43\textwidth}
+\infocard{bluebox}{Fig. 9(b): KV capacity}{64K, 128K, 256K tokens and full capacity. Limited capacity increases eviction pressure and latency.}
+\vspace{.12cm}
+\infocard{lilacbox}{Table 7: Trading (batch 16)}{Helium hit rate: Qwen3-8B 59.2\%; Qwen3-14B 42.9\%. Larger KV footprint reduces retention opportunities.}
+\vspace{.12cm}
+\infocard{graybox}{Table 4: Scheduling only}{LSPF 37.9\% vs. Helium CAS 56.5\% prefix hit rate (+18.6 percentage points).}
+\end{column}
+\end{columns}
+\vspace{.12cm}
+\attrib{Paper: Sec. 7.3--7.4, Fig. 9--10, Tables 4 and 7. Separate experiments.}
+\end{frame}
+
+\setappendixmeta{APPENDIX A13 --- HELIUM REPLAY}{helium-main-workload}{Back to Main}
+\begin{frame}[t,label=helium-a13]{Workload Availability and Simulator Integration}
+\sub{Open-source benchmark definitions are not a ready-made production trace}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}
+\infocard{bluebox}{Available / reconstructable}{Workflow definitions; prompt templates; task data loaders; explicit operator dependencies.}
+\vspace{.12cm}
+\infocard{graybox}{Requires capture}{Actual token IDs and output lengths; request readiness; shared block IDs; timing and cache behavior.}
+\vspace{.12cm}
+{\footnotesize\textbf{\color{Accent}Repository:}\par\href{https://github.com/mlsys-io/helium_demo}{\textcolor{AccentBlue}{\underline{github.com/mlsys-io/helium\_demo}}}\par}
+\end{column}
+\begin{column}{.50\textwidth}
+\centering
+\begin{tikzpicture}[n/.style={draw=Accent,fill=SoftMint,rounded corners=2pt,text width=5.5cm,minimum height=.61cm,align=center,font=\footnotesize},a/.style={-{Stealth[length=4pt]},draw=Muted}]
+\node[n](a1) at (0,0) {Run benchmark + capture calls};
+\node[n](a2) at (0,-.91) {Tokenize / reconstruct shared blocks};
+\node[n](a3) at (0,-1.82) {Keep DAG parent IDs and dependencies};
+\node[n](a4) at (0,-2.73) {LLMServingSim: dynamic request release};
+\draw[a](a1)--(a2);\draw[a](a2)--(a3);\draw[a](a3)--(a4);
+\end{tikzpicture}\par
+\proposed{Compare HBM / DRAM / SSD policies with energy and carbon accounting.}
+\end{column}
+\end{columns}
+\vspace{.13cm}
+\attrib{Proposed integration, not a completed replay experiment. Original paper assumes one base LLM.}
+\end{frame}
