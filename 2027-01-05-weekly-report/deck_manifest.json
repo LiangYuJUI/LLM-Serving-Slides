@@ -1,7 +1,7 @@
 {
   "2027-01-05-Weekly-Research-Report": {
-    "main_slides": 8,
-    "backup_slides": 10,
+    "main_slides": 10,
+    "backup_slides": 16,
     "cover_title": "LLMServingSim: Intra-Rack and Inter-Node Interconnect Modeling",
     "source_filename": "2027-01-05-Weekly-Research-Report.tex",
     "pdf_filename": "2027-01-05-Weekly-Research-Report.pdf",
@@ -24,6 +24,8 @@
       "Workload Characteristics and KV Cache Implications",
       "Helium: Efficient LLM Serving for Agentic Workflows: A Data Systems Perspective",
       "Optimization Objective and Workload Availability",
+      "KVCOMM: Structured Multi-Agent Workloads",
+      "Workload Characteristics and KV Cache Implications",
       "Agentic Workflow Structure",
       "Workload Generation and Tool Characteristics",
       "Temporal KV Cache Management",
@@ -33,7 +35,13 @@
       "Trading: Composite Agentic Workflow",
       "Helium Optimization Methods",
       "Cache-Aware Scheduling",
-      "Impact of Parallelism and Dependency Depth"
+      "Impact of Parallelism and Dependency Depth",
+      "Workload Sources and Reproducibility",
+      "Multi-Agent Application Structures",
+      "Prompt Structure and Context Dependencies",
+      "Anchor-based KV Cache Reuse",
+      "Workload-specific Anchor Reuse Characteristics",
+      "Memory and Data Movement Overhead"
     ],
     "figures": [
       "figures/rack-interconnect.pdf",
@@ -53,7 +61,10 @@
       "figures/Helium-Agentic-Workflows-2026/Without-Caption/Helium_Fig04.png",
       "figures/Helium-Agentic-Workflows-2026/Without-Caption/Helium_Fig06.png",
       "figures/Helium-Agentic-Workflows-2026/Without-Caption/Helium_Fig08b.png",
-      "figures/Helium-Agentic-Workflows-2026/Without-Caption/Helium_Fig08c.png"
+      "figures/Helium-Agentic-Workflows-2026/Without-Caption/Helium_Fig08c.png",
+      "figures/KVCOMM-CrossContext-KVCache-Communication-MultiAgent-NeurIPS2025/Without-Caption/KVCOMM_Fig02.png",
+      "figures/KVCOMM-CrossContext-KVCache-Communication-MultiAgent-NeurIPS2025/Without-Caption/KVCOMM_FigA03.png",
+      "figures/KVCOMM-CrossContext-KVCache-Communication-MultiAgent-NeurIPS2025/Without-Caption/KVCOMM_FigA01.png"
     ],
     "reference_figures": [
       "figures/Helium-Agentic-Workflows-2026/Without-Caption/Helium_Fig05.png",
@@ -64,7 +75,11 @@
       "figures/Helium-Agentic-Workflows-2026/Without-Caption/Helium_Table01.png",
       "figures/Helium-Agentic-Workflows-2026/Without-Caption/Helium_Table03.png",
       "figures/Helium-Agentic-Workflows-2026/Without-Caption/Helium_Table04.png",
-      "figures/Helium-Agentic-Workflows-2026/Without-Caption/Helium_Table07.png"
+      "figures/Helium-Agentic-Workflows-2026/Without-Caption/Helium_Table07.png",
+      "figures/KVCOMM-CrossContext-KVCache-Communication-MultiAgent-NeurIPS2025/Without-Caption/KVCOMM_Fig01.png",
+      "figures/KVCOMM-CrossContext-KVCache-Communication-MultiAgent-NeurIPS2025/Without-Caption/KVCOMM_Fig03.png",
+      "figures/KVCOMM-CrossContext-KVCache-Communication-MultiAgent-NeurIPS2025/Without-Caption/KVCOMM_Fig04.png",
+      "figures/KVCOMM-CrossContext-KVCache-Communication-MultiAgent-NeurIPS2025/Without-Caption/KVCOMM_TableA06.png"
     ],
     "required_text": [
       "WEEKLY RESEARCH REPORT",
@@ -141,11 +156,27 @@
       "56.5%",
       "188.93 s",
       "149.76 s",
-      "APPENDIX A10"
+      "APPENDIX A10",
+      "KVCOMM: Structured Multi-Agent Workloads",
+      "Constructed Agentic Application Workload",
+      "Fully-connected Directed Agent Graph",
+      "Qwen2.5-Coder-7B-Instruct",
+      "Anchor-based KV Cache Reuse",
+      "1,260 ms",
+      "1,300 ms",
+      "68.5 GB",
+      "95.1 GB",
+      "APPENDIX A16"
     ],
     "helium_references": {
       "paper_url": "https://arxiv.org/pdf/2603.16104v1",
       "repo_url": "https://github.com/mlsys-io/helium_demo"
+    },
+    "kvcomm_references": {
+      "paper_title": "KVCOMM: Online Cross-context KV-cache Communication for Efficient LLM-based Multi-agent Systems",
+      "venue": "NeurIPS 2025",
+      "paper_url": "https://drive.google.com/file/d/1_XIWTXXPkIUZdnL1RWEglhfG_3wzN0li/view",
+      "repo_url": "https://github.com/FastMAS/KVCOMM"
     }
   }
 }

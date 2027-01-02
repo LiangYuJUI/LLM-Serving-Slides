@@ -1,0 +1,147 @@
+% KVCOMM main discussion, slides 9--10. Source: NeurIPS 2025 (FastMAS/KVCOMM).
+\setfootnav{{\color{Muted}\fontsize{6.6}{7.8}\selectfont Appendix:}\enspace\tcnavlink{kvcomm-a11}{A11: Sources \& Repro}\enspace·\enspace\tcnavlink{kvcomm-a12}{A12: App Structures}\enspace·\enspace\tcnavlink{kvcomm-a13}{A13: Prompt \& Deps}}
+\begin{frame}[t,label=kvcomm-main-workloads]{{\normalsize KVCOMM: Structured Multi-Agent Workloads}}
+\vspace{-.08cm}
+{\scriptsize\setlength{\baselineskip}{9.8pt}\color{Muted}\noindent
+\textbf{\color{Ink}Paper:} KVCOMM: Online Cross-context KV-cache Communication for Efficient LLM-based Multi-agent Systems (NeurIPS 2025)\par
+\noindent
+\textbf{\color{Ink}Authors:} Hancheng Ye et al.\ (Duke, MIT, NVIDIA)\enspace·\enspace
+\textbf{\color{Ink}Paper:} \href{https://drive.google.com/file/d/1_XIWTXXPkIUZdnL1RWEglhfG_3wzN0li/view}{\textcolor{AccentBlue}{\underline{NeurIPS 2025 PDF}}}\enspace·\enspace
+\textbf{\color{Ink}Official Code:} \href{https://github.com/FastMAS/KVCOMM}{\textcolor{AccentBlue}{\underline{github.com/FastMAS/KVCOMM}}}\par}
+\vspace{.05cm}
+
+\begin{beamercolorbox}[wd=\textwidth,rounded=true,sep=.05cm]{tcpanel}
+{\scriptsize\bfseries\color{AccentBlue}Constructed Agentic Application Workload}\enspace{\scriptsize\color{Muted}(public datasets + author-defined structures --- not collected production traces)\par}
+\vspace{.03cm}
+\centering
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  pbox/.style={rectangle, rounded corners=3pt, line width=.75pt, text width=3.05cm, minimum height=.50cm, inner ysep=2pt, align=center, font=\fontsize{6.6}{7.4}\selectfont\bfseries, text=Ink},
+  parr/.style={-{Stealth[length=4.5pt]}, line width=.95pt, color=Accent}
+]
+  \node[pbox, draw=AccentBlue, fill=AccentBlue!10]     (s1) at (0,0)     {Public Benchmark\\Datasets};
+  \node[pbox, draw=AccentBlue, fill=AccentBlue!10]     (s2) at (3.72,0)  {Author-defined\\Multi-Agent Apps};
+  \node[pbox, draw=Accent, fill=Accent!10]             (s3) at (7.44,0)  {Actual LLM\\Inference};
+  \node[pbox, draw=ReasonPurple, fill=ReasonPurple!10] (s4) at (11.16,0) {Structured Agentic\\Workloads};
+  \draw[parr] (s1.east) -- (s2.west);
+  \draw[parr] (s2.east) -- (s3.west);
+  \draw[parr] (s3.east) -- (s4.west);
+\end{tikzpicture}\par
+\end{beamercolorbox}
+\vspace{.02cm}
+
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.59\textwidth}
+{\scriptsize\bfseries\color{AccentBlue}Workload Configuration\par}
+\vspace{.02cm}
+{\fontsize{6.8}{7.8}\selectfont\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{ID} & \textbf{Application} & \textbf{Dataset} & \textbf{LLM}\\
+\midrule
+W1 & Retrieval-Augmented Generation & MMLU & Llama-3.1-8B-Instruct\\
+W2 & Mathematical Reasoning & GSM8K & Llama-3.1-8B-Instruct\\
+W3 & Collaborative Coding & HumanEval & Qwen2.5-Coder-7B-Instruct\\
+\bottomrule
+\end{tabular}\par}
+\vspace{.02cm}
+{\fontsize{6.4}{7.4}\selectfont\color{Muted}W1--W3 are report-defined identifiers (not original paper terminology).\par}
+\vspace{.05cm}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.06cm]{mintbox}
+{\scriptsize\bfseries\color{Accent}Experimental Configuration\par}
+\vspace{.02cm}
+\tcitem{Accent}{\textbf{Agents \& Length:} 2--5 agents; max generation length 512 tokens; homogeneous LLM checkpoint per app.}
+\tcitem{Accent}{\textbf{Platform:} Single NVIDIA H100 GPU; Hugging Face execution.}
+\end{beamercolorbox}
+\end{column}
+\begin{column}{.39\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.07cm]{tcpanel}
+{\scriptsize\bfseries\color{ReasonPurple}Fully-connected Directed Agent Graph\par}
+\vspace{.05cm}
+\centering
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  ag/.style={rectangle, rounded corners=3pt, draw=AccentBlue, fill=HeatOther, line width=.75pt, minimum width=1.06cm, minimum height=.44cm, align=center, font=\fontsize{6.5}{7.5}\selectfont\bfseries, text=Ink},
+  ed/.style={-{Stealth[length=3.8pt]}, line width=.75pt, color=Accent}
+]
+  \node[ag] (a1) at (0,0)    {Agent 1};
+  \node[ag] (a2) at (1.42,0) {Agent 2};
+  \node[ag] (a3) at (2.84,0) {Agent 3};
+  \node[ag] (a4) at (4.26,0) {Agent 4};
+  \draw[ed] (a1.east) -- (a2.west);
+  \draw[ed] (a2.east) -- (a3.west);
+  \draw[ed] (a3.east) -- (a4.west);
+  \draw[ed] (a1.north) to[out=32,in=148] (a3.north);
+  \draw[ed] (a1.north) to[out=46,in=134] (a4.north);
+  \draw[ed] (a2.south) to[out=-32,in=-148] (a4.south);
+\end{tikzpicture}\par
+\vspace{.04cm}
+{\raggedright\scriptsize\color{Ink}\tcitem{ReasonPurple}{Each downstream agent receives responses from all preceding agents (6 directed edges for 4 agents).}
+\tcitem{ReasonPurple}{Single-turn illustrative graph --- does \textbf{not} imply bidirectional communication within one turn.}\par}
+\end{beamercolorbox}
+\vspace{.03cm}
+{\fontsize{6.3}{7.3}\selectfont\color{Muted}Source: Sec.\ 3.1, Sec.\ 4.1, Appendix 6.3.2.\par}
+\end{column}
+\end{columns}
+\end{frame}
+
+\setfootnav{{\color{Muted}\fontsize{6.6}{7.8}\selectfont Appendix:}\enspace\tcnavlink{kvcomm-a14}{A14: Anchor Reuse}\enspace·\enspace\tcnavlink{kvcomm-a15}{A15: Anchor Dist.}\enspace·\enspace\tcnavlink{kvcomm-a16}{A16: Memory \& Offload}}
+\begin{frame}[t,label=kvcomm-main-implications]{Workload Characteristics and KV Cache Implications}
+\vspace{-.08cm}
+
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.535\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.08cm]{tcpanel}
+{\scriptsize\bfseries\color{AccentBlue}Cross-context Redundancy (Conceptual)\par}
+\vspace{.06cm}
+\centering
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  lbl/.style={font=\scriptsize\bfseries, text=Ink, anchor=east},
+  blk/.style={rectangle, rounded corners=2pt, line width=.7pt, minimum height=.44cm, align=center, font=\scriptsize\bfseries, text=Ink}
+]
+  \node[lbl] at (1.15, 0.34) {Agent 1:};
+  \node[blk, draw=AccentBlue, fill=AccentBlue!16, minimum width=2.95cm, anchor=west] at (1.25, 0.34) {Role-specific Prefix A};
+  \node[blk, draw=Accent, fill=SoftMint, minimum width=2.55cm, anchor=west] at (4.30, 0.34) {Shared Text X};
+
+  \node[lbl] at (1.15,-0.28) {Agent 2:};
+  \node[blk, draw=ReasonPurple, fill=SoftLilac, minimum width=2.95cm, anchor=west] at (1.25,-0.28) {Role-specific Prefix B};
+  \node[blk, draw=Accent, fill=SoftMint, minimum width=2.55cm, anchor=west] at (4.30,-0.28) {Shared Text X};
+\end{tikzpicture}\par
+\vspace{.05cm}
+{\raggedright\scriptsize\color{Ink}\textbf{\color{Accent}Key observation:} Identical shared text under different preceding contexts produces \textbf{different KV caches} (matching token IDs $\neq$ directly reusable KV tensors).\par}
+\end{beamercolorbox}
+\end{column}
+\begin{column}{.445\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.08cm]{bluebox}
+{\scriptsize\bfseries\color{AccentBlue}Optimization Objective\par}
+\vspace{.03cm}
+{\scriptsize\color{Ink}\textbf{Reduce Prefill Latency and TTFT.}\enspace Evaluated metrics: individual-agent TTFT, average TTFT across agents, and invocation-level KV Cache Reuse Rate.\par}
+\end{beamercolorbox}
+\vspace{.07cm}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.08cm]{mintbox}
+{\scriptsize\bfseries\color{Accent}Optimization Method\par}
+\vspace{.03cm}
+{\scriptsize\color{Ink}\textbf{Training-free, online anchor-based KV cache offset approximation} across different contexts (details in A14).\par}
+\end{beamercolorbox}
+\end{column}
+\end{columns}
+\vspace{.10cm}
+
+{\scriptsize\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.05cm}>{\raggedright\arraybackslash}p{3.65cm}>{\raggedright\arraybackslash}p{7.65cm}@{}}
+\toprule
+\textbf{Workload} & \textbf{Characteristic} & \textbf{Author-reported Serving Impact}\\
+\midrule
+All & Fully-connected agent graph & Increasing redundant prefill computation across downstream agents.\\
+All & Role-specific prefixes & Shared text cannot directly reuse KV caches across different contexts.\\
+W2 (GSM8K) & Short Python execution results & Highly skewed anchor activation frequency motivates frequency-aware pruning.\\
+W3 (HumanEval) & Diverse syntax separators & Prefix-sensitive KV cache distributions complicate approximate reuse.\\
+Math Reasoning Ext.\textsuperscript{\dag} & More challenging reasoning tasks & Reuse rate decreases more rapidly with increasing agent count.\\
+W1 (4K-token exp.)\textsuperscript{\ddag} & Long-context anchor matching & CPU offloading introduces substantial data movement overhead.\\
+\bottomrule
+\end{tabular}\par}
+\vspace{.06cm}
+{\fontsize{6.4}{7.6}\selectfont\color{Muted}\textsuperscript{\dag}Additional MATH500 experiment (App.\ 6.4.1), not GSM8K alone.\enspace \textsuperscript{\ddag}Specific 4K-token MMLU anchor-matching setup (App.\ 6.4.4).\enspace Source: Sec.\ 1, 3.1--3.4, 4.2--4.3, App.\ 6.4.1, 6.4.4, 6.4.7.\par}
+\end{frame}
+\setfootnav{}

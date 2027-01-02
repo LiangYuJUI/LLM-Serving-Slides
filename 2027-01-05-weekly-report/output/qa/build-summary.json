@@ -1,8 +1,8 @@
 {
   "status": "PASS",
-  "pages": 18,
-  "main_slides": 8,
-  "backup_slides": 10,
+  "pages": 26,
+  "main_slides": 10,
+  "backup_slides": 16,
   "pdf": "output/pdf/2027-01-05-Weekly-Research-Report.pdf",
   "figures": [
     "figures/rack-interconnect.pdf",
@@ -22,7 +22,10 @@
     "figures/Helium-Agentic-Workflows-2026/Without-Caption/Helium_Fig04.png",
     "figures/Helium-Agentic-Workflows-2026/Without-Caption/Helium_Fig06.png",
     "figures/Helium-Agentic-Workflows-2026/Without-Caption/Helium_Fig08b.png",
-    "figures/Helium-Agentic-Workflows-2026/Without-Caption/Helium_Fig08c.png"
+    "figures/Helium-Agentic-Workflows-2026/Without-Caption/Helium_Fig08c.png",
+    "figures/KVCOMM-CrossContext-KVCache-Communication-MultiAgent-NeurIPS2025/Without-Caption/KVCOMM_Fig02.png",
+    "figures/KVCOMM-CrossContext-KVCache-Communication-MultiAgent-NeurIPS2025/Without-Caption/KVCOMM_FigA03.png",
+    "figures/KVCOMM-CrossContext-KVCache-Communication-MultiAgent-NeurIPS2025/Without-Caption/KVCOMM_FigA01.png"
   ],
   "reference_figures": [
     "figures/Helium-Agentic-Workflows-2026/Without-Caption/Helium_Fig05.png",
@@ -33,7 +36,11 @@
     "figures/Helium-Agentic-Workflows-2026/Without-Caption/Helium_Table01.png",
     "figures/Helium-Agentic-Workflows-2026/Without-Caption/Helium_Table03.png",
     "figures/Helium-Agentic-Workflows-2026/Without-Caption/Helium_Table04.png",
-    "figures/Helium-Agentic-Workflows-2026/Without-Caption/Helium_Table07.png"
+    "figures/Helium-Agentic-Workflows-2026/Without-Caption/Helium_Table07.png",
+    "figures/KVCOMM-CrossContext-KVCache-Communication-MultiAgent-NeurIPS2025/Without-Caption/KVCOMM_Fig01.png",
+    "figures/KVCOMM-CrossContext-KVCache-Communication-MultiAgent-NeurIPS2025/Without-Caption/KVCOMM_Fig03.png",
+    "figures/KVCOMM-CrossContext-KVCache-Communication-MultiAgent-NeurIPS2025/Without-Caption/KVCOMM_Fig04.png",
+    "figures/KVCOMM-CrossContext-KVCache-Communication-MultiAgent-NeurIPS2025/Without-Caption/KVCOMM_TableA06.png"
   ],
   "qa_pages": "output/qa/pages",
   "montage": "output/qa/montage.png"

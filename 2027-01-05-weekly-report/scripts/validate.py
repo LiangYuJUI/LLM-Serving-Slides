@@ -28,7 +28,10 @@ REQUIRED_FILES = [
     "frames-tokencake-appendix.tex",
     "frames-helium.tex",
     "frames-helium-appendix.tex",
+    "frames-kvcomm.tex",
+    "frames-kvcomm-appendix.tex",
     "evidence/helium-source-mapping.md",
+    "evidence/kvcomm-source-mapping.md",
     "README.md",
     "deck_manifest.json",
     "evidence/source-mapping.md",
@@ -144,6 +147,16 @@ def check_raster_figures():
         fail("Helium With-Caption and Without-Caption PNG file sets do not match")
     else:
         notes.append(f"Helium figure bundle: {len(helium_without)} Without-Caption + {len(helium_with)} With-Caption PNGs verified")
+    # Verify KVCOMM With-Caption reference companions exist alongside Without-Caption assets.
+    kvcomm_dir = ROOT / "figures" / "KVCOMM-CrossContext-KVCache-Communication-MultiAgent-NeurIPS2025"
+    kvcomm_without = sorted((kvcomm_dir / "Without-Caption").glob("*.png")) if (kvcomm_dir / "Without-Caption").is_dir() else []
+    kvcomm_with = sorted((kvcomm_dir / "With-Caption").glob("*.png")) if (kvcomm_dir / "With-Caption").is_dir() else []
+    if len(kvcomm_without) != 7:
+        fail(f"expected 7 KVCOMM Without-Caption PNGs, found {len(kvcomm_without)}")
+    if {p.name for p in kvcomm_without} != {p.name for p in kvcomm_with}:
+        fail("KVCOMM With-Caption and Without-Caption PNG file sets do not match")
+    else:
+        notes.append(f"KVCOMM figure bundle: {len(kvcomm_without)} Without-Caption + {len(kvcomm_with)} With-Caption PNGs verified")
 
 
 def check_pdf():
@@ -212,10 +225,11 @@ def check_pdf():
                 fail(f"slide 4 missing required content: {token}")
         if "minimum required bandwidth" in kv_ttft.lower():
             fail("slide 4 must not claim an exact minimum required bandwidth threshold")
-        # TokenCake main & appendix checks (Slides 5--11: 2 main + 5 appendix A1--A5)
-        if len(pages) >= 13:
+        # TokenCake main (pages 5--6) & appendix A1--A5 (starting at main_total)
+        tc_app0 = main_total
+        if len(pages) >= tc_app0 + 5:
             s5, s6 = pages[4:6]
-            s7, s8, s9, s10, s11 = pages[8:13]
+            s7, s8, s9, s10, s11 = pages[tc_app0:tc_app0 + 5]
             if "Prompt Composition and Prefix Sharing" in joined:
                 fail("deleted appendix 'Prompt Composition and Prefix Sharing' must not appear in PDF")
             for token in ["EuroSys 2027", "Zhuohang Bian", "arXiv:2510.18586v5", "Fixed DAG Datasets", "Optimization Targets", "Code-Writer", "Deep-Research", "High parallelism", "memory contention", "Deep dependencies", "critical-path sensitivity"]:
@@ -237,17 +251,17 @@ def check_pdf():
             # Internal PDF navigation checks (LINK_GOTO / resolved LINK_NAMED target pages are 0-indexed)
             internal_kinds = (fitz.LINK_GOTO, fitz.LINK_NAMED)
             s5_gotos = {lnk.get("page") for lnk in doc[4].get_links() if lnk.get("kind") in internal_kinds}
-            if s5_gotos != {8, 9}:
-                fail(f"slide 5 internal PDF links should target A1 (page 9) and A2 (page 10), got {sorted(p + 1 for p in s5_gotos)}")
+            if s5_gotos != {tc_app0, tc_app0 + 1}:
+                fail(f"slide 5 internal PDF links should target A1 and A2, got {sorted(p + 1 for p in s5_gotos)}")
             s6_gotos = {lnk.get("page") for lnk in doc[5].get_links() if lnk.get("kind") in internal_kinds}
-            if s6_gotos != {10, 11, 12}:
-                fail(f"slide 6 internal PDF links should target A3 (page 11), A4 (page 12), and A5 (page 13), got {sorted(p + 1 for p in s6_gotos)}")
+            if s6_gotos != {tc_app0 + 2, tc_app0 + 3, tc_app0 + 4}:
+                fail(f"slide 6 internal PDF links should target A3, A4, and A5, got {sorted(p + 1 for p in s6_gotos)}")
             eyebrows = [
-                (8, "APPENDIX A1", "WORKLOAD", 4),
-                (9, "APPENDIX A2", "WORKLOAD", 4),
-                (10, "APPENDIX A3", "OPTIMIZATION", 5),
-                (11, "APPENDIX A4", "OPTIMIZATION", 5),
-                (12, "APPENDIX A5", "OPTIMIZATION", 5),
+                (tc_app0, "APPENDIX A1", "WORKLOAD", 4),
+                (tc_app0 + 1, "APPENDIX A2", "WORKLOAD", 4),
+                (tc_app0 + 2, "APPENDIX A3", "OPTIMIZATION", 5),
+                (tc_app0 + 3, "APPENDIX A4", "OPTIMIZATION", 5),
+                (tc_app0 + 4, "APPENDIX A5", "OPTIMIZATION", 5),
             ]
             for p_idx0, tag, cat, back_target in eyebrows:
                 if tag not in pages[p_idx0] or cat not in pages[p_idx0]:
@@ -260,35 +274,37 @@ def check_pdf():
             notes.append("internal PDF navigation: Slide 5 -> A1/A2, Slide 6 -> A3/A4/A5, A1..A5 -> Back to Main verified")
             for token in ["Code-Writer", "Deep-Research", "11", "Workload Construction:", "ShareGPT", "AgentCode", "Current Open-source Workload", "24", "29", "27", "4", "Frozen", "Continuation", "Conversation", "Conversation-tools", "Open-source Workload"]:
                 if token not in s7:
-                    fail(f"slide 7 (A1) missing required content: {token}")
-            a1_uris = [lnk.get("uri", "") for lnk in doc[8].get_links() if lnk.get("uri")]
+                    fail(f"TokenCake A1 missing required content: {token}")
+            a1_uris = [lnk.get("uri", "") for lnk in doc[tc_app0].get_links() if lnk.get("uri")]
             expected_url = CFG.get("tokencake_references", {}).get("dataset_url", "")
             if expected_url and expected_url not in a1_uris:
-                fail(f"slide 7 (A1) missing clickable dataset hyperlink: {expected_url}")
+                fail(f"TokenCake A1 missing clickable dataset hyperlink: {expected_url}")
             for token in ["ShareGPT", "AgentCode", "File System", "Git", "Database (SQLite)", "Web Search", "AI Generation", "100 ms", "50 ms", "500 ms"]:
                 if token not in s8:
-                    fail(f"slide 8 (A2) missing required content: {token}")
-            if doc[9].get_images():
-                fail("slide 8 (A2) must reconstruct Table 1 in native LaTeX, not embed a raster screenshot")
+                    fail(f"TokenCake A2 missing required content: {token}")
+            if doc[tc_app0 + 1].get_images():
+                fail("TokenCake A2 must reconstruct Table 1 in native LaTeX, not embed a raster screenshot")
             for token in ["HBM", "DRAM", "Predictive", "Offloading Conditions", "Optimization Objectives"]:
                 if token not in s9:
-                    fail(f"slide 9 (A3) missing required content: {token}")
+                    fail(f"TokenCake A3 missing required content: {token}")
             for token in ["Per-Request Priority", "Per-Agent-Type", "Shared vs. reserved pool", "Optimization Objectives"]:
                 if token not in s10:
-                    fail(f"slide 10 (A4) missing required content: {token}")
+                    fail(f"TokenCake A4 missing required content: {token}")
             for token in ["Temporal Scheduler", "Spatial Scheduler", "Shared Pressure Snapshot", "Selective offloading", "Protect critical agents", "Conservative migration", "Avoid unnecessary transfers", "one fixed scheduler configuration"]:
                 if token not in s11:
-                    fail(f"slide 11 (A5) missing required content: {token}")
-            for p_idx in [5, 6, 11, 12, 13]:
-                if not doc[p_idx - 1].get_images():
-                    fail(f"slide {p_idx} is missing expected embedded TokenCake PNG figure(s)")
-            for p_idx, p_text in [(k+1, pages[k]) for k in [4, 5, 8, 9, 10, 11, 12]]:
+                    fail(f"TokenCake A5 missing required content: {token}")
+            for p_idx0 in [4, 5, tc_app0 + 2, tc_app0 + 3, tc_app0 + 4]:
+                if not doc[p_idx0].get_images():
+                    fail(f"page {p_idx0 + 1} is missing expected embedded TokenCake PNG figure(s)")
+            for p_idx0 in [4, 5, tc_app0, tc_app0 + 1, tc_app0 + 2, tc_app0 + 3, tc_app0 + 4]:
+                p_text = pages[p_idx0]
                 if re.search(r"\bObservation\b", p_text):
-                    fail(f"slide {p_idx} must not contain an Observation box")
+                    fail(f"page {p_idx0 + 1} must not contain an Observation box")
                 if re.search(r"\bSource:", p_text):
-                    fail(f"slide {p_idx} must not contain a Source footer")
-        # Helium main pages 7--8 and appendix physical pages 14--18 (A6--A10).
-        if len(pages) >= 18:
+                    fail(f"page {p_idx0 + 1} must not contain a Source footer")
+        # Helium main pages 7--8 and appendix A6--A10 (starting at main_total + 5).
+        he_app0 = main_total + 5
+        if len(pages) >= he_app0 + 5:
             for deleted_title in [
                 "Primitive Agentic Workflow Architectures",
                 "Prefix Sharing and KV Cache Capacity",
@@ -297,32 +313,29 @@ def check_pdf():
                 if deleted_title in joined:
                     fail(f"deleted appendix '{deleted_title}' must not appear in PDF")
             internal_kinds = (fitz.LINK_GOTO, fitz.LINK_NAMED)
-            for main_idx, expected in [(6, {16, 17}), (7, {13, 14, 15})]:
+            for main_idx, expected in [(6, {he_app0 + 3, he_app0 + 4}), (7, {he_app0, he_app0 + 1, he_app0 + 2})]:
                 gotos = {lnk.get("page") for lnk in doc[main_idx].get_links() if lnk.get("kind") in internal_kinds}
                 if gotos != expected:
                     fail(f"Helium main page {main_idx+1}: incorrect appendix links {gotos}")
-            for idx in range(13, 18):
-                back = 6 if idx in (16, 17) else 7
+            for offset in range(5):
+                idx = he_app0 + offset
+                back = 6 if offset in (3, 4) else 7
                 gotos = {lnk.get("page") for lnk in doc[idx].get_links() if lnk.get("kind") in internal_kinds}
                 if back not in gotos or "Back to Main" not in pages[idx]:
                     fail(f"Helium appendix page {idx+1}: missing return link")
-                if f"APPENDIX A{idx-7}" not in pages[idx]:
-                    fail(f"Helium appendix page {idx+1}: missing appendix eyebrow")
+                if f"APPENDIX A{6 + offset}" not in pages[idx]:
+                    fail(f"Helium appendix page {idx+1}: missing appendix eyebrow APPENDIX A{6 + offset}")
             for uri in CFG["helium_references"].values():
-                # The main slide uses an abstract URL, not the PDF URL.
                 expected_uri = uri.replace("/pdf/", "/abs/")
                 if expected_uri not in {lnk.get("uri") for lnk in doc[6].get_links()}:
                     fail(f"Helium main page missing URI {expected_uri}")
-            # Embedded original Helium PNG checks: Slide 7, A7 (15), A8 (16), A9 (17), A10 (18).
-            for p_idx in [7, 15, 16, 17, 18]:
-                if not doc[p_idx - 1].get_images():
-                    fail(f"Helium slide {p_idx} is missing expected embedded original PNG figure(s)")
-            # Native-only Helium slides: Slide 8 (TikZ workload construction), A6 (native Table 1).
+            for idx0 in [6, he_app0 + 1, he_app0 + 2, he_app0 + 3, he_app0 + 4]:
+                if not doc[idx0].get_images():
+                    fail(f"Helium page {idx0 + 1} is missing expected embedded original PNG figure(s)")
             if doc[7].get_images():
                 fail("Helium Slide 8 must not embed Figure 5 or raster images (uses native TikZ workload construction diagram)")
-            if doc[13].get_images():
-                fail("Helium A6 (page 14) must use native LaTeX Table 1, not a raster table screenshot")
-            # Reorganized Slide 7 & Slide 8 content checks.
+            if doc[he_app0].get_images():
+                fail(f"Helium A6 (page {he_app0 + 1}) must use native LaTeX Table 1, not a raster table screenshot")
             for tok in ["W1 / W5", "W2 / W3", "W4", "W1 / W2", "High operator parallelism", "High prefix sharing"]:
                 if tok not in pages[6]:
                     fail(f"Helium Slide 7 missing required content: {tok}")
@@ -334,25 +347,81 @@ def check_pdf():
             for obsolete in ["Measured Latency (Fig. 5)", "Debate Observation", "Research Gap"]:
                 if obsolete in pages[7]:
                     fail(f"Helium Slide 8 must not retain removed content: {obsolete}")
-            # External dataset and repository links on Helium slides.
-            a6_uris = {lnk.get("uri") for lnk in doc[13].get_links() if lnk.get("uri")}
+            a6_uris = {lnk.get("uri") for lnk in doc[he_app0].get_links() if lnk.get("uri")}
             for ds_uri in [
                 "https://github.com/hendrycks/test",
                 "https://github.com/NExTplusplus/TAT-QA",
                 "https://amazon-reviews-2023.github.io/",
             ]:
                 if ds_uri not in a6_uris:
-                    fail(f"Helium A6 (page 14) missing dataset URI: {ds_uri}")
-            for p_idx in [8, 15]:
-                if "https://github.com/mlsys-io/helium_demo" not in {lnk.get("uri") for lnk in doc[p_idx - 1].get_links()}:
-                    fail(f"Helium page {p_idx} missing official repo URI")
-            # Content accuracy checks on redesigned Helium slides.
-            if "23.35%" not in pages[15] or "17.66%" not in pages[15]:
-                fail("Helium A8 (page 16) missing exact Table 3 ablation deltas (23.35%, 17.66%)")
+                    fail(f"Helium A6 (page {he_app0 + 1}) missing dataset URI: {ds_uri}")
+            for idx0 in [7, he_app0 + 1]:
+                if "https://github.com/mlsys-io/helium_demo" not in {lnk.get("uri") for lnk in doc[idx0].get_links()}:
+                    fail(f"Helium page {idx0 + 1} missing official repo URI")
+            if "23.35%" not in pages[he_app0 + 2] or "17.66%" not in pages[he_app0 + 2]:
+                fail(f"Helium A8 (page {he_app0 + 3}) missing exact Table 3 ablation deltas (23.35%, 17.66%)")
             for tok in ["Cache-Aware Scheduling", "LSPF", "37.9%", "188.93 s", "56.5%", "149.76 s"]:
-                if tok not in pages[16]:
-                    fail(f"Helium A9 (page 17) missing required content: {tok}")
+                if tok not in pages[he_app0 + 3]:
+                    fail(f"Helium A9 (page {he_app0 + 4}) missing required content: {tok}")
             notes.append("Helium slides 7--8 & A6--A10: original figures, native tables, URLs, and bidirectional links verified")
+        # KVCOMM main pages 9--10 and appendix A11--A16 (starting at main_total + 10).
+        kv_app0 = main_total + 10
+        if len(pages) >= kv_app0 + 6:
+            internal_kinds = (fitz.LINK_GOTO, fitz.LINK_NAMED)
+            for main_idx, expected in [(8, {kv_app0, kv_app0 + 1, kv_app0 + 2}), (9, {kv_app0 + 3, kv_app0 + 4, kv_app0 + 5})]:
+                gotos = {lnk.get("page") for lnk in doc[main_idx].get_links() if lnk.get("kind") in internal_kinds}
+                if gotos != expected:
+                    fail(f"KVCOMM main page {main_idx + 1}: incorrect appendix links {sorted(p + 1 for p in gotos)}")
+            for offset in range(6):
+                idx = kv_app0 + offset
+                back = 8 if offset < 3 else 9
+                gotos = {lnk.get("page") for lnk in doc[idx].get_links() if lnk.get("kind") in internal_kinds}
+                if back not in gotos or "Back to Main" not in pages[idx]:
+                    fail(f"KVCOMM appendix page {idx + 1}: missing return link to slide {back + 1}")
+                if f"APPENDIX A{11 + offset}" not in pages[idx]:
+                    fail(f"KVCOMM appendix page {idx + 1}: missing appendix eyebrow APPENDIX A{11 + offset}")
+            kv_uris = {lnk.get("uri") for lnk in doc[8].get_links() if lnk.get("uri")}
+            for expected_uri in [
+                CFG["kvcomm_references"]["paper_url"],
+                CFG["kvcomm_references"]["repo_url"],
+            ]:
+                if expected_uri not in kv_uris:
+                    fail(f"KVCOMM Slide 9 missing URI {expected_uri}")
+            a11_uris = {lnk.get("uri") for lnk in doc[kv_app0].get_links() if lnk.get("uri")}
+            for res_uri in [
+                "https://github.com/FastMAS/KVCOMM",
+                "https://github.com/hendrycks/test",
+                "https://github.com/openai/grade-school-math",
+                "https://github.com/openai/human-eval",
+            ]:
+                if res_uri not in a11_uris:
+                    fail(f"KVCOMM A11 (page {kv_app0 + 1}) missing resource URI: {res_uri}")
+            # Native-only KVCOMM slides (Slides 9, 10, A11, A12, A13) vs embedded original figures (A14, A15, A16).
+            for idx0 in [8, 9, kv_app0, kv_app0 + 1, kv_app0 + 2]:
+                if doc[idx0].get_images():
+                    fail(f"KVCOMM page {idx0 + 1} should use native diagrams/tables, not raster images")
+            for idx0 in [kv_app0 + 3, kv_app0 + 4, kv_app0 + 5]:
+                if not doc[idx0].get_images():
+                    fail(f"KVCOMM page {idx0 + 1} is missing expected embedded original PNG figure")
+            # Content accuracy and QoR/improvement exclusion checks on all 8 KVCOMM slides.
+            for tok in ["Constructed Agentic Application Workload", "MMLU", "GSM8K", "HumanEval", "Llama-3.1-8B-Instruct", "Qwen2.5-Coder-7B-Instruct", "Fully-connected Directed Agent Graph", "H100"]:
+                if tok not in pages[8]:
+                    fail(f"KVCOMM Slide 9 missing required content: {tok}")
+            for tok in ["Cross-context Redundancy", "Reduce Prefill Latency and TTFT", "Training-free", "MATH500", "4K-token"]:
+                if tok not in pages[9]:
+                    fail(f"KVCOMM Slide 10 missing required content: {tok}")
+            if "Anchor activation frequency is not equivalent to exact KV-block reuse frequency" not in pages[kv_app0 + 4]:
+                fail(f"KVCOMM A15 (page {kv_app0 + 5}) missing required anchor-frequency vs KV-block distinction")
+            for tok in ["104 ms", "122 ms", "1,260 ms", "1,300 ms", "68.5 GB", "95.1 GB"]:
+                if tok not in pages[kv_app0 + 5]:
+                    fail(f"KVCOMM A16 (page {kv_app0 + 6}) missing Table A.6 overhead value: {tok}")
+            kv_indices = [8, 9, *range(kv_app0, kv_app0 + 6)]
+            banned_kv_patterns = [r"\b66\.7\b", r"\b68\.0\b", r"\b49\.7\b", r"\b51\.0\b", r"Pass@1", r"\bspeedup\b", r"TTFT improvement", r"TTFT reduction"]
+            for idx0 in kv_indices:
+                for pat in banned_kv_patterns:
+                    if re.search(pat, pages[idx0], re.I):
+                        fail(f"KVCOMM page {idx0 + 1} contains disallowed QoR/improvement content matching {pat!r}")
+            notes.append("KVCOMM slides 9--10 & A11--A16: native diagrams, Fig02/FigA03/FigA01, Table A.6 overhead rows, QoR exclusion, and bidirectional links verified")
     doc.close()
     return pages
 
@@ -422,9 +491,10 @@ def write_report():
             "- Slide 02 shows Rack 0 / Node 0 / Node 1 configurable analytical links.",
             "- Slide 03 validates KV transfer timing against configured bandwidth/latency and notes the prefill virtual rank limitation.",
             "- Slide 04 presents conceptual compute-transfer overlap timelines and matches CSV TTFT / overlap values.",
-            "- Main slides use 1/8..8/8 numbering; appendix slides use A1/A10..A10/A10 numbering with distinct eyebrows and bidirectional PDF hyperlinks.",
+            "- Main slides use 1/10..10/10 numbering; appendix slides use A1/A16..A16/A16 numbering with distinct eyebrows and bidirectional PDF hyperlinks.",
             "- Slides 05--06 present concise TokenCake overviews (workloads, bottlenecks, optimization targets) linking to Appendix A1--A5.",
             "- Helium main slides 07--08 and appendix A6--A10 embed original paper figures (Fig. 2, 3, 4, 6, 8b, 8c; Fig. 5, 9b, 10 retained as reference-only) with native Slide 8 workload construction diagram, native Table 1 & Table 4, bidirectional PDF links, and explicit scientific boundaries.",
+            "- KVCOMM main slides 09--10 and appendix A11--A16 present constructed multi-agent workloads, cross-context redundancy, anchor-based reuse (Fig. 2), anchor distribution (Fig. A.3), memory/offloading overhead (Fig. A.1 & Table A.6 overhead rows), and bidirectional PDF links without QoR/speedup results.",
             "- Appendix A1--A5 provide supplementary deep dives (workflow structure, native Table 1, temporal/spatial/coordinated scheduling) with Back to Main links and no QoR charts or Observation/Source footers.",
             "",
         ])

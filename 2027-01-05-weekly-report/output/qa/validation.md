@@ -2,7 +2,7 @@
 
 **Result: PASS**
 
-- Pages expected: 18 (8 main + 10 appendix)
+- Pages expected: 26 (10 main + 16 appendix)
 - Experiment commit: `dc72775fd82926256a1a70526083918eb40962d6`
 - Validation commit: `bcb761ab706e6623ae3d8ff74aa847e95f9b9cd6`
 - Pinned merge commit: `df05036fbcd522b4853a2879a07e057fa252ebe6`
@@ -28,6 +28,9 @@
 - raster Helium_Fig06.png (embedded): PNG 2829x551
 - raster Helium_Fig08b.png (embedded): PNG 714x483
 - raster Helium_Fig08c.png (embedded): PNG 687x484
+- raster KVCOMM_Fig02.png (embedded): PNG 1720x1070
+- raster KVCOMM_FigA03.png (embedded): PNG 2035x474
+- raster KVCOMM_FigA01.png (embedded): PNG 2010x435
 - raster Helium_Fig05.png (reference): PNG 2824x507
 - raster Helium_Fig08.png (reference): PNG 1362x929
 - raster Helium_Fig09.png (reference): PNG 1362x523
@@ -37,33 +40,48 @@
 - raster Helium_Table03.png (reference): PNG 1079x334
 - raster Helium_Table04.png (reference): PNG 1079x356
 - raster Helium_Table07.png (reference): PNG 801x468
+- raster KVCOMM_Fig01.png (reference): PNG 2035x556
+- raster KVCOMM_Fig03.png (reference): PNG 2010x965
+- raster KVCOMM_Fig04.png (reference): PNG 2040x871
+- raster KVCOMM_TableA06.png (reference): PNG 1460x410
 - Helium figure bundle: 15 Without-Caption + 15 With-Caption PNGs verified
-- slide 1 (1/8): 16:9, non-blank, footer present
-- slide 2 (2/8): 16:9, non-blank, footer present
-- slide 3 (3/8): 16:9, non-blank, footer present
-- slide 4 (4/8): 16:9, non-blank, footer present
-- slide 5 (5/8): 16:9, non-blank, footer present
-- slide 6 (6/8): 16:9, non-blank, footer present
-- slide 7 (7/8): 16:9, non-blank, footer present
-- slide 8 (8/8): 16:9, non-blank, footer present
-- slide 9 (A1/A10): 16:9, non-blank, footer present
-- slide 10 (A2/A10): 16:9, non-blank, footer present
-- slide 11 (A3/A10): 16:9, non-blank, footer present
-- slide 12 (A4/A10): 16:9, non-blank, footer present
-- slide 13 (A5/A10): 16:9, non-blank, footer present
-- slide 14 (A6/A10): 16:9, non-blank, footer present
-- slide 15 (A7/A10): 16:9, non-blank, footer present
-- slide 16 (A8/A10): 16:9, non-blank, footer present
-- slide 17 (A9/A10): 16:9, non-blank, footer present
-- slide 18 (A10/A10): 16:9, non-blank, footer present
+- KVCOMM figure bundle: 7 Without-Caption + 7 With-Caption PNGs verified
+- slide 1 (1/10): 16:9, non-blank, footer present
+- slide 2 (2/10): 16:9, non-blank, footer present
+- slide 3 (3/10): 16:9, non-blank, footer present
+- slide 4 (4/10): 16:9, non-blank, footer present
+- slide 5 (5/10): 16:9, non-blank, footer present
+- slide 6 (6/10): 16:9, non-blank, footer present
+- slide 7 (7/10): 16:9, non-blank, footer present
+- slide 8 (8/10): 16:9, non-blank, footer present
+- slide 9 (9/10): 16:9, non-blank, footer present
+- slide 10 (10/10): 16:9, non-blank, footer present
+- slide 11 (A1/A16): 16:9, non-blank, footer present
+- slide 12 (A2/A16): 16:9, non-blank, footer present
+- slide 13 (A3/A16): 16:9, non-blank, footer present
+- slide 14 (A4/A16): 16:9, non-blank, footer present
+- slide 15 (A5/A16): 16:9, non-blank, footer present
+- slide 16 (A6/A16): 16:9, non-blank, footer present
+- slide 17 (A7/A16): 16:9, non-blank, footer present
+- slide 18 (A8/A16): 16:9, non-blank, footer present
+- slide 19 (A9/A16): 16:9, non-blank, footer present
+- slide 20 (A10/A16): 16:9, non-blank, footer present
+- slide 21 (A11/A16): 16:9, non-blank, footer present
+- slide 22 (A12/A16): 16:9, non-blank, footer present
+- slide 23 (A13/A16): 16:9, non-blank, footer present
+- slide 24 (A14/A16): 16:9, non-blank, footer present
+- slide 25 (A15/A16): 16:9, non-blank, footer present
+- slide 26 (A16/A16): 16:9, non-blank, footer present
 - internal PDF navigation: Slide 5 -> A1/A2, Slide 6 -> A3/A4/A5, A1..A5 -> Back to Main verified
 - Helium slides 7--8 & A6--A10: original figures, native tables, URLs, and bidirectional links verified
+- KVCOMM slides 9--10 & A11--A16: native diagrams, Fig02/FigA03/FigA01, Table A.6 overhead rows, QoR exclusion, and bidirectional links verified
 
 - Directory structure, vector figures, raster PNG assets, 16:9 pages, required values, and provenance checks passed.
 - Slide 02 shows Rack 0 / Node 0 / Node 1 configurable analytical links.
 - Slide 03 validates KV transfer timing against configured bandwidth/latency and notes the prefill virtual rank limitation.
 - Slide 04 presents conceptual compute-transfer overlap timelines and matches CSV TTFT / overlap values.
-- Main slides use 1/8..8/8 numbering; appendix slides use A1/A10..A10/A10 numbering with distinct eyebrows and bidirectional PDF hyperlinks.
+- Main slides use 1/10..10/10 numbering; appendix slides use A1/A16..A16/A16 numbering with distinct eyebrows and bidirectional PDF hyperlinks.
 - Slides 05--06 present concise TokenCake overviews (workloads, bottlenecks, optimization targets) linking to Appendix A1--A5.
 - Helium main slides 07--08 and appendix A6--A10 embed original paper figures (Fig. 2, 3, 4, 6, 8b, 8c; Fig. 5, 9b, 10 retained as reference-only) with native Slide 8 workload construction diagram, native Table 1 & Table 4, bidirectional PDF links, and explicit scientific boundaries.
+- KVCOMM main slides 09--10 and appendix A11--A16 present constructed multi-agent workloads, cross-context redundancy, anchor-based reuse (Fig. 2), anchor distribution (Fig. A.3), memory/offloading overhead (Fig. A.1 & Table A.6 overhead rows), and bidirectional PDF links without QoR/speedup results.
 - Appendix A1--A5 provide supplementary deep dives (workflow structure, native Table 1, temporal/spatial/coordinated scheduling) with Back to Main links and no QoR charts or Observation/Source footers.

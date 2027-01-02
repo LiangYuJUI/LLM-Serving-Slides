@@ -1,0 +1,393 @@
+% KVCOMM backup slides A11--A16. Source: NeurIPS 2025 (FastMAS/KVCOMM).
+
+% --- A11 ---
+\setappendixmeta{APPENDIX A11 --- KVCOMM WORKLOAD}{kvcomm-main-workloads}{Back to Main}
+\begin{frame}[t,label=kvcomm-a11]{Workload Sources and Reproducibility}
+\sub{Publicly released components vs.\ proposed trace instrumentation for simulator replay}
+
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.535\textwidth}
+{\footnotesize\bfseries\color{AccentBlue}Workload Components\par}
+\vspace{.05cm}
+{\footnotesize\renewcommand{\arraystretch}{1.18}\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.45cm}>{\raggedright\arraybackslash}p{4.15cm}@{}}
+\toprule
+\textbf{Component} & \textbf{Source}\\
+\midrule
+Input questions \& tasks & Public benchmark datasets\\
+Application structure & Author-defined multi-agent framework\\
+Agent roles & Role-specific prompt templates\\
+Agent responses & Generated during LLM inference\\
+Tool results & Generated during application execution\\
+Request-level serving trace & Pre-generated trace availability not verified\\
+\bottomrule
+\end{tabular}\par}
+\vspace{.10cm}
+{\fontsize{6.6}{7.8}\selectfont\color{Muted}Source: Sec.\ 4.1, Appendix 6.3.2, official repository.\par}
+\end{column}
+\begin{column}{.445\textwidth}
+{\footnotesize\bfseries\color{Accent}Public Resources\par}
+\vspace{.05cm}
+{\footnotesize\renewcommand{\arraystretch}{1.16}\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}p{2.05cm}p{4.15cm}@{}}
+\toprule
+\textbf{Resource} & \textbf{Repository}\\
+\midrule
+KVCOMM & \href{https://github.com/FastMAS/KVCOMM}{\textcolor{AccentBlue}{\underline{FastMAS/KVCOMM}}}\\
+MMLU & \href{https://github.com/hendrycks/test}{\textcolor{AccentBlue}{\underline{hendrycks/test}}}\\
+GSM8K & \href{https://github.com/openai/grade-school-math}{\textcolor{AccentBlue}{\underline{openai/grade-school-math}}}\\
+HumanEval & \href{https://github.com/openai/human-eval}{\textcolor{AccentBlue}{\underline{openai/human-eval}}}\\
+\bottomrule
+\end{tabular}\par}
+\vspace{.14cm}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.09cm]{lilacbox}
+{\footnotesize\bfseries\color{ReasonPurple}Research Implication (Proposed Extension)\par}
+\vspace{.04cm}
+{\scriptsize\color{Ink}Workloads can be reconstructed by executing public datasets through the released framework (no complete simulator-ready trace is claimed).\par}
+\vspace{.05cm}
+{\scriptsize\color{Ink}\textbf{Proposed trace fields for LLMServingSim} (not confirmed in repo):\par}
+\tcitem{ReasonPurple}{Request dependencies and input/output token IDs.}
+\tcitem{ReasonPurple}{Context segment provenance, tool events, and request timing.}
+\end{beamercolorbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+% --- A12 ---
+\setappendixmeta{APPENDIX A12 --- KVCOMM WORKLOAD}{kvcomm-main-workloads}{Back to Main}
+\begin{frame}[t,label=kvcomm-a12]{Multi-Agent Application Structures}
+\vspace{-.06cm}
+
+% W1
+\begin{beamercolorbox}[wd=\textwidth,rounded=true,sep=.055cm]{tcpanel}
+{\scriptsize\bfseries\color{AccentBlue}W1 --- MMLU / Retrieval-Augmented Generation}\enspace{\scriptsize\color{Muted}(Tool: \textbf{\color{Ink}Wikipedia Retrieval})\par}
+\vspace{.035cm}
+\centering
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  role/.style={rectangle, rounded corners=2.5pt, draw=AccentBlue, fill=HeatOther, line width=.7pt, text width=2.12cm, minimum height=.46cm, align=center, font=\fontsize{6.5}{7.5}\selectfont\bfseries, text=Ink},
+  tool/.style={rectangle, rounded corners=2.5pt, draw=Accent, fill=SoftMint, line width=.7pt, text width=2.35cm, minimum height=.36cm, align=center, font=\fontsize{6.5}{7.5}\selectfont\bfseries, text=Accent},
+  arr/.style={-{Stealth[length=4pt]}, line width=.8pt, color=AccentBlue},
+  tarr/.style={-{Stealth[length=4pt]}, line width=.75pt, color=Accent, densely dashed}
+]
+  \node[role] (r1) at (0,0)     {1. Knowledgeable\\Expert};
+  \node[role] (r2) at (3.00,0)  {2. Wiki\\Searcher};
+  \node[role] (r3) at (6.00,0)  {3. Critic};
+  \node[role] (r4) at (9.00,0)  {4. Mathematician};
+  \node[role] (r5) at (12.00,0) {5. FinalRefer};
+  \node[tool] (tl) at (1.50,-0.60) {Wikipedia Retrieval};
+  \draw[arr] (r1)--(r2);\draw[arr] (r2)--(r3);\draw[arr] (r3)--(r4);\draw[arr] (r4)--(r5);
+  \draw[tarr] (r1.south) |- (tl.west);
+  \draw[tarr] (tl.east) -| (r2.south);
+  \node[font=\fontsize{6.2}{7.2}\selectfont, text=Muted, anchor=west] at (3.35,-0.60) {Expert identifies entities for retrieval; Wikipedia results feed Wiki Searcher.};
+\end{tikzpicture}\par
+\end{beamercolorbox}
+\vspace{.035cm}
+
+% W2
+\begin{beamercolorbox}[wd=\textwidth,rounded=true,sep=.05cm]{tcpanel}
+{\scriptsize\bfseries\color{Accent}W2 --- GSM8K / Mathematical Reasoning}\enspace{\scriptsize\color{Muted}(Tool: \textbf{\color{Ink}Python Execution})\par}
+\vspace{.035cm}
+\centering
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  role/.style={rectangle, rounded corners=2.5pt, draw=Accent, fill=SoftMint, line width=.7pt, text width=2.12cm, minimum height=.46cm, align=center, font=\fontsize{6.5}{7.5}\selectfont\bfseries, text=Ink},
+  tool/.style={rectangle, rounded corners=2.5pt, draw=ReasonPurple, fill=SoftLilac, line width=.7pt, text width=2.25cm, minimum height=.36cm, align=center, font=\fontsize{6.5}{7.5}\selectfont\bfseries, text=ReasonPurple},
+  arr/.style={-{Stealth[length=4pt]}, line width=.8pt, color=Accent},
+  tarr/.style={-{Stealth[length=4pt]}, line width=.75pt, color=ReasonPurple, densely dashed}
+]
+  \node[role] (r1) at (0,0)     {1. Math\\Solver};
+  \node[role] (r2) at (3.00,0)  {2. Mathematical\\Analyst};
+  \node[role] (r3) at (6.00,0)  {3. Programming\\Expert};
+  \node[role] (r4) at (9.00,0)  {4. Inspector};
+  \node[role] (r5) at (12.00,0) {5. FinalRefer};
+  \node[tool] (tl) at (7.50,-0.60) {Python Execution};
+  \draw[arr] (r1)--(r2);\draw[arr] (r2)--(r3);\draw[arr] (r3)--(r4);\draw[arr] (r4)--(r5);
+  \draw[tarr] (r3.south) |- (tl.west);
+  \draw[tarr] (tl.east) -| (r4.south);
+  \draw[tarr] (tl.east) -| (r5.south);
+  \node[font=\fontsize{6.2}{7.2}\selectfont, text=Muted, anchor=east] at (6.05,-0.60) {Generated Python code is executed; result feeds downstream agents.};
+\end{tikzpicture}\par
+\end{beamercolorbox}
+\vspace{.035cm}
+
+% W3
+\begin{beamercolorbox}[wd=\textwidth,rounded=true,sep=.05cm]{tcpanel}
+{\scriptsize\bfseries\color{ReasonPurple}W3 --- HumanEval / Collaborative Coding}\enspace{\scriptsize\color{Muted}(Internal testing \& feedback context)\par}
+\vspace{.035cm}
+\centering
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  role/.style={rectangle, rounded corners=2.5pt, draw=ReasonPurple, fill=SoftLilac, line width=.7pt, text width=2.12cm, minimum height=.46cm, align=center, font=\fontsize{6.5}{7.5}\selectfont\bfseries, text=Ink},
+  arr/.style={-{Stealth[length=4pt]}, line width=.8pt, color=ReasonPurple},
+  tarr/.style={-{Stealth[length=4pt]}, line width=.75pt, color=AccentBlue, densely dashed}
+]
+  \node[role] (r1) at (0,0)     {1. Project\\Manager};
+  \node[role] (r2) at (3.00,0)  {2. Algorithm\\Designer};
+  \node[role] (r3) at (6.00,0)  {3. Programming\\Expert};
+  \node[role] (r4) at (9.00,0)  {4. Test\\Analyst};
+  \node[role] (r5) at (12.00,0) {5. FinalRefer};
+  \draw[arr] (r1)--(r2);\draw[arr] (r2)--(r3);\draw[arr] (r3)--(r4);\draw[arr] (r4)--(r5);
+  \draw[tarr] (r3.south) to[out=-15,in=-165] node[below,font=\fontsize{6.2}{7.2}\selectfont,text=Muted]{Code + internal test feedback context to downstream agents} (r5.south);
+\end{tikzpicture}\par
+\end{beamercolorbox}
+\vspace{.04cm}
+
+\begin{beamercolorbox}[wd=\textwidth,rounded=true,sep=.055cm]{bluebox}
+{\scriptsize\color{Ink}\textbf{\color{AccentBlue}Common Structure:}\enspace All three apps combine role-specific prompts with upstream outputs; experiments vary agent count from \textbf{2 to 5} (not all 5 roles execute in every run). \textit{Additional predecessor edges are omitted for readability.}\enspace{\color{Muted}(Source: App.\ 6.3.2)}\par}
+\end{beamercolorbox}
+\end{frame}
+
+% --- A13 ---
+\setappendixmeta{APPENDIX A13 --- KVCOMM WORKLOAD}{kvcomm-main-workloads}{Back to Main}
+\begin{frame}[t,label=kvcomm-a13]{Prompt Structure and Context Dependencies}
+\vspace{-.06cm}
+
+\begin{beamercolorbox}[wd=\textwidth,rounded=true,sep=.08cm]{tcpanel}
+{\scriptsize\bfseries\color{AccentBlue}Illustrative Prompt Composition Across Agents 1--4}\enspace{\scriptsize\color{Muted}(segment widths are illustrative, not measured token lengths)\par}
+\vspace{.06cm}
+\centering
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  albl/.style={font=\scriptsize\bfseries, text=Ink, anchor=east},
+  pf/.style={rectangle, rounded corners=2pt, draw=AccentBlue, fill=AccentBlue!16, line width=.65pt, minimum height=.40cm, align=center, font=\scriptsize\bfseries, text=Ink},
+  qq/.style={rectangle, rounded corners=2pt, draw=Accent, fill=SoftMint, line width=.65pt, minimum height=.40cm, align=center, font=\scriptsize\bfseries, text=Ink},
+  ao/.style={rectangle, rounded corners=2pt, draw=MissTone, fill=SoftMiss, line width=.65pt, minimum height=.40cm, align=center, font=\scriptsize\bfseries, text=Ink},
+  tl/.style={rectangle, rounded corners=2pt, draw=ReasonPurple, fill=SoftLilac, line width=.65pt, minimum height=.40cm, align=center, font=\scriptsize\bfseries, text=Ink}
+]
+  % Legend row
+  \node[pf, minimum width=.65cm] at (1.30, 0.56) {PF};
+  \node[font=\fontsize{6.5}{7.5}\selectfont, text=Muted, anchor=west] at (1.70, 0.56) {Role-specific fixed prompt};
+  \node[qq, minimum width=.55cm] at (5.15, 0.56) {Q};
+  \node[font=\fontsize{6.5}{7.5}\selectfont, text=Muted, anchor=west] at (5.50, 0.56) {User question};
+  \node[ao, minimum width=.65cm] at (7.75, 0.56) {A$i$};
+  \node[font=\fontsize{6.5}{7.5}\selectfont, text=Muted, anchor=west] at (8.15, 0.56) {Upstream agent response};
+  \node[tl, minimum width=.65cm] at (11.45, 0.56) {T$i$};
+  \node[font=\fontsize{6.5}{7.5}\selectfont, text=Muted, anchor=west] at (11.85, 0.56) {Tool result (when used)};
+
+  % Agent 1
+  \node[albl] at (1.15, 0.00) {Agent 1:};
+  \node[pf, minimum width=1.15cm, anchor=west] at (1.25, 0.00) {PF1};
+  \node[qq, minimum width=1.15cm, anchor=west] at (2.48, 0.00) {Q};
+
+  % Agent 2
+  \node[albl] at (1.15,-0.52) {Agent 2:};
+  \node[pf, minimum width=1.15cm, anchor=west] at (1.25,-0.52) {PF2};
+  \node[qq, minimum width=1.15cm, anchor=west] at (2.48,-0.52) {Q};
+  \node[pf, minimum width=.82cm,  anchor=west] at (3.71,-0.52) {PF};
+  \node[ao, minimum width=1.35cm, anchor=west] at (4.61,-0.52) {A1};
+
+  % Agent 3
+  \node[albl] at (1.15,-1.04) {Agent 3:};
+  \node[pf, minimum width=1.15cm, anchor=west] at (1.25,-1.04) {PF3};
+  \node[qq, minimum width=1.15cm, anchor=west] at (2.48,-1.04) {Q};
+  \node[pf, minimum width=.82cm,  anchor=west] at (3.71,-1.04) {PF};
+  \node[ao, minimum width=1.35cm, anchor=west] at (4.61,-1.04) {A1};
+  \node[pf, minimum width=.82cm,  anchor=west] at (6.04,-1.04) {PF};
+  \node[ao, minimum width=1.35cm, anchor=west] at (6.94,-1.04) {A2};
+
+  % Agent 4
+  \node[albl] at (1.15,-1.56) {Agent 4:};
+  \node[pf, minimum width=1.15cm, anchor=west] at (1.25,-1.56) {PF4};
+  \node[qq, minimum width=1.15cm, anchor=west] at (2.48,-1.56) {Q};
+  \node[pf, minimum width=.82cm,  anchor=west] at (3.71,-1.56) {PF};
+  \node[ao, minimum width=1.35cm, anchor=west] at (4.61,-1.56) {A1};
+  \node[pf, minimum width=.82cm,  anchor=west] at (6.04,-1.56) {PF};
+  \node[ao, minimum width=1.35cm, anchor=west] at (6.94,-1.56) {A2};
+  \node[pf, minimum width=.82cm,  anchor=west] at (8.37,-1.56) {PF};
+  \node[ao, minimum width=1.35cm, anchor=west] at (9.27,-1.56) {A3};
+  \node[tl, minimum width=1.45cm, anchor=west] at (10.70,-1.56) {Tool (opt.)};
+\end{tikzpicture}\par
+\end{beamercolorbox}
+\vspace{.10cm}
+
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.525\textwidth}
+{\scriptsize\bfseries\color{AccentBlue}Placeholder Categories\par}
+\vspace{.04cm}
+{\scriptsize\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}p{3.65cm}p{3.65cm}@{}}
+\toprule
+\textbf{Placeholder Type} & \textbf{Example}\\
+\midrule
+User Question & \texttt{user\_question}\\
+Current Agent Response & \texttt{agent\_1\_current}\\
+Current Tool Result & \texttt{condition\_3\_current}\\
+Historical Agent Response & \texttt{agent\_1\_history\_-1}\\
+Historical Tool Result & \texttt{condition\_3\_history\_-1}\\
+\bottomrule
+\end{tabular}\par}
+\vspace{.05cm}
+{\fontsize{6.5}{7.6}\selectfont\color{Muted}Source: Sec.\ 3.1, Eq.\ 1, Appendix 6.2.3.\par}
+\end{column}
+\begin{column}{.455\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.09cm]{bluebox}
+{\scriptsize\bfseries\color{AccentBlue}Dependency Structure\par}
+\vspace{.03cm}
+{\scriptsize\color{Ink}For $M$ agents in a fully-connected predecessor graph, single-turn forward edges are $E = M(M - 1) / 2$. Earlier agent outputs are consumed by more downstream agents.\par}
+\end{beamercolorbox}
+\vspace{.09cm}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.09cm]{lilacbox}
+{\scriptsize\bfseries\color{ReasonPurple}Key Observation\par}
+\vspace{.03cm}
+{\scriptsize\color{Ink}Repeated context segments do not necessarily form identical full prefixes. Distinguish \textbf{exact prefix sharing} from \textbf{cross-context text sharing} --- the latter requires KV cache alignment or recomputation.\par}
+\end{beamercolorbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+% --- A14 ---
+\setappendixmeta{APPENDIX A14 --- KVCOMM METHODS}{kvcomm-main-implications}{Back to Main}
+\begin{frame}[t,label=kvcomm-a14]{Anchor-based KV Cache Reuse}
+\vspace{-.06cm}
+
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.52\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.07cm]{tcpanel}
+{\scriptsize\bfseries\color{AccentBlue}Comparison with Existing KV Reuse Methods (Fig.\ 2)\par}
+\vspace{.04cm}
+\centering
+\includegraphics[width=\linewidth,height=4.35cm,keepaspectratio]{figures/KVCOMM-CrossContext-KVCache-Communication-MultiAgent-NeurIPS2025/Without-Caption/KVCOMM_Fig02.png}\par
+\end{beamercolorbox}
+\vspace{.07cm}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.08cm]{bluebox}
+{\scriptsize\textbf{\color{AccentBlue}Simplified Concept:}\enspace $\text{Estimated KV} = \text{Base KV} + \text{Weighted Anchor Offsets}$.\par
+\vspace{.02cm}
+Adjusts the current sample's base KV using prior offsets (does \textbf{not} swap in an unrelated sample's KV) with \textbf{RoPE positional alignment} for the Key cache.\par}
+\end{beamercolorbox}
+\end{column}
+\begin{column}{.46\textwidth}
+{\scriptsize\renewcommand{\arraystretch}{1.06}\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.95cm}>{\raggedright\arraybackslash}p{4.42cm}@{}}
+\toprule
+\textbf{Component} & \textbf{Function}\\
+\midrule
+Anchor Pool & Stores previously observed KV cache offsets.\\
+Anchor Prediction & Checks length compatibility \& embedding match.\\
+Anchor Matching & Retrieves relevant anchors.\\
+Offset Approx. & Estimates context-dependent KV deviation.\\
+Anchor Update & Adds newly measured offsets on reuse miss.\\
+Anchor Pruning & Removes low-frequency older anchor candidates.\\
+\bottomrule
+\end{tabular}\par}
+\vspace{.07cm}
+
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.06cm]{tcpanel}
+{\fontsize{6.5}{7.5}\selectfont\bfseries\color{Accent}Runtime Decision (Base KV retrieved/computed first)\par}
+\vspace{.03cm}
+\centering
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  nd/.style={rectangle, rounded corners=2pt, draw=AccentBlue, fill=HeatOther, line width=.65pt, minimum height=.36cm, align=center, font=\fontsize{6.0}{7.0}\selectfont\bfseries, text=Ink, inner xsep=2.5pt},
+  ar/.style={-{Stealth[length=3.5pt]}, line width=.7pt, color=Accent}
+]
+  \node[nd] (n1) at (0,0)     {Incoming Req.};
+  \node[nd] (n2) at (1.98,0)  {Shareable?};
+  \node[nd, draw=Accent, fill=SoftMint] (y) at (4.22, 0.27) {Approx.\ KV $\to$ Decode};
+  \node[nd, draw=ReasonPurple, fill=SoftLilac] (n) at (4.22,-0.27) {Dense Prefill $\to$ Update};
+  \draw[ar] (n1.east) -- (n2.west);
+  \draw[ar] (n2.east) |- node[above,pos=.72,font=\fontsize{5.8}{6.8}\selectfont,text=Accent]{Yes} (y.west);
+  \draw[ar] (n2.east) |- node[below,pos=.72,font=\fontsize{5.8}{6.8}\selectfont,text=ReasonPurple]{No} (n.west);
+\end{tikzpicture}\par
+\end{beamercolorbox}
+\vspace{.06cm}
+
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.07cm]{mintbox}
+{\fontsize{6.6}{7.8}\selectfont\textbf{\color{Accent}Method Classification:}\enspace Training-free, online adaptive heuristic (no MILP/ILP, no extra training; approximate cross-context reuse). Fixed prompt KV caches are precomputed.\enspace{\color{Muted}(Fig.\ 2, Sec.\ 3.1--3.4, Eq.\ 6--7, Alg.\ 1)}\par}
+\end{beamercolorbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+% --- A15 ---
+\setappendixmeta{APPENDIX A15 --- KVCOMM EVIDENCE}{kvcomm-main-implications}{Back to Main}
+\begin{frame}[t,label=kvcomm-a15]{Workload-specific Anchor Reuse Characteristics}
+\vspace{-.06cm}
+
+\begin{beamercolorbox}[wd=\textwidth,rounded=true,sep=.05cm]{tcpanel}
+\centering
+\includegraphics[width=\linewidth,height=2.64cm,keepaspectratio]{figures/KVCOMM-CrossContext-KVCache-Communication-MultiAgent-NeurIPS2025/Without-Caption/KVCOMM_FigA03.png}\par
+\vspace{.015cm}
+{\fontsize{6.3}{7.3}\selectfont\color{Muted}\textbf{\color{Ink}Fig.\ A.3 (W2 GSM8K, 4 agents, single turn):}\enspace Fully-connected predecessor graph; workload behavior measurements, not improvement results.\par}
+\end{beamercolorbox}
+\vspace{.05cm}
+
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.495\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.07cm]{tcpanel}
+{\scriptsize\bfseries\color{AccentBlue}Author-reported Observations (W2 --- GSM8K)\par}
+\vspace{.02cm}
+\tcitem{AccentBlue}{Short Python execution results exhibit a distinctive bimodal anchor distribution.}
+\tcitem{AccentBlue}{Some anchors shorter than 10 tokens are activated over 1,000 times.}
+\tcitem{AccentBlue}{Most anchors have activation counts $< 100$ and token lengths $< 200$.}
+\tcitem{AccentBlue}{Skewed activation frequency motivates frequency-aware anchor pruning.}
+\end{beamercolorbox}
+\end{column}
+\begin{column}{.48\textwidth}
+{\scriptsize\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.90cm}>{\raggedright\arraybackslash}p{4.85cm}@{}}
+\toprule
+\textbf{Workload} & \textbf{Author-reported Observation}\\
+\midrule
+HumanEval & Diverse coding syntax separators induce prefix-sensitive KV cache distributions.\\
+MATH500 vs.\ GSM8K & More challenging reasoning tasks show a faster decline in reuse rate as agent count rises.\\
+\bottomrule
+\end{tabular}\par}
+\vspace{.07cm}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.07cm]{lilacbox}
+{\scriptsize\textbf{\color{ReasonPurple}Important Distinction:}\enspace \textbf{Anchor activation frequency is not equivalent to exact KV-block reuse frequency} (and reuse rate is invocation-level, not token/block hit rate).\par}
+\end{beamercolorbox}
+\vspace{.03cm}
+{\fontsize{6.3}{7.3}\selectfont\color{Muted}Source: Fig.\ A.3, Sec.\ 4.2, App.\ 6.4.1, 6.4.7. HumanEval uses a different LLM.\par}
+\end{column}
+\end{columns}
+\end{frame}
+
+% --- A16 ---
+\setappendixmeta{APPENDIX A16 --- KVCOMM EVIDENCE}{kvcomm-main-implications}{Back to Main}
+\begin{frame}[t,label=kvcomm-a16]{Memory and Data Movement Overhead}
+\vspace{-.06cm}
+
+\begin{beamercolorbox}[wd=\textwidth,rounded=true,sep=.05cm]{tcpanel}
+\centering
+\includegraphics[width=\linewidth,height=2.30cm,keepaspectratio]{figures/KVCOMM-CrossContext-KVCache-Communication-MultiAgent-NeurIPS2025/Without-Caption/KVCOMM_FigA01.png}\par
+\vspace{.015cm}
+{\fontsize{6.3}{7.3}\selectfont\color{Muted}\textbf{\color{Ink}Fig.\ A.1:}\enspace Anchor memory scales with prefix length, output length, and pool size (5--20 anchors) to store anchor-specific KV deviations.\par}
+\end{beamercolorbox}
+\vspace{.05cm}
+
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.484\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.06cm]{tcpanel}
+{\scriptsize\bfseries\color{AccentBlue}CPU Offloading Overhead (Table A.6, Relevant Rows)\par}
+\vspace{.03cm}
+\centering
+{\scriptsize\renewcommand{\arraystretch}{1.04}\setlength{\tabcolsep}{7pt}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\textbf{Metric} & \textbf{3 Agents} & \textbf{4 Agents}\\
+\midrule
+Softmax Latency & 104 ms & 122 ms\\
+Offloading Latency & 1,260 ms & 1,300 ms\\
+Memory Cost & 68.5 GB & 95.1 GB\\
+\bottomrule
+\end{tabular}\par}
+\vspace{.04cm}
+{\raggedright\fontsize{6.3}{7.3}\selectfont\color{Muted}\textbf{\color{Ink}Setting:}\enspace MMLU, Llama-3.1-8B-Instruct, 4K-token anchor matching, anchors offloaded to CPU memory (total memory footprint, not GPU-only). Accuracy \& Reuse Rate rows excluded.\par}
+\end{beamercolorbox}
+\end{column}
+\begin{column}{.484\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.06cm]{bluebox}
+{\fontsize{6.7}{7.8}\selectfont\textbf{\color{AccentBlue}Author Observation:}\enspace Data movement dominates long-context anchor matching with CPU offloading; authors suggest pipelining to mitigate communication overhead.\par}
+\end{beamercolorbox}
+\vspace{.05cm}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.06cm]{lilacbox}
+{\fontsize{6.7}{7.8}\selectfont\textbf{\color{ReasonPurple}Our Research Implication:}\enspace Workflow-aware KV placement and prefetching may help manage memory and data movement costs \textit{(proposed direction, not evaluated by KVCOMM)}.\par}
+\end{beamercolorbox}
+\vspace{.05cm}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.06cm]{graybox}
+{\fontsize{6.7}{7.8}\selectfont\textbf{\color{Ink}Not Evaluated by KVCOMM:}\enspace SSD-based KV management, heterogeneous multi-model sharing, GPU energy, or carbon emissions.\enspace{\color{Muted}(Fig.\ A.1, Table A.6, App.\ 6.1, 6.4.4--6.4.5)}\par}
+\end{beamercolorbox}
+\end{column}
+\end{columns}
+\end{frame}
