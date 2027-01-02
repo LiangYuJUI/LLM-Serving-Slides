@@ -30,6 +30,7 @@ REQUIRED_FILES = [
     "frames-helium-appendix.tex",
     "frames-kvcomm.tex",
     "frames-kvcomm-appendix.tex",
+    "frames-comparison.tex",
     "evidence/helium-source-mapping.md",
     "evidence/kvcomm-source-mapping.md",
     "README.md",
@@ -422,6 +423,32 @@ def check_pdf():
                     if re.search(pat, pages[idx0], re.I):
                         fail(f"KVCOMM page {idx0 + 1} contains disallowed QoR/improvement content matching {pat!r}")
             notes.append("KVCOMM slides 9--10 & A11--A16: native diagrams, Fig02/FigA03/FigA01, Table A.6 overhead rows, QoR exclusion, and bidirectional links verified")
+        # Four-paper comparison & memory capacity scope (Main Slides 11--12).
+        if len(pages) >= 12:
+            s11, s12 = pages[10], pages[11]
+            for idx0 in [10, 11]:
+                if doc[idx0].get_images():
+                    fail(f"Comparison slide {idx0 + 1} must use native tables/TikZ diagrams, not raster images")
+            s11_uris = {lnk.get("uri") for lnk in doc[10].get_links() if lnk.get("uri")}
+            for repo_uri in [
+                "https://github.com/pku-lemonade/TokenCake",
+                "https://github.com/mlsys-io/helium_demo",
+                "https://github.com/FastMAS/KVCOMM",
+                "https://github.com/PanZaifeng/KVFlow",
+            ]:
+                if repo_uri not in s11_uris:
+                    fail(f"Slide 11 missing clickable GitHub URI: {repo_uri}")
+            for tok in ["Comparison of Agentic Workload Studies", "Agent Step Graph", "PEER Financial QA", "Approximate Cross-context", "Where to retain KV?", "How to execute workflows?", "How to reuse KV?", "When to evict or prefetch?", "Observation:"]:
+                if tok not in s11:
+                    fail(f"Slide 11 missing required content: {tok}")
+            for tok in ["Memory Capacity and Optimization Scope", "DRAM: Offloading", "DRAM: Offloading Analysis", "DRAM: Backup / Prefetching", "DRAM (Not Evaluated)", "SSD (Not Evaluated)", "DRAM Capacity Sweep", "SSD Capacity Sweep", "Hardware Capacity Optimization", "Energy / Power Objective", "Carbon Objective", "Research Gap:"]:
+                if tok not in s12:
+                    fail(f"Slide 12 missing required content: {tok}")
+            for idx0 in [10, 11]:
+                for pat in [r"\bspeedup\b", r"Pass@1", r"1\.83", r"2\.19", r"47\.06%"]:
+                    if re.search(pat, pages[idx0], re.I):
+                        fail(f"Comparison slide {idx0 + 1} contains disallowed QoR/improvement content matching {pat!r}")
+            notes.append("Comparison slides 11--12: 4-paper table, GitHub links, memory hierarchy diagram, capacity table, and scope checks verified")
     doc.close()
     return pages
 
@@ -491,10 +518,11 @@ def write_report():
             "- Slide 02 shows Rack 0 / Node 0 / Node 1 configurable analytical links.",
             "- Slide 03 validates KV transfer timing against configured bandwidth/latency and notes the prefill virtual rank limitation.",
             "- Slide 04 presents conceptual compute-transfer overlap timelines and matches CSV TTFT / overlap values.",
-            "- Main slides use 1/10..10/10 numbering; appendix slides use A1/A16..A16/A16 numbering with distinct eyebrows and bidirectional PDF hyperlinks.",
+            "- Main slides use 1/12..12/12 numbering; appendix slides use A1/A16..A16/A16 numbering with distinct eyebrows and bidirectional PDF hyperlinks.",
             "- Slides 05--06 present concise TokenCake overviews (workloads, bottlenecks, optimization targets) linking to Appendix A1--A5.",
             "- Helium main slides 07--08 and appendix A6--A10 embed original paper figures (Fig. 2, 3, 4, 6, 8b, 8c; Fig. 5, 9b, 10 retained as reference-only) with native Slide 8 workload construction diagram, native Table 1 & Table 4, bidirectional PDF links, and explicit scientific boundaries.",
             "- KVCOMM main slides 09--10 and appendix A11--A16 present constructed multi-agent workloads, cross-context redundancy, anchor-based reuse (Fig. 2), anchor distribution (Fig. A.3), memory/offloading overhead (Fig. A.1 & Table A.6 overhead rows), and bidirectional PDF links without QoR/speedup results.",
+            "- Slides 11--12 consolidate TokenCake, Helium, KVCOMM, and KVFlow across workload structures, serving bottlenecks, memory hierarchy tiers, capacity sensitivity, and remaining joint memory/energy/carbon research gaps.",
             "- Appendix A1--A5 provide supplementary deep dives (workflow structure, native Table 1, temporal/spatial/coordinated scheduling) with Back to Main links and no QoR charts or Observation/Source footers.",
             "",
         ])

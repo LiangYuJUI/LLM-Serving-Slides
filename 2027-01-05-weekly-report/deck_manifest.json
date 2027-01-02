@@ -1,6 +1,6 @@
 {
   "2027-01-05-Weekly-Research-Report": {
-    "main_slides": 10,
+    "main_slides": 12,
     "backup_slides": 16,
     "cover_title": "LLMServingSim: Intra-Rack and Inter-Node Interconnect Modeling",
     "source_filename": "2027-01-05-Weekly-Research-Report.tex",
@@ -24,8 +24,10 @@
       "Workload Characteristics and KV Cache Implications",
       "Helium: Efficient LLM Serving for Agentic Workflows: A Data Systems Perspective",
       "Optimization Objective and Workload Availability",
-      "KVCOMM: Structured Multi-Agent Workloads",
+      "KVCOMM: Online Cross-context KV-cache Communication for Efficient LLM-based Multi-agent Systems (NeurIPS 2025)",
       "Workload Characteristics and KV Cache Implications",
+      "Comparison of Agentic Workload Studies",
+      "Memory Capacity and Optimization Scope",
       "Agentic Workflow Structure",
       "Workload Generation and Tool Characteristics",
       "Temporal KV Cache Management",
@@ -157,7 +159,7 @@
       "188.93 s",
       "149.76 s",
       "APPENDIX A10",
-      "KVCOMM: Structured Multi-Agent Workloads",
+      "KVCOMM: Online Cross-context KV-cache Communication for Efficient LLM-based Multi-agent Systems (NeurIPS 2025)",
       "Constructed Agentic Application Workload",
       "Fully-connected Directed Agent Graph",
       "Qwen2.5-Coder-7B-Instruct",
@@ -166,7 +168,14 @@
       "1,300 ms",
       "68.5 GB",
       "95.1 GB",
-      "APPENDIX A16"
+      "APPENDIX A16",
+      "Comparison of Agentic Workload Studies",
+      "Agent Step Graph",
+      "PEER Financial QA",
+      "Memory Capacity and Optimization Scope",
+      "DRAM Capacity Sweep",
+      "Hardware Capacity Optimization",
+      "Research Gap:"
     ],
     "helium_references": {
       "paper_url": "https://arxiv.org/pdf/2603.16104v1",

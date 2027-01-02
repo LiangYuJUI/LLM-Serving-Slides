@@ -29,6 +29,7 @@ REQUIRED = [
     "frames-helium-appendix.tex",
     "frames-kvcomm.tex",
     "frames-kvcomm-appendix.tex",
+    "frames-comparison.tex",
     "evidence/helium-source-mapping.md",
     "evidence/kvcomm-source-mapping.md",
     "README.md",

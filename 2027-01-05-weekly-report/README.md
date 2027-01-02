@@ -1,6 +1,6 @@
 # 2027-01-05 Weekly Research Report
 
-26-slide English Beamer presentation (10 main slides `1 / 10`–`10 / 10` + 16 appendix slides `A1 / A16`–`A16 / A16`) covering LLMServingSim analytical GPU interconnect modeling / KV cache transfer timing validation and structured paper discussions of **TokenCake** (EuroSys 2027), **Helium** (`arXiv:2603.16104v1`), and **KVCOMM** (NeurIPS 2025).
+28-slide English Beamer presentation (12 main slides `1 / 12`–`12 / 12` + 16 appendix slides `A1 / A16`–`A16 / A16`) covering LLMServingSim analytical GPU interconnect modeling / KV cache transfer timing validation, structured paper discussions of **TokenCake** (EuroSys 2027), **Helium** (`arXiv:2603.16104v1`), and **KVCOMM** (NeurIPS 2025), and a four-study comparison including **KVFlow** (NeurIPS 2025).
 
 ## Research objectives
 
@@ -22,7 +22,7 @@
 
 ## Slides
 
-### Main slides (`1 / 10` – `10 / 10`)
+### Main slides (`1 / 12` – `12 / 12`)
 
 1. Cover — LLMServingSim: Intra-Rack and Inter-Node Interconnect Modeling
 2. Intra-Rack Interconnect Architecture
@@ -32,10 +32,12 @@
 6. Workload Characteristics and KV Cache Implications (links to A3–A5)
 7. Helium: Efficient LLM Serving for Agentic Workflows: A Data Systems Perspective (links to A9–A10)
 8. Optimization Objective and Workload Availability (links to A6–A8)
-9. KVCOMM: Structured Multi-Agent Workloads (links to A11–A13)
+9. KVCOMM: Online Cross-context KV-cache Communication for Efficient LLM-based Multi-agent Systems (NeurIPS 2025) (links to A11–A13)
 10. Workload Characteristics and KV Cache Implications (links to A14–A16)
+11. Comparison of Agentic Workload Studies
+12. Memory Capacity and Optimization Scope
 
-### Appendix slides (`A1 / A16` – `A16 / A16`, physical pages 11–26)
+### Appendix slides (`A1 / A16` – `A16 / A16`, physical pages 13–28)
 
 - **A1 (WORKLOAD):** Agentic Workflow Structure
 - **A2 (WORKLOAD):** Workload Generation and Tool Characteristics
@@ -60,10 +62,11 @@
 - `frames-interconnect.tex` — Slides 2–4 (preserved interconnect & KV transfer timing validation).
 - `frames-tokencake.tex` — Slides 5–6 (TokenCake main discussion).
 - `frames-helium.tex` — Slides 7–8 (Helium main discussion: Fig. 2 + workload characteristics table on Slide 7; optimization objective + conceptual workload construction diagram + open-source availability on Slide 8).
-- `frames-tokencake-appendix.tex` — Physical pages 11–15 (TokenCake appendix A1–A5).
-- `frames-helium-appendix.tex` — Physical pages 16–20 (Helium appendix A6–A10 with original Figs. 3, 4, 6, 8b, 8c and native Tables 1 & 4).
+- `frames-tokencake-appendix.tex` — Physical pages 13–17 (TokenCake appendix A1–A5).
+- `frames-helium-appendix.tex` — Physical pages 18–22 (Helium appendix A6–A10 with original Figs. 3, 4, 6, 8b, 8c and native Tables 1 & 4).
 - `frames-kvcomm.tex` — Slides 9–10 (KVCOMM main discussion: constructed workloads, 4-agent DAG, cross-context redundancy, serving impact).
-- `frames-kvcomm-appendix.tex` — Physical pages 21–26 (KVCOMM appendix A11–A16 with original Figs. 2, A.3, A.1 and partial native Table A.6).
+- `frames-comparison.tex` — Slides 11–12 (Four-paper comparison across TokenCake, Helium, KVCOMM, and KVFlow; memory hierarchy and capacity sensitivity scope).
+- `frames-kvcomm-appendix.tex` — Physical pages 23–28 (KVCOMM appendix A11–A16 with original Figs. 2, A.3, A.1 and partial native Table A.6).
 
 ## Provenance
 
@@ -116,7 +119,7 @@ The build script compiles the vector figures, checks required PNG assets, runs `
 ## Outputs
 
 - PDF: `output/pdf/2027-01-05-Weekly-Research-Report.pdf`
-- QA pages: `output/qa/pages/slide-01.png` … `slide-26.png`
+- QA pages: `output/qa/pages/slide-01.png` … `slide-28.png`
 - Montage: `output/qa/montage.png`
 - Validation: `output/qa/validation.md`
 - Visual QA: `evidence/visual-qa.md`

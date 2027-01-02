@@ -1,7 +1,7 @@
 {
   "status": "PASS",
-  "pages": 26,
-  "main_slides": 10,
+  "pages": 28,
+  "main_slides": 12,
   "backup_slides": 16,
   "pdf": "output/pdf/2027-01-05-Weekly-Research-Report.pdf",
   "figures": [

@@ -1,0 +1,122 @@
+% Four-paper comparison and memory capacity scope, main slides 11--12.
+\setfootnav{}
+\begin{frame}[t,label=cmp-workloads]{Comparison of Agentic Workload Studies}
+\vspace{-.10cm}
+\sub{Workflow structures, serving bottlenecks, and optimization methods}
+\vspace{-.02cm}
+
+{\fontsize{6.3}{7.1}\selectfont\renewcommand{\arraystretch}{0.95}\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.50cm}>{\raggedright\arraybackslash}p{2.72cm}>{\raggedright\arraybackslash}p{3.26cm}>{\raggedright\arraybackslash}p{2.66cm}>{\raggedright\arraybackslash}p{3.04cm}@{}}
+\toprule
+\textbf{Attribute} & \textbf{TokenCake} & \textbf{Helium} & \textbf{KVCOMM} & \textbf{KVFlow}\\
+\midrule
+Workload Type & Constructed Application & Constructed / Synthetic App. & Constructed Application & Constructed / Synthetic Workload\\
+Data Source & ShareGPT, AgentCode & MMLU, TAT-QA, Amazon Reviews, Custom Data & MMLU, GSM8K, HumanEval & Synthetic Tokens, PEER Financial QA\\
+Workflow Structure & Agent DAG with Tool Calls & Operator-based Workflow Graph & Fully-connected Agent Graph & Agent Step Graph\\
+Application & Coding, Deep Research & MapRed, Debate, Reflection, Iterative, Parallel, Trading & RAG, Math Reasoning, Coding & Sequential, PEER-style Workflows\\
+Serving Bottleneck & KV Contention, Idle KV Cache & Redundant Computation, Inefficient Scheduling & Cross-context Redundancy & Premature KV Eviction\\
+Optimization Objective & End-to-end Latency & End-to-end Batch Latency & Prefill Latency / TTFT & Workflow Execution Latency\\
+Optimization Method & Dynamic Partitioning, Proactive Offloading & Query Optimization, Cache-aware Scheduling & Anchor-based KV Approximation & Workflow-aware Eviction, Proactive Prefetching\\
+KV Cache Reuse & Exact & Exact & Approximate Cross-context & Exact Prefix\\
+Open-source & \href{https://github.com/pku-lemonade/TokenCake}{\textcolor{AccentBlue}{\underline{GitHub}}} & \href{https://github.com/mlsys-io/helium_demo}{\textcolor{AccentBlue}{\underline{GitHub}}} & \href{https://github.com/FastMAS/KVCOMM}{\textcolor{AccentBlue}{\underline{GitHub}}} & \href{https://github.com/PanZaifeng/KVFlow}{\textcolor{AccentBlue}{\underline{GitHub}}}\\
+\bottomrule
+\end{tabular}\par}
+\vspace{.05cm}
+
+\begin{beamercolorbox}[wd=\textwidth,rounded=true,sep=.05cm]{tcpanel}
+{\fontsize{6.1}{7.1}\selectfont\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.50cm}>{\raggedright\arraybackslash}p{3.68cm}>{\raggedright\arraybackslash}p{3.26cm}>{\raggedright\arraybackslash}p{3.70cm}@{}}
+\textbf{\color{AccentBlue}TokenCake:} \textbf{Where to retain KV?}\newline Agent-aware placement \& offloading. &
+\textbf{\color{Accent}Helium:} \textbf{How to execute workflows?}\newline Workflow opt.\ \& compute elimination. &
+\textbf{\color{ReasonPurple}KVCOMM:} \textbf{How to reuse KV?}\newline Cross-context KV approximation. &
+\textbf{\color{MissTone}KVFlow:} \textbf{When to evict or prefetch?}\newline Future agent execution awareness.\\
+\end{tabular}\par}
+\end{beamercolorbox}
+\vspace{.045cm}
+
+\begin{beamercolorbox}[wd=\textwidth,rounded=true,sep=.05cm]{mintbox}
+{\fontsize{6.6}{7.6}\selectfont\noindent\textbf{\color{Accent}Observation:}\enspace Workflow information enables different optimizations in execution scheduling, cache placement, eviction, prefetching, and reuse.\par}
+\end{beamercolorbox}
+\vspace{.025cm}
+{\fontsize{5.9}{6.7}\selectfont\color{Muted}Sources: TokenCake (Sec.\ 2, 4--5, 7); Helium (Sec.\ 3--7); KVCOMM (Sec.\ 3.1--3.4, 4.1); KVFlow (Sec.\ 3--5). Repos provide code/workloads (not simulator traces); methods are complementary, not additive.\par}
+\end{frame}
+
+\begin{frame}[t,label=cmp-memory]{Memory Capacity and Optimization Scope}
+\vspace{-.10cm}
+\sub{Memory hierarchy, capacity sensitivity, and remaining research gaps}
+\vspace{-.04cm}
+
+\begin{beamercolorbox}[wd=\textwidth,rounded=true,sep=.055cm]{tcpanel}
+\centering
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  hdr/.style={font=\scriptsize\bfseries, text=Ink},
+  hbm/.style={rectangle, rounded corners=2pt, draw=AccentBlue, fill=HeatOther, line width=.75pt, minimum width=3.18cm, minimum height=.34cm, inner xsep=2pt, align=center, font=\fontsize{6.3}{7.1}\selectfont\bfseries, text=Ink},
+  dram/.style={rectangle, rounded corners=2pt, draw=MissTone, fill=SoftMiss, line width=.75pt, minimum width=3.18cm, minimum height=.34cm, inner xsep=2pt, align=center, font=\fontsize{6.1}{6.9}\selectfont\bfseries, text=Ink},
+  ne/.style={rectangle, rounded corners=2pt, draw=Muted!80, fill=SoftGray!65, dashed, line width=.65pt, minimum width=3.18cm, minimum height=.32cm, inner xsep=2pt, align=center, font=\fontsize{6.0}{6.8}\selectfont, text=Muted},
+  xfer/.style={{Stealth[length=3.2pt]}-{Stealth[length=3.2pt]}, line width=.8pt, color=Accent}
+]
+  % Legend row
+  \node[hbm, minimum width=.82cm, minimum height=.24cm, font=\fontsize{5.7}{6.5}\selectfont\bfseries] at (-1.05, 0.45) {HBM};
+  \node[font=\fontsize{6.1}{7.0}\selectfont, text=Muted, anchor=west] at (-0.56, 0.45) {GPU KV cache};
+  \node[dram, minimum width=.88cm, minimum height=.24cm, font=\fontsize{5.7}{6.5}\selectfont\bfseries] at (2.15, 0.45) {DRAM};
+  \node[font=\fontsize{6.1}{7.0}\selectfont, text=Muted, anchor=west] at (2.66, 0.45) {Host KV storage / CPU offloading};
+  \node[ne, minimum width=.82cm, minimum height=.24cm, font=\fontsize{5.7}{6.5}\selectfont] at (6.95, 0.45) {Tier};
+  \node[font=\fontsize{6.1}{7.0}\selectfont, text=Muted, anchor=west] at (7.43, 0.45) {Not evaluated as KV tier};
+  \draw[xfer] (10.50, 0.45) -- (11.08, 0.45);
+  \node[font=\fontsize{6.1}{7.0}\selectfont, text=Muted, anchor=west] at (11.15, 0.45) {Evaluated transfer};
+
+  % Column headers
+  \node[hdr, text=AccentBlue]   at (0,    0.14) {TokenCake};
+  \node[hdr, text=Accent]       at (3.68, 0.14) {Helium};
+  \node[hdr, text=ReasonPurple] at (7.36, 0.14) {KVCOMM};
+  \node[hdr, text=MissTone]     at (11.04,0.14) {KVFlow};
+
+  % Row 1: HBM
+  \node[hbm] (h1) at (0,    -0.18) {HBM};
+  \node[hbm] (h2) at (3.68, -0.18) {HBM};
+  \node[hbm] (h3) at (7.36, -0.18) {HBM};
+  \node[hbm] (h4) at (11.04,-0.18) {HBM};
+
+  % Row 2: DRAM
+  \node[dram] (d1) at (0,    -0.84) {DRAM: Offloading};
+  \node[ne]   (d2) at (3.68, -0.84) {DRAM (Not Evaluated)};
+  \node[dram] (d3) at (7.36, -0.84) {DRAM: Offloading Analysis};
+  \node[dram] (d4) at (11.04,-0.84) {DRAM: Backup / Prefetching};
+
+  % Transfer arrows (only evaluated HBM <-> DRAM transfers; no arrows to SSD)
+  \draw[xfer] (h1.south) -- (d1.north);
+  \draw[xfer] (h3.south) -- (d3.north);
+  \draw[xfer] (h4.south) -- (d4.north);
+
+  % Row 3: SSD
+  \node[ne] (s1) at (0,    -1.32) {SSD (Not Evaluated)};
+  \node[ne] (s2) at (3.68, -1.32) {SSD (Not Evaluated)};
+  \node[ne] (s3) at (7.36, -1.32) {SSD (Not Evaluated)};
+  \node[ne] (s4) at (11.04,-1.32) {SSD (Not Evaluated)};
+\end{tikzpicture}\par
+\end{beamercolorbox}
+\vspace{.04cm}
+
+{\fontsize{6.4}{7.1}\selectfont\renewcommand{\arraystretch}{0.94}\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.26cm}>{\raggedright\arraybackslash}p{2.30cm}>{\raggedright\arraybackslash}p{2.45cm}>{\raggedright\arraybackslash}p{2.30cm}>{\raggedright\arraybackslash}p{3.82cm}@{}}
+\toprule
+\textbf{Analysis} & \textbf{TokenCake} & \textbf{Helium} & \textbf{KVCOMM} & \textbf{KVFlow}\\
+\midrule
+GPU Memory Management & Dynamic Partitioning & Cache-aware Scheduling & Anchor Pool & Eviction Priority\\
+GPU Capacity Analysis & Memory Contention & Capacity Sweep & Memory Requirement & Different Testbeds / Workload Pressure\\
+DRAM Capacity Sweep & Not Evaluated & Not Evaluated & Not Evaluated & Not Evaluated\\
+SSD Capacity Sweep & Not Evaluated & Not Evaluated & Not Evaluated & Not Evaluated\\
+Hardware Capacity Optimization & No & No & No & No\\
+Energy / Power Objective & No & No & No & No\\
+Carbon Objective & No & No & No & No\\
+\bottomrule
+\end{tabular}\par}
+\vspace{.04cm}
+
+\begin{beamercolorbox}[wd=\textwidth,rounded=true,sep=.05cm]{lilacbox}
+{\scriptsize\noindent\textbf{\color{ReasonPurple}Research Gap:}\enspace Existing workflow-aware systems optimize performance under given memory resources, rather than jointly optimizing memory capacity, energy consumption, and carbon emissions.\par}
+\end{beamercolorbox}
+\vspace{.03cm}
+{\fontsize{6.0}{6.9}\selectfont\color{Muted}Sources: TokenCake (Sec.\ 4--5, 7.1, 100\,GB CPU pool); Helium (Sec.\ 7.4, Fig.\ 9b); KVCOMM (Fig.\ A.1, Table A.6, App.\ 6.4.4--6.4.5); KVFlow (Sec.\ 3--5, A10G/H100). Logical quotas, runtime allocation, and anchor pool counts are distinct from physical hardware capacity.\par}
+\end{frame}
