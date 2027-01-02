@@ -1,61 +1,8 @@
-% Helium backup slides A6--A13. Source: arXiv:2603.16104v1.
+% Helium backup slides A6--A10. Source: arXiv:2603.16104v1.
 
 % --- A6 ---
-\setappendixmeta{APPENDIX A6 --- HELIUM WORKLOAD}{helium-main-workload}{Back to Main}
-\begin{frame}[t,label=helium-a6]{Primitive Agentic Workflow Architectures}
-\vspace{-.04cm}
-
-\begin{beamercolorbox}[wd=\textwidth,rounded=true,sep=.07cm]{tcpanel}
-\centering
-\includegraphics[width=\linewidth,height=2.08cm,keepaspectratio,trim={0in 0in 2.7925in 0in},clip]{figures/Helium-Agentic-Workflows-2026/Without-Caption/Helium_Fig02.png}\par
-\vspace{.05cm}
-\begin{columns}[T,onlytextwidth]
-\begin{column}{.32\textwidth}
-{\scriptsize\textbf{\color{AccentBlue}W1 Map-Reduce:} Independent experts process the input before aggregation.\par}
-\end{column}
-\begin{column}{.33\textwidth}
-{\scriptsize\textbf{\color{AccentBlue}W2 Debate:} Agents repeatedly discuss and refine answers across rounds.\par}
-\end{column}
-\begin{column}{.32\textwidth}
-{\scriptsize\textbf{\color{AccentBlue}W3 Reflection:} An initial answer is generated and then reviewed by critics.\par}
-\end{column}
-\end{columns}
-\end{beamercolorbox}
-\vspace{.06cm}
-
-\begin{columns}[T,onlytextwidth]
-\begin{column}{.635\textwidth}
-\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.07cm]{tcpanel}
-\centering
-\includegraphics[width=\linewidth,height=2.08cm,keepaspectratio,trim={4.2075in 0in 0in 0in},clip]{figures/Helium-Agentic-Workflows-2026/Without-Caption/Helium_Fig02.png}\par
-\vspace{.05cm}
-\begin{columns}[T,onlytextwidth]
-\begin{column}{.48\textwidth}
-{\scriptsize\textbf{\color{Accent}W4 Iterative Refinement:} Document chunks are processed sequentially while refining a previous summary.\par}
-\end{column}
-\begin{column}{.49\textwidth}
-{\scriptsize\textbf{\color{Accent}W5 Parallel Chains:} Multiple experts extract insights from input chunks before final aggregation.\par}
-\end{column}
-\end{columns}
-\end{beamercolorbox}
-\end{column}
-\begin{column}{.34\textwidth}
-\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.08cm]{lilacbox}
-{\footnotesize\bfseries\color{ReasonPurple}Key Structural Distinctions\par}
-\vspace{.04cm}
-\tcitem{ReasonPurple}{\textbf{Initial dependencies:} Map-Reduce experts start independently, whereas Reflection critics depend on the initial draft.}
-\vspace{.04cm}
-\tcitem{ReasonPurple}{\textbf{Document inputs:} Iterative Refinement and Parallel Chains receive documents directly, even without a separate question.}
-\vspace{.04cm}
-\tcitem{ReasonPurple}{\textbf{Fidelity:} Original Fig.\ 2 panels split cleanly at the W3--W4 gap without altering edges or roles.}
-\end{beamercolorbox}
-\end{column}
-\end{columns}
-\end{frame}
-
-% --- A7 ---
-\setappendixmeta{APPENDIX A7 --- HELIUM WORKLOAD}{helium-main-impact}{Back to Main}
-\begin{frame}[t,label=helium-a7]{Dataset Sources and Workload Construction}
+\setappendixmeta{APPENDIX A6 --- HELIUM WORKLOAD}{helium-main-impact}{Back to Main}
+\begin{frame}[t,label=helium-a6]{Dataset Sources and Workload Construction}
 \sub{Author-defined workflow templates combined with public task datasets (verified against Table 1 \& Sec.\ 7.1)}
 
 {\footnotesize\renewcommand{\arraystretch}{1.20}\setlength{\tabcolsep}{6pt}
@@ -76,29 +23,33 @@ Parallel-Amazon & Amazon Reviews & 100 items $\times$ 60 reviews & 7 experts, 6 
 
 \begin{columns}[T,onlytextwidth]
 \begin{column}{.484\textwidth}
-\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.10cm]{tcpanel}
-{\scriptsize\textbf{\color{AccentBlue}Public Task Dataset Sources:}\par}
-\vspace{.04cm}
-\tcitem{AccentBlue}{\textbf{MMLU:} \href{https://github.com/hendrycks/test}{\textcolor{AccentBlue}{\underline{github.com/hendrycks/test}}}}
-\tcitem{AccentBlue}{\textbf{TAT-QA:} \href{https://github.com/NExTplusplus/TAT-QA}{\textcolor{AccentBlue}{\underline{github.com/NExTplusplus/TAT-QA}}}}
-\tcitem{AccentBlue}{\textbf{Amazon Reviews:} \href{https://amazon-reviews-2023.github.io/}{\textcolor{AccentBlue}{\underline{amazon-reviews-2023.github.io}}}}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.12cm]{tcpanel}
+{\small\bfseries\color{AccentBlue}Public Task Dataset Sources\par}
+\vspace{.06cm}
+{\footnotesize\setlength{\baselineskip}{11.2pt}%
+\noindent\textcolor{AccentBlue}{\textbullet}\hspace{.12cm}\hangindent=.28cm\hangafter=1 \textbf{MMLU:} \href{https://github.com/hendrycks/test}{\textcolor{AccentBlue}{\underline{github.com/hendrycks/test}}}\par
+\vspace{.06cm}%
+\noindent\textcolor{AccentBlue}{\textbullet}\hspace{.12cm}\hangindent=.28cm\hangafter=1 \textbf{TAT-QA:} \href{https://github.com/NExTplusplus/TAT-QA}{\textcolor{AccentBlue}{\underline{github.com/NExTplusplus/TAT-QA}}}\par
+\vspace{.06cm}%
+\noindent\textcolor{AccentBlue}{\textbullet}\hspace{.12cm}\hangindent=.28cm\hangafter=1 \textbf{Amazon Reviews:} \href{https://amazon-reviews-2023.github.io/}{\textcolor{AccentBlue}{\underline{amazon-reviews-2023.github.io}}}\par}
 \end{beamercolorbox}
 \end{column}
 \begin{column}{.484\textwidth}
-\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.10cm]{lilacbox}
-{\scriptsize\textbf{\color{ReasonPurple}Construction \& Scope Boundaries:}\par}
-\vspace{.04cm}
-\tcitem{ReasonPurple}{Public task datasets paired with author-defined workflow templates --- \textbf{not} captured production inference traces.}
-\tcitem{ReasonPurple}{Single-batch primitive benchmarks enable \textbf{proactive KV caching} and \textbf{cache-aware scheduling} only.}
-\tcitem{ReasonPurple}{Uses the same base LLM within a workflow; remote tool/API calls are outside main experimental scope.}
+\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.12cm]{lilacbox}
+{\small\bfseries\color{ReasonPurple}Construction \& Scope Boundaries\par}
+\vspace{.06cm}
+{\footnotesize\setlength{\baselineskip}{11.0pt}%
+\noindent\textcolor{ReasonPurple}{\textbullet}\hspace{.12cm}\hangindent=.28cm\hangafter=1 Public task datasets paired with author-defined workflow templates --- \textbf{not} captured production inference traces.\par
+\vspace{.08cm}%
+\noindent\textcolor{ReasonPurple}{\textbullet}\hspace{.12cm}\hangindent=.28cm\hangafter=1 Uses the same base LLM within a workflow; remote tool/API calls are outside main experimental scope.\par}
 \end{beamercolorbox}
 \end{column}
 \end{columns}
 \end{frame}
 
-% --- A8 ---
-\setappendixmeta{APPENDIX A8 --- HELIUM WORKLOAD}{helium-main-impact}{Back to Main}
-\begin{frame}[t,label=helium-a8]{Trading: Composite Agentic Workflow}
+% --- A7 ---
+\setappendixmeta{APPENDIX A7 --- HELIUM WORKLOAD}{helium-main-impact}{Back to Main}
+\begin{frame}[t,label=helium-a7]{Trading: Composite Agentic Workflow}
 \vspace{-.04cm}
 
 \begin{beamercolorbox}[wd=\textwidth,rounded=true,sep=.07cm]{tcpanel}
@@ -135,9 +86,9 @@ Parallel-Amazon & Amazon Reviews & 100 items $\times$ 60 reviews & 7 experts, 6 
 \end{columns}
 \end{frame}
 
-% --- A9 ---
-\setappendixmeta{APPENDIX A9 --- HELIUM METHODS}{helium-main-impact}{Back to Main}
-\begin{frame}[t,label=helium-a9]{Helium Optimization Methods}
+% --- A8 ---
+\setappendixmeta{APPENDIX A8 --- HELIUM METHODS}{helium-main-impact}{Back to Main}
+\begin{frame}[t,label=helium-a8]{Helium Optimization Methods}
 \vspace{-.04cm}
 
 \begin{columns}[T,onlytextwidth]
@@ -170,9 +121,9 @@ Parallel-Amazon & Amazon Reviews & 100 items $\times$ 60 reviews & 7 experts, 6 
 \end{columns}
 \end{frame}
 
-% --- A10 ---
-\setappendixmeta{APPENDIX A10 --- HELIUM METHODS}{helium-main-workload}{Back to Main}
-\begin{frame}[t,label=helium-a10]{Cache-Aware Scheduling}
+% --- A9 ---
+\setappendixmeta{APPENDIX A9 --- HELIUM METHODS}{helium-main-workload}{Back to Main}
+\begin{frame}[t,label=helium-a9]{Cache-Aware Scheduling}
 \vspace{-.04cm}
 
 \begin{columns}[T,onlytextwidth]
@@ -214,9 +165,9 @@ Helium CAS & 56.5\% & 149.76 s\\
 \end{columns}
 \end{frame}
 
-% --- A11 ---
-\setappendixmeta{APPENDIX A11 --- HELIUM EVIDENCE}{helium-main-workload}{Back to Main}
-\begin{frame}[t,label=helium-a11]{Impact of Parallelism and Dependency Depth}
+% --- A10 ---
+\setappendixmeta{APPENDIX A10 --- HELIUM EVIDENCE}{helium-main-workload}{Back to Main}
+\begin{frame}[t,label=helium-a10]{Impact of Parallelism and Dependency Depth}
 \vspace{-.04cm}
 
 \begin{columns}[T,onlytextwidth]
@@ -250,112 +201,4 @@ Helium CAS & 56.5\% & 149.76 s\\
 \begin{beamercolorbox}[wd=\textwidth,rounded=true,sep=.09cm]{lilacbox}
 {\scriptsize\textbf{\color{ReasonPurple}Measured Latency vs.\ Proposed KV Characterization:}\enspace Fig.\ 8(b)--(c) report author-measured end-to-end latency only. Independently sweeping width and depth to characterize peak KV occupancy, reuse intervals, eviction frequency, and multi-tier transfers is our \textbf{proposed research extension}.\par}
 \end{beamercolorbox}
-\end{frame}
-
-% --- A12 ---
-\setappendixmeta{APPENDIX A12 --- HELIUM EVIDENCE}{helium-main-workload}{Back to Main}
-\begin{frame}[t,label=helium-a12]{Prefix Sharing and KV Cache Capacity}
-\vspace{-.04cm}
-
-\begin{columns}[T,onlytextwidth]
-\begin{column}{.338\textwidth}
-\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.07cm]{tcpanel}
-{\footnotesize\bfseries\color{AccentBlue}KV Capacity (Fig.\ 9b)\par}
-\vspace{.04cm}
-\centering
-\includegraphics[width=\linewidth,height=3.45cm,keepaspectratio]{figures/Helium-Agentic-Workflows-2026/Without-Caption/Helium_Fig09b.png}\par
-\vspace{.05cm}
-\raggedright
-\tcitem{AccentBlue}{Capacity: $2^{16}$, $2^{17}$, $2^{18}$ tokens, and full capacity.}
-\tcitem{AccentBlue}{Lower capacity raises memory pressure, eviction, and latency.}
-\tcitem{AccentBlue}{Helium is more resilient via cache-aware scheduling.}
-\end{beamercolorbox}
-\end{column}
-\begin{column}{.630\textwidth}
-\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.07cm]{tcpanel}
-{\footnotesize\bfseries\color{Accent}Prefix Sharing Sensitivity (Fig.\ 10 --- Map-Reduce \& Debate)\par}
-\vspace{.04cm}
-\centering
-\includegraphics[width=\linewidth,height=3.45cm,keepaspectratio]{figures/Helium-Agentic-Workflows-2026/Without-Caption/Helium_Fig10.png}\par
-\vspace{.05cm}
-\raggedright
-\tcitem{Accent}{Preserves original P1--P6 prompt-length profiles across both Map-Reduce and Debate.}
-\tcitem{Accent}{Prefill-dominated and high-sharing scenarios (e.g., P1/P4) gain most from prefix reuse.}
-\tcitem{Accent}{\textbf{Maximum reported Debate speedup:} \textbf{2.07$\times$}.}
-\end{beamercolorbox}
-\end{column}
-\end{columns}
-\vspace{.07cm}
-
-\begin{beamercolorbox}[wd=\textwidth,rounded=true,sep=.08cm]{lilacbox}
-{\scriptsize\textbf{\color{ReasonPurple}Separate Trading Experiment (Table 7, Batch 16):}\enspace Helium prefix cache hit rate is \textbf{59.2\%} (Qwen3-8B) vs.\ \textbf{42.9\%} (Qwen3-14B). Note: a high cache hit rate alone does not guarantee low end-to-end latency.\par}
-\end{beamercolorbox}
-\end{frame}
-
-% --- A13 ---
-\setappendixmeta{APPENDIX A13 --- HELIUM REPLAY}{helium-main-impact}{Back to Main}
-\begin{frame}[t,label=helium-a13]{Workload Availability and Simulator Integration}
-\sub{Proposed research extension --- workload replay and LLMServingSim integration are not yet implemented}
-
-\begin{beamercolorbox}[wd=\textwidth,rounded=true,sep=.09cm]{tcpanel}
-{\scriptsize\bfseries\color{ReasonPurple}Proposed Research Extension Pipeline (Not an Original Helium Component)\par}
-\vspace{.08cm}
-\centering
-\begin{tikzpicture}[
-  x=1cm, y=1cm,
-  pbox/.style={rectangle, rounded corners=3pt, line width=.75pt, text width=2.36cm, minimum height=1.02cm, align=center, font=\scriptsize\bfseries, text=Ink},
-  parr/.style={-{Stealth[length=4.5pt]}, line width=1pt, color=Accent}
-]
-  \node[pbox, draw=AccentBlue, fill=AccentBlue!10]     (s1) at (0,0)    {Helium Benchmark\\\& Datasets};
-  \node[pbox, draw=AccentBlue, fill=AccentBlue!10]     (s2) at (3.00,0) {Capture Actual\\LLM Requests};
-  \node[pbox, draw=Accent, fill=Accent!10]             (s3) at (6.00,0) {Reconstruct Token IDs\\\& Shared Blocks};
-  \node[pbox, draw=Accent, fill=Accent!10]             (s4) at (9.00,0) {Preserve DAG\\Dependencies};
-  \node[pbox, draw=ReasonPurple, fill=ReasonPurple!10] (s5) at (12.00,0){LLMServingSim\\Replay};
-  \draw[parr] (s1.east) -- (s2.west);
-  \draw[parr] (s2.east) -- (s3.west);
-  \draw[parr] (s3.east) -- (s4.west);
-  \draw[parr] (s4.east) -- (s5.west);
-\end{tikzpicture}\par
-\end{beamercolorbox}
-\vspace{.18cm}
-
-\begin{columns}[T,onlytextwidth]
-\begin{column}{.310\textwidth}
-\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.10cm]{bluebox}
-{\footnotesize\bfseries\color{AccentBlue}Available Today\par}
-\vspace{.05cm}
-\tcitem{AccentBlue}{Workflow definitions.}
-\tcitem{AccentBlue}{Prompt templates.}
-\tcitem{AccentBlue}{Dataset loaders.}
-\tcitem{AccentBlue}{Operator dependencies.}
-\vspace{.08cm}
-{\scriptsize\textbf{\color{Ink}Repo:} \href{https://github.com/mlsys-io/helium_demo}{\textcolor{AccentBlue}{\underline{mlsys-io/helium\_demo}}}\par}
-\end{beamercolorbox}
-\end{column}
-\begin{column}{.310\textwidth}
-\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.10cm]{graybox}
-{\footnotesize\bfseries\color{Ink}Requires Collection\par}
-\vspace{.05cm}
-\tcitem{Muted}{Actual input / output token IDs.}
-\tcitem{Muted}{Request readiness and timing.}
-\tcitem{Muted}{Shared KV block identities.}
-\tcitem{Muted}{Cache occupancy and reuse intervals.}
-\vspace{.08cm}
-{\scriptsize\color{Muted}Needed for trace-driven replay.\par}
-\end{beamercolorbox}
-\end{column}
-\begin{column}{.325\textwidth}
-\begin{beamercolorbox}[wd=\linewidth,rounded=true,sep=.10cm]{lilacbox}
-{\footnotesize\bfseries\color{ReasonPurple}Proposed Research Metrics\par}
-\vspace{.05cm}
-\tcitem{ReasonPurple}{Peak KV cache occupancy.}
-\tcitem{ReasonPurple}{KV cache reuse interval.}
-\tcitem{ReasonPurple}{Eviction and reload frequency.}
-\tcitem{ReasonPurple}{HBM / DRAM / SSD movement.}
-\tcitem{ReasonPurple}{Latency, energy, and carbon emissions.}
-\end{beamercolorbox}
-\end{column}
-\end{columns}
-\vspace{.14cm}
-{\scriptsize\color{Muted}\textbf{\color{Ink}Scope boundary:}\enspace Original Helium evaluates one base LLM per workflow and does not model multi-tier KV placement, remote tool calls, energy, or carbon.\par}
 \end{frame}

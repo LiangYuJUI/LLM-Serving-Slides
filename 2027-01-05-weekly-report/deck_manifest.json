@@ -1,7 +1,7 @@
 {
   "2027-01-05-Weekly-Research-Report": {
     "main_slides": 8,
-    "backup_slides": 13,
+    "backup_slides": 10,
     "cover_title": "LLMServingSim: Intra-Rack and Inter-Node Interconnect Modeling",
     "source_filename": "2027-01-05-Weekly-Research-Report.tex",
     "pdf_filename": "2027-01-05-Weekly-Research-Report.pdf",
@@ -29,14 +29,11 @@
       "Temporal KV Cache Management",
       "Spatial KV Cache Management",
       "Coordinated Optimization",
-      "Primitive Agentic Workflow Architectures",
       "Dataset Sources and Workload Construction",
       "Trading: Composite Agentic Workflow",
       "Helium Optimization Methods",
       "Cache-Aware Scheduling",
-      "Impact of Parallelism and Dependency Depth",
-      "Prefix Sharing and KV Cache Capacity",
-      "Workload Availability and Simulator Integration"
+      "Impact of Parallelism and Dependency Depth"
     ],
     "figures": [
       "figures/rack-interconnect.pdf",
@@ -56,14 +53,14 @@
       "figures/Helium-Agentic-Workflows-2026/Without-Caption/Helium_Fig04.png",
       "figures/Helium-Agentic-Workflows-2026/Without-Caption/Helium_Fig06.png",
       "figures/Helium-Agentic-Workflows-2026/Without-Caption/Helium_Fig08b.png",
-      "figures/Helium-Agentic-Workflows-2026/Without-Caption/Helium_Fig08c.png",
-      "figures/Helium-Agentic-Workflows-2026/Without-Caption/Helium_Fig09b.png",
-      "figures/Helium-Agentic-Workflows-2026/Without-Caption/Helium_Fig10.png"
+      "figures/Helium-Agentic-Workflows-2026/Without-Caption/Helium_Fig08c.png"
     ],
     "reference_figures": [
       "figures/Helium-Agentic-Workflows-2026/Without-Caption/Helium_Fig05.png",
       "figures/Helium-Agentic-Workflows-2026/Without-Caption/Helium_Fig08.png",
       "figures/Helium-Agentic-Workflows-2026/Without-Caption/Helium_Fig09.png",
+      "figures/Helium-Agentic-Workflows-2026/Without-Caption/Helium_Fig09b.png",
+      "figures/Helium-Agentic-Workflows-2026/Without-Caption/Helium_Fig10.png",
       "figures/Helium-Agentic-Workflows-2026/Without-Caption/Helium_Table01.png",
       "figures/Helium-Agentic-Workflows-2026/Without-Caption/Helium_Table03.png",
       "figures/Helium-Agentic-Workflows-2026/Without-Caption/Helium_Table04.png",
@@ -144,9 +141,7 @@
       "56.5%",
       "188.93 s",
       "149.76 s",
-      "2.07",
-      "Proposed research extension",
-      "APPENDIX A13"
+      "APPENDIX A10"
     ],
     "helium_references": {
       "paper_url": "https://arxiv.org/pdf/2603.16104v1",

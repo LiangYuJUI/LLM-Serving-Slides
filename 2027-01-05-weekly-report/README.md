@@ -1,6 +1,6 @@
 # 2027-01-05 Weekly Research Report
 
-21-slide English Beamer presentation (8 main slides `1 / 8`–`8 / 8` + 13 appendix slides `A1 / A13`–`A13 / A13`) covering LLMServingSim analytical GPU interconnect modeling / KV cache transfer timing validation and structured paper discussions of **TokenCake** (EuroSys 2027) and **Helium** (`arXiv:2603.16104v1`).
+18-slide English Beamer presentation (8 main slides `1 / 8`–`8 / 8` + 10 appendix slides `A1 / A10`–`A10 / A10`) covering LLMServingSim analytical GPU interconnect modeling / KV cache transfer timing validation and structured paper discussions of **TokenCake** (EuroSys 2027) and **Helium** (`arXiv:2603.16104v1`).
 
 ## Research objectives
 
@@ -12,10 +12,10 @@
    - Contrast TokenCake's original EuroSys '27 workloads (`Code-Writer`, `Deep-Research`) with the current public static coding-oriented DAG workload.
    - Explain why tool-induced idle periods and agent dependencies impact GPU KV cache management.
    - Summarize TokenCake's temporal offloading/reloading, spatial priority/partitioning, and coordinated pressure-aware scheduling framework without conflating paper workloads and open-source dataset artifacts.
-3. **Helium paper & workload discussion (Main Slides 7–8, Appendix A6–A13):**
+3. **Helium paper & workload discussion (Main Slides 7–8, Appendix A6–A10):**
    - Present Helium's five primitive agentic workflow patterns (Fig. 2) and author-reported serving characteristics (Slide 7).
    - Explain Helium's optimization objective, executable workload construction pipeline, and open-source benchmark availability (Slide 8).
-   - Retain detailed datasets, Trading workflow, optimization methods, scheduling, scalability, cache sensitivity, and proposed LLMServingSim replay extension in Appendix A6–A13.
+   - Retain detailed datasets, Trading workflow, optimization methods, cache-aware scheduling, and scalability experiments in Appendix A6–A10.
 
 ## Slides
 
@@ -27,24 +27,21 @@
 4. Impact of KV Cache Transfer on TTFT
 5. TokenCake: A KV-Cache-centric Serving Framework for LLM-based Multi-Agent Applications (links to A1–A2)
 6. Workload Characteristics and KV Cache Implications (links to A3–A5)
-7. Helium: Efficient LLM Serving for Agentic Workflows: A Data Systems Perspective (links to A6, A10–A12)
-8. Optimization Objective and Workload Availability (links to A7–A9, A13)
+7. Helium: Efficient LLM Serving for Agentic Workflows: A Data Systems Perspective (links to A9–A10)
+8. Optimization Objective and Workload Availability (links to A6–A8)
 
-### Appendix slides (`A1 / A13` – `A13 / A13`, physical pages 9–21)
+### Appendix slides (`A1 / A10` – `A10 / A10`, physical pages 9–18)
 
 - **A1 (WORKLOAD):** Agentic Workflow Structure
 - **A2 (WORKLOAD):** Workload Generation and Tool Characteristics
 - **A3 (OPTIMIZATION):** Temporal KV Cache Management
 - **A4 (OPTIMIZATION):** Spatial KV Cache Management
 - **A5 (OPTIMIZATION):** Coordinated Optimization
-- **A6 (HELIUM WORKLOAD):** Primitive Agentic Workflow Architectures
-- **A7 (HELIUM WORKLOAD):** Dataset Sources and Workload Construction
-- **A8 (HELIUM WORKLOAD):** Trading: Composite Agentic Workflow
-- **A9 (HELIUM METHODS):** Helium Optimization Methods
-- **A10 (HELIUM METHODS):** Cache-Aware Scheduling
-- **A11 (HELIUM EVIDENCE):** Impact of Parallelism and Dependency Depth
-- **A12 (HELIUM EVIDENCE):** Prefix Sharing and KV Cache Capacity
-- **A13 (HELIUM REPLAY):** Workload Availability and Simulator Integration
+- **A6 (HELIUM WORKLOAD):** Dataset Sources and Workload Construction
+- **A7 (HELIUM WORKLOAD):** Trading: Composite Agentic Workflow
+- **A8 (HELIUM METHODS):** Helium Optimization Methods
+- **A9 (HELIUM METHODS):** Cache-Aware Scheduling
+- **A10 (HELIUM EVIDENCE):** Impact of Parallelism and Dependency Depth
 
 ## LaTeX module structure
 
@@ -53,7 +50,7 @@
 - `frames-tokencake.tex` — Slides 5–6 (TokenCake main discussion).
 - `frames-helium.tex` — Slides 7–8 (Helium main discussion: Fig. 2 + workload characteristics table on Slide 7; optimization objective + conceptual workload construction diagram + open-source availability on Slide 8).
 - `frames-tokencake-appendix.tex` — Physical pages 9–13 (TokenCake appendix A1–A5).
-- `frames-helium-appendix.tex` — Physical pages 14–21 (Helium appendix A6–A13 with original Figs. 2, 3, 4, 6, 8b, 8c, 9b, 10 and native Tables 1 & 4).
+- `frames-helium-appendix.tex` — Physical pages 14–18 (Helium appendix A6–A10 with original Figs. 3, 4, 6, 8b, 8c and native Tables 1 & 4).
 
 ## Provenance
 
@@ -78,7 +75,7 @@
 - Source mapping: `evidence/source-mapping.md`
 - Numerical checks: `evidence/numerical-validation.md`
 
-### Helium paper & open-source benchmark (Slides 7–8, A6–A13)
+### Helium paper & open-source benchmark (Slides 7–8, A6–A10)
 
 - Paper: **Efficient LLM Serving for Agentic Workflows: A Data Systems Perspective (Extended)**, Noppanat Wadlom, Junyi Shen, Yao Lu (NUS, March 2026) — https://arxiv.org/pdf/2603.16104v1
 - Official implementation: https://github.com/mlsys-io/helium_demo
@@ -99,7 +96,7 @@ The build script compiles the vector figures, checks required PNG assets, runs `
 ## Outputs
 
 - PDF: `output/pdf/2027-01-05-Weekly-Research-Report.pdf`
-- QA pages: `output/qa/pages/slide-01.png` … `slide-21.png`
+- QA pages: `output/qa/pages/slide-01.png` … `slide-18.png`
 - Montage: `output/qa/montage.png`
 - Validation: `output/qa/validation.md`
 - Visual QA: `evidence/visual-qa.md`

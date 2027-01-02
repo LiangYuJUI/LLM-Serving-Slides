@@ -287,15 +287,22 @@ def check_pdf():
                     fail(f"slide {p_idx} must not contain an Observation box")
                 if re.search(r"\bSource:", p_text):
                     fail(f"slide {p_idx} must not contain a Source footer")
-        # Helium main pages 7--8 and appendix physical pages 14--21.
-        if len(pages) >= 21:
+        # Helium main pages 7--8 and appendix physical pages 14--18 (A6--A10).
+        if len(pages) >= 18:
+            for deleted_title in [
+                "Primitive Agentic Workflow Architectures",
+                "Prefix Sharing and KV Cache Capacity",
+                "Workload Availability and Simulator Integration",
+            ]:
+                if deleted_title in joined:
+                    fail(f"deleted appendix '{deleted_title}' must not appear in PDF")
             internal_kinds = (fitz.LINK_GOTO, fitz.LINK_NAMED)
-            for main_idx, expected in [(6, {13, 17, 18, 19}), (7, {14, 15, 16, 20})]:
+            for main_idx, expected in [(6, {16, 17}), (7, {13, 14, 15})]:
                 gotos = {lnk.get("page") for lnk in doc[main_idx].get_links() if lnk.get("kind") in internal_kinds}
                 if gotos != expected:
                     fail(f"Helium main page {main_idx+1}: incorrect appendix links {gotos}")
-            for idx in range(13, 21):
-                back = 6 if idx in (13, 17, 18, 19) else 7
+            for idx in range(13, 18):
+                back = 6 if idx in (16, 17) else 7
                 gotos = {lnk.get("page") for lnk in doc[idx].get_links() if lnk.get("kind") in internal_kinds}
                 if back not in gotos or "Back to Main" not in pages[idx]:
                     fail(f"Helium appendix page {idx+1}: missing return link")
@@ -306,17 +313,15 @@ def check_pdf():
                 expected_uri = uri.replace("/pdf/", "/abs/")
                 if expected_uri not in {lnk.get("uri") for lnk in doc[6].get_links()}:
                     fail(f"Helium main page missing URI {expected_uri}")
-            # Embedded original Helium PNG checks: Slide 7, A6 (14), A8 (16), A9 (17), A10 (18), A11 (19), A12 (20).
-            for p_idx in [7, 14, 16, 17, 18, 19, 20]:
+            # Embedded original Helium PNG checks: Slide 7, A7 (15), A8 (16), A9 (17), A10 (18).
+            for p_idx in [7, 15, 16, 17, 18]:
                 if not doc[p_idx - 1].get_images():
                     fail(f"Helium slide {p_idx} is missing expected embedded original PNG figure(s)")
-            # Native-only Helium slides: Slide 8 (TikZ workload construction), A7 (native Table 1), A13 (proposed TikZ pipeline).
+            # Native-only Helium slides: Slide 8 (TikZ workload construction), A6 (native Table 1).
             if doc[7].get_images():
                 fail("Helium Slide 8 must not embed Figure 5 or raster images (uses native TikZ workload construction diagram)")
-            if doc[14].get_images():
-                fail("Helium A7 (page 15) must use native LaTeX Table 1, not a raster table screenshot")
-            if doc[20].get_images():
-                fail("Helium A13 (page 21) must use a native TikZ conceptual diagram, not a raster image")
+            if doc[13].get_images():
+                fail("Helium A6 (page 14) must use native LaTeX Table 1, not a raster table screenshot")
             # Reorganized Slide 7 & Slide 8 content checks.
             for tok in ["W1 / W5", "W2 / W3", "W4", "W1 / W2", "High operator parallelism", "High prefix sharing"]:
                 if tok not in pages[6]:
@@ -330,28 +335,24 @@ def check_pdf():
                 if obsolete in pages[7]:
                     fail(f"Helium Slide 8 must not retain removed content: {obsolete}")
             # External dataset and repository links on Helium slides.
-            a7_uris = {lnk.get("uri") for lnk in doc[14].get_links() if lnk.get("uri")}
+            a6_uris = {lnk.get("uri") for lnk in doc[13].get_links() if lnk.get("uri")}
             for ds_uri in [
                 "https://github.com/hendrycks/test",
                 "https://github.com/NExTplusplus/TAT-QA",
                 "https://amazon-reviews-2023.github.io/",
             ]:
-                if ds_uri not in a7_uris:
-                    fail(f"Helium A7 (page 15) missing dataset URI: {ds_uri}")
-            for p_idx in [8, 16, 21]:
+                if ds_uri not in a6_uris:
+                    fail(f"Helium A6 (page 14) missing dataset URI: {ds_uri}")
+            for p_idx in [8, 15]:
                 if "https://github.com/mlsys-io/helium_demo" not in {lnk.get("uri") for lnk in doc[p_idx - 1].get_links()}:
                     fail(f"Helium page {p_idx} missing official repo URI")
             # Content accuracy checks on redesigned Helium slides.
-            if "23.35%" not in pages[16] or "17.66%" not in pages[16]:
-                fail("Helium A9 (page 17) missing exact Table 3 ablation deltas (23.35%, 17.66%)")
+            if "23.35%" not in pages[15] or "17.66%" not in pages[15]:
+                fail("Helium A8 (page 16) missing exact Table 3 ablation deltas (23.35%, 17.66%)")
             for tok in ["Cache-Aware Scheduling", "LSPF", "37.9%", "188.93 s", "56.5%", "149.76 s"]:
-                if tok not in pages[17]:
-                    fail(f"Helium A10 (page 18) missing required content: {tok}")
-            if "2.07" not in pages[19]:
-                fail("Helium A12 (page 20) missing maximum reported Debate speedup (2.07x)")
-            if "Proposed research extension" not in pages[20]:
-                fail("Helium A13 (page 21) must explicitly label the proposed research extension")
-            notes.append("Helium slides 7--8 & A6--A13: original figures, native tables, URLs, and bidirectional links verified")
+                if tok not in pages[16]:
+                    fail(f"Helium A9 (page 17) missing required content: {tok}")
+            notes.append("Helium slides 7--8 & A6--A10: original figures, native tables, URLs, and bidirectional links verified")
     doc.close()
     return pages
 
@@ -421,9 +422,9 @@ def write_report():
             "- Slide 02 shows Rack 0 / Node 0 / Node 1 configurable analytical links.",
             "- Slide 03 validates KV transfer timing against configured bandwidth/latency and notes the prefill virtual rank limitation.",
             "- Slide 04 presents conceptual compute-transfer overlap timelines and matches CSV TTFT / overlap values.",
-            "- Main slides use 1/8..8/8 numbering; appendix slides use A1/A13..A13/A13 numbering with distinct eyebrows and bidirectional PDF hyperlinks.",
+            "- Main slides use 1/8..8/8 numbering; appendix slides use A1/A10..A10/A10 numbering with distinct eyebrows and bidirectional PDF hyperlinks.",
             "- Slides 05--06 present concise TokenCake overviews (workloads, bottlenecks, optimization targets) linking to Appendix A1--A5.",
-            "- Helium main slides 07--08 and appendix A6--A13 embed original paper figures (Fig. 2, 3, 4, 6, 8b, 8c, 9b, 10; Fig. 5 retained as reference-only) with native Slide 8 workload construction diagram, native Table 1 & Table 4, bidirectional PDF links, and explicit scientific boundaries.",
+            "- Helium main slides 07--08 and appendix A6--A10 embed original paper figures (Fig. 2, 3, 4, 6, 8b, 8c; Fig. 5, 9b, 10 retained as reference-only) with native Slide 8 workload construction diagram, native Table 1 & Table 4, bidirectional PDF links, and explicit scientific boundaries.",
             "- Appendix A1--A5 provide supplementary deep dives (workflow structure, native Table 1, temporal/spatial/coordinated scheduling) with Back to Main links and no QoR charts or Observation/Source footers.",
             "",
         ])
